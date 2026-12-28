@@ -8,7 +8,7 @@
 import { DIMLESS } from "../expr.js";
 import { formatLabelMarkup } from "../text_metrics.js";
 import { fail } from "../errors.js";
-import { DEG, P, addSample, between, boolProp, colorProp, enumProp, lengthProp, lengthQ, listProp, numProp, pickOf, propPath, sizeProp, textProp, textPx } from "./kit.js";
+import { DEG, P, addSample, between, boolProp, colorProp, enumProp, lengthProp, listProp, numProp, pickOf, propPath, sizeProp, textProp, textPx } from "./kit.js";
 import type { ElementSpec, PartContext, Vec2 } from "./kit.js";
 import { C, bad, bez, box, ell, numList, objAt, qtyProp, ring, rrect, sketch, sub1 } from "./sketch.js";
 import type { Pen, Pt } from "./sketch.js";

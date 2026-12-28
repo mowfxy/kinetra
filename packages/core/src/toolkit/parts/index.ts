@@ -15,6 +15,9 @@ import "./structures.js";
 import "./thermal.js";
 import "./electrical.js";
 import "./digital.js";
+import "./computing.js";
+import "./mathematics.js";
+import "./biology.js";
 
 export { KIT_PARTS, PART_SAMPLES, definePart, drawPrims, collidePrims } from "./kit.js";
 export type { Category, Geo, KitDef, Prim, Sample } from "./kit.js";

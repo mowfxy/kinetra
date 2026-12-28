@@ -7,7 +7,7 @@
 import { DIMLESS } from "../expr.js";
 import { dimDiv } from "../../units.js";
 import { fail } from "../errors.js";
-import { DEG, P, addSample, angleProp, angleQ, between, boolProp, colorProp, enumProp, lengthProp, lengthQ, listProp, numProp, pickOf, propPath, sizeProp, textProp } from "./kit.js";
+import { P, addSample, angleProp, angleQ, between, boolProp, colorProp, enumProp, lengthProp, lengthQ, listProp, numProp, pickOf, propPath, sizeProp, textProp } from "./kit.js";
 import { C, bad, box, ell, objAt, qtyProp, sketch, sub1, zigzag } from "./sketch.js";
 import type { Pen, Pt } from "./sketch.js";
 
