@@ -4,6 +4,9 @@
  * that keeps every label clear of wires, symbols, other labels and the frame.
  */
 
+import { EXTRA_ALIASES, EXTRA_KINDS, EXTRA_SIZE, MULTI, ONE_KINDS, drawPrims, twoTerminalPrims } from "./circuit_symbols.js";
+import type { ExtraKind } from "./circuit_symbols.js";
+
 export type Pt = { x: number; y: number };
 export type Box = { x: number; y: number; w: number; h: number };
 export type Seg = { a: Pt; b: Pt };
@@ -144,13 +147,38 @@ export function junctions(segments: Seg[], extra: Pt[] = []): Pt[] {
   return dots;
 }
 
+/** How many ways lead away from p along the segments: collinear pieces that overlap count once. */
+export function raysAt(p: Pt, segments: Seg[]): Pt[] {
+  const rays: Pt[] = [];
+  const add = (q: Pt) => {
+    const d = Math.hypot(q.x - p.x, q.y - p.y);
+    if (d < 0.5) return;
+    const u = { x: (q.x - p.x) / d, y: (q.y - p.y) / d };
+    if (!rays.some((r) => r.x * u.x + r.y * u.y > 0.9995)) rays.push(u);
+  };
+  for (const s of segments) {
+    if (same(p, s.a)) add(s.b); else if (same(p, s.b)) add(s.a); else if (inside(p, s)) { add(s.a); add(s.b); }
+  }
+  return rays;
+}
+/**
+ * Junction dots, with the points where wires are known to join (nodes and pins). A wire running straight through a
+ * node has no end there, so its ends alone cannot tell a joint from a plain crossing.
+ */
+export function joints(segments: Seg[], known: Pt[]): Pt[] {
+  const dots = junctions(segments);
+  for (const p of known) if (!dots.some((d) => same(d, p)) && raysAt(p, segments).length >= 3) dots.push(p);
+  return dots;
+}
+
 // --- Symbols -----------------------------------------------------------------
 
 export type SymbolKind =
   | "resistor" | "variable-resistor" | "capacitor" | "inductor" | "voltage-source" | "current-source" | "dependent-voltage-source" | "dependent-current-source"
-  | "ac-source" | "battery" | "switch" | "diode" | "led" | "lamp" | "ammeter" | "voltmeter" | "wire";
-export const SYMBOLS: SymbolKind[] = ["resistor", "variable-resistor", "capacitor", "inductor", "voltage-source", "current-source", "dependent-voltage-source", "dependent-current-source", "ac-source", "battery", "switch", "diode", "led", "lamp", "ammeter", "voltmeter", "wire"];
+  | "ac-source" | "battery" | "switch" | "diode" | "led" | "lamp" | "ammeter" | "voltmeter" | "wire" | ExtraKind;
+export const SYMBOLS: SymbolKind[] = ["resistor", "variable-resistor", "capacitor", "inductor", "voltage-source", "current-source", "dependent-voltage-source", "dependent-current-source", "ac-source", "battery", "switch", "diode", "led", "lamp", "ammeter", "voltmeter", "wire", ...EXTRA_KINDS];
 const ALIASES: Record<string, SymbolKind> = {
+  ...EXTRA_ALIASES,
   r: "resistor", res: "resistor", c: "capacitor", cap: "capacitor", l: "inductor", coil: "inductor",
   v: "voltage-source", vs: "voltage-source", "dc-source": "voltage-source", "voltage source": "voltage-source", source: "voltage-source",
   i: "current-source", cs: "current-source", "current source": "current-source",
@@ -162,6 +190,7 @@ export function symbolKind(kind: string): SymbolKind {
   const k = String(kind ?? "").trim().toLowerCase();
   if ((SYMBOLS as string[]).includes(k)) return k as SymbolKind;
   if (ALIASES[k]) return ALIASES[k];
+  if (MULTI[k] || (ONE_KINDS as readonly string[]).includes(k)) throw Error(`unsupported component kind "${kind}" here: it is drawn by renderCircuit from its named terminals, not as a two-terminal part`);
   throw Error(`unsupported component kind "${kind}"; use one of ${SYMBOLS.join(", ")}`);
 }
 /** Half the symbol's length along its axis (where its leads attach) and half its thickness across it. */
@@ -171,14 +200,18 @@ export const SIZE: Record<SymbolKind, { half: number; thick: number }> = {
   "dependent-voltage-source": { half: 19, thick: 19 }, "dependent-current-source": { half: 19, thick: 19 },
   battery: { half: 5, thick: 15 }, switch: { half: 17, thick: 14 }, diode: { half: 10, thick: 11 }, led: { half: 10, thick: 18 },
   lamp: { half: 14, thick: 14 }, ammeter: { half: 14, thick: 14 }, voltmeter: { half: 14, thick: 14 }, wire: { half: 0, thick: 0 },
+  ...EXTRA_SIZE,
 };
+/** The size of a symbol as drawn: IEC sources carry their marks beside the body, IEC resistors are a little thicker. */
+export const sizeOf = (kind: SymbolKind, iec = false) =>
+  !iec ? SIZE[kind] : /source$/.test(kind) && kind !== "ac-source" && kind !== "pulse-source" ? { half: SIZE[kind].half, thick: 27 } : kind === "resistor" ? { half: 24, thick: 9 } : SIZE[kind];
 
 /**
  * One symbol centred at c along unit axis e (pin 0 → pin 1). Local u runs along e, w across it (the side w < 0 is
  * the left of the direction of travel). Voltage sources put + toward pin 1; current sources and diodes point to pin 1.
  * Polarity marks and meter letters stay upright whatever the axis. `scale` shrinks a symbol between close pins.
  */
-export function drawSymbol(kind: SymbolKind, c: Pt, e: Pt, scale = 1, opts: { closed?: boolean } = {}): { svg: string; box: Box } {
+export function drawSymbol(kind: SymbolKind, c: Pt, e: Pt, scale = 1, opts: { closed?: boolean; iec?: boolean } = {}): { svg: string; box: Box } {
   const n = { x: -e.y, y: e.x };
   const P = (u: number, w: number): Pt => ({ x: c.x + (u * e.x + w * n.x) * scale, y: c.y + (u * e.y + w * n.y) * scale });
   const poly = (pts: [number, number][], close = false, fill = "none", width = STROKE) =>
@@ -191,9 +224,11 @@ export function drawSymbol(kind: SymbolKind, c: Pt, e: Pt, scale = 1, opts: { cl
   };
   const letter = (t: string) => { const p = P(0, 0); return `<text class="glyph" x="${num(p.x)}" y="${num(p.y + 5 * scale)}" font-family="${FONT}" font-size="${num(14 * scale)}" font-weight="600" fill="${INK}" text-anchor="middle">${t}</text>`; };
   const arrow = (from: number, to: number) => poly([[from, 0], [to, 0]]) + poly([[to, 0], [to - 7, -4.5], [to - 7, 4.5]], true, INK);
-  const { half, thick } = SIZE[kind];
+  const { half, thick } = sizeOf(kind, opts.iec);
   let svg = "";
-  switch (kind) {
+  const table = twoTerminalPrims(kind, opts);
+  if (table) svg = drawPrims(table, ([u, w]) => P(u, w), scale);
+  else switch (kind) {
     case "variable-resistor":
     case "resistor": svg = poly([[-24, 0], [-20, -7], [-12, 7], [-4, -7], [4, 7], [12, -7], [20, 7], [24, 0]]);
       if (kind === "variable-resistor") {
@@ -299,9 +334,9 @@ export function acrossUp(e: Pt, side: 1 | -1): Pt {
   return { x: n.x * s, y: n.y * s };
 }
 /** The boxes a symbol covers: one, or a chain of small ones along a slanted symbol so labels can sit beside it. */
-export function bodyBoxes(kind: SymbolKind, c: Pt, e: Pt, scale = 1): Box[] {
-  if (!isSlanted(e)) return [drawSymbol(kind, c, e, scale).box];
-  const half = SIZE[kind].half * scale, r = SIZE[kind].thick * scale * 0.75, count = Math.max(1, Math.ceil(half / Math.max(r, 1)));
+export function bodyBoxes(kind: SymbolKind, c: Pt, e: Pt, scale = 1, iec = false): Box[] {
+  if (!isSlanted(e)) return [drawSymbol(kind, c, e, scale, { iec }).box];
+  const { half: h, thick } = sizeOf(kind, iec), half = h * scale, r = thick * scale * 0.75, count = Math.max(1, Math.ceil(half / Math.max(r, 1)));
   return Array.from({ length: count }, (_, i) => {
     const u = count === 1 ? 0 : -half + r + ((2 * half - 2 * r) * i) / (count - 1);
     return { x: c.x + e.x * u - r, y: c.y + e.y * u - r, w: 2 * r, h: 2 * r };
