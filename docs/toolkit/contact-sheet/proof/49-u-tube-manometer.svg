@@ -19,9 +19,9 @@ gas, <tspan font-style="italic">p</tspan>
 <path d="M 199.06976744186048 64.09302325581399 L 274.046511627907 64.09302325581399 L 274.046511627907 96.74418604651163 L 245.02325581395354 96.74418604651163 L 245.02325581395354 93.11627906976747 L 199.06976744186048 93.11627906976747 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 199.06976744186048 64.09302325581399 L 274.046511627907 64.09302325581399 L 274.046511627907 96.74418604651163" fill="none" stroke="#526873" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 199.06976744186048 93.11627906976747 L 245.02325581395354 93.11627906976747 L 245.02325581395354 96.74418604651163" fill="none" stroke="#526873" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="391.6938277906977" y="53.055116279069786" width="25.91467" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="391.3038277906977" y="53.055116279069786" width="26.694669999999974" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="404.6511627906977" y="65.01511627906979" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">p</tspan><tspan font-size="10" dy="3.9">atm</tspan>
+<tspan font-style="italic">p</tspan><tspan font-size="10" dy="3.9" dx="0.78">atm</tspan>
 </text>
 <line x1="421.1627906976745" y1="326.51162790697674" x2="483.62790697674427" y2="326.51162790697674" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
 <line x1="421.16279069767444" y1="181.39534883720927" x2="483.6279069767442" y2="181.39534883720927" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
@@ -34,7 +34,7 @@ gas, <tspan font-style="italic">p</tspan>
 <tspan font-style="italic">h</tspan> = 150 mm
 </text>
 <text x="314" y="473" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">h</tspan> = 0.150 m of mercury (13 600 kg/m<tspan font-size="9" dy="-4.8">3</tspan><tspan dy="4.8">): </tspan><tspan font-style="italic">p</tspan> = <tspan font-style="italic">p</tspan><tspan font-size="9" dy="3.6">atm</tspan><tspan dy="-3.6"> + </tspan><tspan font-style="italic">ρgh</tspan> = 101.3 + 20.0 = 121.3 kPa
+<tspan font-style="italic">h</tspan> = 0.150 m of mercury (13 600 kg/m<tspan font-size="9" dy="-4.8">3</tspan><tspan dy="4.8">): </tspan><tspan font-style="italic">p</tspan> = <tspan font-style="italic">p</tspan><tspan font-size="9" dy="3.6" dx="0.72">atm</tspan><tspan dy="-3.6"> + </tspan><tspan font-style="italic">ρgh</tspan> = 101.3 + 20.0 = 121.3 kPa
 </text>
 </g>
 </svg>

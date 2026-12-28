@@ -89,12 +89,12 @@ breakaway <tspan font-style="italic">s</tspan> = −0.845
 <ellipse cx="518.8679245283018" cy="484.73522262618513" rx="3.3" ry="3.3" fill="#fff" stroke="#222" stroke-width="1.4"/>
 <line x1="394.6132075471698" y1="313.96226415094344" x2="401.61320754716974" y2="313.96226415094344" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
 <line x1="398.1132075471698" y1="317.46226415094344" x2="398.1132075471698" y2="310.4622641509435" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<rect x="525.8679245283018" y="135.7793056757018" width="96.67899999999997" height="14.82" fill="#ffffff" stroke="none"/>
+<rect x="525.8679245283018" y="135.7793056757018" width="97.45899999999995" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="526.8679245283018" y="147.73930567570181" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">K</tspan> = 48, <tspan font-style="italic">s</tspan> = <tspan font-style="italic">j</tspan>2.83
+<tspan font-style="italic">K</tspan> = 48, <tspan font-style="italic">s</tspan> = <tspan font-style="italic">j</tspan><tspan dx="0.78">2.83</tspan>
 </text>
 <text x="380" y="619" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-Asymptotes at ±60° and 180° from <tspan font-style="italic">σ</tspan> = −2; breakaway at <tspan font-style="italic">s</tspan> = −0.845; crosses the <tspan font-style="italic">jω</tspan> axis at ±<tspan font-style="italic">j</tspan>2.83 when <tspan font-style="italic">K</tspan> = 48
+Asymptotes at ±60° and 180° from <tspan font-style="italic">σ</tspan> = −2; breakaway at <tspan font-style="italic">s</tspan> = −0.845; crosses the <tspan font-style="italic">jω</tspan> axis at ±<tspan font-style="italic">j</tspan><tspan dx="0.72">2.83 when </tspan><tspan font-style="italic">K</tspan> = 48
 </text>
 </g>
 </svg>

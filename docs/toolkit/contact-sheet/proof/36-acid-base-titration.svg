@@ -148,7 +148,7 @@ tap
 25.0 mL HCl + indicator
 </text>
 <text x="282" y="625" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-25.0 mL HCl needs 22.4 mL of 0.100 mol/L NaOH: <tspan font-style="italic">c</tspan>(HCl) = <tspan font-style="italic">c</tspan> <tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6">b</tspan><tspan dy="-3.6"> / </tspan><tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6">a</tspan><tspan dy="-3.6"> = 0.0896 mol/L</tspan>
+25.0 mL HCl needs 22.4 mL of 0.100 mol/L NaOH: <tspan font-style="italic">c</tspan><tspan dx="0.72">(HCl) = </tspan><tspan font-style="italic">c</tspan> <tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6" dx="1.2">b</tspan><tspan dy="-3.6"> / </tspan><tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6" dx="1.2">a</tspan><tspan dy="-3.6"> = 0.0896 mol/L</tspan>
 </text>
 </g>
 </svg>

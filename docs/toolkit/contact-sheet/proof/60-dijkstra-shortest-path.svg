@@ -82,7 +82,7 @@ F
 3
 </text>
 <text x="360" y="423" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-From A to <tspan font-style="italic">F</tspan>: A → <tspan font-style="italic">C</tspan> → <tspan font-style="italic">B</tspan> → <tspan font-style="italic">D</tspan> → <tspan font-style="italic">F</tspan> costs 2 + 1 + 5 + 2 = 10
+From A to <tspan font-style="italic">F</tspan><tspan dx="1.2">: A → </tspan><tspan font-style="italic">C</tspan> → <tspan font-style="italic">B</tspan> → <tspan font-style="italic">D</tspan> → <tspan font-style="italic">F</tspan> costs 2 + 1 + 5 + 2 = 10
 </text>
 </g>
 </svg>

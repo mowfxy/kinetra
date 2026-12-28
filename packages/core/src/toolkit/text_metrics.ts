@@ -71,10 +71,7 @@ export function charWidth(ch: string): number {
 
 /** Advance width in px of rendered (already formatted) text at a font size. */
 export function measureLabelWidth(text: string, size: number): number {
-  if (isStructured(text)) return textMetrics(text, size).w;
-  let w = 0;
-  for (const ch of text) w += charWidth(ch);
-  return w * size / 1000;
+  return textMetrics(text, size).w;
 }
 
 // --- real sub- and superscripts (Agent 3) ------------------------------------------------

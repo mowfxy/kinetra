@@ -183,13 +183,13 @@ Simply supported beam: reactions
 <text x="546.5990806451614" y="148.31741935483873" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">P</tspan> = 12 kN
 </text>
-<rect x="56.40327870967742" y="355.3441935483871" width="16.95156" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="57.40327870967742" y="367.3041935483871" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">1</tspan>
+<rect x="55.62327870967743" y="355.3441935483871" width="17.731559999999995" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="56.62327870967743" y="367.3041935483871" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9" dx="0.78">1</tspan>
 </text>
-<rect x="746.6451612903227" y="372.53774193548395" width="16.951559999999972" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="746.6451612903227" y="372.53774193548395" width="17.731559999999945" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="747.6451612903227" y="384.49774193548393" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">2</tspan>
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9" dx="0.78">2</tspan>
 </text>
 <text x="410" y="422" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">w</tspan> = 2 kN/m over the left half, <tspan font-style="italic">P</tspan> = 12 kN at 7.5 m · Arrow scale: 1 unit = 10 kN (force)

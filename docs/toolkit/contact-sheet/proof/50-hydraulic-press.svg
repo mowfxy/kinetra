@@ -25,17 +25,17 @@ Hydraulic press
 </marker>
 </defs>
 <line x1="406.27450980392155" y1="46.96022408963586" x2="406.27450980392155" y2="309.14509803921567" stroke="#377f5c" stroke-width="2" marker-end="url(#arr-23333737663563-9-1100)" stroke-dasharray="253.38 263.18"/>
-<line x1="212.54901960784315" y1="280.0134453781513" x2="212.54901960784315" y2="245.59811414164227" stroke="#777" stroke-width="0.8" stroke-linecap="round"/>
-<rect x="356.0622298039215" y="22.900224089635834" width="100.42455999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="357.0622298039215" y="34.860224089635835" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-load <tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9"> = 1800 N</tspan>
+<line x1="212.54901960784315" y1="280.0134453781513" x2="212.54901960784315" y2="245.36830443775662" stroke="#777" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="355.41222980392155" y="22.900224089635834" width="101.72456" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="356.41222980392155" y="34.860224089635835" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+load <tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9" dx="1.3">2</tspan><tspan dy="-3.9"> = 1800 N</tspan>
 </text>
-<rect x="162.0470941878896" y="227.53811414164227" width="65.01256000000001" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="163.0470941878896" y="239.49811414164228" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9"> = 200 N</tspan>
+<rect x="161.30190389177523" y="227.30830443775662" width="66.31256000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="162.30190389177523" y="239.26830443775663" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9" dx="1.3">1</tspan><tspan dy="-3.9"> = 200 N</tspan>
 </text>
 <text x="340" y="475" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6"> = 40 mm, </tspan><tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> = 120 mm: area ratio 9, pressure 159 kPa · Arrow scale: 1 unit = 700 N (force)</tspan>
+<tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72">1</tspan><tspan dy="-3.6"> = 40 mm, </tspan><tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72">2</tspan><tspan dy="-3.6"> = 120 mm: area ratio 9, pressure 159 kPa · Arrow scale: 1 unit = 700 N (force)</tspan>
 </text>
 </g>
 </svg>

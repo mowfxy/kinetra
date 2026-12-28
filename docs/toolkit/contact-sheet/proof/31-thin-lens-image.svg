@@ -38,9 +38,9 @@ Real image formed by a converging lens
 <path d="M 395.83333333333337 342.5 L 388.83333333333337 345.02 L 388.83333333333337 339.98 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 237.50000000000003 342.5 L 84.76666666666665 342.5" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 79.16666666666669 342.5 L 86.16666666666669 339.98 L 86.16666666666669 345.02 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="215.64884000000004" y="346.82000000000005" width="43.702320000000014" height="15.18" fill="#ffffff" stroke="none"/>
+<rect x="215.31884000000002" y="346.82000000000005" width="44.36232000000001" height="15.18" fill="#ffffff" stroke="none"/>
 <text x="237.50000000000003" y="356.94000000000005" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">d</tspan><tspan font-size="8" dy="3.3">o</tspan><tspan dy="-3.3"> = 4 m</tspan>
+<tspan font-style="italic">d</tspan><tspan font-size="8" dy="3.3" dx="0.66">o</tspan><tspan dy="-3.3"> = 4 m</tspan>
 </text>
 <line x1="395.83333333333337" y1="209.91666666666669" x2="395.83333333333337" y2="346.5" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
 <line x1="585.8333333333334" y1="209.91666666666669" x2="585.8333333333334" y2="346.5" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
@@ -48,9 +48,9 @@ Real image formed by a converging lens
 <path d="M 585.8333333333334 342.5 L 578.8333333333334 345.02 L 578.8333333333334 339.98 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 490.83333333333337 342.5 L 401.4333333333334 342.5" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 395.83333333333337 342.5 L 402.83333333333337 339.98 L 402.83333333333337 345.02 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="465.8096633333334" y="346.82000000000005" width="50.04734000000002" height="15.18" fill="#ffffff" stroke="none"/>
+<rect x="465.47966333333335" y="346.82000000000005" width="50.70733999999999" height="15.18" fill="#ffffff" stroke="none"/>
 <text x="490.83333333333337" y="356.94000000000005" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">d</tspan><tspan font-size="8" dy="3.3" font-style="italic">i</tspan><tspan dy="-3.3"> = 2.4 m</tspan>
+<tspan font-style="italic">d</tspan><tspan font-size="8" dy="3.3" dx="0.66" font-style="italic">i</tspan><tspan dy="-3.3"> = 2.4 m</tspan>
 </text>
 <rect x="281.8833333333334" y="188.29666666666668" width="9.942999999999984" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="282.8833333333334" y="200.2566666666667" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
@@ -69,7 +69,7 @@ object
 image
 </text>
 <text x="391.5" y="385" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-1/<tspan font-style="italic">f</tspan> = 1/<tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6">o</tspan><tspan dy="-3.6"> + 1/</tspan><tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" font-style="italic">i</tspan><tspan dy="-3.6"> with </tspan><tspan font-style="italic">f</tspan> = 1.5 m, <tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6">o</tspan><tspan dy="-3.6"> = 4 m: </tspan><tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" font-style="italic">i</tspan><tspan dy="-3.6"> = 2.4 m, magnification −0.6</tspan>
+1/<tspan dx="0.72" font-style="italic">f</tspan> = 1/<tspan dx="0.72" font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72">o</tspan><tspan dy="-3.6"> + 1/</tspan><tspan dx="0.72" font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">i</tspan><tspan dy="-3.6"> with </tspan><tspan font-style="italic">f</tspan> = 1.5 m, <tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72">o</tspan><tspan dy="-3.6"> = 4 m: </tspan><tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">i</tspan><tspan dy="-3.6"> = 2.4 m, magnification −0.6</tspan>
 </text>
 </g>
 </svg>

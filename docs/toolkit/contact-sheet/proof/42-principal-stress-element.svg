@@ -61,12 +61,12 @@ Principal stresses at a point
 </marker>
 </defs>
 <line x1="369.5652173913044" y1="121.73913043478264" x2="430.4347826086956" y2="121.73913043478264" stroke="#222" stroke-width="2" marker-end="url(#arr-23323232-39-1100)" stroke-dasharray="52.07 61.87"/>
-<rect x="437.9347826086956" y="112.70913043478262" width="68.99056000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="437.9347826086956" y="112.70913043478262" width="69.77055999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="438.9347826086956" y="124.66913043478263" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-rotate by <tspan font-style="italic">θ</tspan><tspan font-size="10" dy="3.9">p</tspan>
+rotate by <tspan font-style="italic">θ</tspan><tspan font-size="10" dy="3.9" dx="0.78">p</tspan>
 </text>
 <text x="400" y="352" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">x</tspan><tspan dy="-3.6"> = 80, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">y</tspan><tspan dy="-3.6"> = −40, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" font-style="italic">xy</tspan><tspan dy="-3.6"> = 30 MPa: </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6"> = 87.1, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> = −47.1 MPa at </tspan><tspan font-style="italic">θ</tspan><tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = 13.3°, where the shear stress vanishes</tspan>
+<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.68" font-style="italic">x</tspan><tspan dy="-3.6"> = 80, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.68" font-style="italic">y</tspan><tspan dy="-3.6"> = −40, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" dx="1.2" font-style="italic">xy</tspan><tspan dy="-3.6"> = 30 MPa: </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.2">1</tspan><tspan dy="-3.6"> = 87.1, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.2">2</tspan><tspan dy="-3.6"> = −47.1 MPa at </tspan><tspan font-style="italic">θ</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> = 13.3°, where the shear stress vanishes</tspan>
 </text>
 </g>
 </svg>

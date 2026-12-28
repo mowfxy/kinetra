@@ -87,7 +87,7 @@ immediate
 0
 </text>
 <text x="430" y="201" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-I-format: opcode 35, base register 19 (<tspan font-style="italic">s</tspan>3), target register 8 (<tspan font-style="italic">t</tspan>0), offset 32: 0<tspan font-style="italic">x</tspan>8<tspan font-style="italic">E</tspan>680020
+I-format: opcode 35, base register 19 (<tspan font-style="italic">s</tspan><tspan dx="0.72">3), target register 8 (</tspan><tspan font-style="italic">t</tspan><tspan dx="0.72">0), offset 32: 0</tspan><tspan font-style="italic">x</tspan><tspan dx="1.2">8</tspan><tspan font-style="italic">E</tspan><tspan dx="0.72">680020</tspan>
 </text>
 </g>
 </svg>

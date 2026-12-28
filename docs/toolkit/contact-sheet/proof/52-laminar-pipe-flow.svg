@@ -130,17 +130,17 @@ D
 </text>
 <line x1="335.55555555555554" y1="300" x2="335.55555555555554" y2="77.77777777777777" stroke="#c0392b" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
 <path d="M 468.8888888888889 188.88888888888889 L 535.5555555555557 138.88888888888889 L 545.5555555555555 138.88888888888889" fill="none" stroke="#777" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="548.5555555555555" y="131.4788888888889" width="94.61888999999996" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="595.8650005555555" y="143.4388888888889" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">u</tspan><tspan font-size="10" dy="3.9">max</tspan><tspan dy="-3.9"> on the axis</tspan>
+<rect x="548.5555555555557" y="131.4788888888889" width="95.39888999999994" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="596.2550005555556" y="143.4388888888889" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">u</tspan><tspan font-size="10" dy="3.9" dx="0.78">max</tspan><tspan dy="-3.9"> on the axis</tspan>
 </text>
 <path d="M 335.55555555555554 108.88888888888889 L 535.5555555555555 106.66666666666666 L 545.5555555555555 106.66666666666666" fill="none" stroke="#777" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="548.5555555555554" y="99.25666666666663" width="125.33789000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="611.2245005555554" y="111.21666666666664" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-mean speed = <tspan font-style="italic">u</tspan><tspan font-size="10" dy="3.9">max</tspan><tspan dy="-3.9">/2</tspan>
+<rect x="548.5555555555555" y="99.25666666666663" width="126.11788999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="611.6145005555555" y="111.21666666666664" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+mean speed = <tspan font-style="italic">u</tspan><tspan font-size="10" dy="3.9" dx="0.78">max</tspan><tspan dy="-3.9">/2</tspan>
 </text>
 <text x="380" y="331" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">D</tspan> = 20 mm, <tspan font-style="italic">u</tspan><tspan font-size="9" dy="3.6">max</tspan><tspan dy="-3.6"> = 0.10 m/s, water: mean speed 0.05 m/s, Re = 1000, </tspan><tspan font-style="italic">Q</tspan> = 15.7 mL/s, wall shear 0.020 Pa
+<tspan font-style="italic">D</tspan> = 20 mm, <tspan font-style="italic">u</tspan><tspan font-size="9" dy="3.6" dx="0.72">max</tspan><tspan dy="-3.6"> = 0.10 m/s, water: mean speed 0.05 m/s, Re = 1000, </tspan><tspan font-style="italic">Q</tspan> = 15.7 mL/s, wall shear 0.020 Pa
 </text>
 </g>
 </svg>
