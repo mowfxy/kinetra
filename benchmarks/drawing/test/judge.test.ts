@@ -78,6 +78,8 @@ test("edits made for new drawing styles do not hide faults", { skip }, async () 
   // A line that its dash pattern stops early is measured where it stops.
   const ray = { segments: [{ check: "rays", what: "ray", a: { x: 20, y: 50 }, b: { x: 220, y: 50 } }] }, line = (dash: string) => page(`<line x1="20" y1="50" x2="220" y2="50" stroke="#222" stroke-dasharray="${dash}"/>`);
   assert.deepEqual(await kinds(line("199 200"), ray), []); assert.deepEqual(await kinds(line("120 200"), ray), ["rays"]);
+  const pieces = Array.from({ length: 60 }, (_, i) => `<line x1="${20 + 3 * i}" y1="50" x2="${23 + 3 * i}" y2="50" stroke="#222" stroke-dasharray="4 4"/>`).join("");
+  assert.deepEqual(await pool!.use((p) => p.evaluate((s: string) => { const J = (globalThis as any).KJ; return J.extract(J.mount(s)).strokes.map((q: any) => [q.dashed, q.subs[0].pts.length]); }, page(pieces))), [[true, 61]], "short pieces of a dashed curve stay one dashed curve");
   // A gate input fed from a written name counts only when it is that signal's own name.
   const gate = (name: string) => page(`<path data-net="A" data-input="g:0" d="M 60 100 H 140" fill="none" stroke="#333"/><rect x="140" y="80" width="50" height="40" fill="#fff" stroke="#333"/><text x="46" y="104" font-size="12" font-family="Arial" fill="#222">${name}</text>`);
   const logic = { logic: { wires: [{ net: "A", input: "g:0" }], names: { A: "A" }, drivers: { A: "in" } } };

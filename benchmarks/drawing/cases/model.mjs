@@ -122,6 +122,6 @@ export function modelExpectations(m, report) {
     }
   }
   out.fieldArrows = m.elements.some((e) => e.type === "fieldGrid");
-  out.slopes = m.elements.some((e) => e.type === "compositeWall"); // draws a temperature profile
+  out.slopes = m.elements.some((e) => ["compositeWall", "vehicle"].includes(e.type)); // a temperature profile; the sloping windows of a car
   out.skipped = skipped.length; return out;
 }

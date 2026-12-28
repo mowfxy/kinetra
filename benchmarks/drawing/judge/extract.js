@@ -116,8 +116,9 @@
     return root;
   };
 
-  /** One dash and a gap as long as the line: a solid line that stops early (tucked under its arrowhead). It is measured where it stops. */
-  const soloDash = (el, st) => { const n = (st.strokeDasharray ?? "").match(/[\d.]+/g)?.map(Number) ?? [], L = el.getTotalLength?.() ?? 0; return n.length === 2 && n[1] >= L && parseFloat(st.strokeDashoffset || 0) === 0 ? { ink: Math.min(n[0], L), L } : null; };
+  /** One dash and a gap as long as the line: a solid line that stops early (tucked under its arrowhead). It is measured where it stops.
+   *  The dash must be shorter than the line: a dashed curve is drawn as many pieces, some shorter than one ordinary dash. */
+  const soloDash = (el, st) => { const n = (st.strokeDasharray ?? "").match(/[\d.]+/g)?.map(Number) ?? [], L = el.getTotalLength?.() ?? 0; return n.length === 2 && n[0] < L && n[1] >= L && parseFloat(st.strokeDashoffset || 0) === 0 ? { ink: Math.min(n[0], L), L } : null; };
   const cutAt = (pts, len) => { const out = [pts[0]]; for (let i = 1; i < pts.length; i++) { const d = J.dist(pts[i - 1], pts[i]); if (len <= d) { out.push({ x: pts[i - 1].x + ((pts[i].x - pts[i - 1].x) * len) / d, y: pts[i - 1].y + ((pts[i].y - pts[i - 1].y) * len) / d }); return out; } len -= d; out.push(pts[i]); } return out; };
 
   J.extract = (root) => {
