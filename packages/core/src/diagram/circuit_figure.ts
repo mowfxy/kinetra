@@ -264,7 +264,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     if (prelaid) {
       const chain = (pts: Pt[], node: string) => { for (let i = 1; i < pts.length; i++) if (dist(pts[i - 1], pts[i]) > 0.5) part.leads.push({ seg: { a: pts[i - 1], b: pts[i] }, node }); };
       if (kind === "open") { part.terms[0].at = prelaid.before[0]; part.terms[1].at = prelaid.after[prelaid.after.length - 1]; for (const t of part.terms) t.free = true; part.svg = drawPrims([{ k: "circle", c: [part.terms[0].at.x, part.terms[0].at.y], r: 3.6, fill: "#fff" }, { k: "circle", c: [part.terms[1].at.x, part.terms[1].at.y], r: 3.6, fill: "#fff" }], ([x, y]) => ({ x, y })); }
-      else { chain([...prelaid.before, s0], el.terms[0].node); chain([s1, ...prelaid.after], el.terms[1].node); }
+      else { if (kind === "wire") { part.terms[0].at = prelaid.before[0]; part.terms[1].at = prelaid.after[prelaid.after.length - 1]; for (const t of part.terms) t.free = true; } chain([...prelaid.before, s0], el.terms[0].node); chain([s1, ...prelaid.after], el.terms[1].node); }
     }
     parts.set(el.id, part);
     return part;
@@ -603,7 +603,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   let extra = "", cramped = 0;
   const labels: LabelBox[] = [], marks: Mark[] = [], currents: ArrowMark[] = [], meshes: Figure["meshes"] = [], frames: { seg: Seg }[] = [];
   const scene: Scene = { segments: segments.slice(), boxes: bodies.slice(), labels: [], frame: { x: -1e6, y: -1e6, w: 2e6, h: 2e6 } };
-  for (const p of list) for (const f of p.fixed) if (!p.bodies.some((b) => near(b, f.box))) scene.boxes.push(f.box);
+  for (const p of list) for (const f of p.fixed) scene.boxes.push(f.box);
   const crowd = (what: string, id: string | undefined, box: Box) => { const c = collision(box, scene, [box]); if (c >= 1500) { cramped++; warnings.push({ code: "W_CROWDED", message: `${what} has no clear place`, parts: id ? [id] : [] }); } };
   const putLabel = (cands: Candidate[], lines: string[], of: string | undefined, role: LabelBox["role"], what: string) => { const best = place(cands, scene); labels.push({ box: best.box, lines, anchor: best.anchor, of, role }); crowd(what, of, best.box); return best; };
   const sideOf = (cands: Candidate[], c: Pt, side: Side | undefined): Candidate[] => {

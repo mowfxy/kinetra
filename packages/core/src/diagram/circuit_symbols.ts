@@ -165,7 +165,7 @@ const bjt = (pnp: boolean, insulated = false) => (_U: number, o: ShapeOptions): 
   prims.push({ k: "poly", pts: [Y(-19, -14), Y(-19, 14)], w: 3 }, line(insulated ? [-25, 0] : [-19, 0], [-37, 0]), line(Y(-19, -7), Y(0, -20), Y(0, -30)), line(Y(-19, 7), Y(0, 20), Y(0, 30)));
   if (insulated) prims.push(line([-25, -14], [-25, 14]));
   prims.push(pnp ? { k: "head", tip: Y(-16.5, 8.7), from: Y(0, 20), s: 9 } : { k: "head", tip: Y(-1.5, 19), from: Y(-19, 7), s: 9 });
-  return { pins: { [insulated ? "g" : "b"]: pin(-37, 0, L), c: pin(0, -30 * s, [0, -s]), e: pin(0, 30 * s, [0, s]) }, prims, bodies: o.circle === false || insulated ? [[-26, -16, 28, 32]] : [[-36, -25, 50, 50]] };
+  return { pins: { [insulated ? "g" : "b"]: pin(-37, 0, L), c: pin(0, -30 * s, [0, -s]), e: pin(0, 30 * s, [0, s]) }, prims, bodies: o.circle === false || insulated ? [[-26, -16, 28, 32]] : [[-36, -25, 50, 50]], marks: [[-1, -30, 2, 60]] };
 };
 const mosfet = (p: boolean) => (_U: number, o: ShapeOptions): Shape => {
   const s = p ? -1 : 1, Y = (x: number, y: number): P2 => [x, y * s], v = o.variant ?? "arrow", bulk = o.terminals.includes("b") || v === "enhancement" || v === "depletion";
@@ -184,7 +184,7 @@ const mosfet = (p: boolean) => (_U: number, o: ShapeOptions): Shape => {
   } else if (v !== "bubble") prims.push(p ? { k: "head", tip: Y(-13.5, 13), from: Y(0, 13), s: 8.5 } : { k: "head", tip: Y(-1, 13), from: Y(-15, 13), s: 8.5 });
   const pins: Shape["pins"] = { g: pin(-37, 0, L), d: pin(0, -30 * s, [0, -s]), s: pin(0, 30 * s, [0, s]) };
   if (o.terminals.includes("b")) pins.b = pin(14, 0, R);
-  return { pins, prims, bodies: [o.circle ? [-36, -26, 53, 52] : [-24, -19, 26, 38]] };
+  return { pins, prims, bodies: [o.circle ? [-36, -26, 53, 52] : [-24, -19, 26, 38]], marks: [[-1, -30, 2, 60]] };
 };
 const jfet = (p: boolean) => (_U: number, o: ShapeOptions): Shape => {
   const s = p ? -1 : 1, Y = (x: number, y: number): P2 => [x, y * s];
@@ -192,7 +192,7 @@ const jfet = (p: boolean) => (_U: number, o: ShapeOptions): Shape => {
     pins: { g: pin(-37, 0, L), d: pin(0, -30 * s, [0, -s]), s: pin(0, 30 * s, [0, s]) },
     prims: [...(o.circle === false ? [] : [circle([-10, 0], 25)]), { k: "poly", pts: [[-17, -15], [-17, 15]], w: 3 }, line(Y(-17, -10), Y(0, -10), Y(0, -30)), line(Y(-17, 10), Y(0, 10), Y(0, 30)), line([-37, 0], [-17, 0]),
       p ? { k: "head", tip: [-27, 0], from: [-17, 0], s: 8 } : { k: "head", tip: [-18, 0], from: [-37, 0], s: 8 }],
-    bodies: [o.circle === false ? [-28, -17, 30, 34] : [-35, -25, 50, 50]],
+    bodies: [o.circle === false ? [-28, -17, 30, 34] : [-35, -25, 50, 50]], marks: [[-1, -30, 2, 60]],
   };
 };
 const opamp = (U: number, o: ShapeOptions): Shape => {

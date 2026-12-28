@@ -426,7 +426,8 @@ function drawGrid(spec: CircuitSpec, els: (CircuitElement & { kind: SymbolKind; 
 function describe(l: CircuitLayout, els: (CircuitElement & { kind: SymbolKind; id: string })[], drawn: Drawn[], marks: Marks, nodes: Map<string, Pt[]>, ground: string, earth: Pt | undefined, unit: number): CircuitLayout {
   const canon = shorted(els);
   const parts: PlacedPart[] = drawn.map((d, i) => {
-    const [a, b] = bodyEnds(d.kind, d.c, d.e, d.scale), boxes = d.kind === "wire" ? [{ x: d.c.x - 2, y: d.c.y - 2, w: 4, h: 4 }] : bodyBoxes(d.kind, d.c, d.e, d.scale);
+    // A plain wire has no body: its terminals are the nodes it joins.
+    const [a, b] = d.kind === "wire" ? l.pins.find((p) => p.id === d.id)!.at : bodyEnds(d.kind, d.c, d.e, d.scale), boxes = d.kind === "wire" ? [{ x: d.c.x - 2, y: d.c.y - 2, w: 4, h: 4 }] : bodyBoxes(d.kind, d.c, d.e, d.scale);
     const x = Math.min(...boxes.map((q) => q.x)), y = Math.min(...boxes.map((q) => q.y)), e = els[els.findIndex((q) => q.id === d.id)] ?? els[i];
     const part: PlacedPart = { id: d.id, kind: d.kind, family: "two", name: e.label ?? d.id, lines: d.lines, c: d.c, axis: d.e, box: { x, y, w: Math.max(...boxes.map((q) => q.x + q.w)) - x, h: Math.max(...boxes.map((q) => q.y + q.h)) - y },
       terminals: [{ name: "from", node: e.from, at: a, out: { x: -d.e.x || 0, y: -d.e.y || 0 } }, { name: "to", node: e.to, at: b, out: d.e }] };
@@ -500,14 +501,32 @@ export function layoutCircuit(spec: CircuitSpec): CircuitLayout {
   if (!spec || !Array.isArray(spec.elements) || spec.elements.length === 0 || !needsPlacedParts(spec)) return layoutNetlist(spec);
   const els = readElements(spec), placed = !!spec.layout || els.some((e) => e.at !== undefined || e.via?.length || e.points);
   if (placed) return fromFigure(drawFigure(spec));
-  if (els.every((e) => e.spec.family === "two" && e.spec.kind !== "open")) {
+  const pairs = els.filter((e) => e.spec.family === "two"), ones = els.filter((e) => e.spec.family === "one"), wired = new Set(pairs.flatMap((e) => e.terms.map((t) => t.node)));
+  if (pairs.length > 1 && pairs.length + ones.length === els.length && pairs.every((e) => e.spec.kind !== "open") && ones.every((e) => wired.has(e.terms[0].node))) {
     // Two-terminal parts read well along a rail: take that arrangement, then draw it with everything the netlist asks for.
-    const plain: CircuitSpec = { title: spec.title, ground: spec.ground, order: spec.order, dots: spec.dots, earth: spec.earth, nodeLabels: spec.nodeLabels, elements: els.map((e) => ({ id: e.id, kind: e.spec.kind, from: e.terms[0].node, to: e.terms[1].node, label: e.label, value: e.value, unit: e.unit, current: e.current, currentAt: e.currentAt, voltage: e.voltage, closed: e.closed })) };
-    const base = layoutNetlist(plain), whole: CircuitSpec = { ...spec, elements: spec.elements.map((e, i) => ({ ...e, id: els[i].id })) };
+    const plain: CircuitSpec = { title: spec.title, ground: spec.ground ?? ones.find((e) => /ground$/.test(e.spec.kind))?.terms[0].node, order: spec.order, dots: spec.dots, earth: spec.earth ?? (ones.some((e) => /ground$/.test(e.spec.kind)) ? false : undefined), nodeLabels: spec.nodeLabels, elements: pairs.map((e) => ({ id: e.id, kind: e.spec.kind, from: e.terms[0].node, to: e.terms[1].node, label: e.label, value: e.value, unit: e.unit, current: e.current, currentAt: e.currentAt, voltage: e.voltage, closed: e.closed })) };
+    const base = layoutNetlist(plain), stand = standAside(base, ones, netlistGround(plain.elements as CircuitElement[], plain.ground).ground), whole: CircuitSpec = { ...spec, elements: spec.elements.map((e, i) => ({ ...e, id: els[i].id, ...(stand.has(els[i].id) ? { at: stand.get(els[i].id)! } : {}) })) };
     try { return fromFigure(drawFigure(placedNetlist(whole, base.figure!, true), base.figure!.unit)); } catch (e) { if (!(e instanceof CircuitError)) throw e; }
-    return fromFigure(drawFigure(placedNetlist(whole, base.figure!)));
+    try { return fromFigure(drawFigure(placedNetlist(whole, base.figure!))); } catch (e) { if (!(e instanceof CircuitError)) throw e; }
   }
   return fromFigure(autoPlace(spec, els));
+}
+
+/** Places for open terminals and rails around a finished rail drawing: out to the side their node reaches, or above it. */
+function standAside(base: CircuitLayout, ones: ReturnType<typeof readElements>, ground: string): Map<string, [number, number]> {
+  const f = base.figure!, out = new Map<string, [number, number]>(), read = readNets(f.drawn), all = f.segments.flatMap((s) => [s.a, s.b]), left = Math.min(...all.map((p) => p.x)), right = Math.max(...all.map((p) => p.x)), taken: Pt[] = [];
+  for (const e of ones) {
+    if (/ground$/.test(e.spec.kind)) continue;
+    const t = f.parts.flatMap((p) => p.terminals.map((q) => ({ k: `${p.id}.${q.name}`, n: q.node }))).find((q) => q.n === e.terms[0].node);
+    const pts = t ? read.nets[read.netOf.get(t.k)!].pieces.flatMap((s) => [s.a, s.b]) : [];
+    if (!pts.length) continue;
+    const top = pts.reduce((a, b) => (b.y < a.y - 0.5 || (Math.abs(b.y - a.y) < 0.5 && b.x < a.x) ? b : a)), rightmost = pts.filter((p) => p.x > right - 1), leftmost = pts.filter((p) => p.x < left + 1), end = (l: Pt[]) => l.reduce((a, b) => (Math.abs(b.y - top.y) < Math.abs(a.y - top.y) ? b : a));
+    const bottom = Math.max(...pts.map((p) => p.y)), rail = e.terms[0].node === ground;
+    const spots = rail && e.spec.kind !== "supply" ? (ones.filter((o) => o.terms[0].node === ground && o.spec.kind === "terminal").length > 1 ? [{ x: left - 70, y: bottom }, { x: right + 70, y: bottom }] : [{ x: right + 70, y: bottom }, { x: left - 70, y: bottom }]) : [...(e.spec.kind === "supply" ? [] : [...(rightmost.length ? [{ x: end(rightmost).x + 70, y: end(rightmost).y }] : []), ...(leftmost.length ? [{ x: end(leftmost).x - 70, y: end(leftmost).y }] : [])]), { x: top.x, y: top.y - (e.spec.kind === "supply" ? 30 : 55) }];
+    const at = spots.find((p) => !taken.some((q) => Math.hypot(p.x - q.x, p.y - q.y) < 20));
+    if (at) { taken.push(at); out.set(e.id, [at.x / f.unit, at.y / f.unit]); }
+  }
+  return out;
 }
 
 function layoutNetlist(input: CircuitSpec): CircuitLayout {
