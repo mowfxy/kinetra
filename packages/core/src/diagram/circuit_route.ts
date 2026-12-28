@@ -3,7 +3,7 @@
  * squarely; it never touches a foreign end, corner or pin, never runs along a foreign wire, and keeps off symbols.
  */
 
-import { segBox } from "./schematic_kit.js";
+import { raysAt, segBox } from "./schematic_kit.js";
 import type { Box, Pt, Seg } from "./schematic_kit.js";
 
 export type Obstacles = { boxes: Box[]; foreign: Seg[]; /** Foreign points no wire may touch. */ points: Pt[] };
@@ -109,7 +109,7 @@ export function connect(from: Component, others: Component[], obs: Obstacles, la
 /** The grid lines worth running a wire on: beside every symbol, wire and pin, and midway between them. */
 export function lanes(boxes: Box[], segs: Seg[], points: Pt[]): { xs: number[]; ys: number[] } {
   const axis = (lo: (b: Box) => number, hi: (b: Box) => number, at: (p: Pt) => number) => {
-    const v = [...boxes.flatMap((b) => [lo(b) - 16, (lo(b) + hi(b)) / 2, hi(b) + 16]), ...segs.flatMap((s) => [at(s.a), at(s.b)]), ...points.map(at)];
+    const v = [...boxes.flatMap((b) => [lo(b) - 16, lo(b) - 1, (lo(b) + hi(b)) / 2, hi(b) + 1, hi(b) + 16]), ...segs.flatMap((s) => [at(s.a), at(s.b)]), ...points.map(at)];
     const base = uniq(v), out = base.slice();
     for (let i = 1; i < base.length; i++) if (base[i] - base[i - 1] > 26) out.push(Math.round((base[i] + base[i - 1]) / 2));
     out.push(base[0] - 24, base[0] - 44, base[base.length - 1] + 24, base[base.length - 1] + 44);
@@ -132,4 +132,25 @@ export function straighten(segs: Seg[]): Seg[] {
   for (const [y, list] of h) for (const [a, b] of runs(list)) out.push({ a: { x: a, y }, b: { x: b, y } });
   for (const [x, list] of v) for (const [a, b] of runs(list)) out.push({ a: { x, y: a }, b: { x, y: b } });
   return [...out, ...slant.map((s) => ({ a: { ...s.a }, b: { ...s.b } }))];
+}
+
+/** Cuts straight pieces that end in nothing back to the last place something joins them. `kept` points may be ends. */
+export function trimLoose(input: Seg[], kept: Pt[], may: (end: Pt) => boolean = () => true): Seg[] {
+  const same = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y) < 0.8, on = (p: Pt, s: Seg) => { const l = Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y); return Math.hypot(p.x - s.a.x, p.y - s.a.y) + Math.hypot(p.x - s.b.x, p.y - s.b.y) < l + 0.05 + 0.6 / (l + 1); };
+  let segs = input;
+  for (let guard = 0; guard < 60; guard++) {
+    let hit: { s: Seg; end: Pt; other: Pt } | null = null;
+    for (const s of segs) for (const [end, other] of [[s.a, s.b], [s.b, s.a]]) if (!hit && !kept.some((p) => same(p, end)) && raysAt(end, segs).length === 1 && may(end)) hit = { s, end, other };
+    if (!hit) break;
+    const { s, end, other } = hit, stops = [other, ...kept.filter((p) => on(p, s))];
+    for (const q of segs) if (q !== s) {
+      for (const p of [q.a, q.b]) if (on(p, s)) stops.push(p);
+      const vs = Math.abs(s.a.x - s.b.x) < EPS, vq = Math.abs(q.a.x - q.b.x) < EPS;
+      if (vs !== vq) { const p = vs ? { x: s.a.x, y: q.a.y } : { x: q.a.x, y: s.a.y }; if (on(p, s) && on(p, q)) stops.push(p); }
+    }
+    const stop = stops.filter((p) => !same(p, end)).reduce((a, b) => (Math.hypot(b.x - end.x, b.y - end.y) < Math.hypot(a.x - end.x, a.y - end.y) ? b : a), other);
+    segs = segs.filter((q) => q !== s);
+    if (!same(stop, other)) segs.push({ a: other, b: stop });
+  }
+  return segs;
 }

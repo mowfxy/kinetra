@@ -21,6 +21,8 @@ import type { ArrowMark, Figure, Mark, PlacedPart } from "./circuit_figure.js";
 import { autoPlace } from "./circuit_place.js";
 import { compareWithNetlist, readNets } from "./circuit_check.js";
 import type { DrawnFigure } from "./circuit_check.js";
+import { connect, lanes, straighten, trimLoose } from "./circuit_route.js";
+import type { Component as RoutePiece } from "./circuit_route.js";
 import { CircuitError } from "./circuit_spec.js";
 import type { CircuitElement as AnyElement, CircuitSpec, CircuitWarning } from "./circuit_spec.js";
 import {
@@ -725,6 +727,69 @@ function crossing(s: Seg, t: Seg) {
   return v.a.x > Math.min(h.a.x, h.b.x) + 0.5 && v.a.x < Math.max(h.a.x, h.b.x) - 0.5 && h.a.y > Math.min(v.a.y, v.b.y) + 0.5 && h.a.y < Math.max(v.a.y, v.b.y) - 0.5;
 }
 
+type SchematicTerminal = { part: string; terminal: string; at: Pt; pin: Pt; out: Pt | null };
+/** The node of every pin of a placed schematic: wires join pins, and so do pins and wire ends on one spot. */
+function schematicNodes(s: Schematic, terminals: SchematicTerminal[], view: (p: Pt) => Pt) {
+  const up = new Map<string, string>(), find = (k: string): string => { const u = up.get(k); return u === undefined || u === k ? k : find(u); }, join = (a: string, b: string) => up.set(find(a), find(b));
+  const wireKey = (i: number) => `wire ${i}`, spots: { k: string; p: Pt }[] = terminals.map((t) => ({ k: `${t.part}.${t.terminal}`, p: t.pin }));
+  s.wires.forEach((w, i) => {
+    join(wireKey(i), `${w.from.componentId}.${w.from.pin}`);
+    if ("componentId" in w.to) join(wireKey(i), `${w.to.componentId}.${w.to.pin}`); else spots.push({ k: wireKey(i), p: view(w.to.point) });
+  });
+  for (const c of s.components) { const k = kindOf(c.kind); if (k === "wire" || k === "ground") join(`${c.id}.0`, `${c.id}.1`); }
+  // Every ground symbol is the same node.
+  const grounds = s.components.filter((c) => kindOf(c.kind) === "ground"); grounds.forEach((g) => join(`${g.id}.0`, `${grounds[0].id}.0`));
+  for (let i = 0; i < spots.length; i++) for (let j = i + 1; j < spots.length; j++) if (Math.hypot(spots[i].p.x - spots[j].p.x, spots[i].p.y - spots[j].p.y) < 1) join(spots[i].k, spots[j].k);
+  // A wire that ends on another wire's own corner or end joins it.
+  s.wires.forEach((w, i) => { if ("point" in w.to) { const p = view(w.to.point); s.wires.forEach((o, j) => { if (i !== j && (o.via ?? []).some((v) => { const q = view(v); return Math.hypot(p.x - q.x, p.y - q.y) < 1; })) join(wireKey(i), wireKey(j)); }); } });
+  return { nodeOf: (part: string, pin: string) => find(`${part}.${pin}`), ofWire: (i: number) => find(wireKey(i)), points: s.wires.some((w) => "point" in w.to) };
+}
+function schematicFaults(s: Schematic, wires: Seg[], dots: Pt[], bodies: Box[], terminals: SchematicTerminal[], view: (p: Pt) => Pt) {
+  const nodes = schematicNodes(s, terminals, view), grounds = s.components.filter((c) => kindOf(c.kind) === "ground");
+  const f: DrawnFigure = { segments: wires, dots, bodies: [], terminals: terminals.map((t) => ({ part: t.part, terminal: t.terminal, at: t.at, node: nodes.nodeOf(t.part, t.terminal) })), tied: grounds.map((g) => ({ key: "ground", part: g.id, terminal: "0" })) };
+  const faults = compareWithNetlist(f);
+  // A wire that ends on the run of another one joins it by its place, which only the drawing knows.
+  if (nodes.points) return faults.filter((m) => m.code !== "E_SHORT");
+  void bodies;
+  return faults;
+}
+/** Wires every node of a placed schematic with the router that never touches foreign wires; `via` corners are kept. */
+function rewire(s: Schematic, leads: Seg[], bodies: Box[], terminals: SchematicTerminal[], view: (p: Pt) => Pt): Seg[] {
+  const nodes = schematicNodes(s, terminals, view), nets = new Map<string, RoutePiece[]>(), piece = (n: string, p: RoutePiece) => { (nets.get(n) ?? nets.set(n, []).get(n)!).push(p); };
+  const level = (a: Pt, b: Pt) => Math.abs(a.x - b.x) < 0.75 || Math.abs(a.y - b.y) < 0.75;
+  for (const t of terminals) {
+    const lead = leads.find((l) => (key(l.a) === key(t.pin) && key(l.b) === key(t.at)) || (key(l.b) === key(t.pin) && key(l.a) === key(t.at)));
+    const n = nodes.nodeOf(t.part, t.terminal);
+    if (lead && Math.hypot(lead.a.x - lead.b.x, lead.a.y - lead.b.y) > 8) piece(n, { segs: [lead], points: [t.pin] });
+    else { const tip = t.out ? { x: t.at.x + t.out.x * 12, y: t.at.y + t.out.y * 12 } : null; piece(n, tip ? { segs: [{ a: t.at, b: tip }], points: [t.pin] } : { segs: [], points: [t.pin] }); }
+  }
+  s.wires.forEach((w, i) => { const pts = [...(w.via ?? []).map(view), ...("point" in w.to ? [view(w.to.point)] : [])]; for (let k = 0; k < pts.length; k++) piece(nodes.ofWire(i), k > 0 && level(pts[k - 1], pts[k]) ? { segs: [{ a: pts[k - 1], b: pts[k] }], points: [] } : { segs: [], points: [pts[k]] }); });
+  const order = [...nets.keys()].sort((a, b) => nets.get(a)!.length - nets.get(b)!.length), made = new Map<string, Seg[]>(), own = (n: string) => [...nets.get(n)!.flatMap((p) => p.segs), ...(made.get(n) ?? [])];
+  const pointsOf = (n: string) => [...nets.get(n)!.flatMap((p) => p.points), ...own(n).flatMap((g) => [g.a, g.b])];
+  const run = (n: string, blocked: string[]) => {
+    const others = blocked.filter((m) => m !== n), foreign = others.flatMap(own), points = others.flatMap(pointsOf), added: Seg[] = [];
+    const pool = nets.get(n)!.map((p) => ({ segs: p.segs.slice(), points: p.points.slice() })), lane = lanes(bodies, [...foreign, ...own(n)], [...points, ...pointsOf(n)]);
+    let cost = 0;
+    while (pool.length > 1) {
+      const from = pool.shift()!, r = connect(from, pool, { boxes: bodies, foreign, points }, lane);
+      if (!r) { cost += 1e5; break; }
+      const segs = r.path.slice(1).map((b, i) => ({ a: r.path[i], b })), into = pool[r.to];
+      cost += r.cost; added.push(...segs); into.segs.push(...segs, ...from.segs); into.points.push(...from.points);
+    }
+    made.set(n, added);
+    return cost;
+  };
+  const costs = new Map(order.map((n) => [n, run(n, order)]));
+  for (let pass = 0; pass < 3; pass++) for (const n of order) { const before = made.get(n)!; made.set(n, []); const c = run(n, order); if (c > costs.get(n)! + 1e-6) made.set(n, before); else costs.set(n, c); }
+  for (const n of order) if (costs.get(n)! >= 1e5) {
+    // Hemmed in: this node goes first and the others find their way round it.
+    for (const m of order) if (m !== n) made.set(m, []);
+    costs.set(n, run(n, order)); for (const m of order) if (m !== n) costs.set(m, run(m, order));
+  }
+  const ends = s.wires.flatMap((w) => ("point" in w.to ? [view(w.to.point)] : []));
+  return order.flatMap((n) => trimLoose(straighten(own(n)), [...ends, ...terminals.map((t) => t.at), ...(nets.get(n)!.length === 1 ? nets.get(n)![0].points : [])]));
+}
+
 /** Lays out placed components; wires without right angles are routed orthogonally around the symbols. */
 export function layoutSchematic(s: Schematic): CircuitLayout {
   validateSchematic(s);
@@ -732,7 +797,7 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
   const view = (p: Pt): Pt => ({ x: t.tx + p.x * t.sx, y: t.ty - p.y * t.sy });
   type Placed = { c: Component; kind: ComponentKind; pins: [Pt, Pt]; out: [Pt | null, Pt | null]; box: Box | null };
   const comps = new Map<string, Placed>();
-  const segments: Seg[] = [], bodies: Box[] = [], drawn: Drawn[] = [];
+  const segments: Seg[] = [], bodies: Box[] = [], drawn: Drawn[] = [], terminals: SchematicTerminal[] = [];
   let extraSvg = "";
   for (const c of s.components) {
     const kind = kindOf(c.kind), rot = c.rotationDeg ?? 0, half = WORLD_PIN[kind];
@@ -744,6 +809,7 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
       extraSvg += `<g data-component="${c.id.replace(/[&<>"']/g, "")}">${g.svg}</g>`;
       bodies.push(g.box);
       comps.set(c.id, { c, kind, pins, out: [{ x: 0, y: -1 }, { x: 0, y: -1 }], box: g.box });
+      terminals.push({ part: c.id, terminal: "0", at: pins[0], pin: pins[0], out: null }, { part: c.id, terminal: "1", at: pins[0], pin: pins[0], out: null });
       if (c.label) drawn.push({ id: c.id, kind: "wire", c: { x: pins[0].x, y: pins[0].y + 12 }, e: { x: 0, y: 1 }, scale: 1, lines: labelLines(c.label, c.value, c.unit), prefer: 1 });
       continue;
     }
@@ -756,6 +822,7 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
     segments.push({ a: pins[0], b: b0 }, { a: b1, b: pins[1] });
     const sym = drawSymbol(sk, center, e, scale, { closed: c.closed });
     if (sk !== "wire") bodies.push(sym.box);
+    terminals.push({ part: c.id, terminal: "0", at: b0, pin: pins[0], out: { x: -e.x, y: -e.y } }, { part: c.id, terminal: "1", at: b1, pin: pins[1], out: e });
     comps.set(c.id, { c, kind, pins, out: [{ x: -e.x, y: -e.y }, e], box: sk === "wire" ? null : sym.box });
     drawn.push({ id: c.id, kind: sk, c: center, e, scale, lines: labelLines(c.label, c.value, c.unit), prefer: 1, closed: c.closed });
   }
@@ -818,8 +885,14 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
   }
   // Snap near-orthogonal pieces exactly so the drawing has no hairline slants.
   for (const sg of routed) { if (Math.abs(sg.a.x - sg.b.x) < 0.75) sg.b = { x: sg.a.x, y: sg.b.y }; else if (Math.abs(sg.a.y - sg.b.y) < 0.75) sg.b = { x: sg.b.x, y: sg.a.y }; }
-  const wires = tidy([...segments, ...routed]);
-  const dots = joints(wires, [...[...comps.values()].flatMap((p) => p.pins), ...ends]);
+  let wires = tidy([...segments, ...routed]), dots = joints(wires, [...[...comps.values()].flatMap((p) => p.pins), ...ends]);
+  if (schematicFaults(s, wires, dots, bodies, terminals, view).length) {
+    // A route ran over another wire, pin or symbol: wire every node again, keeping clear of the others.
+    wires = rewire(s, segments, bodies, terminals, view);
+    dots = joints(wires, [...terminals.map((t) => t.at), ...[...comps.values()].flatMap((p) => p.pins), ...ends]);
+    const faults = schematicFaults(s, wires, dots, bodies, terminals, view);
+    if (faults.length) throw new CircuitError(faults[0].code, `the schematic would not show its wiring: ${faults.slice(0, 3).map((f) => f.message).join("; ")}. Move the components or give the wires "via" points`, [...new Set(faults.flatMap((f) => f.parts))]);
+  }
   const frame = { x: 0, y: 0, w: s.width, h: s.height };
   const scene: Scene = { segments: wires, boxes: bodies.slice(), labels: [], frame };
   if (s.title) scene.labels.push({ x: s.width / 2 - textWidth(s.title, 15) / 2, y: 0, w: textWidth(s.title, 15), h: 30 });

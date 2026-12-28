@@ -12,7 +12,7 @@ import {
 import type { Box, Candidate, Pt, Scene, Seg, SymbolKind } from "./schematic_kit.js";
 import { MULTI, MULTI_ALIASES, ONE_ALIASES, ONE_KINDS, boxPinNames, drawPrims, onePrims } from "./circuit_symbols.js";
 import type { OneKind, Shape } from "./circuit_symbols.js";
-import { connect, lanes, straighten } from "./circuit_route.js";
+import { connect, lanes, straighten, trimLoose } from "./circuit_route.js";
 import type { Component as Piece } from "./circuit_route.js";
 import { compareWithNetlist, covered, readNets } from "./circuit_check.js";
 import type { DrawnFigure } from "./circuit_check.js";
@@ -429,7 +429,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   }
 
   // --- Wiring ---------------------------------------------------------------------------
-  const list = [...parts.values()], boxes = list.flatMap((p) => p.bodies);
+  const list = [...parts.values()], boxes = list.flatMap((p) => p.bodies), solid = list.filter((p) => p.el.spec.kind !== "terminal").flatMap((p) => p.bodies);
   const joined = (kind: string) => /ground$|supply|net-label/.test(kind);
   const tieKey = (p: Part) => (/ground$/.test(p.el.spec.kind) ? p.el.spec.kind : joined(p.el.spec.kind) ? `${p.el.spec.kind}:${p.el.label ?? p.el.terms[0].node}` : null);
   const comps = new Map<string, Piece[]>();
@@ -469,7 +469,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     let cost = 0;
     // Pieces with the same ground or supply symbol are one node without a wire.
     const groups = comps.get(n)!.map((c) => ({ ...c, ties: (c as unknown as { ties: string[] }).ties }));
-    const others = nodes.filter((m) => m !== n), foreign = others.flatMap(segsOf), points = others.flatMap(pointsOf), lane = lanes(boxes, [...foreign, ...segsOf(n)], [...points, ...pointsOf(n)]);
+    const others = nodes.filter((m) => m !== n), foreign = others.flatMap(segsOf), points = others.flatMap(pointsOf), lane = lanes(solid, [...foreign, ...segsOf(n)], [...points, ...pointsOf(n)]);
     const tied = (a: string[], b: string[]) => a.some((t) => b.includes(t));
     const pool = groups.map((g) => ({ segs: g.segs.slice(), points: g.points.slice(), ties: g.ties.slice() }));
     for (let guard = 0; guard < 80; guard++) {
@@ -480,7 +480,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       const size = (s: typeof pool) => s.reduce((k, g) => k + g.segs.length * 2 + g.points.length, 0);
       const from = sets.reduce((a, b) => (size(b) < size(a) ? b : a)), rest = sets.filter((s) => s !== from).flat();
       let best: { path: Pt[]; to: number; cost: number; g: (typeof pool)[number] } | null = null;
-      for (const g of from) { const r = connect(g, rest, { boxes, foreign, points }, lane); if (r && (!best || r.cost < best.cost)) best = { ...r, g }; }
+      for (const g of from) { const r = connect(g, rest, { boxes: solid, foreign, points }, lane); if (r && (!best || r.cost < best.cost)) best = { ...r, g }; }
       if (!best) { failed.set(n, `no way through for the wire of node "${n}"`); return cost + 1e5; }
       cost += best.cost;
       const added = best.path.slice(1).map((b, i) => ({ a: best!.path[i], b })), into = rest[best.to];
@@ -513,21 +513,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   }
   for (const [n, m] of failed) problems.push(PROBLEM("E_ROUTE", m, list.filter((p) => p.terms.some((t) => t.node === n)).map((p) => p.id)));
   // A pin's own short piece that nothing reached to its tip is cut back to where the wire turns off.
-  const trim = (n: string): Seg[] => {
-    let segs = straighten(segsOf(n));
-    const kept = [...explicit(n), ...list.flatMap((p) => p.terms.filter((t) => t.node === n).map((t) => t.at))];
-    for (let guard = 0; guard < 30; guard++) {
-      let cut = false;
-      for (const s of segs) for (const [end, other] of [[s.a, s.b], [s.b, s.a]] as const) {
-        if (cut || kept.some((p) => same(p, end)) || raysAt(end, segs).length !== 1 || !stubs.some((q) => offLine(end, q) < 0.8)) continue;
-        const stops = [other, ...kept.filter((p) => offLine(p, s) < 0.8), ...segs.filter((q) => q !== s).flatMap((q) => [q.a, q.b].filter((p) => offLine(p, s) < 0.8).concat(level(s.a, s.b) && level(q.a, q.b) ? [Math.abs(s.a.x - s.b.x) < 0.6 ? { x: s.a.x, y: q.a.y } : { x: q.a.x, y: s.a.y }].filter((p) => offLine(p, q) < 0.8 && offLine(p, s) < 0.8) : []))].filter((p) => !same(p, end));
-        const stop = stops.reduce((a, b) => (dist(b, end) < dist(a, end) ? b : a));
-        segs = segs.filter((q) => q !== s); if (!same(stop, other)) segs.push({ a: other, b: stop }); cut = true;
-      }
-      if (!cut) break;
-    }
-    return segs;
-  };
+  const trim = (n: string): Seg[] => trimLoose(straighten(segsOf(n)), [...explicit(n), ...list.flatMap((p) => p.terms.filter((t) => t.node === n).map((t) => t.at))], (end) => stubs.some((q) => offLine(end, q) < 0.8));
   const nets = new Map(nodes.map((n) => [n, trim(n)]));
 
   // Dots: where three or more ways of one node meet.
@@ -544,7 +530,8 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   }
   for (const p of list) if (p.el.spec.kind === "bus") for (const t of p.terms) if (dots.some((d) => same(d, t.at)) === false && raysAt(t.at, nets.get(t.node)!).length >= 2) dot(t.at);
   const canon = shorted(els), circles = list.filter((p) => p.el.spec.kind === "terminal" || p.el.spec.kind === "open").flatMap((p) => p.terms.map((t) => t.at));
-  const segments = [...nets.values()].flat();
+  // Wires end at their joints, so a dot is always a place where wires meet.
+  const segments = [...nets.values()].flat().flatMap((q) => { const cuts = dots.filter((d) => offLine(d, q) < 0.8 && !same(d, q.a) && !same(d, q.b)).sort((a, b) => dist(a, q.a) - dist(b, q.a)), pts = [q.a, ...cuts, q.b]; return pts.slice(1).map((b, i) => ({ a: pts[i], b })); });
   const bodies = boxes.slice();
   const drawn: DrawnFigure = {
     segments, dots, terminals: list.flatMap((p) => p.terms.map((t) => ({ part: p.id, terminal: t.name, node: canon(t.node), at: t.at, out: t.free ? null : t.out }))),
