@@ -32,7 +32,7 @@ i
 A
 </text>
 <text x="380" y="353" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">n</tspan> = 1.5: the ray crosses parallel to the base and <tspan font-style="italic">δ</tspan><tspan font-size="9" dy="3.6">min</tspan><tspan dy="-3.6"> = 2 asin(</tspan><tspan font-style="italic">n</tspan> sin(<tspan font-style="italic">A</tspan>/2)) − <tspan font-style="italic">A</tspan> = 37.2°
+<tspan font-style="italic">n</tspan> = 1.5: the ray crosses parallel to the base and <tspan font-style="italic">δ</tspan><tspan font-size="9" dy="3.6" dx="0.72">min</tspan><tspan dy="-3.6"> = 2 asin(</tspan><tspan font-style="italic">n</tspan> sin(<tspan font-style="italic">A</tspan><tspan dx="1.2">/2)) − </tspan><tspan font-style="italic">A</tspan> = 37.2°
 </text>
 </g>
 </svg>

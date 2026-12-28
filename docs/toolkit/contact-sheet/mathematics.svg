@@ -400,44 +400,44 @@ a
 <text x="1100" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 pyramidSolid
 </text>
-<rect x="62.79644000000001" y="425.59000000000003" width="9.228000000000002" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="67.41044000000001" y="437.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="62.40644000000001" y="425.59000000000003" width="9.228000000000002" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="67.02044000000001" y="437.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2
 </text>
-<rect x="86.02444000000001" y="425.59000000000003" width="16.820000000000007" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="94.43444000000001" y="437.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="85.63444000000001" y="425.59000000000003" width="16.819999999999993" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="94.04444000000001" y="437.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 −1
 </text>
 <rect x="122.41" y="425.59000000000003" width="9.228000000000009" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="127.024" y="437.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 0
 </text>
-<rect x="62.79644000000001" y="447.59000000000003" width="9.228000000000002" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="67.41044000000001" y="459.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="62.40644000000001" y="447.59000000000003" width="9.228000000000002" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="67.02044000000001" y="459.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 1
 </text>
-<rect x="89.82044" y="447.59000000000003" width="9.227999999999994" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="94.43444000000001" y="459.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="89.43044" y="447.59000000000003" width="9.227999999999994" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="94.04444000000001" y="459.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 3
 </text>
-<rect x="116.84444" y="447.59000000000003" width="20.359120000000004" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="116.45444" y="447.59000000000003" width="21.13911999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="127.024" y="459.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">a</tspan><tspan font-size="10" dy="3.9">23</tspan>
+<tspan font-style="italic">a</tspan><tspan font-size="10" dy="3.9" dx="0.78">23</tspan>
 </text>
-<rect x="62.79644000000001" y="469.59000000000003" width="9.228000000000002" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="67.41044000000001" y="481.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="62.40644000000001" y="469.59000000000003" width="9.228000000000002" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="67.02044000000001" y="481.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 0
 </text>
-<rect x="89.82044" y="469.59000000000003" width="9.227999999999994" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="94.43444000000001" y="481.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="89.43044" y="469.59000000000003" width="9.227999999999994" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="94.04444000000001" y="481.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 4
 </text>
 <rect x="122.41" y="469.59000000000003" width="9.228000000000009" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="127.024" y="481.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 5
 </text>
-<path d="M 139.20356 421 L 144.20356 421 L 144.20356 489 L 139.20356 489" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 60.79644 421 L 55.796440000000004 421 L 55.796440000000004 489 L 60.79644 489" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 139.59356 421 L 144.59356 421 L 144.59356 489 L 139.59356 489" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 60.40644 421 L 55.40644 421 L 55.40644 489 L 60.40644 489" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="84.029" y="534.73" width="31.942000000000007" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="100" y="544.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 matrix

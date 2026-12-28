@@ -7,9 +7,9 @@
 Sequence detector for 101
 </text>
 <ellipse cx="129.6" cy="201.6" rx="36" ry="36" fill="#fff" stroke="#222" stroke-width="1.6"/>
-<rect x="120.6505" y="194.19" width="17.899" height="14.82" fill="#ffffff" stroke="none"/>
+<rect x="120.2605" y="194.19" width="18.678999999999988" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="129.6" y="206.15" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">S</tspan>0
+<tspan font-style="italic">S</tspan><tspan dx="0.78">0</tspan>
 </text>
 <defs>
 <marker id="arr-23323232-3-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
@@ -18,15 +18,15 @@ Sequence detector for 101
 </defs>
 <line x1="61.2" y1="201.6" x2="92.6" y2="201.6" stroke="#222" stroke-width="1.6" marker-end="url(#arr-23323232-3-1100)" stroke-dasharray="22.6 32.4"/>
 <ellipse cx="345.6" cy="201.6" rx="36" ry="36" fill="#fff" stroke="#222" stroke-width="1.6"/>
-<rect x="336.6505" y="194.19" width="17.899" height="14.82" fill="#ffffff" stroke="none"/>
+<rect x="336.26050000000004" y="194.19" width="18.678999999999974" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="345.6" y="206.15" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">S</tspan>1
+<tspan font-style="italic">S</tspan><tspan dx="0.78">1</tspan>
 </text>
 <ellipse cx="561.6" cy="201.6" rx="36" ry="36" fill="#fff" stroke="#222" stroke-width="1.6"/>
 <ellipse cx="561.6" cy="201.6" rx="32" ry="32" fill="none" stroke="#222" stroke-width="1.2"/>
-<rect x="552.6505000000001" y="194.19" width="17.899" height="14.82" fill="#ffffff" stroke="none"/>
+<rect x="552.2605" y="194.19" width="18.678999999999974" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="561.6" y="206.15" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">S</tspan>2
+<tspan font-style="italic">S</tspan><tspan dx="0.78">2</tspan>
 </text>
 <path d="M 158.34992969054343 179.93340029472057 L 165.26080408295905 176.10939292350986 L 172.3556954685871 172.6386965281216 L 179.61655580910752 169.53013989227298 L 187.0249148731185 166.79163058582458 L 194.56192722085123 164.43013484944373 L 202.20842014334116 162.4516598738297 L 209.9449424341106 160.8612385185759 L 217.7518138692945 159.66291650954406 L 225.60917527034252 158.859742147316 L 233.49703902194776 158.45375855290365 L 241.39533991669344 158.44599847044228 L 249.28398619707912 158.83648164008835 L 257.1429106650855 159.6242147478041 L 264.9521217292639 160.80719395215763 L 272.6917542594983 162.38240998170954 L 280.3421201200729 164.3458557900206 L 287.8837582525008 166.69253674880667 L 295.2974841807116 169.41648335331178 L 302.5644388126665 172.5107664075797 L 309.6661364142592 175.96751465099462" fill="none" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
 <path d="M 315.98002636482215 179.4266565026524 L 306.5218520154853 177.9981824995475 L 309.6026417406833 172.29738126909626 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>

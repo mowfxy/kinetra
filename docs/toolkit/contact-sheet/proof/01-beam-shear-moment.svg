@@ -161,20 +161,20 @@ Simply supported beam: shear and bending moment
 <text x="176.153" y="45.49599999999995" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">P</tspan> = 12 kN
 </text>
-<rect x="107.79999999999998" y="253.16959999999997" width="58.49956" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="107.79999999999998" y="253.16959999999997" width="59.279560000000004" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="108.79999999999998" y="265.1296" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9"> = 8 kN</tspan>
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9" dx="0.78">1</tspan><tspan dy="-3.9"> = 8 kN</tspan>
 </text>
-<rect x="488.9502200000002" y="241.82759999999996" width="58.499559999999974" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="489.9502200000002" y="253.78759999999997" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9"> = 4 kN</tspan>
+<rect x="488.5602200000001" y="241.82759999999996" width="59.27955999999995" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="489.5602200000001" y="253.78759999999997" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9" dx="0.78">2</tspan><tspan dy="-3.9"> = 4 kN</tspan>
 </text>
-<rect x="246.39999999999998" y="492.476" width="94.95688999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="246.39999999999998" y="492.476" width="95.73689000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="247.39999999999998" y="504.436" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">M</tspan><tspan font-size="10" dy="3.9">max</tspan><tspan dy="-3.9"> = 16 kN·m</tspan>
+<tspan font-style="italic">M</tspan><tspan font-size="10" dy="3.9" dx="0.78">max</tspan><tspan dy="-3.9"> = 16 kN·m</tspan>
 </text>
 <text x="310" y="674" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">P</tspan> at <tspan font-style="italic">a</tspan> = 2 m, <tspan font-style="italic">L</tspan> = 6 m; <tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">Pb</tspan>/<tspan font-style="italic">L</tspan>, <tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">Pa</tspan>/<tspan font-style="italic">L</tspan> · Arrow scale: 1 unit = 8 kN (force)
+<tspan font-style="italic">P</tspan> at <tspan font-style="italic">a</tspan> = 2 m, <tspan font-style="italic">L</tspan> = 6 m; <tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6" dx="0.72">1</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">Pb</tspan><tspan dx="1.2">/</tspan><tspan dx="0.72" font-style="italic">L</tspan><tspan dx="0.72">, </tspan><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6" dx="0.72">2</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">Pa</tspan><tspan dx="1.2">/</tspan><tspan dx="0.72" font-style="italic">L</tspan> · Arrow scale: 1 unit = 8 kN (force)
 </text>
 </g>
 </svg>

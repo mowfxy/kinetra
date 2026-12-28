@@ -163,20 +163,20 @@ O
 </defs>
 <line x1="614.9743662025635" y1="331" x2="499.40826842766967" y2="331" stroke="#117a3a" stroke-width="2" marker-end="url(#arr-23313137613361-140-1100)" stroke-dasharray="106.77 116.57"/>
 <path d="M 288.00000000000006 234.99999999999997 L 287.9367715153815 232.53708776402607 L 287.74725263824547 230.08066412007003 L 287.43194265990047 227.63720056582306 L 286.99167227085144 225.21313445535833 L 286.4276013723284 222.8148520397916 L 285.74121602050354 220.44867164257388 L 284.934324511446 218.1208270137406 L 284.00905261712944 215.8374509069713 L 282.96783798504305 213.60455892272614 L 281.8134237161596 211.42803366002516 L 280.54885113818096 209.31360921862236 L 279.17745179309867 207.2668560924039 L 277.70283866017917 205.29316649380985 L 276.1288966374972 203.3977401479412 L 274.45977230709326 201.5855705937795 L 272.6998630107194 199.86143202860725 L 270.8538052649539 198.22986673028902" fill="none" stroke="#444" stroke-width="1" stroke-linejoin="round"/>
-<rect x="187.04653557878171" y="53.6871044772847" width="15.176670000000001" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="188.04653557878171" y="65.6471044772847" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9">A</tspan>
+<rect x="185.74653557878173" y="53.6871044772847" width="16.476670000000013" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="186.74653557878173" y="65.6471044772847" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9" dx="1.3">A</tspan>
 </text>
-<rect x="476.73159842766967" y="321.97" width="15.176670000000001" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="477.73159842766967" y="333.93" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9">B</tspan>
+<rect x="475.43159842766966" y="321.97" width="16.476670000000013" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="476.43159842766966" y="333.93" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9" dx="1.3">B</tspan>
 </text>
 <rect x="289.5027737777592" y="207.3043234364464" width="9.228000000000009" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="290.5027737777592" y="219.2643234364464" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 θ
 </text>
 <text x="428" y="363" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">r</tspan> = 0.5 m, <tspan font-style="italic">l</tspan> = 1.6 m, <tspan font-style="italic">θ</tspan> = 50°, <tspan font-style="italic">ω</tspan> = 20 rad/s: <tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6">B</tspan><tspan dy="-3.6"> = 9.2 m/s · Arrow scale: 1 unit = 16 m/s (velocity)</tspan>
+<tspan font-style="italic">r</tspan> = 0.5 m, <tspan font-style="italic">l</tspan> = 1.6 m, <tspan font-style="italic">θ</tspan> = 50°, <tspan font-style="italic">ω</tspan> = 20 rad/s: <tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6" dx="1.2">B</tspan><tspan dy="-3.6"> = 9.2 m/s · Arrow scale: 1 unit = 16 m/s (velocity)</tspan>
 </text>
 </g>
 </svg>

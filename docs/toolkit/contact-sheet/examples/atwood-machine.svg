@@ -64,14 +64,14 @@ Atwood machine
 </linearGradient>
 </defs>
 <rect x="177.83333333333331" y="275.5" width="58" height="48.33333333333337" fill="url(#sh-down-d6e1e6)" stroke="#586d78" stroke-width="1.6" rx="0"/>
-<rect x="197.6360533333333" y="292.2566666666668" width="18.394559999999984" height="18.060000000000002" fill="none" stroke="none"/>
+<rect x="197.24605333333332" y="292.2566666666668" width="19.174560000000014" height="18.060000000000002" fill="none" stroke="none"/>
 <text x="206.83333333333331" y="304.21666666666675" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9">1</tspan>
+<tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9" dx="0.78">1</tspan>
 </text>
 <rect x="279.3333333333333" y="338.33333333333337" width="67.66666666666669" height="58" fill="url(#sh-down-d6e1e6)" stroke="#586d78" stroke-width="1.6" rx="0"/>
-<rect x="303.9693866666667" y="359.9233333333334" width="18.394560000000013" height="18.060000000000002" fill="none" stroke="none"/>
+<rect x="303.57938666666666" y="359.9233333333334" width="19.174559999999985" height="18.060000000000002" fill="none" stroke="none"/>
 <text x="313.1666666666667" y="371.8833333333334" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9">2</tspan>
+<tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9" dx="0.78">2</tspan>
 </text>
 <line x1="206.83333333333331" y1="275.5" x2="206.83333333333331" y2="135.33333333333337" stroke="#444" stroke-width="1.6" stroke-linecap="round"/>
 <line x1="313.1666666666667" y1="135.33333333333337" x2="313.1666666666667" y2="338.33333333333337" stroke="#444" stroke-width="1.6" stroke-linecap="round"/>
@@ -92,13 +92,13 @@ Atwood machine
 <text x="317.1666666666667" y="139.88333333333338" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 pulley
 </text>
-<rect x="173.71077333333335" y="409.63333333333344" width="25.622559999999993" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="174.71077333333335" y="421.5933333333334" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9" font-style="italic">g</tspan>
+<rect x="172.93077333333335" y="409.63333333333344" width="26.402559999999994" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="173.93077333333335" y="421.5933333333334" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9" dx="0.78">1</tspan><tspan dy="-3.9" font-style="italic">g</tspan>
 </text>
-<rect x="320.6666666666667" y="529.5483333333334" width="25.62256000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="320.6666666666667" y="529.5483333333334" width="26.402559999999994" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="321.6666666666667" y="541.5083333333334" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9" font-style="italic">g</tspan>
+<tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9" dx="0.78">2</tspan><tspan dy="-3.9" font-style="italic">g</tspan>
 </text>
 <text x="260" y="570" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Arrow scale: 1 unit = 20 N (force)

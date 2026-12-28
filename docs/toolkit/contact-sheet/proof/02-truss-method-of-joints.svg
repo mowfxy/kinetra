@@ -148,36 +148,36 @@ Free body of joint <tspan font-style="italic">B</tspan>
 <text x="249.84792857142855" y="173.99714285714288" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">P</tspan> = 20 kN
 </text>
-<rect x="55.25437928571428" y="378.375" width="18.062669999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="56.25437928571428" y="390.335" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">A</tspan>
+<rect x="54.86437928571428" y="378.375" width="18.84267" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="55.86437928571428" y="390.335" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9" dx="0.78">A</tspan>
 </text>
-<rect x="483.55053285714285" y="385.3392857142857" width="18.613220000000013" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="484.55053285714285" y="397.2992857142857" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">C</tspan>
+<rect x="483.1605328571428" y="385.3392857142857" width="19.393219999999985" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="484.1605328571428" y="397.2992857142857" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9" dx="0.78">C</tspan>
 </text>
-<rect x="677.559895579127" y="173.82714285714286" width="23.296339999999987" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="678.559895579127" y="185.78714285714287" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">AB</tspan>
+<rect x="676.259895579127" y="173.82714285714286" width="24.596340000000055" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="677.259895579127" y="185.78714285714287" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9" dx="1.3">AB</tspan>
 </text>
-<rect x="678.2093455791271" y="104.92571428571426" width="23.84689000000003" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="679.2093455791271" y="116.88571428571427" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">BD</tspan>
+<rect x="676.9093455791271" y="104.92571428571426" width="25.146889999999985" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="677.9093455791271" y="116.88571428571427" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9" dx="1.3">BD</tspan>
 </text>
-<rect x="776.5151929923013" y="104.92571428571426" width="23.296339999999987" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="776.5151929923013" y="104.92571428571426" width="24.596340000000055" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="777.5151929923013" y="116.88571428571427" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">BE</tspan>
+<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9" dx="1.3">BE</tspan>
 </text>
-<rect x="777.7151929923014" y="173.82714285714286" width="23.84689000000003" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="777.7151929923014" y="173.82714285714286" width="25.146889999999985" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="778.7151929923014" y="185.78714285714287" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">BC</tspan>
+<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9" dx="1.3">BC</tspan>
 </text>
 <rect x="733.9502142857141" y="297.5" width="10.67100000000005" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="734.9502142857141" y="309.46" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 P
 </text>
 <text x="422" y="422" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-Equilateral panels (4 m), <tspan font-style="italic">P</tspan> = 20 kN at <tspan font-style="italic">B</tspan>; <tspan font-style="italic">T</tspan> = tension, <tspan font-style="italic">C</tspan> = compression · Arrow scale: 1 unit = 10 kN (force)
+Equilateral panels (4 m), <tspan font-style="italic">P</tspan> = 20 kN at <tspan font-style="italic">B</tspan><tspan dx="0.72">; </tspan><tspan font-style="italic">T</tspan> = tension, <tspan font-style="italic">C</tspan> = compression · Arrow scale: 1 unit = 10 kN (force)
 </text>
 </g>
 </svg>

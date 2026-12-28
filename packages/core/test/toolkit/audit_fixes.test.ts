@@ -57,7 +57,7 @@ test("backdrop: the pass is idempotent and leaves label-free SVG untouched", () 
 test("caption: script markup renders as real sub- and superscripts", () => {
   const r = run({ version: 1, canvas, caption: "T_H = 500 K, a = 2 m/s^2, v_{out}", elements: [{ id: "c", type: "circle", at: { x: 4, y: 3 }, r: 1 }] } as ComposeModel);
   assert.equal(r.report.caption, "TH = 500 K, a = 2 m/s2, vout");
-  assert.match(r.svg, /<tspan font-style="italic">T<\/tspan><tspan font-size="9" dy="3\.6">H<\/tspan><tspan dy="-3\.6"> = 500 K, <\/tspan><tspan font-style="italic">a<\/tspan> = 2 m\/s<tspan font-size="9" dy="-4\.8">2<\/tspan><tspan dy="4\.8">, <\/tspan>/);
+  assert.match(r.svg, /<tspan font-style="italic">T<\/tspan><tspan font-size="9" dy="3\.6" dx="1\.2">H<\/tspan><tspan dy="-3\.6"> = 500 K, <\/tspan><tspan font-style="italic">a<\/tspan> = 2 m\/s<tspan font-size="9" dy="-4\.8">2<\/tspan><tspan dy="4\.8">, <\/tspan>/);
   assert.doesNotMatch(r.svg, /T_H|s\^2/);
 });
 

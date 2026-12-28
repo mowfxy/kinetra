@@ -53,17 +53,17 @@ Ladder against a smooth wall: free-body diagram
 <text x="231.8051764705883" y="419.77867280591613" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 W
 </text>
-<rect x="326.445021764706" y="234.44" width="14.16877999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="327.445021764706" y="246.4" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">N</tspan><tspan font-size="10" dy="3.9">f</tspan>
+<rect x="326.055021764706" y="234.44" width="14.94878" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="327.055021764706" y="246.4" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">N</tspan><tspan font-size="10" dy="3.9" dx="0.78">f</tspan>
 </text>
 <rect x="286.5720970619698" y="420.44117647058823" width="5.613999999999976" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="287.5720970619698" y="432.4011764705882" fill="#357aa6" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 f
 </text>
-<rect x="194.0032558792067" y="72.7838162000676" width="18.613220000000013" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="194.0032558792067" y="72.7838162000676" width="19.393220000000014" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="195.0032558792067" y="84.74381620006761" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">N</tspan><tspan font-size="10" dy="3.9">w</tspan>
+<tspan font-style="italic">N</tspan><tspan font-size="10" dy="3.9" dx="0.78">w</tspan>
 </text>
 <text x="280" y="461" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">W</tspan> = 200 N at mid-length, <tspan font-style="italic">θ</tspan> = 60°, <tspan font-style="italic">μ</tspan> = 0.35 · Arrow scale: 1 unit = 100 N (force)

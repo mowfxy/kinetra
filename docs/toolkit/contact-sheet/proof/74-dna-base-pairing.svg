@@ -200,7 +200,7 @@ A
 5′
 </text>
 <text x="430" y="296" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-Wallace rule: <tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6">m</tspan><tspan dy="-3.6"> = 2 °</tspan><tspan font-style="italic">C</tspan> per A–<tspan font-style="italic">T</tspan> + 4 °<tspan font-style="italic">C</tspan> per <tspan font-style="italic">G</tspan>–<tspan font-style="italic">C</tspan> pair = 2 · 5 + 4 · 7 = 38 °<tspan font-style="italic">C</tspan>
+Wallace rule: <tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6" dx="1.2">m</tspan><tspan dy="-3.6"> = 2 °</tspan><tspan font-style="italic">C</tspan> per A–<tspan font-style="italic">T</tspan> + 4 °<tspan font-style="italic">C</tspan> per <tspan font-style="italic">G</tspan><tspan dx="0.72">–</tspan><tspan font-style="italic">C</tspan> pair = 2 · 5 + 4 · 7 = 38 °<tspan font-style="italic">C</tspan>
 </text>
 </g>
 </svg>

@@ -148,7 +148,7 @@ export function measure(svg: string): Measured {
         flat.forEach((c, i) => {
           // renderSvg puts text on its own line: that surrounding whitespace collapses away.
           if (typeof c === "string") run(i === 0 && i === flat.length - 1 ? c.trim() : i === 0 ? c.replace(/^\s+/, "") : i === flat.length - 1 ? c.replace(/\s+$/, "") : c, size);
-          else { dy += Number(c.attrs.dy ?? 0); run(c.children.map(x => typeof x === "string" ? x : "").join(""), Number(c.attrs["font-size"] ?? size)); }
+          else { dy += Number(c.attrs.dy ?? 0); w += Number(c.attrs.dx ?? 0); run(c.children.map(x => typeof x === "string" ? x : "").join(""), Number(c.attrs["font-size"] ?? size)); }
         });
         if (!str.trim()) return;
         const x = +a.x!, y = +a.y!, x0 = a["text-anchor"] === "middle" ? x - w / 2 : a["text-anchor"] === "end" ? x - w : x;
