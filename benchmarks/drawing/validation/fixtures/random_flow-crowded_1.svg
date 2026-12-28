@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+<rect x="0" y="0" width="800" height="500" fill="#fff"/>
+<g>
+<text x="400" y="16" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Process
+</text>
+<rect x="29.974999999999994" y="421.1" width="73.35000000000001" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="50.30799999999999" y="433.5" width="32.684" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="66.64999999999999" y="444.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+buffer
+</text>
+<rect x="29.974999999999994" y="331.1" width="73.35000000000001" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="50.98599999999999" y="343.5" width="31.328000000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="66.64999999999999" y="354.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+mixer
+</text>
+<rect x="29.974999999999994" y="241.10000000000002" width="73.35000000000001" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="50.769999999999996" y="253.5" width="31.760000000000005" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="66.64999999999999" y="264.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+pump
+</text>
+<rect x="29.974999999999994" y="151.10000000000002" width="73.35000000000001" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="52.64799999999999" y="163.5" width="28.003999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="66.64999999999999" y="174.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+relay
+</text>
+<rect x="29.974999999999994" y="61.099999999999966" width="73.35000000000001" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="50.769999999999996" y="73.49999999999999" width="31.760000000000005" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="66.64999999999999" y="84.19999999999999" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+pump
+</text>
+<rect x="163.325" y="421.1" width="73.34999999999997" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="184.336" y="433.5" width="31.328000000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="200" y="444.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+mixer
+</text>
+<rect x="163.325" y="331.1" width="73.34999999999997" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="180.994" y="343.5" width="38.012" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="200" y="354.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+sensor
+</text>
+<rect x="163.325" y="241.10000000000002" width="73.34999999999997" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="187.66" y="253.5" width="24.680000000000007" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="200" y="264.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+tank
+</text>
+<rect x="163.325" y="151.10000000000002" width="73.34999999999997" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="185.998" y="163.5" width="28.00399999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="200" y="174.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+relay
+</text>
+<rect x="163.325" y="61.099999999999966" width="73.34999999999997" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="183.664" y="73.49999999999999" width="32.672" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="200" y="84.19999999999999" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+motor
+</text>
+<rect x="296.67499999999995" y="421.1" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="319.34799999999996" y="433.5" width="28.00400000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="333.34999999999997" y="444.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+drive
+</text>
+<rect x="296.67499999999995" y="331.1" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="318.68199999999996" y="343.5" width="29.336000000000013" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="333.34999999999997" y="354.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+clock
+</text>
+<rect x="296.67499999999995" y="241.10000000000002" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="318.34599999999995" y="253.5" width="30.00799999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="333.34999999999997" y="264.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+valve
+</text>
+<rect x="296.67499999999995" y="151.10000000000002" width="73.35000000000002" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="314.34399999999994" y="163.5" width="38.012" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="333.34999999999997" y="174.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+sensor
+</text>
+<rect x="296.67499999999995" y="61.099999999999966" width="73.35000000000002" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="314.34399999999994" y="73.49999999999999" width="38.012" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="333.34999999999997" y="84.19999999999999" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+sensor
+</text>
+<rect x="429.975" y="421.1" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="450.77000000000004" y="433.5" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="466.65000000000003" y="444.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+pump
+</text>
+<rect x="429.975" y="331.1" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="451.646" y="343.5" width="30.00799999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="466.65000000000003" y="354.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+valve
+</text>
+<rect x="429.975" y="241.10000000000002" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="452.648" y="253.5" width="28.00400000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="466.65000000000003" y="264.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+drive
+</text>
+<rect x="429.975" y="151.10000000000002" width="73.35000000000002" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="454.31000000000006" y="163.5" width="24.680000000000007" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="466.65000000000003" y="174.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+load
+</text>
+<rect x="429.975" y="61.099999999999966" width="73.35000000000002" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="450.98600000000005" y="73.49999999999999" width="31.327999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="466.65000000000003" y="84.19999999999999" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+mixer
+</text>
+<rect x="563.325" y="421.1" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="584.12" y="433.5" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="600" y="444.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+pump
+</text>
+<rect x="563.325" y="331.1" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="583.664" y="343.5" width="32.672000000000025" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="600" y="354.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+motor
+</text>
+<rect x="563.325" y="241.10000000000002" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="583.664" y="253.5" width="32.672000000000025" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="600" y="264.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+motor
+</text>
+<rect x="563.325" y="151.10000000000002" width="73.35000000000002" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="584.996" y="163.5" width="30.008000000000038" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="600" y="174.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+valve
+</text>
+<rect x="563.325" y="61.099999999999966" width="73.35000000000002" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="587.66" y="73.49999999999999" width="24.67999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="600" y="84.19999999999999" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+load
+</text>
+<rect x="696.6750000000001" y="421.1" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="721.01" y="433.5" width="24.67999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="733.35" y="444.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+tank
+</text>
+<rect x="696.6750000000001" y="331.1" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="718.682" y="343.5" width="29.336000000000013" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="733.35" y="354.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+clock
+</text>
+<rect x="696.6750000000001" y="241.10000000000002" width="73.35000000000002" height="37.799999999999955" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="717.686" y="253.5" width="31.327999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="733.35" y="264.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+mixer
+</text>
+<rect x="696.6750000000001" y="151.10000000000002" width="73.35000000000002" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="718.346" y="163.5" width="30.008000000000038" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="733.35" y="174.2" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+valve
+</text>
+<rect x="696.6750000000001" y="61.099999999999966" width="73.35000000000002" height="37.80000000000001" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="717.47" y="73.49999999999999" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="733.35" y="84.19999999999999" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+pump
+</text>
+<line x1="66.64999999999999" y1="421.1" x2="66.64999999999999" y2="371.9" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 66.64999999999999 367.9 L 70.14999999999999 374.9 L 63.14999999999999 374.9 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="66.64999999999999" y1="331.1" x2="66.64999999999999" y2="281.9" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 66.64999999999999 277.9 L 70.14999999999999 284.9 L 63.14999999999999 284.9 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="103.325" y1="260" x2="160.325" y2="260" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 164.325 260 L 157.325 263.5 L 157.325 256.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="66.64999999999999" y1="241.10000000000002" x2="66.64999999999999" y2="191.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 66.64999999999999 187.90000000000003 L 70.14999999999999 194.90000000000003 L 63.14999999999999 194.90000000000003 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="103.325" y1="170" x2="160.325" y2="170" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 164.325 170 L 157.325 173.5 L 157.325 166.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="66.64999999999999" y1="151.10000000000002" x2="66.64999999999999" y2="101.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 66.64999999999999 97.90000000000003 L 70.14999999999999 104.89999999999998 L 63.14999999999999 104.89999999999998 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="103.325" y1="80" x2="160.325" y2="80" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 164.325 80 L 157.325 83.5 L 157.325 76.49999999999994 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="236.675" y1="440" x2="293.675" y2="440" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 297.67499999999995 440 L 290.67499999999995 443.5 L 290.67499999999995 436.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="236.675" y1="350" x2="293.675" y2="350" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 297.67499999999995 350 L 290.67499999999995 353.5 L 290.67499999999995 346.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="236.675" y1="260" x2="293.675" y2="260" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 297.67499999999995 260 L 290.67499999999995 263.5 L 290.67499999999995 256.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="200" y1="241.10000000000002" x2="200" y2="191.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 200 187.90000000000003 L 203.5 194.90000000000003 L 196.5 194.90000000000003 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="236.675" y1="170" x2="293.675" y2="170" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 297.67499999999995 170 L 290.67499999999995 173.5 L 290.67499999999995 166.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="200" y1="151.10000000000002" x2="200" y2="101.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 200 97.90000000000003 L 203.5 104.89999999999998 L 196.5 104.89999999999998 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="370.025" y1="440" x2="426.975" y2="440" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 430.975 440 L 423.97499999999997 443.5 L 423.97499999999997 436.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="370.025" y1="350" x2="426.975" y2="350" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 430.975 350 L 423.97499999999997 353.5 L 423.97499999999997 346.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="333.34999999999997" y1="331.1" x2="333.34999999999997" y2="281.9" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 333.34999999999997 277.9 L 336.84999999999997 284.9 L 329.84999999999997 284.9 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="370.025" y1="260" x2="426.975" y2="260" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 430.975 260 L 423.97499999999997 263.5 L 423.97499999999997 256.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="333.34999999999997" y1="241.10000000000002" x2="333.34999999999997" y2="191.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 333.34999999999997 187.90000000000003 L 336.84999999999997 194.90000000000003 L 329.84999999999997 194.90000000000003 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="370.025" y1="170" x2="426.975" y2="170" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 430.975 170 L 423.97499999999997 173.5 L 423.97499999999997 166.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="333.34999999999997" y1="151.10000000000002" x2="333.34999999999997" y2="101.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 333.34999999999997 97.90000000000003 L 336.84999999999997 104.89999999999998 L 329.84999999999997 104.89999999999998 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="503.325" y1="350" x2="560.325" y2="350" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 564.325 350 L 557.325 353.5 L 557.325 346.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="466.65000000000003" y1="241.10000000000002" x2="466.65000000000003" y2="191.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 466.65000000000003 187.90000000000003 L 470.15000000000003 194.90000000000003 L 463.15 194.90000000000003 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="503.325" y1="170" x2="560.325" y2="170" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 564.325 170 L 557.325 173.5 L 557.325 166.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="466.65000000000003" y1="151.10000000000002" x2="466.65000000000003" y2="101.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 466.65000000000003 97.90000000000003 L 470.15000000000003 104.89999999999998 L 463.15 104.89999999999998 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="636.675" y1="440" x2="693.675" y2="440" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 697.6750000000001 440 L 690.6750000000001 443.5 L 690.6750000000001 436.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="636.675" y1="260" x2="693.675" y2="260" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 697.6750000000001 260 L 690.6750000000001 263.5 L 690.6750000000001 256.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="636.675" y1="170" x2="693.675" y2="170" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 697.6750000000001 170 L 690.6750000000001 173.5 L 690.6750000000001 166.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="600" y1="151.10000000000002" x2="600" y2="101.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 600 97.90000000000003 L 603.5 104.89999999999998 L 596.5 104.89999999999998 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="636.675" y1="80" x2="693.675" y2="80" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 697.6750000000001 80 L 690.6750000000001 83.5 L 690.6750000000001 76.49999999999994 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="733.35" y1="421.1" x2="733.35" y2="371.9" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 733.35 367.9 L 736.85 374.9 L 729.85 374.9 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="733.35" y1="241.10000000000002" x2="733.35" y2="191.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 733.35 187.90000000000003 L 736.85 194.90000000000003 L 729.85 194.90000000000003 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="733.35" y1="151.10000000000002" x2="733.35" y2="101.89999999999998" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 733.35 97.90000000000003 L 736.85 104.89999999999998 L 729.85 104.89999999999998 Z" fill="#222" stroke="none" stroke-width="1"/>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+<rect x="0" y="0" width="800" height="500" fill="#fff"/>
+<g>
+<text x="400" y="16" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Process
+</text>
+<rect x="66.675" y="325.25" width="133.34999999999997" height="94.5" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="118.34599999999999" y="366" width="30.007999999999996" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="133.35" y="376.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+valve
+</text>
+<rect x="66.675" y="100.25000000000006" width="133.34999999999997" height="94.49999999999994" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="118.68199999999999" y="141" width="29.335999999999984" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="133.35" y="151.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+clock
+</text>
+<rect x="333.325" y="325.25" width="133.35000000000008" height="94.5" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="385.332" y="366" width="29.336000000000013" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="400" y="376.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+clock
+</text>
+<rect x="333.325" y="100.25000000000006" width="133.35000000000008" height="94.49999999999994" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="387.66" y="141" width="24.680000000000007" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="400" y="151.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+load
+</text>
+<rect x="599.975" y="325.25" width="133.35000000000002" height="94.5" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="651.646" y="366" width="30.008000000000038" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="666.65" y="376.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+valve
+</text>
+<rect x="599.975" y="100.25000000000006" width="133.35000000000002" height="94.49999999999994" fill="#fff" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="650.314" y="141" width="32.672000000000025" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="666.65" y="151.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+motor
+</text>
+<line x1="200.02499999999998" y1="372.5" x2="330.32500000000005" y2="372.5" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 334.325 372.5 L 327.325 376 L 327.325 369 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="133.35" y1="325.25" x2="133.35" y2="197.75" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 133.35 193.75 L 136.85 200.75 L 129.85 200.75 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="200.02499999999998" y1="147.5" x2="330.32500000000005" y2="147.5" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 334.325 147.5 L 327.325 151 L 327.325 144 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="466.67500000000007" y1="372.5" x2="596.975" y2="372.5" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 600.975 372.5 L 593.975 376 L 593.975 369 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="466.67500000000007" y1="147.5" x2="596.975" y2="147.5" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 600.975 147.5 L 593.975 151 L 593.975 144 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="666.65" y1="325.25" x2="666.65" y2="197.75" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 666.65 193.75 L 670.15 200.75 L 663.15 200.75 Z" fill="#222" stroke="none" stroke-width="1"/>
+</g>
+</svg>

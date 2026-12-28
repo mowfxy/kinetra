@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270">
+
+<rect x="0" y="0" width="360" height="270" fill="#fff"/>
+<g>
+<line x1="72" y1="178" x2="72" y2="123.88999999999999" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="288" y1="178" x2="288" y2="123.88999999999999" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="180" y1="127.89000000000001" x2="285" y2="127.89000000000001" stroke="#444" stroke-width="1" stroke-linecap="round"/>
+<path d="M 289 127.89000000000001 L 282 131.39000000000001 L 282 124.39000000000001 Z" fill="#444" stroke="none" stroke-width="1"/>
+<line x1="180" y1="127.89000000000001" x2="75" y2="127.89000000000001" stroke="#444" stroke-width="1" stroke-linecap="round"/>
+<path d="M 71 127.89000000000001 L 78 124.39000000000001 L 78 131.39000000000001 Z" fill="#444" stroke="none" stroke-width="1"/>
+<rect x="165.2445" y="111.93" width="29.510999999999996" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="180" y="121.78" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+2.4 m
+</text>
+</g>
+</svg>
