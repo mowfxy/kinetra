@@ -492,7 +492,7 @@ definePart<AngleProps>({
   },
 });
 addSample("angleArc", (id, c, r) => {
-  const t = between(r, 25, 70);
+  const t = between(r, 30, 70);
   return [
     { id, type: "angleArc", vertex: `${id}_a.start`, start: `${id}_a.end`, end: `${id}_b.end`, r: 0.6, text: "θ", arrow: r() < 0.4 },
     { id: `${id}_a`, type: "segment", from: P(c.x - 1.2, c.y - 0.7), to: P(c.x + 1.3, c.y - 0.7) },

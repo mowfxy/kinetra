@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 863 340" width="863" height="340">
+
+<rect x="0" y="18" width="863" height="340" fill="#fff"/>
+<g>
+<text x="431.5" y="39" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Two-bit synchronous counter
+</text>
+<path d="M 72 241.20000000000002 L 165.59999999999997 241.20000000000002 L 165.59999999999997 118.80000000000003 L 72 118.80000000000003 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 72 241.20000000000002 L 165.59999999999997 241.20000000000002 L 165.59999999999997 118.80000000000003 L 72 118.80000000000003 L 72 241.20000000000002" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="55.15199999999999" y1="159.60000000000002" x2="72" y2="159.60000000000002" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="74.99999999999994" y="153.33" width="8.721000000000004" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="75.99999999999994" y="163.45000000000002" fill="#222" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+T
+</text>
+<line x1="55.15199999999999" y1="200.4" x2="72" y2="200.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 72 194.4 L 79.80000000000001 200.4 L 72 206.4" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="165.59999999999997" y1="159.60000000000002" x2="182.44799999999998" y2="159.60000000000002" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="152.04199999999997" y="153.33" width="10.557999999999993" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="161.59999999999997" y="163.45000000000002" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Q
+</text>
+<line x1="165.59999999999997" y1="200.4" x2="182.44799999999998" y2="200.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="141.04199999999997" y="194.13" width="21.557999999999993" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="161.59999999999997" y="204.25" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Q̄
+</text>
+<path d="M 251.99999999999994 241.20000000000002 L 345.59999999999997 241.20000000000002 L 345.59999999999997 118.80000000000003 L 251.99999999999994 118.80000000000003 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 251.99999999999994 241.20000000000002 L 345.59999999999997 241.20000000000002 L 345.59999999999997 118.80000000000003 L 251.99999999999994 118.80000000000003 L 251.99999999999994 241.20000000000002" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="235.15199999999996" y1="159.60000000000002" x2="251.99999999999994" y2="159.60000000000002" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="254.99999999999997" y="153.33" width="8.720999999999975" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="255.99999999999997" y="163.45000000000002" fill="#222" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+T
+</text>
+<line x1="235.15199999999996" y1="200.4" x2="251.99999999999994" y2="200.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 251.99999999999994 194.4 L 259.79999999999995 200.4 L 251.99999999999994 206.4" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="345.59999999999997" y1="159.60000000000002" x2="362.448" y2="159.60000000000002" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="332.042" y="153.33" width="10.557999999999993" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="341.59999999999997" y="163.45000000000002" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Q
+</text>
+<line x1="345.59999999999997" y1="200.4" x2="362.448" y2="200.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="321.042" y="194.13" width="21.557999999999993" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="341.59999999999997" y="204.25" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Q̄
+</text>
+<line x1="500.4" y1="108.00000000000004" x2="500.4" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="500.4" y1="158.40000000000003" x2="500.4" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="500.4" y1="208.8" x2="500.4" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="500.4" y1="259.20000000000005" x2="500.4" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="543.5999999999999" y1="108.00000000000004" x2="543.5999999999999" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="543.5999999999999" y1="158.40000000000003" x2="543.5999999999999" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="543.5999999999999" y1="208.8" x2="543.5999999999999" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="543.5999999999999" y1="259.20000000000005" x2="543.5999999999999" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="586.8" y1="108.00000000000004" x2="586.8" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="586.8" y1="158.40000000000003" x2="586.8" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="586.8" y1="208.8" x2="586.8" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="586.8" y1="259.20000000000005" x2="586.8" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="630" y1="108.00000000000004" x2="630" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="630" y1="158.40000000000003" x2="630" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="630" y1="208.8" x2="630" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="630" y1="259.20000000000005" x2="630" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="673.1999999999999" y1="108.00000000000004" x2="673.1999999999999" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="673.1999999999999" y1="158.40000000000003" x2="673.1999999999999" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="673.1999999999999" y1="208.8" x2="673.1999999999999" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="673.1999999999999" y1="259.20000000000005" x2="673.1999999999999" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="716.4" y1="108.00000000000004" x2="716.4" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="716.4" y1="158.40000000000003" x2="716.4" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="716.4" y1="208.8" x2="716.4" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="716.4" y1="259.20000000000005" x2="716.4" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="759.5999999999999" y1="108.00000000000004" x2="759.5999999999999" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="759.5999999999999" y1="158.40000000000003" x2="759.5999999999999" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="759.5999999999999" y1="208.8" x2="759.5999999999999" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="759.5999999999999" y1="259.20000000000005" x2="759.5999999999999" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="802.8" y1="108.00000000000004" x2="802.8" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="802.8" y1="158.40000000000003" x2="802.8" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="802.8" y1="208.8" x2="802.8" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="802.8" y1="259.20000000000005" x2="802.8" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="846" y1="108.00000000000004" x2="846" y2="57.60000000000002" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="846" y1="158.40000000000003" x2="846" y2="108.00000000000004" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="846" y1="208.8" x2="846" y2="158.40000000000003" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<line x1="846" y1="259.20000000000005" x2="846" y2="208.8" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
+<path d="M 500.4 99.43200000000003 L 500.4 66.16800000000005 L 522 66.16800000000005 L 522 99.43200000000003 L 543.5999999999999 99.43200000000003 L 543.5999999999999 66.16800000000005 L 565.1999999999999 66.16800000000005 L 565.1999999999999 99.43200000000003 L 586.8 99.43200000000003 L 586.8 66.16800000000005 L 608.4 66.16800000000005 L 608.4 99.43200000000003 L 630 99.43200000000003 L 630 66.16800000000005 L 651.5999999999999 66.16800000000005 L 651.5999999999999 99.43200000000003 L 673.1999999999999 99.43200000000003 L 673.1999999999999 66.16800000000005 L 694.8 66.16800000000005 L 694.8 99.43200000000003 L 716.4 99.43200000000003 L 716.4 66.16800000000005 L 738 66.16800000000005 L 738 99.43200000000003 L 759.5999999999999 99.43200000000003 L 759.5999999999999 66.16800000000005 L 781.1999999999998 66.16800000000005 L 781.1999999999998 99.43200000000003 L 802.8 99.43200000000003 L 802.8 66.16800000000005 L 824.4 66.16800000000005 L 824.4 99.43200000000003 L 846 99.43200000000003" fill="none" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="470.005" y="76.53000000000003" width="23.394999999999982" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="492.4" y="86.65000000000003" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+CLK
+</text>
+<path d="M 500.4 149.832 L 543.5999999999999 149.832 L 543.5999999999999 116.56800000000003 L 586.8 116.56800000000003 L 586.8 149.832 L 630 149.832 L 630 116.56800000000003 L 673.1999999999999 116.56800000000003 L 673.1999999999999 149.832 L 716.4 149.832 L 716.4 116.56800000000003 L 759.5999999999999 116.56800000000003 L 759.5999999999999 149.832 L 802.8 149.832 L 802.8 116.56800000000003 L 846 116.56800000000003" fill="none" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="477.47267999999997" y="126.93" width="15.927320000000009" height="15.18" fill="#ffffff" stroke="none"/>
+<text x="492.4" y="137.05" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Q<tspan font-size="8" dy="3.3">0</tspan>
+</text>
+<path d="M 500.4 200.23200000000003 L 586.8 200.23200000000003 L 586.8 166.96800000000005 L 673.1999999999999 166.96800000000005 L 673.1999999999999 200.23200000000003 L 759.5999999999999 200.23200000000003 L 759.5999999999999 166.96800000000005 L 846 166.96800000000005" fill="none" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="477.47267999999997" y="177.33" width="15.927320000000009" height="15.18" fill="#ffffff" stroke="none"/>
+<text x="492.4" y="187.45000000000002" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Q<tspan font-size="8" dy="3.3">1</tspan>
+</text>
+<path d="M 500.4 234 L 504.9 217.36800000000002 L 539.0999999999999 217.36800000000002 L 543.5999999999999 234 L 539.0999999999999 250.632 L 504.9 250.632 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 500.4 234 L 504.9 217.36800000000002 L 539.0999999999999 217.36800000000002 L 543.5999999999999 234 L 539.0999999999999 250.632 L 504.9 250.632 L 500.4 234" fill="none" stroke="#2679a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="517.942" y="227.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="522" y="237.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+0
+</text>
+<path d="M 543.5999999999999 234 L 548.0999999999999 217.36800000000002 L 582.3 217.36800000000002 L 586.8 234 L 582.3 250.632 L 548.0999999999999 250.632 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 543.5999999999999 234 L 548.0999999999999 217.36800000000002 L 582.3 217.36800000000002 L 586.8 234 L 582.3 250.632 L 548.0999999999999 250.632 L 543.5999999999999 234" fill="none" stroke="#2679a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="561.1419999999999" y="227.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="565.1999999999999" y="237.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+1
+</text>
+<path d="M 586.8 234 L 591.3 217.36800000000002 L 625.5 217.36800000000002 L 630 234 L 625.5 250.632 L 591.3 250.632 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 586.8 234 L 591.3 217.36800000000002 L 625.5 217.36800000000002 L 630 234 L 625.5 250.632 L 591.3 250.632 L 586.8 234" fill="none" stroke="#2679a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.342" y="227.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="608.4" y="237.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+2
+</text>
+<path d="M 630 234 L 634.5 217.36800000000002 L 668.6999999999999 217.36800000000002 L 673.1999999999999 234 L 668.6999999999999 250.632 L 634.5 250.632 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 630 234 L 634.5 217.36800000000002 L 668.6999999999999 217.36800000000002 L 673.1999999999999 234 L 668.6999999999999 250.632 L 634.5 250.632 L 630 234" fill="none" stroke="#2679a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="647.5419999999999" y="227.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="651.5999999999999" y="237.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+3
+</text>
+<path d="M 673.1999999999999 234 L 677.6999999999999 217.36800000000002 L 711.9 217.36800000000002 L 716.4 234 L 711.9 250.632 L 677.6999999999999 250.632 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 673.1999999999999 234 L 677.6999999999999 217.36800000000002 L 711.9 217.36800000000002 L 716.4 234 L 711.9 250.632 L 677.6999999999999 250.632 L 673.1999999999999 234" fill="none" stroke="#2679a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="690.742" y="227.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="694.8" y="237.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+0
+</text>
+<path d="M 716.4 234 L 720.9 217.36800000000002 L 755.0999999999999 217.36800000000002 L 759.5999999999999 234 L 755.0999999999999 250.632 L 720.9 250.632 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 716.4 234 L 720.9 217.36800000000002 L 755.0999999999999 217.36800000000002 L 759.5999999999999 234 L 755.0999999999999 250.632 L 720.9 250.632 L 716.4 234" fill="none" stroke="#2679a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="733.942" y="227.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="738" y="237.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+1
+</text>
+<path d="M 759.5999999999999 234 L 764.0999999999999 217.36800000000002 L 798.3 217.36800000000002 L 802.8 234 L 798.3 250.632 L 764.0999999999999 250.632 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 759.5999999999999 234 L 764.0999999999999 217.36800000000002 L 798.3 217.36800000000002 L 802.8 234 L 798.3 250.632 L 764.0999999999999 250.632 L 759.5999999999999 234" fill="none" stroke="#2679a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="777.1419999999999" y="227.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="781.1999999999999" y="237.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+2
+</text>
+<path d="M 802.8 234 L 807.3 217.36800000000002 L 841.5 217.36800000000002 L 846 234 L 841.5 250.632 L 807.3 250.632 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 802.8 234 L 807.3 217.36800000000002 L 841.5 217.36800000000002 L 846 234 L 841.5 250.632 L 807.3 250.632 L 802.8 234" fill="none" stroke="#2679a0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="820.342" y="227.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="824.4" y="237.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+3
+</text>
+<rect x="464.49399999999997" y="227.73" width="28.906000000000006" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="492.4" y="237.85" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+count
+</text>
+<path d="M 182.44799999999998 159.60000000000002 L 235.15199999999996 159.60000000000002" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 10.799999999999955 288 L 223.19999999999996 288 L 223.19999999999996 200.4 L 235.15199999999996 200.4" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 36 288 L 36 200.4 L 55.15199999999999 200.4" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="36" cy="288" rx="3" ry="3" fill="#222" stroke="#222" stroke-width="1"/>
+<rect x="38.585999999999935" y="152.07000000000002" width="9.228000000000002" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="43.19999999999993" y="164.03000000000003" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+1
+</text>
+<rect x="25.957499999999968" y="305.7900000000001" width="27.284999999999997" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="39.599999999999966" y="317.75000000000006" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+CLK
+</text>
+<text x="431.5" y="346" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3.6" dx="0.72">0</tspan><tspan dy="-3.6"> toggles on every rising clock edge and </tspan><tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3.6" dx="0.72">1</tspan><tspan dy="-3.6"> when </tspan><tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3.6" dx="0.72">0</tspan><tspan dy="-3.6"> = 1: the count runs 0, 1, 2, 3 and starts again</tspan>
+</text>
+</g>
+</svg>

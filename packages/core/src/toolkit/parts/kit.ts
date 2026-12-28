@@ -259,7 +259,7 @@ export interface KitDef<P> {
   options?: Record<string, string>;
 }
 
-export type Category = "general" | "mechanics" | "fields" | "fluids" | "circuits" | "logic" | "plots";
+export type Category = "general" | "mechanics" | "fields" | "fluids" | "circuits" | "logic" | "plots" | "optics" | "chemistry" | "computing" | "mathematics" | "biology";
 
 /** Catalogue metadata for every kit part, in registration order. */
 export const KIT_PARTS: { type: string; aliases: string[]; category: Category; description: string; anchors: string[]; options: Record<string, string>; positioning: "placed" | "points" }[] = [];
