@@ -57,7 +57,7 @@ Laser
 <tspan font-style="italic">d</tspan> = 0.25 mm
 </text>
 <text x="388" y="423" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">λ</tspan> = 633 nm, slit spacing <tspan font-style="italic">d</tspan> = 0.25 mm, screen at <tspan font-style="italic">D</tspan> = 2 m: Δ<tspan dx="0.72" font-style="italic">y</tspan> = <tspan font-style="italic">λD</tspan><tspan dx="1.2">/</tspan><tspan dx="0.72" font-style="italic">d</tspan> = 5.06 mm (not to scale along the beam)
+<tspan font-style="italic">λ</tspan> = 633 nm, slit spacing <tspan font-style="italic">d</tspan> = 0.25 mm, screen at <tspan font-style="italic">D</tspan> = 2 m: Δ<tspan dx="0.72" font-style="italic">y</tspan> = <tspan font-style="italic">λD</tspan><tspan dx="1.2">/</tspan><tspan dx="1.2" font-style="italic">d</tspan> = 5.06 mm (not to scale along the beam)
 </text>
 </g>
 </svg>

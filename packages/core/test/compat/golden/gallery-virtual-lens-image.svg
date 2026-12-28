@@ -36,11 +36,10 @@ Virtual image
 <text x="344.2857142857143" y="246" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 F
 </text>
-<text x="447.2608086933409" y="247.2887953251129" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<text x="452.2378737211193" y="247.85785280403232" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 F′
 </text>
-<line x1="366.88488587710776" y1="166.29554950712065" x2="368.57869395791397" y2="139.33053298526283" stroke="#777" stroke-width="0.8" stroke-linecap="round"/>
-<text x="395.758693957914" y="130.43053298526283" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="339.22942857142857" y="174.8607142857143" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 object
 </text>
 <text x="316.42857142857144" y="75.81428571428573" fill="#38775c" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

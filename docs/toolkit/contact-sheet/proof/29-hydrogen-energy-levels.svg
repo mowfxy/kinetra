@@ -62,7 +62,7 @@ Hα 656 nm
 Hβ 486 nm
 </text>
 <text x="344.5" y="550" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">E</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">n</tspan><tspan dy="-3.6"> = −13.6 eV/</tspan><tspan dx="0.72" font-style="italic">n</tspan><tspan font-size="9" dy="-4.8" dx="0.72">2</tspan><tspan dy="4.8">; drawn to scale (vertical: 0.45 m per eV); </tspan><tspan font-style="italic">λ</tspan> = <tspan font-style="italic">hc</tspan><tspan dx="1.2">/Δ</tspan><tspan dx="0.72" font-style="italic">E</tspan>
+<tspan font-style="italic">E</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">n</tspan><tspan dy="-3.6"> = −13.6 eV/</tspan><tspan dx="1.2" font-style="italic">n</tspan><tspan font-size="9" dy="-4.8" dx="0.72">2</tspan><tspan dy="4.8">; drawn to scale (vertical: 0.45 m per eV); </tspan><tspan font-style="italic">λ</tspan> = <tspan font-style="italic">hc</tspan><tspan dx="1.2">/Δ</tspan><tspan dx="0.72" font-style="italic">E</tspan>
 </text>
 </g>
 </svg>

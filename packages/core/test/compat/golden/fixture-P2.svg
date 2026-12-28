@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="57 -4 486 392" width="486" height="392">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="133 -4 334 393" width="334" height="393">
 
-<rect x="57" y="-4" width="486" height="392" fill="#fff"/>
+<rect x="133" y="-4" width="334" height="393" fill="#fff"/>
 <g>
 <text x="300" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Atwood machine
@@ -74,7 +74,7 @@ B
 <text x="356.6666666666667" y="347.33333333333337" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9" dx="0.78">2</tspan><tspan dy="-3.9">=4kg</tspan>
 </text>
-<text x="300" y="376" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="300" y="377" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Ideal rope · uniform tension <tspan font-style="italic">T</tspan> = 26.13 N · geometry schematic
 </text>
 </g>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="23 -2 509 552" width="509" height="552">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 -2 508 552" width="508" height="552">
 
-<rect x="23" y="-2" width="509" height="552" fill="#fff"/>
+<rect x="24" y="-2" width="508" height="552" fill="#fff"/>
 <g>
-<text x="277.5" y="19" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="278" y="19" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Outward radial field
 </text>
 <defs>
@@ -933,7 +933,7 @@ x
 <text x="44" y="258" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 y
 </text>
-<text x="277.5" y="538" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="278" y="538" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Direction field · equal arrow lengths do not encode magnitude
 </text>
 </g>

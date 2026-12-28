@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="183 64 546 396" width="546" height="396">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="243 64 412 396" width="412" height="396">
 
-<rect x="183" y="64" width="546" height="396" fill="#fff"/>
+<rect x="243" y="64" width="412" height="396" fill="#fff"/>
 <g>
 <defs>
 <linearGradient id="sh-down-cfe4ff" x1="0" y1="0" x2="0" y2="1">
@@ -48,25 +48,25 @@
 </defs>
 <line x1="400" y1="260" x2="460.7949833456676" y2="224.9" stroke="#357aa6" stroke-width="2" marker-end="url(#arr-23333537616136-16-1100)" stroke-dasharray="61.4 71.2"/>
 <ellipse cx="400" cy="260" rx="2.6" ry="2.6" fill="#222" stroke="none" stroke-width="1.6"/>
-<text x="421.1088176738153" y="324.4689956965447" fill="#1f4f8b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="417.2738176738153" y="324.4689956965447" fill="#1f4f8b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 5 kg
 </text>
-<text x="568.5748267190432" y="162.96875" fill="#66717a" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<text x="567.7948267190433" y="162.96875" fill="#66717a" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 x
 </text>
-<text x="301.9775000000001" y="91.55517328095667" fill="#66717a" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<text x="302.56250000000006" y="91.55517328095667" fill="#66717a" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 y
 </text>
 <text x="400" y="419.45" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">W</tspan> = 49.05 N
 </text>
-<text x="289.33173945926467" y="164.8619385795841" fill="#377f5c" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="381.8652452883923" y="148.16875" fill="#377f5c" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">N</tspan> = 42.48 N
 </text>
-<text x="566.5338010194829" y="238.03775263584993" fill="#357aa6" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="532.0773010194829" y="238.03775263584993" fill="#357aa6" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 static friction = 24.52 N
 </text>
-<text x="456" y="448" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="449" y="448" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Force arrows share one scale; components refer to the displayed frame
 </text>
 </g>

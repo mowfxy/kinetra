@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 24 480 458" width="480" height="458">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="138 24 328 457" width="328" height="457">
 
-<rect x="60" y="24" width="480" height="458" fill="#fff"/>
+<rect x="138" y="24" width="328" height="457" fill="#fff"/>
 <g>
 <line x1="220.7187969924812" y1="48.700000000000045" x2="214.3187969924812" y2="40.700000000000045" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
 <line x1="229.83157894736843" y1="48.700000000000045" x2="223.43157894736842" y2="40.700000000000045" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
@@ -51,13 +51,13 @@
 </linearGradient>
 </defs>
 <rect x="278.64285714285717" y="369.71428571428567" width="42.714285714285666" height="52.57142857142861" fill="url(#sh-down-d6e1e6)" stroke="#526873" stroke-width="1.6" rx="0"/>
-<text x="322.50671688900917" y="66.91700783229739" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="376.38492857142853" y="70.27499999999999" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 effort
 </text>
 <text x="300" y="441.2857142857143" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2 kg
 </text>
-<text x="300" y="470" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="302" y="469" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Ideal rope · uniform tension <tspan font-style="italic">T</tspan> = 9.81 N · geometry schematic
 </text>
 </g>
