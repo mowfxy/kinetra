@@ -26,10 +26,13 @@ export function score(cases, validation) {
   return { drawings: Object.fromEntries([...groups.map((g) => [g, tally(cases.filter((c) => c.group === g))]), ["all", tally(cases)]]), checks, accuracy, renderMs: Object.fromEntries(Object.entries(families).filter(([, l]) => l.some((c) => c.renderMs != null)).map(([k, l]) => [k, spread(l.filter((c) => c.renderMs != null).map((c) => c.renderMs))])) };
 }
 
-/** What changed between two results. Cases are paired by id, and only when both runs used the same seed. */
+/** What changed between two results. With the same seed, both are scored again on the drawings they share, so that a
+ *  quick and a full run, or a run with new examples, still compare like with like. */
 export function compare(a, b) {
-  const paired = a.meta.seed === b.meta.seed, A = new Map(a.cases.map((c) => [c.id, c])), both = b.cases.filter((c) => A.has(c.id)), rows = [], moved = [];
-  const dropped = [...A.values()].filter((c) => !b.cases.some((d) => d.id === c.id)).map((c) => c.id), added = b.cases.filter((c) => !A.has(c.id)).map((c) => c.id);
+  const paired = a.meta.seed === b.meta.seed;
+  const ids = (r) => new Set(r.cases.map((c) => c.id)), inA = ids(a), inB = ids(b), dropped = paired ? [...inA].filter((i) => !inB.has(i)) : [], added = paired ? [...inB].filter((i) => !inA.has(i)) : [];
+  if (paired && (dropped.length || added.length)) [a, b] = [[a, inB], [b, inA]].map(([r, other]) => { const cases = r.cases.filter((c) => other.has(c.id)); return { ...r, cases, summary: score(cases, r.validation) }; });
+  const A = new Map(a.cases.map((c) => [c.id, c])), both = b.cases.filter((c) => A.has(c.id)), rows = [], moved = [];
   for (const k of Object.keys(CHECKS)) {
     const x = a.summary.checks[k], y = b.summary.checks[k]; if (!x || !y) continue;
     if (x.withheld || y.withheld) { rows.push({ check: k, title: y.title, withheld: true }); continue; }

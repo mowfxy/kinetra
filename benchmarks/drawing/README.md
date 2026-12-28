@@ -85,6 +85,9 @@ Every run also tests the judge (`validation/`):
 - **False alarms.** `eye.json` records what a person or agent looking at the pictures found in each frozen drawing, and
   in a sample from a seed that was not used while the checks were being written.
 
+"Judge is right" in the report counts marks the present judge still makes. False alarms found by eye were corrected at
+their cause, so expect new kinds of drawing to turn up new ones: look at the pictures before trusting a surprising number.
+
 A check that catches under 80% of its planted faults, or is right less than 80% of the time, is **withheld**: the
 report says so and gives no score. The catch rate describes planted faults, which are cleaner than natural ones.
 

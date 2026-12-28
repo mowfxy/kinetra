@@ -57,7 +57,8 @@
     for (const set of ctx.expect.arrowSets ?? []) { // one unknown common scale: lengths must be proportional to values
       const found = [];
       for (const e of set.arrows) {
-        const a = nearest(e.tail, (q) => q.dashed === !!e.dashed && angDiff((Math.atan2(-(q.tip.y - q.tail.y), q.tip.x - q.tail.x) * 180) / Math.PI, e.deg) < 12)[0];
+        const turn = (q) => angDiff((Math.atan2(-(q.tip.y - q.tail.y), q.tip.x - q.tail.x) * 180) / Math.PI, e.deg); // two forces may lie close together: take the closer
+        const a = nearest(e.tail, (q) => q.dashed === !!e.dashed && turn(q) < 12).sort((p, q) => turn(p) - turn(q))[0];
         if (!a) { rec(ctx, "arrow-length", e.what, 0, "px", 1, around(e.tail, 14), true); continue; }
         found.push({ e, a, l: J.dist(a.tail, a.end) });
       }

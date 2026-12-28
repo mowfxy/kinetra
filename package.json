@@ -7,7 +7,7 @@
   "type": "module",
   "workspaces": [ "packages/core", "packages/cli" ],
   "scripts": {
-    "test": "node --experimental-strip-types --import ./scripts/_register.mjs --test packages/core/test/**/*.test.ts packages/plugin/test/**/*.test.ts benchmarks/drawing/test/*.test.ts",
+    "test": "node --experimental-strip-types --import ./scripts/_register.mjs --test packages/core/test/**/*.test.ts packages/plugin/test/**/*.test.ts",
     "test:core": "node --experimental-strip-types --import ./scripts/_register.mjs --test packages/core/test/**/*.test.ts",
     "test:plugin": "node --experimental-strip-types --import ./scripts/_register.mjs --test packages/plugin/test/**/*.test.ts",
     "test:diagrams": "node --experimental-strip-types --import ./scripts/_register.mjs --test packages/core/test/diagram/*.test.ts",

@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openPool } from "./browser.mjs";
 import { allCases } from "./cases/index.mjs";
-import { loadEngine } from "./engine.mjs";
+import { ENGINE_FILES, loadEngine } from "./engine.mjs";
 import { compareHtml, reportHtml } from "./report.mjs";
 import { compare, score } from "./score.mjs";
 import { validate } from "./validation/validate.mjs";
@@ -51,7 +51,7 @@ export async function run(o, log = console.log) {
     }));
     log(`judged in ${((performance.now() - t0) / 1000).toFixed(0)} s`);
     const validation = await validate(pool, { perKind: size.perKind }); log(`judge validated in ${((performance.now() - t0) / 1000).toFixed(0)} s: ${validation.caught} of ${validation.planted} planted faults caught`);
-    const meta = { version: 1, date: new Date().toISOString(), mode: o.mode, seed: o.seed, sizes: size, commit: git(o.root, "rev-parse", "HEAD"), engineCommit: git(o.root, "log", "-1", "--format=%H", "--", "packages", "examples") || "unknown", engineDirty: git(o.root, "status", "--porcelain", "--", "packages", "examples") !== "", judgeCommit: git(REPO, "log", "-1", "--format=%H", "--", "benchmarks/drawing") || "uncommitted", node: process.version, chromium: pool.version, pages: pool.size, seconds: Math.round((performance.now() - t0) / 1000) };
+    const meta = { version: 1, date: new Date().toISOString(), mode: o.mode, seed: o.seed, sizes: size, commit: git(o.root, "rev-parse", "HEAD"), engineCommit: git(o.root, "log", "-1", "--format=%H", "--", ...ENGINE_FILES) || "unknown", engineDirty: git(o.root, "status", "--porcelain", "--", ...ENGINE_FILES) !== "", judgeCommit: git(REPO, "log", "-1", "--format=%H", "--", "benchmarks/drawing") || "uncommitted", node: process.version, chromium: pool.version, pages: pool.size, seconds: Math.round((performance.now() - t0) / 1000) };
     return { result: { meta, summary: score(rows, validation), validation, cases: rows }, svgs };
   } finally { await pool.close(); }
 }
