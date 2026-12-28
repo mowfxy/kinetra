@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 367" width="820" height="367">
+
+<rect x="0" y="0" width="820" height="367" fill="#fff"/>
+<g>
+<text x="410" y="21" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Electron configuration of iron and iron(II)
+</text>
+<path d="M 292.6 132 L 336.6 132 L 336.6 88 L 292.6 88 L 292.6 132" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="307.56" y1="125.84" x2="307.56" y2="94.16000000000001" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="307.56" y1="94.16000000000001" x2="303.56" y2="100.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="321.64" y1="94.16000000000001" x2="321.64" y2="125.84" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="321.64" y1="125.84" x2="325.64" y2="119.84" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 336.6 132 L 380.6 132 L 380.6 88 L 336.6 88 L 336.6 132" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="358.6" y1="125.84" x2="358.6" y2="94.16000000000001" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="358.6" y1="94.16000000000001" x2="354.6" y2="100.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 380.6 132 L 424.6 132 L 424.6 88 L 380.6 88 L 380.6 132" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="402.6" y1="125.84" x2="402.6" y2="94.16000000000001" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="402.6" y1="94.16000000000001" x2="398.6" y2="100.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 424.6 132 L 468.6 132 L 468.6 88 L 424.6 88 L 424.6 132" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="446.6" y1="125.84" x2="446.6" y2="94.16000000000001" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="446.6" y1="94.16000000000001" x2="442.6" y2="100.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 468.6 132 L 512.6 132 L 512.6 88 L 468.6 88 L 468.6 132" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="490.6" y1="125.84" x2="490.6" y2="94.16000000000001" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="490.6" y1="94.16000000000001" x2="486.6" y2="100.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="395.48400000000004" y="136.73" width="14.231999999999971" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="402.6" y="146.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+3d
+</text>
+<path d="M 543.4 132 L 587.4 132 L 587.4 88 L 543.4 88 L 543.4 132" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="558.36" y1="125.84" x2="558.36" y2="94.16000000000001" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="558.36" y1="94.16000000000001" x2="554.36" y2="100.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="572.44" y1="94.16000000000001" x2="572.44" y2="125.84" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="572.44" y1="125.84" x2="576.44" y2="119.84" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="558.592" y="136.73" width="13.615999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="565.4" y="146.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+4s
+</text>
+<path d="M 292.6 312 L 336.6 312 L 336.6 268 L 292.6 268 L 292.6 312" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="307.56" y1="305.84000000000003" x2="307.56" y2="274.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="307.56" y1="274.16" x2="303.56" y2="280.15999999999997" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="321.64" y1="274.16" x2="321.64" y2="305.84000000000003" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="321.64" y1="305.84000000000003" x2="325.64" y2="299.84000000000003" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 336.6 312 L 380.6 312 L 380.6 268 L 336.6 268 L 336.6 312" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="358.6" y1="305.84000000000003" x2="358.6" y2="274.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="358.6" y1="274.16" x2="354.6" y2="280.15999999999997" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 380.6 312 L 424.6 312 L 424.6 268 L 380.6 268 L 380.6 312" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="402.6" y1="305.84000000000003" x2="402.6" y2="274.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="402.6" y1="274.16" x2="398.6" y2="280.15999999999997" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 424.6 312 L 468.6 312 L 468.6 268 L 424.6 268 L 424.6 312" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="446.6" y1="305.84000000000003" x2="446.6" y2="274.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="446.6" y1="274.16" x2="442.6" y2="280.15999999999997" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 468.6 312 L 512.6 312 L 512.6 268 L 468.6 268 L 468.6 312" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="490.6" y1="305.84000000000003" x2="490.6" y2="274.16" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="490.6" y1="274.16" x2="486.6" y2="280.15999999999997" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="395.48400000000004" y="316.73" width="14.231999999999971" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="402.6" y="326.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+3d
+</text>
+<path d="M 543.4 312 L 587.4 312 L 587.4 268 L 543.4 268 L 543.4 312" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="558.592" y="316.73" width="13.615999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="565.4" y="326.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+4s
+</text>
+<path d="M 80 180 L 220 180 L 220 40 L 80 40 Z" fill="#e8edef" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 80 180 L 220 180 L 220 40 L 80 40 L 80 180" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="84" y="44.72999999999999" width="14.232" height="12.540000000000001" fill="#e8edef" stroke="none"/>
+<text x="85" y="54.849999999999994" fill="#333" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+26
+</text>
+<rect x="141.4145" y="98.59" width="17.170999999999992" height="14.82" fill="#e8edef" stroke="none"/>
+<text x="150" y="110.55000000000001" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Fe
+</text>
+<rect x="139.5235" y="149.73" width="20.953000000000003" height="12.540000000000001" fill="#e8edef" stroke="none"/>
+<text x="150" y="159.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Iron
+</text>
+<rect x="135.239" y="163.73" width="29.52199999999999" height="12.540000000000001" fill="#e8edef" stroke="none"/>
+<text x="150" y="173.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+55.85
+</text>
+<rect x="135.7088" y="275.15000000000003" width="28.582400000000007" height="17.26" fill="#ffffff" stroke="none"/>
+<text x="150" y="289.55" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Fe<tspan font-size="10" dy="-5.2">2+</tspan>
+</text>
+<defs>
+<marker id="arr-23323232-60-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#222"/>
+</marker>
+</defs>
+<line x1="440" y1="185" x2="440" y2="245" stroke="#222" stroke-width="2" marker-end="url(#arr-23323232-60-1100)" stroke-dasharray="51.2 61"/>
+<rect x="447.5" y="236.37" width="37.12184000000002" height="17.26" fill="#ffffff" stroke="none"/>
+<text x="448.5" y="250.77" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+− 2 <tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2">−</tspan>
+</text>
+<text x="410" y="355" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Fe [Ar] 3<tspan font-style="italic">d</tspan><tspan font-size="9" dy="-4.8">6</tspan><tspan dy="4.8"> 4s</tspan><tspan font-size="9" dy="-4.8">2</tspan><tspan dy="4.8"> loses its two 4s electrons first; both keep 4 unpaired 3</tspan><tspan font-style="italic">d</tspan> electrons: <tspan font-style="italic">μ</tspan> = √(4·6) = 4.90 Bohr magnetons
+</text>
+</g>
+</svg>

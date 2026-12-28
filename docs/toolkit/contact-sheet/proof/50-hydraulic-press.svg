@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 680 491" width="680" height="491">
+
+<rect x="0" y="-4" width="680" height="491" fill="#fff"/>
+<g>
+<text x="340" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Hydraulic press
+</text>
+<path d="M 181.9607843137255 448.62745098039215 L 498.0392156862745 448.62745098039215 L 498.0392156862745 328.5176470588235 L 314.5098039215686 328.5176470588235 L 314.5098039215686 406.0078431372549 L 243.13725490196077 406.0078431372549 L 243.13725490196077 328.5176470588235 L 181.9607843137255 328.5176470588235 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 181.9607843137255 328.5176470588235 L 243.13725490196077 328.5176470588235 L 243.13725490196077 309.14509803921567 L 181.9607843137255 309.14509803921567 Z" fill="#8a969c" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 181.9607843137255 328.5176470588235 L 243.13725490196077 328.5176470588235 L 243.13725490196077 309.14509803921567 L 181.9607843137255 309.14509803921567 L 181.9607843137255 328.5176470588235" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 314.5098039215686 328.5176470588235 L 498.0392156862745 328.5176470588235 L 498.0392156862745 309.14509803921567 L 314.5098039215686 309.14509803921567 Z" fill="#8a969c" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 314.5098039215686 328.5176470588235 L 498.0392156862745 328.5176470588235 L 498.0392156862745 309.14509803921567 L 314.5098039215686 309.14509803921567 L 314.5098039215686 328.5176470588235" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 181.9607843137255 254.90196078431376 L 181.9607843137255 448.62745098039215 L 498.0392156862745 448.62745098039215 L 498.0392156862745 254.90196078431376" fill="none" stroke="#50616b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 243.13725490196077 254.90196078431376 L 243.13725490196077 406.0078431372549 L 314.5098039215686 406.0078431372549 L 314.5098039215686 254.90196078431376" fill="none" stroke="#50616b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<marker id="arr-23633033393262-7-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
+</marker>
+</defs>
+<line x1="212.54901960784315" y1="280.0134453781513" x2="212.54901960784315" y2="309.14509803921567" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-23633033393262-7-1100)" stroke-dasharray="20.33 30.13"/>
+<defs>
+<marker id="arr-23333737663563-9-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#377f5c"/>
+</marker>
+</defs>
+<line x1="406.27450980392155" y1="46.96022408963586" x2="406.27450980392155" y2="309.14509803921567" stroke="#377f5c" stroke-width="2" marker-end="url(#arr-23333737663563-9-1100)" stroke-dasharray="253.38 263.18"/>
+<line x1="212.54901960784315" y1="280.0134453781513" x2="212.54901960784315" y2="245.59811414164227" stroke="#777" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="356.0622298039215" y="22.900224089635834" width="100.42455999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="357.0622298039215" y="34.860224089635835" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+load <tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9"> = 1800 N</tspan>
+</text>
+<rect x="162.0470941878896" y="227.53811414164227" width="65.01256000000001" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="163.0470941878896" y="239.49811414164228" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9"> = 200 N</tspan>
+</text>
+<text x="340" y="475" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6"> = 40 mm, </tspan><tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> = 120 mm: area ratio 9, pressure 159 kPa · Arrow scale: 1 unit = 700 N (force)</tspan>
+</text>
+</g>
+</svg>

@@ -2,7 +2,7 @@
 
 These are the rules an agent follows to build an accurate, non-overlapping
 diagram with the composition toolkit. The engine is described in
-[engine.md](engine.md), every part in [parts.md](parts.md), and 30 worked
+[engine.md](engine.md), every part in [parts.md](parts.md), and 74 worked
 diagrams live in `examples/toolkit/proof/` (rendered in
 [contact-sheet/proof.html](contact-sheet/proof.html)).
 
@@ -67,7 +67,7 @@ Reading errors (stage tells you where it failed):
 | `E_LABEL_UNPLACEABLE` | Remove `position` pins, shorten the label, enlarge the canvas, or use a `leader` part with an explicit elbow. |
 | `E_OUT_OF_BOUNDS` | Enlarge `canvas.world` or the canvas, or shorten the caption (arrow scales are appended to it). |
 | `E_UNIT_MISMATCH` | Fix the units in the expression; plot functions must return plain numbers (`"v/(1 m/s)"`). |
-| `E_TEXT_UNSUPPORTED` | Unknown `\symbol`, or a script character outside Latin/Greek/digits/punctuation. |
+| `E_TEXT_UNSUPPORTED` | Not raised for labels. Plain text and common LaTeX are accepted. |
 
 ## Placing, looking and adjusting
 

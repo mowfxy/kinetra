@@ -1,71 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="41 89 518 270" width="518" height="270">
 
-<rect x="0" y="0" width="600" height="360" fill="#fff"/>
+<rect x="41" y="89" width="518" height="270" fill="#fff"/>
 <g>
-<line x1="58.333333333333314" y1="177" x2="541.6666666666667" y2="177" stroke="#a0a0a0" stroke-width="1" stroke-linecap="round"/>
-<line x1="300" y1="239.83333333333334" x2="300" y2="114.16666666666666" stroke="#526873" stroke-width="2" stroke-linecap="round"/>
-<path d="M -0.16199999999999998 -1.084 L 0 -1.3 L 0.16199999999999998 -1.084" fill="none" stroke="#526873" stroke-width="2" vector-effect="non-scaling-stroke" transform="matrix(48.333333333333336 0 0 -48.333333333333336 300 177)"/>
-<path d="M -0.16199999999999998 1.084 L 0 1.3 L 0.16199999999999998 1.084" fill="none" stroke="#526873" stroke-width="2" vector-effect="non-scaling-stroke" transform="matrix(48.333333333333336 0 0 -48.333333333333336 300 177)"/>
-<line x1="251.66666666666666" y1="182.22" x2="251.66666666666666" y2="171.78" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="348.3333333333333" y1="182.22" x2="348.3333333333333" y2="171.78" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="203.33333333333331" y1="128.66666666666666" x2="300" y2="128.66666666666666" stroke="#ba4b37" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="58.333333333333314" y1="177" x2="541.6666666666667" y2="177" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<path d="M 301 239.83333333333334 L 302.27777777777777 234.59722222222223 L 303.44444444444446 229.36111111111111 L 304.5 224.125 L 305.44444444444446 218.8888888888889 L 306.27777777777777 213.65277777777777 L 307 208.41666666666666 L 307.6111111111111 203.18055555555554 L 308.1111111111111 197.94444444444446 L 308.5 192.70833333333334 L 308.77777777777777 187.47222222222223 L 308.94444444444446 182.23611111111111 L 309 177 L 308.94444444444446 171.76388888888889 L 308.77777777777777 166.52777777777777 L 308.5 161.29166666666666 L 308.1111111111111 156.05555555555557 L 307.6111111111111 150.81944444444443 L 307 145.58333333333334 L 306.27777777777777 140.34722222222223 L 305.44444444444446 135.1111111111111 L 304.5 129.875 L 303.44444444444446 124.63888888888889 L 302.27777777777777 119.40277777777777 L 301 114.16666666666666 L 299 114.16666666666666 L 297.72222222222223 119.40277777777777 L 296.55555555555554 124.63888888888889 L 295.5 129.875 L 294.55555555555554 135.1111111111111 L 293.72222222222223 140.34722222222223 L 293 145.58333333333334 L 292.3888888888889 150.81944444444446 L 291.8888888888889 156.05555555555554 L 291.5 161.29166666666666 L 291.22222222222223 166.52777777777777 L 291.05555555555554 171.76388888888889 L 291 177 L 291.05555555555554 182.23611111111111 L 291.22222222222223 187.47222222222223 L 291.5 192.70833333333334 L 291.8888888888889 197.94444444444443 L 292.3888888888889 203.18055555555557 L 293 208.41666666666666 L 293.72222222222223 213.65277777777777 L 294.55555555555554 218.8888888888889 L 295.5 224.125 L 296.55555555555554 229.36111111111111 L 297.72222222222223 234.59722222222223 L 299 239.83333333333334 Z" fill="#cfe4ff" stroke="#526873" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="300" y1="239.83333333333334" x2="300" y2="114.16666666666666" stroke="#526873" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="251.66666666666666" cy="177" r="3" fill="#444"/>
+<circle cx="348.3333333333333" cy="177" r="3" fill="#444"/>
+<line x1="203.33333333333331" y1="128.66666666666666" x2="300" y2="128.66666666666666" stroke="#ba4b37" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 261.5 128.66666666666666 L 250.5 124.70666666666666 L 250.5 132.62666666666667 Z" fill="#ba4b37" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<line x1="300" y1="128.66666666666666" x2="493.33333333333337" y2="322" stroke="#ba4b37" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 409.8688672392661 238.53553390593274 L 404.8908354997128 227.95721645938198 L 399.2905497927153 233.55750216637944 Z" fill="#ba4b37" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<line x1="203.33333333333331" y1="128.66666666666666" x2="300" y2="177" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 260.9721359549996 157.4860679774998 L 252.90440269218035 149.0247867506406 L 249.3624710158207 156.10865010335993 Z" fill="#2679a0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<line x1="300" y1="177" x2="541.6666666666667" y2="297.83333333333337" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 437.3888026216663 245.69440131083314 L 429.321069358847 237.23312008397392 L 425.7791376824874 244.31698343669325 Z" fill="#2679a0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <defs>
-<marker id="arr-23626134623337-7" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#ba4b37"/>
+<marker id="arr-23323232-13-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#222"/>
 </marker>
 </defs>
-<line x1="249.73333333333332" y1="128.66666666666666" x2="261.3333333333333" y2="128.66666666666666" stroke="#ba4b37" stroke-width="1.6" marker-end="url(#arr-23626134623337-7)" stroke-dasharray=""/>
-<line x1="300" y1="128.66666666666666" x2="493.33333333333337" y2="322" stroke="#ba4b37" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="203.33333333333331" y1="177" x2="203.33333333333331" y2="128.66666666666666" stroke="#222" stroke-width="2" marker-end="url(#arr-23323232-13-1100)" stroke-dasharray="39.53 49.33"/>
 <defs>
-<marker id="arr-23626134623337-10" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#ba4b37"/>
+<marker id="arr-23333837373563-15-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#38775c"/>
 </marker>
 </defs>
-<line x1="392.8" y1="221.46666666666667" x2="416" y2="244.66666666666669" stroke="#ba4b37" stroke-width="1.6" marker-end="url(#arr-23626134623337-10)" stroke-dasharray=""/>
-<line x1="203.33333333333331" y1="128.66666666666666" x2="300" y2="177" stroke="#2679a0" stroke-width="1.3" stroke-linecap="round"/>
-<defs>
-<marker id="arr-23323637396130-13" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#2679a0"/>
-</marker>
-</defs>
-<line x1="249.73333333333332" y1="151.86666666666667" x2="261.3333333333333" y2="157.66666666666666" stroke="#2679a0" stroke-width="1.6" marker-end="url(#arr-23323637396130-13)" stroke-dasharray=""/>
-<line x1="300" y1="177" x2="541.6666666666667" y2="297.83333333333337" stroke="#2679a0" stroke-width="1.3" stroke-linecap="round"/>
-<defs>
-<marker id="arr-23323637396130-16" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#2679a0"/>
-</marker>
-</defs>
-<line x1="416" y1="235" x2="445" y2="249.5" stroke="#2679a0" stroke-width="1.6" marker-end="url(#arr-23323637396130-16)" stroke-dasharray=""/>
-<defs>
-<marker id="arr-23333333-18" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#333"/>
-</marker>
-</defs>
-<line x1="203.33333333333331" y1="177" x2="203.33333333333331" y2="128.66666666666666" stroke="#333" stroke-width="1.6" marker-end="url(#arr-23333333-18)" stroke-dasharray=""/>
-<defs>
-<marker id="arr-23333837373563-20" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#38775c"/>
-</marker>
-</defs>
-<line x1="396.6666666666667" y1="177" x2="396.6666666666667" y2="225.33333333333334" stroke="#38775c" stroke-width="1.6" marker-end="url(#arr-23333837373563-20)" stroke-dasharray=""/>
-<rect x="246.38986666666665" y="193.96" width="10.553600000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="251.66666666666666" y="204.66" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<line x1="396.6666666666667" y1="177" x2="396.6666666666667" y2="225.33333333333334" stroke="#38775c" stroke-width="2" marker-end="url(#arr-23333837373563-15-1100)" stroke-dasharray="39.53 49.33"/>
+<text x="251.66666666666666" y="196" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 F
 </text>
-<rect x="325.52213333333333" y="205.06" width="17.811200000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="334.4277333333333" y="215.76" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="364.70802945635876" y="168.7899664320717" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 F′
 </text>
-<rect x="149.69333333333333" y="105.96666666666665" width="46.64" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="195.33333333333331" y="116.66666666666666" fill="#222" font-size="12" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="203.33333333333331" y="116.76666666666667" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 object
 </text>
-<rect x="329.2666666666667" y="244.63333333333335" width="76.4" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="330.2666666666667" y="255.33333333333334" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="352.1240259795474" y="240.62597402045265" fill="#38775c" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 real image
 </text>
-<text x="300" y="352" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="300" y="347" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Paraxial model · solid: light rays · dashed: backward extensions
 </text>
 </g>

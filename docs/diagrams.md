@@ -32,6 +32,8 @@ SVG shading, labels, threads and forces are generated from code. No raster refer
 
 `kind: "path"` uses world coordinates by default, transformed with the same affine map as points and segments. Existing pixel-native path clients must specify `space: "view"`. Stroke widths remain in pixels. Vector markers are emitted with matching references; the older `renderScene2DWithArrows` entry point now delegates to the same correct renderer.
 
+Every family draws through one visual system (`packages/core/src/diagram/visual.ts`): line weights by role, arrowheads in proportion to their arrows, light shading on solid bodies, italic variables with upright units. The figure is trimmed to its ink with an even margin, so `width` and `height` set the scale and the most room it may take. Labels are placed after the geometry, clear of every line, shape and other label.
+
 ## Physics families
 
 | Family | Inputs and supported assumptions |
@@ -41,19 +43,19 @@ SVG shading, labels, threads and forces are generated from code. No raster refer
 | Optics | Real object to the left, with base on the optical axis. Positive f for converging lenses/concave mirrors; negative f for diverging lenses/convex mirrors. A spherical mirror's radius is `2*abs(f)`. Principal rays use the paraxial vertex-plane model; curved-end mirror symbols indicate concavity without claiming exact spherical ray tracing. `atInfinity` must be handled when using analytic results at u=f. The SVG avoids infinite coordinates and labels this case. |
 | Pulley | One fixed wheel with one load/free end or two masses, two aligned fixed wheels with two masses, or `configuration: "movable"` with one moving wheel and a load below its axle. The explicit movable route has two supporting strands and MA=2. Fixed routes have MA=1. Compound routes without a supported topology fail explicitly. Caller-supplied tension is a diagram input; `atwoodDynamics(m1,m2,g)` solves the ideal Atwood case separately. |
 | Vector field | Grid counts are integers in [2,200]. Default `encoding: "direction"` normalizes lengths and states that in the caption. `encoding: "magnitude"` uses `scale*|field|`; choose scale/world bounds so arrows fit. Nonfinite samples are omitted. |
-| Scalar field | Finite grid counts as above; a caption explains the color mapping. Undefined samples are gray. Contours interpolate linearly on consistently triangulated cells; refine the grid for curved fields. Samples must be pure functions. |
+| Scalar field | Finite grid counts as above; a colour bar with ticks gives the values, in one hue from pale to deep so that it also reads in greyscale. Undefined samples are gray. Contours interpolate linearly on consistently triangulated cells; refine the grid for curved fields. Samples must be pure functions. |
 
 ## Electrical diagrams
 
-Analog component bodies and terminals share a position, rotation and scale transform. Pins are numbered 0 and 1, including explicit ground pin references. Optional wire `via` points specify world-coordinate routing; use them to keep dense circuits clear. Crossings without junction dots are not connections. Source polarity and current arrows are tied to the local terminal orientation. Switches default to open and accept `closed: true`.
+Analog component bodies and terminals share a position, rotation and scale transform. Pins are numbered 0 and 1, including explicit ground pin references. Wires are routed by net around every symbol; optional `via` points in world coordinates fix a wire's path. An unconnected end is drawn as an open terminal. Crossings without junction dots are not connections. Source polarity and current arrows are tied to the local terminal orientation. Switches default to open and accept `closed: true`.
 
-Logic uses rectangular symbols with separate input terminals and inversion bubbles. Layout is topological and independent of gate array order. Feedback layouts are rejected. Inspect dense layouts for wire crossings and readability; a valid netlist alone is not a visual acceptance test.
+Logic uses rectangular symbols with separate input terminals and inversion bubbles. Layout is topological and independent of gate array order. Feedback layouts are rejected. Inputs and outputs are named at the ends of their wires, and wires are routed clear of every gate. Inspect dense layouts for wire crossings and readability; a valid netlist alone is not a visual acceptance test.
 
 ## Verification and limits
 
-### Reviewed examples — 2026-09-07
+### Reviewed examples — 2026-12-28
 
-![Reviewed gallery of 16 diagram examples](assets/diagram-review.png)
+![Reviewed gallery of the diagram examples](assets/diagram-review.png)
 
 This saved contact sheet records the examples visually inspected after the repairs. Regenerate the current SVG gallery with `npm run examples:diagrams`; outputs are written to `out/diagrams/`. The image above is a dated review snapshot, not an automatically updated test result.
 
@@ -66,8 +68,10 @@ This saved contact sheet records the examples visually inspected after the repai
 | Fields | Arrow direction/encoding and nonzero scalar contour geometry. |
 | Electrical diagrams | Circuit body/terminal alignment and distinct logic input terminals; the visual gallery includes an RC circuit. |
 
-Verification at this review: 297/297 repository tests, including 82/82 diagram tests; 9/9 original acceptance probes; strict diagram TypeScript checking passed. Physics calculations, emitted geometry and visual inspection were separate checks. These examples were not individually compared against published textbook figures, and the results do not certify every possible input or universal textbook-level visual polish.
+Verification at the first review (2026-09-07): 297/297 repository tests, including 82/82 diagram tests; 9/9 original acceptance probes; strict diagram TypeScript checking passed. Physics calculations, emitted geometry and visual inspection were separate checks. These examples were not individually compared against published textbook figures, and the results do not certify every possible input or universal textbook-level visual polish.
 
 `packages/core/test/diagram/textbook_accuracy.test.ts` independently checks ray intersections, force equality, contour levels, rope tangency, coordinate transforms and symbol terminals. `scripts/audit-diagrams.mjs` retains the nine original audit acceptance checks. `examples/render-diagrams.mjs` produces the figures used for visual review.
+
+`packages/core/test/diagram/template_clearance.test.ts` measures the finished SVG of every template over many varied parameter sets: no label on a line, shape or other label, no patch over geometry, and no wire that dangles, doubles back or runs through a symbol.
 
 These checks do not certify untested scenes. Text labels may still need deliberate placement in dense custom compositions, and the model's physics must be checked against the actual problem.

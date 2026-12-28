@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="73 33 665 303" width="665" height="303">
+
+<rect x="73" y="33" width="665" height="303" fill="#fff"/>
+<g>
+<text x="405.5" y="54" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Round-robin scheduling, quantum 2 ms
+</text>
+<line x1="116" y1="264" x2="708" y2="264" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<line x1="116" y1="264" x2="116" y2="71.99999999999997" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<line x1="116" y1="264" x2="116" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="111.94200000000001" y="270.73" width="8.116" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="116" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+0
+</text>
+<line x1="165.33333333333334" y1="264" x2="165.33333333333334" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="161.27533333333335" y="270.73" width="8.116000000000014" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="165.33333333333334" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+1
+</text>
+<line x1="214.66666666666669" y1="264" x2="214.66666666666669" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="210.6086666666667" y="270.73" width="8.115999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="214.66666666666669" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+2
+</text>
+<line x1="264" y1="264" x2="264" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="259.942" y="270.73" width="8.115999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="264" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+3
+</text>
+<line x1="313.33333333333337" y1="264" x2="313.33333333333337" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="309.2753333333334" y="270.73" width="8.115999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="313.33333333333337" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+4
+</text>
+<line x1="362.6666666666667" y1="264" x2="362.6666666666667" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="358.6086666666667" y="270.73" width="8.115999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="362.6666666666667" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+5
+</text>
+<line x1="412.00000000000006" y1="264" x2="412.00000000000006" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="407.94200000000006" y="270.73" width="8.115999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="412.00000000000006" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+6
+</text>
+<line x1="461.33333333333337" y1="264" x2="461.33333333333337" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="457.2753333333334" y="270.73" width="8.115999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="461.33333333333337" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+7
+</text>
+<line x1="510.6666666666667" y1="264" x2="510.6666666666667" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="506.6086666666667" y="270.73" width="8.116000000000042" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="510.6666666666667" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+8
+</text>
+<line x1="560" y1="264" x2="560" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="555.942" y="270.73" width="8.115999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="560" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+9
+</text>
+<line x1="609.3333333333334" y1="264" x2="609.3333333333334" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="602.2173333333334" y="270.73" width="14.231999999999971" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="609.3333333333334" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+10
+</text>
+<line x1="658.6666666666667" y1="264" x2="658.6666666666667" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="651.5506666666668" y="270.73" width="14.231999999999971" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="658.6666666666667" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+11
+</text>
+<line x1="708.0000000000001" y1="264" x2="708.0000000000001" y2="268" stroke="#777" stroke-width="1" stroke-linecap="round"/>
+<rect x="700.8840000000001" y="270.73" width="14.231999999999971" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="708.0000000000001" y="280.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+12
+</text>
+<rect x="397.5525" y="285.73" width="28.894999999999982" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="412" y="295.85" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+t / ms
+</text>
+<rect x="95.547" y="97.72999999999996" width="15.453000000000003" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="110" y="107.84999999999997" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+P1
+</text>
+<path d="M 116 129.59999999999997 L 214.66666666666669 129.59999999999997 L 214.66666666666669 78.39999999999998 L 116 78.39999999999998 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 116 129.59999999999997 L 214.66666666666669 129.59999999999997 L 214.66666666666669 78.39999999999998 L 116 78.39999999999998 L 116 129.59999999999997" fill="none" stroke="#50616b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="161.27533333333335" y="97.72999999999996" width="8.116000000000014" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="165.33333333333334" y="107.84999999999997" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+2
+</text>
+<path d="M 412.0000000000001 129.59999999999997 L 510.6666666666667 129.59999999999997 L 510.6666666666667 78.39999999999998 L 412.0000000000001 78.39999999999998 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 412.0000000000001 129.59999999999997 L 510.6666666666667 129.59999999999997 L 510.6666666666667 78.39999999999998 L 412.0000000000001 78.39999999999998 L 412.0000000000001 129.59999999999997" fill="none" stroke="#50616b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="457.2753333333334" y="97.72999999999996" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="461.33333333333337" y="107.84999999999997" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+2
+</text>
+<path d="M 658.6666666666667 129.59999999999997 L 708.0000000000001 129.59999999999997 L 708.0000000000001 78.39999999999998 L 658.6666666666667 78.39999999999998 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 658.6666666666667 129.59999999999997 L 708.0000000000001 129.59999999999997 L 708.0000000000001 78.39999999999998 L 658.6666666666667 78.39999999999998 L 658.6666666666667 129.59999999999997" fill="none" stroke="#50616b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="679.2753333333334" y="97.72999999999996" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="683.3333333333334" y="107.84999999999997" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+1
+</text>
+<rect x="95.547" y="161.73" width="15.453000000000003" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="110" y="171.85" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+P2
+</text>
+<path d="M 214.66666666666669 193.6 L 313.33333333333337 193.6 L 313.33333333333337 142.39999999999998 L 214.66666666666669 142.39999999999998 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 214.66666666666669 193.6 L 313.33333333333337 193.6 L 313.33333333333337 142.39999999999998 L 214.66666666666669 142.39999999999998 L 214.66666666666669 193.6" fill="none" stroke="#50616b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="259.942" y="161.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="264" y="171.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+2
+</text>
+<path d="M 510.6666666666667 193.6 L 560 193.6 L 560 142.39999999999998 L 510.6666666666667 142.39999999999998 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 510.6666666666667 193.6 L 560 193.6 L 560 142.39999999999998 L 510.6666666666667 142.39999999999998 L 510.6666666666667 193.6" fill="none" stroke="#50616b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="531.2753333333334" y="161.73" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="535.3333333333334" y="171.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+1
+</text>
+<rect x="95.547" y="225.72999999999996" width="15.453000000000003" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="110" y="235.84999999999997" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+P3
+</text>
+<path d="M 313.33333333333337 257.59999999999997 L 412.0000000000001 257.59999999999997 L 412.0000000000001 206.39999999999998 L 313.33333333333337 206.39999999999998 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 313.33333333333337 257.59999999999997 L 412.0000000000001 257.59999999999997 L 412.0000000000001 206.39999999999998 L 313.33333333333337 206.39999999999998 L 313.33333333333337 257.59999999999997" fill="none" stroke="#50616b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="358.60866666666675" y="225.72999999999996" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="362.66666666666674" y="235.84999999999997" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+2
+</text>
+<path d="M 560 257.59999999999997 L 658.6666666666667 257.59999999999997 L 658.6666666666667 206.39999999999998 L 560 206.39999999999998 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 560 257.59999999999997 L 658.6666666666667 257.59999999999997 L 658.6666666666667 206.39999999999998 L 560 206.39999999999998 L 560 257.59999999999997" fill="none" stroke="#50616b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="605.2753333333335" y="225.72999999999996" width="8.115999999999985" height="12.540000000000001" fill="#cfe4ff" stroke="none"/>
+<text x="609.3333333333335" y="235.84999999999997" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+2
+</text>
+<text x="405.5" y="324" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Bursts 5, 3 and 4 ms, all ready at <tspan font-style="italic">t</tspan> = 0: turnaround 12, 9 and 11 ms, average 10.7 ms
+</text>
+</g>
+</svg>

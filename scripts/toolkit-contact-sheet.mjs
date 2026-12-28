@@ -15,7 +15,7 @@ import { compose, TOOLKIT_PART_CATALOG, TOOLKIT_PART_SAMPLES } from '../packages
 const outDir = resolve('docs/toolkit/contact-sheet');
 mkdirSync(outDir, { recursive: true });
 const COLS = 6, CW = 4, CH = 3.4, PX = 50;
-const categories = ['general', 'mechanics', 'fields', 'fluids', 'circuits', 'logic', 'plots'];
+const categories = ['general', 'mechanics', 'fields', 'fluids', 'circuits', 'logic', 'plots', 'optics', 'chemistry', 'computing', 'mathematics', 'biology'];
 
 /** Deterministic sample variation. */
 function rng(seed) {
@@ -42,8 +42,15 @@ export function sheetModel(category) {
 }
 
 function findChrome() {
-  const c = [process.env.KINETRA_CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
+  const c = [process.env.KINETRA_CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
   return c.find(p => p && existsSync(p));
+}
+
+/** Screenshot an SVG at its own size, which compose() trims to the drawing. */
+function shoot(chrome, svgPath, pngPath) {
+  const [, w, h] = readFileSync(svgPath, 'utf8').match(/ width="(\d+)" height="(\d+)">/);
+  const root = process.getuid?.() === 0 ? ['--no-sandbox'] : [];
+  return spawnSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', ...root, `--window-size=${w},${h}`, `--screenshot=${pngPath}`, pathToFileURL(svgPath).href], { encoding: 'utf8' });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -59,7 +66,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     let png = '';
     if (chrome) {
       const pngPath = resolve(outDir, `${cat}.png`);
-      const res = spawnSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--window-size=${m.canvas.width},${m.canvas.height}`, `--screenshot=${pngPath}`, pathToFileURL(svgPath).href], { encoding: 'utf8' });
+      const res = shoot(chrome, svgPath, pngPath);
       png = res.status === 0 && existsSync(pngPath) ? ` + ${cat}.png` : ' (PNG failed)';
     }
     console.log(`${cat}: ${r.report.elements.length} elements -> ${cat}.svg${png}`);
@@ -73,7 +80,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     if (!r.ok) { failed++; console.error(`example ${base}: ${r.errors.map(e => `${e.code} [${e.elements.join(',')}] ${e.message}`).join('\n  ')}`); continue; }
     const svgPath = resolve(exOut, `${base}.svg`);
     writeFileSync(svgPath, r.svg);
-    if (chrome) spawnSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--window-size=${m.canvas.width},${m.canvas.height}`, `--screenshot=${resolve(exOut, `${base}.png`)}`, pathToFileURL(svgPath).href]);
+    if (chrome) shoot(chrome, svgPath, resolve(exOut, `${base}.png`));
     console.log(`example ${base}: ${r.report.checks.length} checks pass`);
   }
   process.exit(failed ? 1 : 0);
