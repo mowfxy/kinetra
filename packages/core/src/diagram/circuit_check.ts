@@ -8,7 +8,7 @@ import { near, segBox } from "./schematic_kit.js";
 import type { Box, Pt, Seg } from "./schematic_kit.js";
 
 /** A terminal as drawn: where it sits, and the netlist node it is meant to be on. */
-export type DrawnTerminal = { part: string; terminal: string; node: string; at: Pt };
+export type DrawnTerminal = { part: string; terminal: string; node: string; at: Pt; /** The way its wire leaves; the symbol is on the other side. */ out?: Pt | null };
 export type DrawnFigure = {
   segments: Seg[];
   dots: Pt[];
@@ -66,7 +66,11 @@ export function readNets(f: DrawnFigure): { nets: Net[]; crossings: { at: Pt; ne
     for (const r of rays) { const w = ways.find((v) => v.x * r.x + v.y * r.y > 0.9995); if (w) { w.ids.push(r.id); u.join(w.ids[0], r.id); } else ways.push({ ids: [r.id], x: r.x, y: r.y }); }
     const all = () => ways.forEach((w) => u.join(ways[0].ids[0], w.ids[0]));
     const terminals = f.terminals.filter((t) => same(t.at, p));
-    if (f.dots.some((d) => same(d, p)) || ways.length <= 2) all();
+    const behind = terminals.filter((t) => t.out && !ways.some((w) => w.x * t.out!.x + w.y * t.out!.y < -0.9995)).length;
+    if (f.dots.some((d) => same(d, p)) || ways.length <= 2) {
+      all();
+      if (ways.length === 2 && behind && !f.dots.some((d) => same(d, p))) doubts.push({ code: "E_AMBIGUOUS", message: `wires branch at ${terminals.map((t) => `${t.part}.${t.terminal}`).join(" and ")} without a dot`, parts: terminals.map((t) => t.part), at: p });
+    }
     else if (ways.length === 3) { all(); doubts.push({ code: "E_AMBIGUOUS", message: `three wires meet at (${Math.round(p.x)}, ${Math.round(p.y)}) px without a dot`, parts: [...new Set(terminals.map((t) => t.part))], at: p }); }
     else {
       const left = ways.slice(), pairs: [number, number][] = [];

@@ -16,13 +16,27 @@
 import { createArtifact, withRendering } from "../artifacts.js";
 import { sceneTransform, validateScene2D } from "./scene2d.js";
 import { netlistGround } from "../circuit/circuit.js";
+import { classify, drawFigure, readElements, shorted, symbolFacts } from "./circuit_figure.js";
+import type { ArrowMark, Figure, Mark, PlacedPart } from "./circuit_figure.js";
+import { autoPlace } from "./circuit_place.js";
+import { compareWithNetlist, readNets } from "./circuit_check.js";
+import type { DrawnFigure } from "./circuit_check.js";
+import { CircuitError } from "./circuit_spec.js";
+import type { CircuitElement as AnyElement, CircuitSpec, CircuitWarning } from "./circuit_spec.js";
 import {
-  CLEAR, INK, FONT, LINE_H, SIZE, acrossUp, aroundSymbol, blockSize, bodyBoxes, bodyEnds, boxSegDistance, dotSvg, drawSymbol, groundSymbol, isSlanted, junctions, labelLines,
+  CLEAR, INK, FONT, LINE_H, SIZE, acrossUp, aroundSymbol, blockSize, bodyBoxes, bodyEnds, boxSegDistance, dotSvg, drawSymbol, groundSymbol, isSlanted, joints, labelLines,
   leadArrow, near, num, place, segBox, symbolKind, textBlock, textWidth, wirePath,
 } from "./schematic_kit.js";
 import { autoGrid, routeGrid } from "./circuit_grid.js";
 import type { Grid, GridElement, GridLayout, XY } from "./circuit_grid.js";
+import { EXTRA_KINDS, EXTRA_SIZE } from "./circuit_symbols.js";
+import type { ExtraKind } from "./circuit_symbols.js";
 import type { Box, Candidate, Pt, Scene, Seg, SymbolKind } from "./schematic_kit.js";
+
+export { CircuitError } from "./circuit_spec.js";
+export type { BoxPin, CircuitElement, CircuitSpec, CircuitWarning, GridPoint, Heading, PointRef, Side } from "./circuit_spec.js";
+/** An element drawn by the netlist layouts of this file: two terminals, named by `from` and `to`. */
+type CircuitElement = AnyElement & { from: string; to: string };
 
 export type ComponentKind = SymbolKind | "ground";
 
@@ -67,6 +81,7 @@ const WORLD_PIN: Record<ComponentKind, number> = {
   resistor: 0.3, "variable-resistor": 0.3, capacitor: 0.15, inductor: 0.36, "voltage-source": 0.18, "current-source": 0.18, "ac-source": 0.18,
   "dependent-voltage-source": 0.19, "dependent-current-source": 0.19, battery: 0.15, switch: 0.2, diode: 0.12, led: 0.12,
   lamp: 0.18, ammeter: 0.18, voltmeter: 0.18, wire: 0.3, ground: 0,
+  ...(Object.fromEntries(EXTRA_KINDS.map((k) => [k, Math.max(0.12, EXTRA_SIZE[k].half / 90)])) as Record<ExtraKind, number>),
 };
 
 const kindOf = (kind: string): ComponentKind => (String(kind).toLowerCase() === "ground" ? "ground" : symbolKind(kind));
@@ -105,6 +120,10 @@ export type CircuitLayout = {
   dots: Pt[];
   /** Where each element's two terminals are drawn (pin 0 / `from` first). */
   pins: { id: string; at: [Pt, Pt] }[];
+  /** What was drawn where, for the checker and the readback. Absent for placed schematics. */
+  figure?: Figure;
+  /** What the author should know, such as a label without a clear place. */
+  warnings?: CircuitWarning[];
 };
 
 const unit = (a: Pt, b: Pt): Pt => { const d = Math.hypot(b.x - a.x, b.y - a.y) || 1; return { x: (b.x - a.x) / d, y: (b.y - a.y) / d }; };
@@ -210,9 +229,10 @@ function besideLead(lead: Seg, d: Pt, size: { w: number; h: number }): Candidate
 }
 
 type Drawn = { id: string; kind: SymbolKind; c: Pt; e: Pt; scale: number; lines: string[]; prefer: 1 | -1; current?: string; voltage?: string; lead?: Seg; closed?: boolean };
+type Marks = { voltages: Mark[]; currents: ArrowMark[]; labelOf: (string | undefined)[] };
 
 /** Symbols, then labels: main labels first, then voltage marks, then current arrows and their labels. */
-function decorate(drawn: Drawn[], scene: Scene, labels: { box: Box; lines: string[]; anchor: "start" | "middle" | "end" }[]) {
+function decorate(drawn: Drawn[], scene: Scene, labels: { box: Box; lines: string[]; anchor: "start" | "middle" | "end" }[], marks?: Marks) {
   let symbols = "", extra = "";
   for (const d of drawn) {
     const sym = drawSymbol(d.kind, d.c, d.e, d.scale, { closed: d.closed });
@@ -222,21 +242,21 @@ function decorate(drawn: Drawn[], scene: Scene, labels: { box: Box; lines: strin
   for (const d of drawn) if (d.current && d.lead) {
     const mid = { x: (d.lead.a.x + d.lead.b.x) / 2, y: (d.lead.a.y + d.lead.b.y) / 2 };
     const a = leadArrow(mid, d.e);
-    extra += a.svg; scene.boxes.push(a.box); arrows.push({ d, box: a.box });
+    extra += a.svg; scene.boxes.push(a.box); arrows.push({ d, box: a.box }); marks?.currents.push({ of: d.id, label: d.current, at: mid, d: d.e });
   }
   for (const d of drawn) {
     if (!d.lines.length) continue;
     const { thick, half } = SIZE[d.kind];
     const size = blockSize(d.lines);
     const best = place(aroundSymbol(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, size, d.prefer), scene);
-    labels.push({ box: best.box, lines: d.lines, anchor: best.anchor });
+    labels.push({ box: best.box, lines: d.lines, anchor: best.anchor }); if (marks) marks.labelOf[labels.length - 1] = d.id;
   }
   for (const d of drawn) {
     if (!d.voltage) continue;
     const { thick, half } = SIZE[d.kind];
     const best = place(voltageCandidates(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, d.voltage, (-d.prefer) as 1 | -1), scene) as ReturnType<typeof voltageCandidates>[number];
     extra += markSvg(best.plus, true) + markSvg(best.minus, false);
-    labels.push({ box: best.text, lines: [d.voltage], anchor: "middle" });
+    labels.push({ box: best.text, lines: [d.voltage], anchor: "middle" }); marks?.voltages.push({ of: d.id, label: d.voltage, plus: best.plus, minus: best.minus });
   }
   for (const { d } of arrows) {
     const size = blockSize([d.current!]);
@@ -247,50 +267,6 @@ function decorate(drawn: Drawn[], scene: Scene, labels: { box: Box; lines: strin
 }
 
 // --- Netlist layout -------------------------------------------------------------
-
-export interface CircuitElement {
-  id?: string;
-  /** resistor, variable-resistor, capacitor, inductor, voltage-source, current-source, dependent-voltage-source, dependent-current-source, ac-source, battery, switch, diode, led, lamp, ammeter, voltmeter, wire. */
-  kind: string;
-  /** Node names. Voltage sources and batteries have + at `to`; current sources and diodes point from `from` to `to`. */
-  from: string;
-  to: string;
-  /** Name such as "R1", "V_s" or "4i_o" (underscores make subscripts). */
-  label?: string;
-  value?: number;
-  unit?: string;
-  /** A current through the element: an arrow on its lead pointing from `from` to `to`, labelled with this text. */
-  current?: string;
-  /** Which end of the element the current arrow sits at: "from" (default) or "to". The arrow always points from `from` to `to`. */
-  currentAt?: "from" | "to";
-  /** With `layout`: the corners the branch runs through, in grid units, from the `from` node to the `to` node. */
-  via?: [number, number][];
-  /** With `layout`: where the symbol's centre sits, in grid units; off the line between the nodes, wires run out to it. */
-  at?: [number, number];
-  /** A voltage across the element: + beside the `from` end, − beside the `to` end, labelled with this text. */
-  voltage?: string;
-  closed?: boolean;
-}
-export interface CircuitSpec {
-  title?: string;
-  elements: CircuitElement[];
-  /** The reference node drawn as the bottom rail. Defaults to a node named 0, gnd or ground. */
-  ground?: string;
-  /** Left-to-right order of the other nodes along the top rail. Defaults to the order with the fewest long or crossing connections. */
-  order?: string[];
-  /**
-   * Where each node sits, copied from the source figure: grid units, x right, y DOWN. A list of positions is a node
-   * drawn as a wire through them (a ground rail). Every node is needed; elements run straight between their nodes.
-   */
-  layout?: Record<string, [number, number] | [number, number][]>;
-  /** A dot at every node ("all"), at junctions plus interior rail points ("taps"), or only at junctions (default). */
-  dots?: "junctions" | "all" | "taps";
-  /** Names printed beside the nodes: true for every node, or the label for each node listed. */
-  nodeLabels?: boolean | Record<string, string>;
-  /** False leaves out the earth symbol, for figures that do not mark a ground. */
-  earth?: boolean;
-}
-
 
 /** The node order along the rail with the shortest connections and fewest crossings (exhaustive up to 8 nodes). */
 function bestOrder(nodes: string[], pairs: [string, string][]): string[] {
@@ -396,26 +372,115 @@ function drawGrid(spec: CircuitSpec, els: (CircuitElement & { kind: SymbolKind; 
     drawn.push({ id: e.id, kind: e.kind, c: r.c, e: r.e, scale: r.scale, lines: e.lines, prefer, current: e.current, voltage: e.voltage, lead: e.currentAt === "to" ? tail : lead, closed: e.closed });
   }
   const wires = tidy(segments);
-  const dots = junctions(wires);
+  const dots = joints(wires, [...[...grid.nodes.values()].flat(), ...pins.flatMap((p) => p.at)]);
   if (spec.dots === "all") addDots(dots, grid.nodes);
   // Mark intermediate test terminals without marking the corners of the loop.
   if (spec.dots === "taps") addDots(dots, new Map([...grid.nodes].map(([n, ps]) => [n, ps.slice(1, -1)])));
-  let extraSvg = "";
+  let extraSvg = "", earthPoint: Pt | undefined;
   if (earth) {
     const crowd = (p: Pt) => { const b = { x: p.x - 13, y: p.y + 5, w: 26, h: 19 }; return wires.filter((s) => boxSegDistance(b, s) < 3).length + bodies.filter((o) => near(b, o, 4)).length; };
     const at = earthAt.map((p, i) => ({ p, s: crowd(p) * 100 + i * 0.1 - p.y * 0.01 })).reduce((a, b) => (b.s < a.s ? b : a)).p;
-    const g = groundSymbol(at);
+    const g = groundSymbol(at); earthPoint = at;
     extraSvg = g.svg; bodies.push(g.box);
   }
   const scene: Scene = { segments: wires, boxes: bodies.slice(), labels: [], frame: { x: -1e5, y: -1e5, w: 2e5, h: 2e5 } };
   const labels: { box: Box; lines: string[]; anchor: "start" | "middle" | "end" }[] = [];
-  const { symbols, extra } = decorate(drawn, scene, labels);
+  const marks: Marks = { voltages: [], currents: [], labelOf: [] };
+  const { symbols, extra } = decorate(drawn, scene, labels, marks);
   labelNodes(spec, grid.nodes, scene, labels);
-  return finish({ x: 0, y: 0, w: 0, h: 0 }, spec.title, { segments: wires, symbols, bodies, labels, extra: extraSvg + extra, dots, pins }, true);
+  const done = finish({ x: 0, y: 0, w: 0, h: 0 }, spec.title, { segments: wires, symbols, bodies, labels, extra: extraSvg + extra, dots, pins }, true);
+  return describe(done, els, drawn, marks, grid.nodes, ground, earthPoint, grid.unit ?? 100);
 }
 
-/** Lays out a netlist and returns the drawing with its geometry (used by the tests to measure clearances). */
+/** The facts of a finished netlist drawing, and proof that it shows the netlist: a drawing of another circuit is an error. */
+function describe(l: CircuitLayout, els: (CircuitElement & { kind: SymbolKind; id: string })[], drawn: Drawn[], marks: Marks, nodes: Map<string, Pt[]>, ground: string, earth: Pt | undefined, unit: number): CircuitLayout {
+  const canon = shorted(els);
+  const parts: PlacedPart[] = drawn.map((d, i) => {
+    const [a, b] = bodyEnds(d.kind, d.c, d.e, d.scale), boxes = d.kind === "wire" ? [{ x: d.c.x - 2, y: d.c.y - 2, w: 4, h: 4 }] : bodyBoxes(d.kind, d.c, d.e, d.scale);
+    const x = Math.min(...boxes.map((q) => q.x)), y = Math.min(...boxes.map((q) => q.y)), e = els[els.findIndex((q) => q.id === d.id)] ?? els[i];
+    const part: PlacedPart = { id: d.id, kind: d.kind, family: "two", name: e.label ?? d.id, lines: d.lines, c: d.c, axis: d.e, box: { x, y, w: Math.max(...boxes.map((q) => q.x + q.w)) - x, h: Math.max(...boxes.map((q) => q.y + q.h)) - y },
+      terminals: [{ name: "from", node: e.from, at: a, out: { x: -d.e.x || 0, y: -d.e.y || 0 } }, { name: "to", node: e.to, at: b, out: d.e }] };
+    symbolFacts(part, d.kind, d.c, d.e);
+    return part;
+  });
+  if (earth) parts.push({ id: "earth", kind: "ground", family: "one", name: "ground", lines: [], c: earth, box: { x: earth.x - 13, y: earth.y, w: 26, h: 24 }, axis: { x: 0, y: 1 }, terminals: [{ name: "pin", node: ground, at: earth, out: null }] });
+  const figure: DrawnFigure = {
+    segments: l.segments, dots: l.dots, tied: [], terminals: parts.flatMap((p) => p.terminals.map((t) => ({ part: p.id, terminal: t.name, node: canon(t.node), at: t.at }))),
+    bodies: drawn.filter((d) => d.kind !== "wire").flatMap((d) => bodyBoxes(d.kind, d.c, d.e, d.scale).map((box) => ({ part: d.id, box }))),
+  };
+  const read = readNets(figure), wrong = [...compareWithNetlist(figure, read), ...read.doubts.filter((d) => !d.parts.includes("earth"))];
+  if (wrong.length) throw new CircuitError(wrong[0].code, `the drawing would not show this netlist: ${wrong.slice(0, 3).map((w) => w.message).join("; ")}`, [...new Set(wrong.flatMap((w) => w.parts))]);
+  const vb = l.svg.match(/viewBox="([^"]+)"/)![1].split(" ").map(Number);
+  l.figure = { ...l, labels: l.labels.map((q, i) => ({ ...q, of: marks.labelOf[i], role: marks.labelOf[i] ? "label" : undefined })), unit, origin: { x: 0, y: 0 }, parts, nodesAt: nodes, voltages: marks.voltages, currents: marks.currents, meshes: [], crossings: read.crossings.map((c) => c.at), drawn: figure, warnings: [], view: { x: vb[0], y: vb[1], w: vb[2], h: vb[3] } };
+  l.warnings = l.figure.warnings;
+  if (!labelsClear(l)) l.warnings.push({ code: "W_CROWDED", message: "a label has no clear place", parts: [] });
+  return l;
+}
+
+const OLD_KEYS = new Set(["id", "kind", "from", "to", "label", "value", "unit", "current", "currentAt", "via", "at", "voltage", "closed", "control", "gain", "params"]);
+const OLD_SPEC = new Set(["title", "elements", "ground", "order", "layout", "dots", "nodeLabels", "earth"]);
+/** Whether the netlist asks for something only the placed-parts engine draws. */
+function needsPlacedParts(spec: CircuitSpec): boolean {
+  const used = (o: object, known: Set<string>) => Object.entries(o).some(([k, v]) => v !== undefined && !known.has(k) && DRAWN_KEYS.has(k));
+  if (used(spec, OLD_SPEC)) return true;
+  if (spec.layout && typeof spec.layout === "object" && Object.values(spec.layout).some((v) => Array.isArray(v) && (v as unknown[]).some((p) => typeof p === "string" && /^[^.]*[^\d.\s-][^.]*\../.test(p) || (Array.isArray(p) && Array.isArray(p[0]))))) return true;
+  if (!spec.layout && spec.elements.some((e) => e?.at !== undefined)) return true;
+  return spec.elements.some((e) => {
+    if (!e || typeof e !== "object") return false;
+    if (used(e, OLD_KEYS) || (e.at !== undefined && !Array.isArray(e.at))) return true;
+    const k = String(e.kind).toLowerCase();
+    try { return symbolKind(k) === "open"; } catch { return !/^(flux|unknown)/.test(k) && isOther(k); }
+  });
+}
+const DRAWN_KEYS = new Set(["terminals", "node", "direction", "rotate", "mirror", "labelSide", "currentDirection", "currents", "voltagePlus", "voltageSide", "position", "symbols", "top", "variant", "circle", "dots", "pins", "size", "points", "taps", "crossings", "voltages", "meshes", "boxes", "notes"]);
+const isOther = (kind: string) => { try { return classify(kind).family !== "two"; } catch { return false; } };
+
+/** A figure drawn by the placed-parts engine, in the shape the callers of this file use. */
+function fromFigure(f: Figure): CircuitLayout {
+  return { svg: f.svg, width: f.width, height: f.height, segments: f.segments, bodies: f.bodies, labels: f.labels.map(({ box, lines }) => ({ box, lines })), dots: f.dots, pins: f.pins, figure: f, warnings: f.warnings };
+}
+/** The same netlist with every position written out as it was drawn; `wires` also fixes the course of every wire. */
+export function placedNetlist(spec: CircuitSpec, figure: Figure, wires = false): CircuitSpec {
+  const U = figure.unit, g = (p: Pt): [number, number] => [Math.round((p.x / U) * 1000) / 1000, Math.round((p.y / U) * 1000) / 1000];
+  const way = (e: Pt) => (Math.abs(e.x) > 0.999 ? (e.x > 0 ? "right" : "left") : Math.abs(e.y) > 0.999 ? (e.y > 0 ? "down" : "up") : undefined) as AnyElement["direction"];
+  const slanted = new Set<string>();
+  const elements = spec.elements.map((e, i): AnyElement => {
+    const p = figure.parts.find((q) => q.id === (e.id ?? `E${i + 1}`));
+    if (!p || p.kind === "bus" || p.kind === "open") return { ...e };
+    const { via: _via, ...rest } = e, direction = p.axis ? way(p.axis) : undefined;
+    if (p.axis && !direction) p.terminals.forEach((t) => slanted.add(t.node));
+    return { ...rest, at: g(p.c), ...(direction && p.family !== "multi" ? { direction } : {}) };
+  });
+  const layout: Record<string, [number, number] | [number, number][] | [number, number][][]> = {};
+  if (wires) {
+    const read = readNets(figure.drawn);
+    for (const n of read.nets) { const t = n.terminals[0]; if (!t) continue; const node = figure.parts.flatMap((p) => p.terminals.map((q) => ({ k: `${p.id}.${q.name}`, n: q.node }))).find((q) => q.k === t)!.n; layout[node] = n.pieces.map((s) => [g(s.a), g(s.b)]); }
+  }
+  for (const [n, at] of figure.nodesAt) if (!layout[n] && at.length && (slanted.has(n) || spec.layout?.[n] !== undefined || spec.nodeLabels || spec.elements.some((e) => /^open/.test(String(e.kind)) && (e.from === n || e.to === n)))) layout[n] = spec.layout?.[n] as [number, number][] ?? (at.length === 1 ? g(at[0]) : at.map(g));
+  const { order: _order, ...kept } = spec;
+  return { ...kept, elements, ...(Object.keys(layout).length ? { layout } : {}) };
+}
+
+/**
+ * Lays out a netlist and returns the drawing with its geometry. A netlist whose positions cannot be drawn is arranged
+ * another way when that is possible, with the warning W_REARRANGED; renderCircuit refuses such a drawing.
+ */
 export function layoutCircuit(spec: CircuitSpec): CircuitLayout {
+  if (!spec || !Array.isArray(spec.elements) || spec.elements.length === 0 || !needsPlacedParts(spec)) return layoutNetlist(spec);
+  const els = readElements(spec), placed = !!spec.layout || els.some((e) => e.at !== undefined || e.via?.length || e.points);
+  if (placed) return fromFigure(drawFigure(spec));
+  if (els.every((e) => e.spec.family === "two" && e.spec.kind !== "open")) {
+    // Two-terminal parts read well along a rail: take that arrangement, then draw it with everything the netlist asks for.
+    const plain: CircuitSpec = { title: spec.title, ground: spec.ground, order: spec.order, dots: spec.dots, earth: spec.earth, nodeLabels: spec.nodeLabels, elements: els.map((e) => ({ id: e.id, kind: e.spec.kind, from: e.terms[0].node, to: e.terms[1].node, label: e.label, value: e.value, unit: e.unit, current: e.current, currentAt: e.currentAt, voltage: e.voltage, closed: e.closed })) };
+    const base = layoutNetlist(plain), whole: CircuitSpec = { ...spec, elements: spec.elements.map((e, i) => ({ ...e, id: els[i].id })) };
+    try { return fromFigure(drawFigure(placedNetlist(whole, base.figure!, true), base.figure!.unit)); } catch (e) { if (!(e instanceof CircuitError)) throw e; }
+    return fromFigure(drawFigure(placedNetlist(whole, base.figure!)));
+  }
+  return fromFigure(autoPlace(spec, els));
+}
+
+function layoutNetlist(input: CircuitSpec): CircuitLayout {
+  const spec = input as Omit<CircuitSpec, "elements"> & { elements: CircuitElement[] };
   if (!spec || !Array.isArray(spec.elements) || spec.elements.length === 0) throw new Error('Circuit: needs "elements": [{kind, from, to, label?, value?, unit?}]');
   if (spec.elements.length > 60) throw new Error("Circuit: at most 60 elements");
   const els = spec.elements.map((e, i) => {
@@ -444,17 +509,27 @@ export function layoutCircuit(spec: CircuitSpec): CircuitLayout {
     // The router checks conductors and bodies. Only the finished drawing knows
     // whether there is enough space for text between parallel legs. Enlarge the
     // same arrangement first, before relaxing any explicit corners.
+    let crowded: CircuitLayout | undefined, why: string | undefined;
     for (const list of [placed, gridEls]) {
       for (const factor of [1, 1.25, 1.4, 1.6, 1.9, 2.5, 3, 4]) {
         const grid = routeGrid(list, layout, 0, factor);
-        if (grid.problem) continue;
-        const drawing = drawGrid(spec, els, grid, ground, earth);
-        if (labelsClear(drawing)) return drawing;
+        if (grid.problem) { why ??= grid.problem; continue; }
+        let drawing: CircuitLayout;
+        try { drawing = drawGrid(spec, els, grid, ground, earth); } catch (e) { if (!(e instanceof CircuitError)) throw e; continue; }
+        if (!labelsClear(drawing)) { if (list === placed) crowded ??= drawing; continue; }
+        if (list !== placed) drawing.warnings!.push({ code: "W_REARRANGED", message: `the "at" and "via" positions cannot all be kept: ${why ?? "labels or symbols collide"}`, parts: [] });
+        return drawing;
+      }
+      if (list === placed) {
+        // The placed-parts engine wires what this router cannot; positions stay as given.
+        try { const f = drawFigure(spec); if (!f.warnings.some((w) => w.code === "W_CROWDED") || !crowded) return fromFigure(f); } catch (e) { if (!(e instanceof CircuitError)) throw e; why = e.message.replace(/^Circuit: /, ""); }
+        // Positions come before spare room: a tight figure in the author's arrangement beats a roomy one in another.
+        if (crowded) return crowded;
       }
       if (!placed.some(e => e.via || e.at)) break;
     }
-    const grid = autoGrid(gridEls, names, ground);
-    if (grid && !grid.problem) return drawGrid(spec, els, grid, ground, earth);
+    const auto = roomyGrid(spec, els, gridEls, names, ground, earth);
+    if (auto) { auto.warnings!.push({ code: "W_REARRANGED", message: `the positions in "layout" cannot be drawn: ${why ?? "nodes or symbols collide"}`, parts: [] }); return auto; }
   }
   let order: string[];
   if (spec.order) {
@@ -480,8 +555,8 @@ export function layoutCircuit(spec: CircuitSpec): CircuitLayout {
   }
   // Arches nested three deep no longer read as a schematic: such circuits are arranged on a grid.
   if (!spec.order && !spec.layout && placed.some((a) => a.level >= 3)) {
-    const grid = autoGrid(gridEls, names, ground);
-    if (grid) return drawGrid(spec, els, grid, ground, earth);
+    const auto = roomyGrid(spec, els, gridEls, names, ground, earth);
+    if (auto) return auto;
   }
   const shunts = els.filter((e) => e.from === ground || e.to === ground);
 
@@ -575,30 +650,52 @@ export function layoutCircuit(spec: CircuitSpec): CircuitLayout {
   groundXs.sort((p, q) => p - q);
   for (let k = 1; k < groundXs.length; k++) if (groundXs[k] - groundXs[k - 1] > 0.5) segments.push({ a: { x: groundXs[k - 1], y: yG }, b: { x: groundXs[k], y: yG } });
   const wires = tidy(segments);
-  const dots = junctions(wires);
+  const dots = joints(wires, [...order.flatMap((_, i) => xs[i].map((v) => ({ x: v, y: y0 }))), ...groundXs.map((v) => ({ x: v, y: yG }))]);
   const nodeAt = new Map(order.map((n, i) => [n, [{ x: xs[i][0], y: y0 }]]));
   if (groundXs.length) nodeAt.set(ground, [{ x: groundXs[0], y: yG }]);
   if (spec.dots === "all") addDots(dots, nodeAt);
-  let extraSvg = "";
+  let extraSvg = "", earthPoint: Pt | undefined;
   if (earth && groundXs.length) {
     const mid = (groundXs[0] + groundXs[groundXs.length - 1]) / 2;
     const gx = groundXs.length === 1 ? groundXs[0] : groundXs.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
     // Between two columns when the rail has a middle span, so the earth stem never lands on a junction.
     const i = groundXs.findIndex((v) => v > mid);
     const at = groundXs.length > 1 && !dots.some((d) => Math.abs(d.x - gx) < 0.5 && Math.abs(d.y - yG) < 0.5) ? gx : groundXs.length > 1 && i > 0 ? (groundXs[i - 1] + groundXs[i]) / 2 : gx;
-    const g = groundSymbol({ x: at, y: yG });
+    const g = groundSymbol({ x: at, y: yG }); earthPoint = { x: at, y: yG };
     extraSvg += g.svg; bodies.push(g.box);
   }
   const scene: Scene = { segments: wires, boxes: bodies.slice(), labels: [], frame: { x: -1e5, y: -1e5, w: 2e5, h: 2e5 } };
   const labels: { box: Box; lines: string[]; anchor: "start" | "middle" | "end" }[] = [];
-  const { symbols, extra } = decorate(drawn, scene, labels);
+  const marks: Marks = { voltages: [], currents: [], labelOf: [] };
+  const { symbols, extra } = decorate(drawn, scene, labels, marks);
   labelNodes(spec, nodeAt, scene, labels);
-  return finish({ x: 0, y: 0, w: 0, h: 0 }, spec.title, { segments: wires, symbols, bodies, labels, extra: extraSvg + extra, dots, pins }, true);
+  const done = finish({ x: 0, y: 0, w: 0, h: 0 }, spec.title, { segments: wires, symbols, bodies, labels, extra: extraSvg + extra, dots, pins }, true);
+  return describe(done, els, drawn, marks, nodeAt, ground, earthPoint, 100);
 }
 
-/** A textbook circuit schematic from a netlist; the layout, wiring, junction dots and label placement are automatic. */
+/** An arrangement found by search, at the smallest scale that leaves every label a clear place. */
+function roomyGrid(spec: CircuitSpec, els: (CircuitElement & { kind: SymbolKind; id: string; lines: string[] })[], gridEls: GridElement[], names: string[], ground: string, earth: boolean): CircuitLayout | null {
+  const grid = autoGrid(gridEls, names, ground);
+  if (!grid) return null;
+  let first: CircuitLayout | null = null;
+  for (const factor of [1, 1.2, 1.45, 1.8]) {
+    const g = factor === 1 ? grid : routeGrid(gridEls, grid.layout!, 20, factor);
+    if (g.problem) continue;
+    const drawing = drawGrid(spec, els, g, ground, earth);
+    if (labelsClear(drawing)) return drawing;
+    first ??= drawing;
+  }
+  return first;
+}
+
+/**
+ * A textbook circuit schematic from a netlist. With positions, the figure has exactly that arrangement or a
+ * CircuitError says why it cannot; without them, layout, wiring, junction dots and labels are automatic.
+ */
 export function renderCircuit(spec: CircuitSpec): string {
-  return layoutCircuit(spec).svg;
+  const l = layoutCircuit(spec), moved = l.warnings?.find((w) => w.code === "W_REARRANGED");
+  if (moved) throw new CircuitError("E_POSITION", moved.message, moved.parts);
+  return l.svg;
 }
 
 // --- Placed components ------------------------------------------------------------
@@ -662,7 +759,7 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
     comps.set(c.id, { c, kind, pins, out: [{ x: -e.x, y: -e.y }, e], box: sk === "wire" ? null : sym.box });
     drawn.push({ id: c.id, kind: sk, c: center, e, scale, lines: labelLines(c.label, c.value, c.unit), prefer: 1, closed: c.closed });
   }
-  const routed: Seg[] = [];
+  const routed: Seg[] = [], ends: Pt[] = [];
   const cost = (route: Pt[], from?: Pt | null, to?: Pt | null) => {
     let c = route.length * 1.5;
     for (let i = 1; i < route.length; i++) {
@@ -682,6 +779,7 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
     let end: Pt, endOut: Pt | null = null;
     if ("point" in w.to) end = view(w.to.point);
     else { const tc = comps.get(w.to.componentId)!; end = tc.pins[w.to.pin]; endOut = tc.kind === "ground" ? { x: 0, y: -1 } : tc.out[w.to.pin]; }
+    ends.push(end);
     const pts = [start, ...(w.via ?? []).map(view), end];
     const route: Pt[] = [pts[0]];
     for (let i = 1; i < pts.length; i++) {
@@ -721,7 +819,7 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
   // Snap near-orthogonal pieces exactly so the drawing has no hairline slants.
   for (const sg of routed) { if (Math.abs(sg.a.x - sg.b.x) < 0.75) sg.b = { x: sg.a.x, y: sg.b.y }; else if (Math.abs(sg.a.y - sg.b.y) < 0.75) sg.b = { x: sg.b.x, y: sg.a.y }; }
   const wires = tidy([...segments, ...routed]);
-  const dots = junctions(wires);
+  const dots = joints(wires, [...[...comps.values()].flatMap((p) => p.pins), ...ends]);
   const frame = { x: 0, y: 0, w: s.width, h: s.height };
   const scene: Scene = { segments: wires, boxes: bodies.slice(), labels: [], frame };
   if (s.title) scene.labels.push({ x: s.width / 2 - textWidth(s.title, 15) / 2, y: 0, w: textWidth(s.title, 15), h: 30 });
@@ -739,3 +837,8 @@ export function schematicArtifact(s: Schematic, title = "Schematic"): ReturnType
   return withRendering(a, "svg", { format: "svg", content: renderSchematic(s), contentType: "image/svg+xml" });
 }
 
+
+export { circuitPlacement, circuitReadback } from "./circuit_readback.js";
+export type { CircuitPlacement, CircuitReadback, CircuitReadbackPart } from "./circuit_readback.js";
+export { editCircuit } from "./circuit_edit.js";
+export type { CircuitEdit, CircuitEditResult } from "./circuit_edit.js";

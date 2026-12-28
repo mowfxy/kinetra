@@ -133,6 +133,12 @@ export function readElements(spec: CircuitSpec): ReadElement[] {
   });
 }
 
+/** Plain wires make their two nodes one: each node's stand-in after joining them. */
+export function shorted(els: { spec?: Kind; kind?: string; terms?: { node: string }[]; from?: string; to?: string }[]): (n: string) => string {
+  const up = new Map<string, string>(), find = (n: string): string => { let r = n; while (up.has(r)) r = up.get(r)!; return r; };
+  for (const e of els) if ((e.spec?.kind ?? e.kind) === "wire") { const a = find(e.terms ? e.terms[0].node : e.from!), b = find(e.terms ? e.terms[1].node : e.to!); if (a !== b) up.set(b, a); }
+  return find;
+}
 const number = (v: unknown) => (typeof v === "number" || (typeof v === "string" && v.trim() !== "") ? Number(v) : NaN);
 const isPoint = (v: unknown): v is GridPoint => Array.isArray(v) && v.length === 2 && v.every((n) => Number.isFinite(number(n)));
 function readPoint(v: unknown, where: string): Pt {
@@ -146,10 +152,10 @@ function readLayout(spec: CircuitSpec, nodes: string[]): Map<string, (Pt | strin
   if (typeof given !== "object" || Array.isArray(given)) throw new CircuitError("E_POSITION", 'layout must give nodes positions: {"a":[0,0],"b":[[1,0],[3,0]]}');
   for (const [n, v] of Object.entries(given)) {
     if (!nodes.includes(n)) continue;
-    const pt = (p: unknown) => (typeof p === "string" ? p : readPoint(p, `layout of node "${n}"`));
+    const isRef = (p: unknown): p is string => typeof p === "string" && p.includes(".") && !Number.isFinite(Number(p)), pt = (p: unknown) => (isRef(p) ? p : readPoint(p, `layout of node "${n}"`));
     if (!Array.isArray(v) || v.length === 0) throw new CircuitError("E_POSITION", `layout of node "${n}" must be [x, y]`);
     if (isPoint(v)) out.set(n, [[pt(v)]]);
-    else if ((v as unknown[]).every((p) => isPoint(p) || typeof p === "string")) out.set(n, [(v as unknown[]).map(pt)]);
+    else if ((v as unknown[]).every((p) => isPoint(p) || isRef(p))) out.set(n, [(v as unknown[]).map(pt)]);
     else out.set(n, (v as unknown[]).map((w) => { if (!Array.isArray(w)) throw new CircuitError("E_POSITION", `layout of node "${n}" must be a position, a list of positions or a list of wires`); return isPoint(w) ? [pt(w)] : w.map(pt); }));
   }
   return out;
@@ -201,12 +207,12 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       const segs = pts.slice(1).map((b, i) => ({ a: pts[i], b })), long = segs.reduce((a, b) => (dist(b.a, b.b) > dist(a.a, a.b) ? b : a));
       const part: Part = { el, id: el.id, c: add(long.a, towards(long.a, long.b), dist(long.a, long.b) / 2), half: 0, thick: 5, fixed: [], leads: [], prefer: 1, bodies: segs.map((s) => { const b = segBox(s); return { x: b.x - 2.5, y: b.y - 2.5, w: b.w + 5, h: b.h + 5 }; }), terms: [],
         svg: `<path data-mark="bus" d="${pts.map((p, i) => `${i ? "L" : "M"}${num(p.x)} ${num(p.y)}`).join(" ")}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` };
-      const u = towards(long.a, long.b), n = { x: -u.y, y: u.x };
+      const u = towards(long.a, long.b);
       el.terms.forEach((t, i) => {
         const given = el.taps?.[t.name], p = given ? at(given, `tap "${t.name}" of bus "${el.name}"`) : add(long.a, u, (dist(long.a, long.b) * (i + 1)) / (el.terms.length + 1));
         const s = segs.reduce((a, b) => (offLine(p, b) < offLine(p, a) ? b : a));
         if (offLine(p, s) > 3) throw new CircuitError("E_POSITION", `tap "${t.name}" is not on the bus "${el.name}"`, [el.id]);
-        void n; part.terms.push({ part, name: t.name, node: t.node, at: p, out: null, free: true });
+        part.terms.push({ part, name: t.name, node: t.node, at: p, out: null, free: true });
       });
       parts.set(el.id, part);
       return;
@@ -233,6 +239,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       part.fixed.push({ box: { x: s === "start" ? p.x : s === "end" ? p.x - w : p.x - w / 2, y: p.y - n.size * 0.55, w, h: n.size * 1.1 }, lines: [n.t], anchor: s, of: el.id });
       part.svg += richText(p.x, p.y + n.size * 0.36, n.t, s, n.size);
     }
+    for (const m of shape.marks ?? []) part.fixed.push({ box: turnBox(m, T), lines: [], anchor: "middle", of: el.id });
     if (shape.inside) { const p = T(shape.inside.p), q = Math.abs(O([1, 0]).x) > 0.5; part.inside = { c: p, w: q ? shape.inside.w : shape.inside.h, h: q ? shape.inside.h : shape.inside.w }; }
     parts.set(el.id, part);
   };
@@ -438,7 +445,8 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       if (laid || t.free || !t.out) { pieces.push({ segs: [], points: [t.at], tie: tieKey(t.part) ?? undefined }); continue; }
       // A short straight piece out of the pin, less when what it runs to is closer.
       let l = 14;
-      for (const q of [...explicit(n), ...terms.filter((o) => o !== t).map((o) => o.at)]) { const v = { x: q.x - t.at.x, y: q.y - t.at.y }, ahead = v.x * t.out.x + v.y * t.out.y; if (ahead > 0.5 && Math.abs(v.x * t.out.y - v.y * t.out.x) < 0.8) l = Math.min(l, terms.some((o) => o !== t && !o.free && same(o.at, q)) ? ahead / 2 : ahead); }
+      while (l < 40 && t.part.bodies.some((b) => { const q = add(t.at, t.out!, l); return q.x > b.x - 7 && q.x < b.x + b.w + 7 && q.y > b.y - 7 && q.y < b.y + b.h + 7; })) l += 4;
+      for (const q of [...explicit(n), ...terms.filter((o) => o !== t).map((o) => o.at)]) { const v = { x: q.x - t.at.x, y: q.y - t.at.y }, ahead = v.x * t.out.x + v.y * t.out.y; if (ahead > 0.5 && Math.abs(v.x * t.out.y - v.y * t.out.x) < 0.8) l = Math.min(l, terms.some((o) => o !== t && !o.free && same(o.at, q)) ? ahead / 2 : ahead); else if (ahead >= 8 && ahead < l) l = ahead; }
       const seg = { a: t.at, b: add(t.at, t.out, l) };
       stubs.push(seg);
       pieces.push({ segs: [seg], points: [] });
@@ -464,7 +472,6 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     const others = nodes.filter((m) => m !== n), foreign = others.flatMap(segsOf), points = others.flatMap(pointsOf), lane = lanes(boxes, [...foreign, ...segsOf(n)], [...points, ...pointsOf(n)]);
     const tied = (a: string[], b: string[]) => a.some((t) => b.includes(t));
     const pool = groups.map((g) => ({ segs: g.segs.slice(), points: g.points.slice(), ties: g.ties.slice() }));
-    const connectedTies = () => { const free: typeof pool = [], held: typeof pool = []; for (const g of pool) { if (held.some((h) => tied(h.ties, g.ties))) free.push(g); else held.push(g); } return { held }; };
     for (let guard = 0; guard < 80; guard++) {
       // Groups tied by symbols count as one: any member may be wired to.
       const sets: (typeof pool)[] = [];
@@ -481,7 +488,6 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       into.segs.push(...added, ...best.g.segs); into.points.push(...best.g.points); into.ties.push(...best.g.ties);
       pool.splice(pool.indexOf(best.g), 1);
     }
-    void connectedTies;
     return cost;
   };
   const spread = (n: string) => { const p = pointsOf(n); return p.length ? Math.max(...p.map((q) => q.x)) - Math.min(...p.map((q) => q.x)) + Math.max(...p.map((q) => q.y)) - Math.min(...p.map((q) => q.y)) : 0; };
@@ -506,28 +512,46 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     if (!better) break;
   }
   for (const [n, m] of failed) problems.push(PROBLEM("E_ROUTE", m, list.filter((p) => p.terms.some((t) => t.node === n)).map((p) => p.id)));
-  const nets = new Map(nodes.map((n) => [n, straighten(segsOf(n))]));
+  // A pin's own short piece that nothing reached to its tip is cut back to where the wire turns off.
+  const trim = (n: string): Seg[] => {
+    let segs = straighten(segsOf(n));
+    const kept = [...explicit(n), ...list.flatMap((p) => p.terms.filter((t) => t.node === n).map((t) => t.at))];
+    for (let guard = 0; guard < 30; guard++) {
+      let cut = false;
+      for (const s of segs) for (const [end, other] of [[s.a, s.b], [s.b, s.a]] as const) {
+        if (cut || kept.some((p) => same(p, end)) || raysAt(end, segs).length !== 1 || !stubs.some((q) => offLine(end, q) < 0.8)) continue;
+        const stops = [other, ...kept.filter((p) => offLine(p, s) < 0.8), ...segs.filter((q) => q !== s).flatMap((q) => [q.a, q.b].filter((p) => offLine(p, s) < 0.8).concat(level(s.a, s.b) && level(q.a, q.b) ? [Math.abs(s.a.x - s.b.x) < 0.6 ? { x: s.a.x, y: q.a.y } : { x: q.a.x, y: s.a.y }].filter((p) => offLine(p, q) < 0.8 && offLine(p, s) < 0.8) : []))].filter((p) => !same(p, end));
+        const stop = stops.reduce((a, b) => (dist(b, end) < dist(a, end) ? b : a));
+        segs = segs.filter((q) => q !== s); if (!same(stop, other)) segs.push({ a: other, b: stop }); cut = true;
+      }
+      if (!cut) break;
+    }
+    return segs;
+  };
+  const nets = new Map(nodes.map((n) => [n, trim(n)]));
 
   // Dots: where three or more ways of one node meet.
   const dots: Pt[] = [], dot = (p: Pt) => { if (!dots.some((d) => same(d, p))) dots.push(p); };
   for (const [n, segs] of nets) {
     const cand = [...segs.flatMap((s) => [s.a, s.b]), ...explicit(n), ...list.flatMap((p) => p.terms.filter((t) => t.node === n).map((t) => t.at))];
     for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) { const s = segs[i], t = segs[j], d = (s.b.x - s.a.x) * (t.b.y - t.a.y) - (s.b.y - s.a.y) * (t.b.x - t.a.x); if (Math.abs(d) < 1e-6) continue; const u = ((t.a.x - s.a.x) * (t.b.y - t.a.y) - (t.a.y - s.a.y) * (t.b.x - t.a.x)) / d, v = ((t.a.x - s.a.x) * (s.b.y - s.a.y) - (t.a.y - s.a.y) * (s.b.x - s.a.x)) / d; if (u >= 0 && u <= 1 && v >= 0 && v <= 1) cand.push(add(s.a, { x: s.b.x - s.a.x, y: s.b.y - s.a.y }, u)); }
-    for (const p of cand) if (raysAt(p, segs).length >= 3) dot(p);
+    for (const p of cand) {
+      const rays = raysAt(p, segs), behind = list.flatMap((q) => q.terms).filter((t) => t.node === n && t.out && !t.free && same(t.at, p) && !rays.some((r) => r.x * t.out!.x + r.y * t.out!.y < -0.999)).length;
+      if (rays.length >= 3 || (rays.length === 2 && behind)) dot(p);
+    }
     if (spec.dots === "all") for (const p of explicit(n)) dot(p);
     if (spec.dots === "taps") for (const w of wires.get(n) ?? []) for (const p of w.slice(1, -1)) dot(p);
   }
   for (const p of list) if (p.el.spec.kind === "bus") for (const t of p.terms) if (dots.some((d) => same(d, t.at)) === false && raysAt(t.at, nets.get(t.node)!).length >= 2) dot(t.at);
-  const circles = list.filter((p) => p.el.spec.kind === "terminal" || p.el.spec.kind === "open").flatMap((p) => p.terms.map((t) => t.at));
+  const canon = shorted(els), circles = list.filter((p) => p.el.spec.kind === "terminal" || p.el.spec.kind === "open").flatMap((p) => p.terms.map((t) => t.at));
   const segments = [...nets.values()].flat();
   const bodies = boxes.slice();
   const drawn: DrawnFigure = {
-    segments, dots, terminals: list.flatMap((p) => p.terms.map((t) => ({ part: p.id, terminal: t.name, node: t.node, at: t.at }))),
+    segments, dots, terminals: list.flatMap((p) => p.terms.map((t) => ({ part: p.id, terminal: t.name, node: canon(t.node), at: t.at, out: t.free ? null : t.out }))),
     bodies: list.filter((p) => p.el.spec.family !== "one" && p.el.spec.kind !== "bus").flatMap((p) => p.bodies.map((box) => ({ part: p.id, box }))),
     tied: list.flatMap((p) => { const key = tieKey(p); return key ? [{ key, part: p.id, terminal: "pin" }] : []; }),
   };
   const read = readNets(drawn);
-  const nameOf = (id: string) => parts.get(id)?.el.name ?? id;
   const say = (m: string) => list.reduce((t, p) => (p.id !== p.el.name && /^E\d+$/.test(p.id) ? t.replace(new RegExp(`\\b${p.id}\\b`, "g"), p.el.name.replace(/\$/g, "$$$$")) : t), m);
   if (!failed.size) for (const m of compareWithNetlist(drawn, read)) problems.push(PROBLEM(m.code, say(m.message), m.parts));
   for (const m of [...read.doubts.filter((d) => !d.parts.length || !d.parts.every((p) => parts.get(p)?.el.spec.family === "one")), ...covered(drawn)]) problems.push(PROBLEM(m.code, say(m.message), m.parts));
@@ -736,7 +760,6 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   const body = head + wireSvg + list.map((p) => `<g data-component="${p.id.replace(/[&<>"']/g, "")}">${p.svg}</g>`).join("") + extra + dots.map((p) => `<circle data-mark="joint" cx="${num(p.x)}" cy="${num(p.y)}" r="3.4" fill="${INK}"/>`).join("") + labels.map((l) => { const x = l.anchor === "start" ? l.box.x : l.anchor === "end" ? l.box.x + l.box.w : l.box.x + l.box.w / 2; return l.lines.map((t, i) => richText(x, l.box.y + i * LINE_H + 12.35, t, l.anchor)).join(""); }).join("");
   const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${num(x0)} ${num(y0)} ${w} ${h}" width="${w}" height="${h}">\n<rect x="${num(x0)}" y="${num(y0)}" width="${w}" height="${h}" fill="#fff"/>\n${body}\n</svg>`;
   if (/NaN|Infinity/.test(svg)) problems.push(PROBLEM("E_POSITION", "a position is not a finite number"));
-  void nameOf;
   const nodesAt = new Map(nodes.map((n) => [n, explicit(n)]));
   return {
     figure: { svg, width: w, height: h, segments, bodies, labels: labels.map(({ box, lines, of, role }) => ({ box, lines, of, role })), dots, pins: list.filter((p) => p.terms.length === 2).map((p) => ({ id: p.id, at: [p.terms[0].at, p.terms[1].at] })), unit: U, origin: { x: 0, y: 0 }, parts: placed, nodesAt, voltages: marks, currents, meshes, crossings, drawn, warnings, view: { x: x0, y: y0, w, h } },
@@ -772,6 +795,9 @@ function naturalUnit(spec: CircuitSpec, els: ReadElement[]): number {
   for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) {
     const dx = Math.abs(at[i].p.x - at[j].p.x), dy = Math.abs(at[i].p.y - at[j].p.y), a = at[i].h, b = at[j].h;
     if (dx + dy < 1e-6) throw new CircuitError("E_POSITION", `${at[i].e.name} and ${at[j].e.name} are both at [${at[i].p.x}, ${at[i].p.y}]`, [at[i].e.id, at[j].e.id]);
+    // A wire that turns from one part toward another needs room before the corner.
+    const p = at[i].e, q = at[j].e, hp = p.spec.family === "two" && headingOf(p), hq = q.spec.family === "two" && headingOf(q);
+    if (hp && hq && !!hp.x !== !!hq.x && p.terms.some((t) => q.terms.some((u) => u.node === t.node))) for (const [h, e] of [[hp, p], [hq, q]] as const) { const d = h.x ? dx : dy, r = sizeOf(e.spec.kind as SymbolKind).half + 14; if (d > 0.05 && d < 0.75) need = Math.max(need, r / d / 1.25); }
     if (a[0] && b[0]) need = Math.max(need, Math.min(dx > 1e-6 ? (a[0] + b[0] + 14) / dx : Infinity, dy > 1e-6 ? (a[1] + b[1] + 14) / dy : Infinity));
   }
   const floor = els.some((e) => SCALED.has(e.spec.kind)) ? 88 : els.some((e) => e.spec.family === "multi") ? 70 : 56;

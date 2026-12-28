@@ -135,6 +135,8 @@ export type Shape = {
   prims: Prim[];
   /** The boxes the symbol covers, [x, y, w, h]. */
   bodies: [number, number, number, number][];
+  /** Marks beside the symbol that labels must clear and wires may pass near. */
+  marks?: [number, number, number, number][];
   /** Where a label fits inside the symbol, when there is such a place. */
   inside?: { p: P2; w: number; h: number };
   /** Boxes the part's own label must keep clear of, inside the symbol. */
@@ -210,12 +212,12 @@ const transformer = (U: number, o: ShapeOptions): Shape => {
   if (o.terminals.includes("sct")) pins.sct = pin(x, 0, R);
   if (o.terminals.includes("pct")) pins.pct = pin(-x, 0, L);
   for (const d of o.dots === false ? [] : o.dots ?? ["p1", "s1"]) if (pins[d]) prims.push({ k: "dot", c: [Math.sign(pins[d].p[0]) * (x + 8), pins[d].p[1] - Math.sign(pins[d].p[1]) * 10] });
-  return { pins, prims, bodies: [[-x, -H, 2 * x, 2 * H], ...(o.dots === false ? [] : [[-x - 11, -H + 6, 2 * x + 22, 8], [-x - 11, H - 14, 2 * x + 22, 8]] as [number, number, number, number][])] };
+  return { pins, prims, bodies: [[-x, -H, 2 * x, 2 * H]], marks: o.dots === false ? [] : [[-x - 11, -H + 6, 2 * x + 22, 8], [-x - 11, H - 14, 2 * x + 22, 8]] };
 };
 const potentiometer = (_U: number, o: ShapeOptions): Shape => ({
   pins: { a: pin(0, -24, UP), b: pin(0, 24, DN), w: pin(24, 0, R) },
   prims: [...(o.iec ? [rect(-8, -24, 16, 48)] : [{ k: "poly", pts: ZIGZAG.map(([u, w]): P2 => [-w, u]) } as Prim]), ...arrow([24, 0], [9, 0], 8)],
-  bodies: [[-8, -24, 16, 48], [8, -4, 14, 8]],
+  bodies: [[-8, -24, 16, 48]], marks: [[8, -4, 14, 8]],
 });
 const spdt = (U: number, o: ShapeOptions): Shape => {
   const y = 0.25 * U, to = o.position === "b" ? 1 : -1;
@@ -252,7 +254,7 @@ const relay = (U: number, o: ShapeOptions): Shape => {
   prims.push(circle([c, H * 0.4], 2.6), { k: "poly", pts: [[x + 13, 0], [c + (both ? to : 0.5) * d * 0.5, 0]], dash: true });
   return { pins, prims, bodies: [[x - 13, -16, 26, 32], [c - d - 3, tip - 3, 2 * d + 6, H * 0.8 + 6], [x + 13, -1, U - d - 13, 2]] };
 };
-const wattmeter = (): Shape => ({ pins: { i1: pin(-17, 0, L), i2: pin(17, 0, R), v1: pin(0, -17, UP), v2: pin(0, 17, DN) }, prims: [circle([0, 0], 17), { k: "text", p: [0, 0], t: "W" }, { k: "mark", p: [-24, 8], plus: true, s: 3 }, { k: "mark", p: [9, -23], plus: true, s: 3 }], bodies: [[-17, -17, 34, 34], [-27, 5, 6, 6], [6, -26, 6, 6]] });
+const wattmeter = (): Shape => ({ pins: { i1: pin(-17, 0, L), i2: pin(17, 0, R), v1: pin(0, -17, UP), v2: pin(0, 17, DN) }, prims: [circle([0, 0], 17), { k: "text", p: [0, 0], t: "W" }, { k: "mark", p: [-24, 8], plus: true, s: 3 }, { k: "mark", p: [9, -23], plus: true, s: 3 }], bodies: [[-17, -17, 34, 34]], marks: [[-27, 5, 6, 6], [6, -26, 6, 6]] });
 
 const gate = (kind: "and" | "or" | "xor" | "not", invert: boolean, schmitt = false) => (U: number, o: ShapeOptions): Shape => {
   const names = o.terminals.filter((t) => t !== "out"), n = Math.max(1, names.length), pitch = n <= 2 ? 0.5 * U : 0.25 * U;
