@@ -11,112 +11,112 @@ Single-cycle CPU datapath (load/store and R-type)
 <text x="88.33333333333337" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 PC
 </text>
-<rect x="188.50000000000006" y="192.5" width="116.66666666666663" height="128.33333333333337" fill="#e8edef" stroke="#526873" stroke-width="1" rx="0"/>
-<rect x="217.49533333333338" y="250.16666666666669" width="58.676000000000016" height="14.799999999999999" fill="#e8edef" stroke="none"/>
-<text x="246.83333333333337" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="187.5" y="192.5" width="116.66666666666669" height="128.33333333333337" fill="#e8edef" stroke="#526873" stroke-width="1" rx="0"/>
+<rect x="216.49533333333338" y="250.16666666666669" width="58.676000000000016" height="14.799999999999999" fill="#e8edef" stroke="none"/>
+<text x="245.83333333333337" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Instr. mem
 </text>
-<rect x="379.0833333333334" y="180.83333333333337" width="128.33333333333331" height="151.66666666666663" fill="#e8edef" stroke="#526873" stroke-width="1" rx="0"/>
-<rect x="416.91200000000003" y="250.16666666666669" width="52.67599999999999" height="14.799999999999999" fill="#e8edef" stroke="none"/>
-<text x="443.25000000000006" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="377.0833333333333" y="180.83333333333337" width="128.33333333333337" height="151.66666666666663" fill="#e8edef" stroke="#526873" stroke-width="1" rx="0"/>
+<rect x="414.9119999999999" y="250.16666666666669" width="52.67599999999999" height="14.799999999999999" fill="#e8edef" stroke="none"/>
+<text x="441.24999999999994" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Registers
 </text>
-<rect x="581.3444374148784" y="198.33333333333337" width="87.5" height="116.66666666666663" fill="#d6e1e6" stroke="#526873" stroke-width="1" rx="11.666666666666666"/>
-<rect x="612.9344374148784" y="250.16666666666669" width="24.32000000000005" height="14.799999999999999" fill="#d6e1e6" stroke="none"/>
-<text x="625.0944374148784" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="578.3333333333334" y="198.33333333333337" width="87.5" height="116.66666666666663" fill="#d6e1e6" stroke="#526873" stroke-width="1" rx="11.666666666666666"/>
+<rect x="609.9233333333334" y="250.16666666666669" width="24.32000000000005" height="14.799999999999999" fill="#d6e1e6" stroke="none"/>
+<text x="622.0833333333334" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 ALU
 </text>
-<rect x="742.7722081630901" y="192.5" width="116.66666666666663" height="128.33333333333337" fill="#e8edef" stroke="#526873" stroke-width="1" rx="0"/>
-<rect x="772.4335414964233" y="250.16666666666669" width="57.34400000000005" height="14.799999999999999" fill="#e8edef" stroke="none"/>
-<text x="801.1055414964234" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="738.75" y="192.5" width="116.66666666666663" height="128.33333333333337" fill="#e8edef" stroke="#526873" stroke-width="1" rx="0"/>
+<rect x="768.4113333333332" y="250.16666666666669" width="57.34400000000005" height="14.799999999999999" fill="#e8edef" stroke="none"/>
+<text x="797.0833333333333" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Data mem
 </text>
-<rect x="933.3694215983546" y="210" width="35" height="93.33333333333331" fill="#fff" stroke="#222" stroke-width="1" rx="14.583333333333332"/>
-<rect x="945.8714215983547" y="250.16666666666669" width="9.995999999999981" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="950.8694215983547" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="928.3333333333333" y="210.00000000000003" width="35" height="93.33333333333334" fill="#fff" stroke="#222" stroke-width="1" rx="14.583333333333332"/>
+<rect x="940.8353333333333" y="250.16666666666669" width="9.995999999999981" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="945.8333333333334" y="260.8666666666667" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 M
 </text>
-<rect x="208.91666666666674" y="80.65833860550794" width="75.83333333333331" height="46.66666666666666" fill="#fff" stroke="#222" stroke-width="1" rx="8.749999999999998"/>
-<rect x="238.99333333333337" y="97.4916719388413" width="15.680000000000007" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="246.83333333333337" y="108.1916719388413" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="207.91666666666669" y="81.66666666666669" width="75.83333333333337" height="46.66666666666666" fill="#fff" stroke="#222" stroke-width="1" rx="8.749999999999998"/>
+<rect x="237.99333333333337" y="98.50000000000004" width="15.680000000000007" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="245.83333333333337" y="109.20000000000005" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 +4
 </text>
-<rect x="396.58333333333337" y="374.34998945565087" width="93.33333333333337" height="40.83333333333326" fill="#fff" stroke="#222" stroke-width="1" rx="17.499999999999996"/>
-<rect x="421.244" y="388.2666561223175" width="44.012" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="443.25000000000006" y="398.9666561223175" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="394.5833333333333" y="373.33333333333337" width="93.33333333333337" height="40.833333333333314" fill="#fff" stroke="#222" stroke-width="1" rx="17.499999999999996"/>
+<rect x="419.2439999999999" y="387.25" width="44.012" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="441.24999999999994" y="397.95" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 sign-ext
 </text>
-<line x1="114.58333333333336" y1="256.6666666666667" x2="185.50000000000006" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 189.50000000000006 256.6666666666667 L 182.50000000000006 260.1666666666667 L 182.50000000000006 253.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="305.1666666666667" y1="256.6666666666667" x2="376.08333333333337" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 380.0833333333334 256.6666666666667 L 373.0833333333334 260.1666666666667 L 373.0833333333334 253.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="507.4166666666667" y1="221.66666666666669" x2="578.3444374148784" y2="221.66666666666669" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 582.3444374148784 221.66666666666669 L 575.3444374148784 225.16666666666669 L 575.3444374148784 218.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="507.4166666666667" y1="291.6666666666667" x2="578.3444374148784" y2="291.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 582.3444374148784 291.6666666666667 L 575.3444374148784 295.1666666666667 L 575.3444374148784 288.1666666666667 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="668.8444374148784" y1="256.6666666666667" x2="739.7722081630901" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 743.7722081630901 256.6666666666667 L 736.7722081630901 260.1666666666667 L 736.7722081630901 253.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="859.4388748297567" y1="233.33333333333334" x2="930.3694215983546" y2="233.33333333333334" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 934.3694215983546 233.33333333333334 L 927.3694215983546 236.83333333333334 L 927.3694215983546 229.83333333333334 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="642.5944374148785" y1="315" x2="642.5944374148785" y2="333.33333333333337" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="642.5944374148785" y1="333.33333333333337" x2="896.3541482140557" y2="333.33333333333337" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="896.3541482140557" y1="333.33333333333337" x2="896.3541482140557" y2="280" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="896.3541482140557" y1="280" x2="930.3694215983546" y2="280" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 934.3694215983546 280 L 927.3694215983546 283.5 L 927.3694215983546 276.5 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="968.3694215983547" y1="256.6666666666667" x2="980.9694215983549" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="980.9694215983549" y1="256.6666666666667" x2="980.9694215983549" y2="361.33333333333337" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="980.9694215983549" y1="361.33333333333337" x2="404.75000000000006" y2="361.33333333333337" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="404.75000000000006" y1="361.33333333333337" x2="404.75000000000006" y2="335.5" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 404.75000000000006 331.5 L 408.25000000000006 338.5 L 401.25000000000006 338.5 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="88.33333333333337" y1="215.83333333333337" x2="88.33333333333337" y2="103.99167193884128" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="88.33333333333337" y1="103.99167193884128" x2="205.91666666666674" y2="103.99167193884128" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 209.91666666666674 103.99167193884128 L 202.91666666666674 107.49167193884128 L 202.91666666666674 100.49167193884128 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="284.75000000000006" y1="103.99167193884128" x2="297.3500000000001" y2="103.99167193884128" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="297.3500000000001" y1="103.99167193884128" x2="297.3500000000001" y2="68.65833860550794" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="297.3500000000001" y1="68.65833860550794" x2="49.48333333333336" y2="68.65833860550794" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="49.48333333333336" y1="68.65833860550794" x2="49.48333333333336" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="114.58333333333336" y1="256.6666666666667" x2="184.5" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 188.5 256.6666666666667 L 181.5 260.1666666666667 L 181.5 253.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="304.1666666666667" y1="256.6666666666667" x2="374.0833333333333" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 378.0833333333333 256.6666666666667 L 371.0833333333333 260.1666666666667 L 371.0833333333333 253.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="505.41666666666663" y1="221.66666666666669" x2="575.3333333333333" y2="221.66666666666669" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 579.3333333333334 221.66666666666669 L 572.3333333333334 225.16666666666669 L 572.3333333333334 218.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="505.41666666666663" y1="291.6666666666667" x2="575.3333333333333" y2="291.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 579.3333333333334 291.6666666666667 L 572.3333333333334 295.1666666666667 L 572.3333333333334 288.1666666666667 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="665.8333333333334" y1="256.6666666666667" x2="735.75" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 739.75 256.6666666666667 L 732.75 260.1666666666667 L 732.75 253.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="855.4166666666666" y1="233.33333333333334" x2="925.3333333333333" y2="233.33333333333334" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 929.3333333333333 233.33333333333334 L 922.3333333333333 236.83333333333334 L 922.3333333333333 229.83333333333334 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="639.5833333333334" y1="315" x2="639.5833333333334" y2="332.83333333333337" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="639.5833333333334" y1="332.83333333333337" x2="891.5749999999999" y2="332.83333333333337" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="891.5749999999999" y1="332.83333333333337" x2="891.5749999999999" y2="280" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="891.5749999999999" y1="280" x2="925.3333333333333" y2="280" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 929.3333333333333 280 L 922.3333333333333 283.5 L 922.3333333333333 276.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="963.3333333333334" y1="256.6666666666667" x2="975.9333333333334" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="975.9333333333334" y1="256.6666666666667" x2="975.9333333333334" y2="360.97333333333336" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="975.9333333333334" y1="360.97333333333336" x2="402.74999999999994" y2="360.97333333333336" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="402.74999999999994" y1="360.97333333333336" x2="402.74999999999994" y2="335.5" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 402.74999999999994 331.5 L 406.24999999999994 338.5 L 399.24999999999994 338.5 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="88.33333333333337" y1="215.83333333333337" x2="88.33333333333337" y2="105.00000000000003" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="88.33333333333337" y1="105.00000000000003" x2="204.91666666666669" y2="105.00000000000003" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 208.91666666666669 105.00000000000003 L 201.91666666666669 108.50000000000003 L 201.91666666666669 101.50000000000003 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="283.75000000000006" y1="105.00000000000003" x2="296.35" y2="105.00000000000003" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="296.35" y1="105.00000000000003" x2="296.35" y2="69.66666666666671" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="296.35" y1="69.66666666666671" x2="49.48333333333336" y2="69.66666666666671" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="49.48333333333336" y1="69.66666666666671" x2="49.48333333333336" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="49.48333333333336" y1="256.6666666666667" x2="59.08333333333337" y2="256.6666666666667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M 63.08333333333337 256.6666666666667 L 56.08333333333337 260.1666666666667 L 56.08333333333337 253.16666666666669 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="246.83333333333337" y1="320.83333333333337" x2="246.83333333333337" y2="394.7666561223175" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="246.83333333333337" y1="394.7666561223175" x2="393.58333333333337" y2="394.7666561223175" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 397.58333333333337 394.7666561223175 L 390.58333333333337 398.2666561223175 L 390.58333333333337 391.2666561223175 Z" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="489.9166666666667" y1="394.7666561223175" x2="607.5944374148784" y2="394.7666561223175" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="607.5944374148784" y1="394.7666561223175" x2="607.5944374148784" y2="318" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 607.5944374148784 314 L 611.0944374148784 321 L 604.0944374148784 321 Z" fill="#222" stroke="none" stroke-width="1"/>
-<rect x="135.66166666666672" y="235.8666666666667" width="26.012" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="136.66166666666672" y="246.5666666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<line x1="245.83333333333337" y1="320.83333333333337" x2="245.83333333333337" y2="393.75" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="245.83333333333337" y1="393.75" x2="391.5833333333333" y2="393.75" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 395.5833333333333 393.75 L 388.5833333333333 397.25 L 388.5833333333333 390.25 Z" fill="#222" stroke="none" stroke-width="1"/>
+<line x1="487.91666666666663" y1="393.75" x2="604.5833333333333" y2="393.75" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="604.5833333333333" y1="393.75" x2="604.5833333333333" y2="318" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 604.5833333333333 314 L 608.0833333333333 321 L 601.0833333333333 321 Z" fill="#222" stroke="none" stroke-width="1"/>
+<rect x="138.03566666666669" y="235.8666666666667" width="26.012" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="139.03566666666669" y="246.5666666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 addr
 </text>
-<rect x="322.52500000000003" y="235.8666666666667" width="24.668000000000006" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="323.52500000000003" y="246.5666666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="328.291" y="235.8666666666667" width="24.668000000000006" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="329.291" y="246.5666666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 instr
 </text>
-<rect x="539.6605520407725" y="200.8666666666667" width="9.440000000000055" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="540.6605520407725" y="211.5666666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="536.873" y="200.8666666666667" width="9.440000000000055" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="537.873" y="211.5666666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 A
 </text>
-<rect x="539.6605520407725" y="298.0066666666667" width="9.440000000000055" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="540.6605520407725" y="308.7066666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="536.873" y="298.0066666666667" width="9.440000000000055" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="537.873" y="308.7066666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 B
 </text>
-<rect x="678.7683227889843" y="235.8666666666667" width="44.68399999999997" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="679.7683227889843" y="246.5666666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="679.9496666666666" y="235.8666666666667" width="44.68399999999997" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="680.9496666666666" y="246.5666666666667" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 address
 </text>
-<rect x="880.5241482140557" y="212.53333333333333" width="24.67999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="881.5241482140557" y="223.23333333333332" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="879.535" y="212.53333333333333" width="24.67999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="880.535" y="223.23333333333332" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 load
 </text>
-<rect x="767.2819295066165" y="339.6733333333334" width="58.01599999999996" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="768.2819295066165" y="350.3733333333334" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="772.4503333333332" y="339.1733333333334" width="58.01599999999996" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="773.4503333333332" y="349.8733333333334" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 ALU result
 </text>
-<rect x="698.876377465844" y="367.6733333333334" width="56.672000000000025" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="699.876377465844" y="378.3733333333334" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="705.2223333333334" y="367.3133333333334" width="56.672000000000025" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="706.2223333333334" y="378.0133333333334" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 write-back
 </text>
-<rect x="70.03916930275406" y="47.85833860550794" width="44.684" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="71.03916930275406" y="58.55833860550794" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="74.7413333333334" y="48.86666666666672" width="44.684" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="75.7413333333334" y="59.56666666666672" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 next PC
 </text>
 <text x="520" y="482" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

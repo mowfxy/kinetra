@@ -90,7 +90,7 @@ Relations are intersected as loci: a point, a line or a circle.
 | `{alignedWith: P, axis: "x"\|"y"}` | line; `"x"` shares x (stacked vertically), `"y"` shares y |
 | `{distance: d, from: P}` | circle |
 | `{tangentTo: id, side?, mode?}` | round parts only. Against a round part, a circle with radius R+r (`external`, the default) or \|R−r\| (`internal`). Against a straight part, an offset line on `side` (`above`/`below`/`left`/`right`), with a check that the contact falls within the segment. |
-| `{leftOf\|rightOf\|above\|below: id, gap?, align?, measure?}` | bounding boxes; `align` is `center` (default), `start`, `end` or `none`. `measure: "body"` measures the bodies without decorations such as a start arrow or tick labels (default `"box"`: everything drawn) |
+| `{leftOf\|rightOf\|above\|below: id, gap?, align?, measure?}` | bounding boxes; `align` is `center` (default), `start`, `end` or `none`. `measure: "body"` measures the bodies without decorations such as a start arrow or tick labels (default `"box"`: everything drawn). Sizes are nominal: outline widths do not count |
 | `{inside: id, margin?}` | a containment check after resolution (`E_CONSTRAINT_VIOLATED`) |
 
 Every relation except `tangentTo`, `distance` and `inside` also takes `dx`
@@ -477,3 +477,11 @@ along one part (inclines, rays), trusses, curves, plots and field lines.
   has a label. Two that clash are routed again in the other order.
 - Where parts stand closer than `margin`, the clearance shrinks step by step.
 - `via` corners up to 6 px off an axis are squared up; larger slopes stay.
+
+### Label centring and drawing order
+
+- `above`, `below` and `center` labels are centred by their visible glyphs. If
+  that place is taken, a slight sideways shift is tried before the next step.
+- Elements are painted in resolution order, except joints (`draw_order.ts`): a
+  `hinge`, `junction`, `takeoff`, `pinSupport` or `rollerSupport` is painted
+  after the members it touches, wherever the model lists it.

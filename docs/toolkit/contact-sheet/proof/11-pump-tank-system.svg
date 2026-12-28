@@ -71,20 +71,20 @@ H<tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = Δz + h</tspan><tspa
 <text x="230.09159420289853" y="194.4995652173913" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 P = ρgQH<tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = 653 W</tspan>
 </text>
-<rect x="113.34666666666666" y="321.7023188405798" width="36.02000000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="114.34666666666666" y="332.40231884057977" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="118.65666666666665" y="321.7023188405798" width="36.019999999999996" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="119.65666666666665" y="332.40231884057977" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 tank A
 </text>
-<rect x="660.0133333333333" y="62.823188405797154" width="36.01999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="661.0133333333333" y="73.52318840579716" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="665.3233333333334" y="62.823188405797154" width="36.01999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="666.3233333333334" y="73.52318840579716" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 tank B
 </text>
-<rect x="322.815652173913" y="429.8182608695653" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="323.815652173913" y="440.51826086956527" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="322.68965217391303" y="429.8182608695653" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="323.68965217391303" y="440.51826086956527" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 pump
 </text>
-<rect x="454.98840579710156" y="362.00434782608704" width="56.696000000000026" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="455.98840579710156" y="372.70434782608703" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="464.84040579710154" y="362.00434782608704" width="56.696000000000026" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="465.84040579710154" y="372.70434782608703" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 gate valve
 </text>
 <text x="410" y="492" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

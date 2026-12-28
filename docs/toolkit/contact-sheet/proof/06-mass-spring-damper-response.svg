@@ -961,16 +961,16 @@ x/x<tspan font-size="8" dy="3.3">0</tspan>
 <line x1="866.390412592416" y1="188.8189112685098" x2="867.1237777247795" y2="188.87746310604447" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
 <line x1="867.1237777247795" y1="188.87746310604447" x2="867.857142857143" y2="188.93786528099017" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
 <ellipse cx="498.9971558526382" cy="267.42190811741887" rx="3.4999999999999996" ry="3.4999999999999996" fill="#fff" stroke="#222" stroke-width="1"/>
-<rect x="99.74428571428574" y="182.20000000000002" width="8" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="100.74428571428574" y="192.9" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="100.46428571428574" y="182.20000000000002" width="8" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="101.46428571428574" y="192.9" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 k
 </text>
-<rect x="99.74428571428574" y="222.3785714285714" width="8" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="100.74428571428574" y="233.0785714285714" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="100.46428571428574" y="222.3785714285714" width="8" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="101.46428571428574" y="233.0785714285714" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 c
 </text>
-<rect x="251.97714285714287" y="128.77142857142857" width="19.328000000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="252.97714285714287" y="139.47142857142856" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="258.1931428571429" y="128.77142857142857" width="19.327999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="259.1931428571429" y="139.47142857142856" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 x(t)
 </text>
 <rect x="504.7971558526382" y="273.2219081174189" width="154.69088" height="16.620000000000005" fill="#fff" stroke="none" stroke-width="1" rx="0"/>

@@ -18,6 +18,7 @@ import { makeBody, overSoft, runGate } from "./gate.js";
 import type { Allowances, Body, GateResult } from "./gate.js";
 import { placeLabels } from "./labels.js";
 import type { LabelRequest, PlacedLabel } from "./labels.js";
+import { drawOrder } from "./draw_order.js";
 import { buildPlacement } from "./placement.js";
 import type { Placement } from "./placement.js";
 import { colorProp, textBoxPolygon } from "./parts.js";
@@ -231,7 +232,7 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
   // 6. Render through the template pipeline.
   report.stage = "render";
   scene.caption = captionMarkup;
-  for (const id of res.order) for (const sh of res.defs.get(id)!.draw(res.instances.get(id)!, ctx)) addShape(scene, sh);
+  for (const id of drawOrder(res, bodies)) for (const sh of res.defs.get(id)!.draw(res.instances.get(id)!, ctx)) addShape(scene, sh);
   for (const p of placed) if (p.leader) addShape(scene, { kind: "segment", from: view.toWorld(p.leader.from), to: view.toWorld(p.leader.to), color: LEADER_COLOR, width: LEADER_WIDTH });
   // A label over grid lines gets a halo covering its whole collision box (glyphs and backdrop),
   // drawn immediately before the label so tidyLabelBackdrops can pair the two.

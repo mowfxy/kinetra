@@ -143,24 +143,24 @@ G
 <text x="724.5034782608695" y="152.66956521739135" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 1.98
 </text>
-<rect x="204.06401182294886" y="132.91347168580992" width="61.79744000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="205.06401182294886" y="143.6134716858099" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="204.06401182294886" y="133.6134716858099" width="61.79744000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="205.06401182294886" y="144.3134716858099" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 R<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6"> = 100 Ω</tspan>
 </text>
-<rect x="463.0142490466164" y="132.91347168580992" width="61.797439999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="464.0142490466164" y="143.6134716858099" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="463.0142490466164" y="133.6134716858099" width="61.797439999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="464.0142490466164" y="144.3134716858099" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 R<tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> = 200 Ω</tspan>
 </text>
-<rect x="238.27511861183376" y="272.14825429450565" width="61.797439999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="239.27511861183376" y="282.84825429450564" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="245.57639861183375" y="272.84825429450564" width="61.79744000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="246.57639861183375" y="283.5482542945056" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 R<tspan font-size="9" dy="3.6">3</tspan><tspan dy="-3.6"> = 150 Ω</tspan>
 </text>
-<rect x="428.8031422577315" y="272.14825429450565" width="61.797439999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="429.8031422577315" y="282.84825429450564" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="428.8031422577315" y="272.84825429450564" width="61.797439999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="429.8031422577315" y="283.5482542945056" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 R<tspan font-size="9" dy="3.6">4</tspan><tspan dy="-3.6"> = 250 Ω</tspan>
 </text>
-<rect x="337.2591304347826" y="448.85478260869576" width="52.988" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="338.2591304347826" y="459.55478260869575" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="345.2451304347826" y="449.4547826086957" width="52.988" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="346.2451304347826" y="460.1547826086957" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 V<tspan font-size="9" dy="3.6">s</tspan><tspan dy="-3.6"> = 10 V</tspan>
 </text>
 <rect x="96.1695652173913" y="380.1400000000001" width="68.32399999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>

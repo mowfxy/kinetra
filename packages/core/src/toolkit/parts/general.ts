@@ -17,6 +17,7 @@ import {
 } from "./kit.js";
 import type { ElementSpec, Geo, PartContext, PartInstance, Prim, Vec2 } from "./kit.js";
 import { formatLabelMarkup, measureLabelWidth } from "../text_metrics.js";
+import type { LabelSpec } from "../types.js";
 
 const boxAnchors = (c: Vec2, w: number, h: number, a = 0): Record<string, Vec2> => {
   const f = (x: number, y: number) => add(c, rot(v(x * w / 2, y * h / 2), a));
@@ -336,9 +337,14 @@ function autoRoute(i: PartInstance<ConnProps>, get: LinkLookup, ctx: PartContext
   const inset = px(ctx, p.width / 2 + 1), cv = ctx.canvas;
   const bounds = cv ? { x0: cv.x0 + inset, y0: cv.y0 + inset, x1: cv.x1 - inset, y1: cv.y1 - inset } : undefined;
   const own = { a: idA ? index.get(idA) ?? -1 : -1, b: idB ? index.get(idB) ?? -1 : -1 };
-  const lane = px(ctx, Math.max(p.marginPx, 10)), labelled = px(ctx, 28); // room for one line of text between two lines
+  const lane = px(ctx, Math.max(p.marginPx, 10))
+  // Two lines with a label between them stand apart by its height plus clearance.
+  const labelLane = (...els: ElementSpec[]): number | undefined => {
+    const hs = els.filter(e => e.label !== undefined).map(e => { const l = e.label as string | LabelSpec, text = typeof l === "string" ? l : String(l.text); let t = text; try { t = formatLabelMarkup(text); } catch { /* reported when labels are placed */ } return textPx(t, typeof l === "string" ? 12 : l.size ?? 12).h; });
+    return hs.length ? px(ctx, Math.max(...hs) + 13) : undefined;
+  };
   const run = (marginPx: number, withAll: boolean): Vec2[] | undefined => {
-    const go = (cross: typeof soft, blocked: Vec2[][]) => routeOrthogonal(a, dA, b, dB, withAll ? [...boxes, ...extra] : boxes, cross.map(s => s.path), px(ctx, marginPx), own, bounds, { hard: blocked, lane, lanes: cross.map(s => i.spec.label !== undefined || s.inst.spec.label !== undefined ? labelled : undefined) });
+    const go = (cross: typeof soft, blocked: Vec2[][]) => routeOrthogonal(a, dA, b, dB, withAll ? [...boxes, ...extra] : boxes, cross.map(s => s.path), px(ctx, marginPx), own, bounds, { hard: blocked, lane, lanes: cross.map(s => labelLane(i.spec, s.inst.spec)) });
     const route = go(soft, withAll ? hard : []);
     if (!route) return undefined;
     // A crossing the gate would not accept (too close to a corner) is worth a detour.
