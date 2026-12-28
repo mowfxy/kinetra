@@ -16,7 +16,7 @@
  * below, which measuring and finishText() lay out with the same function.
  */
 import { charWidth, labelVerticalExtent, renderScriptTspans, scriptFontSize, scriptOf, scriptShift } from "./text_metrics.js";
-import { italicFlags, italiciseVariables } from "../diagram/visual.js";
+import { gapsOf, italicFlags, italicGaps, italiciseVariables } from "../diagram/visual.js";
 
 // --- the carrier -----------------------------------------------------------------------
 
@@ -453,7 +453,10 @@ function setRow(nodes: Node[], size: number, st: Style, level: number): BoxT {
   const flat = nodes.flatMap(n => (n.k === "text" ? n.chars : ["\u0001"])), flags = st.italic === undefined ? italicFlags(flat) : [];
   let k = 0, prev: { above: number; below: number; tall: boolean } = { above: size * 0.75, below: 0, tall: false };
   const put = (b: BoxT, y = 0) => { at(b, out.w, y, out); out.w += b.w; };
+  /** Room for an italic letter that leans over what follows it. */
+  const correct = (first: string, italic: boolean, script: boolean) => { const p = out.runs[out.runs.length - 1]; if (p?.italic && Math.abs(p.x + p.w - out.w) < 0.01 && (!italic || script)) out.w += (italicGaps([p.s.slice(-1), first], [true, false])[0] ?? 0) * p.size; else if (p && !p.italic && italic && Math.abs(p.x + p.w - out.w) < 0.01) out.w += (italicGaps([p.s.slice(-1), first], [false, true])[0] ?? 0) * p.size; };
   const run = (s: string, sz: number, italic: boolean, y: number) => {
+    correct(s[0] ?? "", italic, y !== 0);
     const w = glyphs(s, sz, !!st.bold), t = tight(s, sz);
     out.runs.push({ x: out.w, y, w, s, size: sz, italic, bold: !!st.bold }); out.w += w;
     out.above = Math.max(out.above, t.above - y); out.below = Math.max(out.below, t.below + y);
@@ -477,11 +480,12 @@ function setRow(nodes: Node[], size: number, st: Style, level: number): BoxT {
     const inner = (p: number, sz = size, style = st, lv = level) => setRow(n.parts[p] ?? [], sz, style, lv);
     const b = empty();
     switch (n.k) {
-      case "roman": case "italic": case "bold": { const c = inner(0, size, n.k === "bold" ? { ...st, bold: true } : { ...st, italic: n.k === "italic" }); put(c); if (c.runs.length) prev = { above: c.above, below: c.below, tall: false }; continue; }
-      case "sub": case "sup": { const ss = small(size), c = inner(0, ss, st, level + 1); put(c, n.k === "sub" ? drop() : lift(ss)); continue; }
+      case "roman": case "italic": case "bold": { const c = inner(0, size, n.k === "bold" ? { ...st, bold: true } : { ...st, italic: n.k === "italic" }), f = c.runs[0]; if (f && f.x === 0) correct(f.s[0] ?? "", f.italic, false); put(c); if (c.runs.length) prev = { above: c.above, below: c.below, tall: false }; continue; }
+      case "sub": case "sup": { const ss = small(size), c = inner(0, ss, st, level + 1); correct("0", false, true); put(c, n.k === "sub" ? drop() : lift(ss)); continue; }
       case "scripts": {
         const ss = small(size), lo = inner(0, ss, st, level + 1), hi = inner(1, ss, st, level + 1);
         let yl = drop(), yh = lift(ss);
+        correct("0", false, true);
         const gap = yl - lo.above - (yh + hi.below);
         if (gap < 1) { yl += (1 - gap) * 0.4; yh -= (1 - gap) * 0.6; }
         at(lo, out.w, yl, out); at(hi, out.w, yh, out); out.w += Math.max(lo.w, hi.w);
@@ -590,7 +594,8 @@ export function textMetrics(t: string, size: number): TextMetrics {
     const k = scriptOf(c)?.kind;
     if (k === "sub") below = Math.max(below, scriptShift(size, "sub") + ss * 0.22); else if (k === "sup") above = Math.max(above, -scriptShift(size, "sup") + ss * 0.92);
   }
-  return { w: w * size / 1000, above, below };
+  const g = gapsOf(t);
+  return { w: w * size / 1000 + g.base * size + g.script * ss, above, below };
 }
 
 // --- line breaking ------------------------------------------------------------------------------

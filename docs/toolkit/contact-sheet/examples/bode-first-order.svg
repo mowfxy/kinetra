@@ -132,9 +132,9 @@ Bode plot of G(s) = 1/(1 + s)
 <text x="365.4961832061068" y="407.7974045801527" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">ω</tspan> (rad/s)
 </text>
-<rect x="55.36234732824427" y="37.04496183206112" width="40.114999999999995" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<rect x="55.03234732824427" y="37.04496183206112" width="40.775000000000006" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="75.41984732824427" y="47.164961832061124" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-|<tspan font-style="italic">G</tspan>| (dB)
+|<tspan font-style="italic">G</tspan><tspan dx="0.66">| (dB)</tspan>
 </text>
 <rect x="630.9995190839694" y="43.31496183206116" width="49.14599999999996" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="655.5725190839694" y="53.43496183206116" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

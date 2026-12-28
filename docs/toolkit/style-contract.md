@@ -142,7 +142,8 @@ Text is set by the shared text module (`toolkit/formula.ts`, described in
 
 | Rule | Value |
 | --- | --- |
-| Allowed attributes | `font-size`, `dy` and `font-style="italic"` only |
+| Allowed attributes | `font-size`, `dy`, `dx` and `font-style="italic"` only |
+| Italic correction | `dx` up to 0.14 em where an italic letter would lean into an upright mark or a script |
 | Script size | `round(size × 0.75)`: 8 px for 11, 9 px for 12, 10 px for 13 |
 | Shift | `dy` = +0.3 em (subscript) or −0.4 em (superscript), one decimal; a following base run gets the opposite `dy` |
 | Limits | `|dy|` ≤ 0.71 em |

@@ -8,15 +8,15 @@ Heat engine: energy flow
 </text>
 <rect x="113.27868852459011" y="39.344262295081904" width="346.2295081967213" height="62.950819672131175" fill="#fff" stroke="#c0392b" stroke-width="1.6" rx="0"/>
 <line x1="113.27868852459011" y1="102.29508196721308" x2="459.50819672131144" y2="102.29508196721308" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
-<rect x="214.40733262295078" y="63.409672131147495" width="143.97222" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="213.75733262295077" y="63.409672131147495" width="145.27221999999998" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="286.3934426229508" y="75.3696721311475" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-Hot reservoir <tspan font-style="italic">T</tspan><tspan font-size="10" dy="3.9">H</tspan><tspan dy="-3.9"> = 600 K</tspan>
+Hot reservoir <tspan font-style="italic">T</tspan><tspan font-size="10" dy="3.9" dx="1.3">H</tspan><tspan dy="-3.9"> = 600 K</tspan>
 </text>
 <rect x="113.27868852459011" y="377.70491803278685" width="346.2295081967213" height="62.95081967213116" fill="#fff" stroke="#2679a0" stroke-width="1.6" rx="0"/>
 <line x1="113.27868852459011" y1="377.70491803278685" x2="459.50819672131144" y2="377.70491803278685" stroke="#2679a0" stroke-width="3" stroke-linecap="round"/>
-<rect x="211.15733262295078" y="401.77032786885246" width="150.47222" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="210.50733262295077" y="401.77032786885246" width="151.77221999999998" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="286.3934426229508" y="413.73032786885244" fill="#2679a0" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-Cold reservoir <tspan font-style="italic">T</tspan><tspan font-size="10" dy="3.9">C</tspan><tspan dy="-3.9"> = 300 K</tspan>
+Cold reservoir <tspan font-style="italic">T</tspan><tspan font-size="10" dy="3.9" dx="1.3">C</tspan><tspan dy="-3.9"> = 300 K</tspan>
 </text>
 <ellipse cx="286.3934426229508" cy="239.99999999999997" rx="48.786885245901644" ry="48.786885245901644" fill="#d6e1e6" stroke="#222" stroke-width="1.6"/>
 <rect x="265.8804426229508" y="232.58999999999997" width="41.02600000000001" height="14.82" fill="#d6e1e6" stroke="none"/>
@@ -29,20 +29,20 @@ engine
 <path d="M 286.3934426229508 377.70491803278685 L 283.15344262295076 368.70491803278685 L 289.6334426229508 368.70491803278685 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 335.18032786885243 239.99999999999997 L 513.6590163934426 239.99999999999997" fill="none" stroke="#117a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 522.4590163934427 239.99999999999997 L 511.45901639344265 243.95999999999998 L 511.45901639344265 236.03999999999996 Z" fill="#117a3a" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="295.3934426229508" y="137.7240983606557" width="73.18721999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="295.3934426229508" y="137.7240983606557" width="73.96722" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="296.3934426229508" y="149.6840983606557" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">Q</tspan><tspan font-size="10" dy="3.9">H</tspan><tspan dy="-3.9"> = 1000 J</tspan>
+<tspan font-style="italic">Q</tspan><tspan font-size="10" dy="3.9" dx="0.78">H</tspan><tspan dy="-3.9"> = 1000 J</tspan>
 </text>
-<rect x="295.3934426229508" y="324.2159016393442" width="65.95922000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="295.3934426229508" y="324.2159016393442" width="66.73921999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="296.3934426229508" y="336.1759016393442" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">Q</tspan><tspan font-size="10" dy="3.9">C</tspan><tspan dy="-3.9"> = 650 J</tspan>
+<tspan font-style="italic">Q</tspan><tspan font-size="10" dy="3.9" dx="0.78">C</tspan><tspan dy="-3.9"> = 650 J</tspan>
 </text>
 <rect x="398.3746721311475" y="219.17999999999998" width="60.889999999999986" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="399.3746721311475" y="231.14" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">W</tspan> = 350 J
 </text>
 <text x="317" y="466" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3.6">H</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">W</tspan> + <tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3.6">C</tspan><tspan dy="-3.6"> (first law); </tspan><tspan font-style="italic">η</tspan> = <tspan font-style="italic">W</tspan>/<tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3.6">H</tspan><tspan dy="-3.6"> must not exceed 1 − </tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6">C</tspan><tspan dy="-3.6">/</tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6">H</tspan><tspan dy="-3.6"> (second law)</tspan>
+<tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3.6" dx="0.72">H</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">W</tspan> + <tspan font-style="italic">Q</tspan><tspan font-size="9" dy="3.6" dx="0.72">C</tspan><tspan dy="-3.6"> (first law); </tspan><tspan font-style="italic">η</tspan> = <tspan font-style="italic">W</tspan><tspan dx="1.68">/</tspan><tspan dx="0.72" font-style="italic">Q</tspan><tspan font-size="9" dy="3.6" dx="0.72">H</tspan><tspan dy="-3.6"> must not exceed 1 − </tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6" dx="1.2">C</tspan><tspan dy="-3.6">/</tspan><tspan dx="0.72" font-style="italic">T</tspan><tspan font-size="9" dy="3.6" dx="1.2">H</tspan><tspan dy="-3.6"> (second law)</tspan>
 </text>
 </g>
 </svg>

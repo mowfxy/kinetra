@@ -3,7 +3,7 @@
   const J = (globalThis.KJ ??= {});
   // Expected places are canvas pixels. A figure may be trimmed to a window onto its canvas (viewBox "x y w h"), and
   // what is drawn is measured from that window's corner, so the expectations move there too.
-  const POINTS = ["places", "segments", "arrows", "arrowSets", "contacts", "fans", "curves"];
+  const POINTS = ["places", "segments", "arrows", "arrowSets", "contacts", "fans", "curves", "labels"];
   const shifted = (v, x, y) => {
     if (Array.isArray(v)) return v.map((q) => shifted(q, x, y));
     if (!v || typeof v !== "object") return v;

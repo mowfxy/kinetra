@@ -189,7 +189,8 @@ export function checkToolkitStyle(svg: string, expect: { title?: string; caption
       }
     } else for (const sp of spans) {
       const keys = Object.keys(sp);
-      if (keys.some(k => k !== "font-size" && k !== "dy" && k !== "font-style")) add("script", `tspan in "${t}" has attributes other than font-size, dy and font-style`);
+      if (keys.some(k => k !== "font-size" && k !== "dy" && k !== "dx" && k !== "font-style")) add("script", `tspan in "${t}" has attributes other than font-size, dy, dx and font-style`);
+      if (sp.dx !== undefined && !(Number(sp.dx) > 0 && Number(sp.dx) <= size * 0.14 + 0.01)) add("script", `italic correction ${sp.dx} in "${t}" must be at most 0.14 em`);
       if (sp["font-style"] !== undefined && sp["font-style"] !== "italic") add("script", `tspan font-style ${sp["font-style"]} in "${t}" must be italic`);
       if (sp["font-size"] !== undefined && Number(sp["font-size"]) !== Math.round(size * TOOLKIT_SCRIPT.scale)) add("script", `script font-size ${sp["font-size"]} in "${t}" must be round(${size} x ${TOOLKIT_SCRIPT.scale})`);
       if (sp.dy !== undefined && !(Math.abs(Number(sp.dy)) <= size * TOOLKIT_SCRIPT.maxShiftEm)) add("script", `script shift ${sp.dy} in "${t}" exceeds ${TOOLKIT_SCRIPT.maxShiftEm} em`);
