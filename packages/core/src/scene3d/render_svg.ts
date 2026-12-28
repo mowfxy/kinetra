@@ -13,8 +13,8 @@ import { el, renderSvg, text } from "../diagram/primitives.js";
 import type { Color, SvgElement, Vec2 } from "../diagram/primitives.js";
 import { placeLabels } from "../diagram/scene2d.js";
 import type { InkSegment, LabelRequest } from "../diagram/scene2d.js";
-import { LINE, TYPE, arrowHead, canShade, frameOf, headId, inkExtent, italiciseVariables, labelMarkup, shadeDef, shadeId, textExtent } from "../diagram/visual.js";
-import { renderScriptTspans } from "../toolkit/text_metrics.js";
+import { LINE, TYPE, arrowHead, canShade, fitLine, frameOf, headId, inkExtent, labelMarkup, shadeDef, shadeId, textSpan } from "../diagram/visual.js";
+import { finishText } from "../toolkit/formula.js";
 import { validateScene3D } from "./types.js";
 import type { Object3D, Scene3DModel, Vec3 } from "./types.js";
 import { add, dot, eulerXYZ, normalize, sub, transformPoint } from "./coords.js";
@@ -72,8 +72,8 @@ export function renderScene3D(model: Scene3DModel): string {
   const label = (t: string | undefined, at: Vec2, dir: Vec2, color: Color, size: number = TYPE.label, gap = 8) => {
     if (!t) return;
     // The preferred spot is just past the point in the given direction, whatever the text's width.
-    const k = (v: number) => Math.max(-1, Math.min(1, v * 1.5)), s = labelMarkup(t);
-    labels.push({ text: s, size, color, anchor: "middle", x: at.x + dir.x * gap + k(dir.x) * textExtent(s, size) / 2, y: at.y + dir.y * gap + k(dir.y) * size * 0.575 + size * 0.275, at, clear: true });
+    const k = (v: number) => Math.max(-1, Math.min(1, v * 1.5)), s = labelMarkup(t), m = textSpan(s, size);
+    labels.push({ text: s, size, color, anchor: "middle", x: at.x + dir.x * gap + k(dir.x) * m.w / 2, y: at.y + dir.y * gap + k(dir.y) * (m.above + m.below) / 2 + (m.above - m.below) / 2, at, clear: true });
   };
   const UP_RIGHT = { x: Math.SQRT1_2, y: -Math.SQRT1_2 };
   const visible = (p: Vec3) => depthOf(c, p) > c.near;
@@ -177,10 +177,11 @@ export function renderScene3D(model: Scene3DModel): string {
 
   const scene = { width: model.width, height: model.height, title: model.title, trim: true };
   placeLabels(scene, { labels, strokes: ink, solids: blocks }, out);
-  const view = frameOf(inkExtent(out), model.width, model.height, model.title, undefined, true);
-  if (model.title) out.unshift(text(view.x + view.w / 2, view.titleY, model.title, "#222", TYPE.title, "middle", "Inter, system-ui, sans-serif", "600"));
+  const T = model.title ? fitLine(labelMarkup(model.title), "title", model.width - 24) : undefined;
+  const view = frameOf(inkExtent(out), model.width, model.height, T?.text, undefined, true, { title: T?.size ?? TYPE.title, caption: TYPE.caption });
+  if (T) out.unshift(text(view.x + view.w / 2, view.titleY, T.text, "#222", T.size, "middle", "Inter, system-ui, sans-serif", "600"));
   if (shades.size) out.unshift(el("defs", {}, [...shades.values()]));
-  return italiciseVariables(renderScriptTspans(renderSvg(el("g", {}, out), { viewBox: `${view.x} ${view.y} ${view.w} ${view.h}`, width: view.w, height: view.h, background: model.background ?? "#fff" })));
+  return finishText(renderSvg(el("g", {}, out), { viewBox: `${view.x} ${view.y} ${view.w} ${view.h}`, width: view.w, height: view.h, background: model.background ?? "#fff" }));
 }
 
 export function scene3dArtifact(m: Scene3DModel, title = "3D scene"): ReturnType<typeof createArtifact<"scene-3d", Scene3DModel>> {

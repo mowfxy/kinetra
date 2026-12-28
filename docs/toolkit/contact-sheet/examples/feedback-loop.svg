@@ -14,17 +14,17 @@ Negative feedback loop
 <line x1="157.1722473065628" y1="117.60861461818" x2="157.1722473065628" y2="111.20861461818001" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="189.93588734545276" y1="117.55502542070991" x2="196.33588734545276" y2="117.55502542070991" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <rect x="288" y="65.27272727272725" width="117.81818181818187" height="65.45454545454547" fill="#fff" stroke="#222" stroke-width="1.6" rx="0"/>
-<rect x="318.63509090909093" y="90.99999999999999" width="56.548" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="318.63509090909093" y="90.58999999999997" width="56.548" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="346.90909090909093" y="102.54999999999998" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">G</tspan>(<tspan font-style="italic">s</tspan>) = 10
 </text>
 <rect x="288" y="222.36363636363635" width="117.81818181818187" height="65.45454545454547" fill="#fff" stroke="#222" stroke-width="1.6" rx="0"/>
-<rect x="317.19209090909095" y="248.09090909090907" width="59.434000000000026" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="317.19209090909095" y="247.68090909090907" width="59.434000000000026" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="346.90909090909093" y="259.6409090909091" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">H</tspan>(<tspan font-style="italic">s</tspan>) = 0.1
 </text>
-<rect x="644.9036818181819" y="76.6" width="25.82899999999995" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="657.8181818181819" y="88.14999999999999" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="644.9036818181819" y="76.19" width="25.82899999999995" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="657.8181818181819" y="88.15" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">Y</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
 <path d="M 52.36363636363636 97.99999999999999 L 151.2 97.99999999999999" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -38,12 +38,12 @@ Negative feedback loop
 <circle cx="530.1818181818181" cy="97.99999999999999" r="3" fill="#222"/>
 <path d="M 288 255.09090909090907 L 176.72727272727272 255.09090909090907 L 176.72727272727272 123.52727272727272" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 176.72727272727272 116.32727272727271 L 179.96727272727273 125.32727272727271 L 173.4872727272727 125.32727272727271 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="39.09163636363636" y="76.05" width="26.544000000000004" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="40.09163636363636" y="87.6" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="39.09163636363636" y="77.17999999999998" width="26.544000000000004" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="40.09163636363636" y="89.13999999999999" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
-<rect x="228.61277272727273" y="76.05" width="25.829000000000008" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="229.61277272727273" y="87.6" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="228.61277272727273" y="77.17999999999998" width="25.829000000000008" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="229.61277272727273" y="89.13999999999999" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">E</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
 </g>

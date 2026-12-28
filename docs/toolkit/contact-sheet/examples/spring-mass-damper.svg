@@ -99,7 +99,7 @@ Spring–mass–damper
 </linearGradient>
 </defs>
 <rect x="292.3076923076923" y="154.6153846153846" width="123.07692307692304" height="115.38461538461539" fill="url(#sh-down-d6e1e6)" stroke="#586d78" stroke-width="1.6" rx="0"/>
-<rect x="348.4316538461539" y="205.30769230769232" width="10.829000000000008" height="15.95" fill="none" stroke="none"/>
+<rect x="347.4316538461539" y="204.89769230769232" width="12.829000000000008" height="14.82" fill="none" stroke="none"/>
 <text x="353.84615384615387" y="216.85769230769233" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 m
 </text>
@@ -127,24 +127,24 @@ m
 </marker>
 </defs>
 <line x1="461.5384615384615" y1="100.76923076923077" x2="461.5384615384615" y2="46.923076923076906" stroke="#66717a" stroke-width="1.6" marker-end="url(#arr-23363637313761-99-1100)" stroke-dasharray="45.05 54.85"/>
-<rect x="520.1646153846153" y="93.76923076923079" width="8.5" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="524.4146153846153" y="105.31923076923078" fill="#66717a" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="519.3846153846152" y="93.35923076923078" width="8.5" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="523.6346153846152" y="105.31923076923078" fill="#66717a" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 x
 </text>
-<rect x="457.2884615384615" y="27.743076923076913" width="8.5" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="461.5384615384615" y="39.29307692307691" fill="#66717a" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="457.2884615384615" y="28.10307692307689" width="8.5" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="461.5384615384615" y="40.06307692307689" fill="#66717a" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 y
 </text>
-<rect x="172.67307692307696" y="152.58846153846153" width="8.5" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="173.67307692307696" y="164.13846153846154" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="172.67307692307696" y="153.71846153846155" width="8.5" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="173.67307692307696" y="165.67846153846156" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 k
 </text>
-<rect x="172.67307692307696" y="210.2807692307692" width="8.5" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="173.67307692307696" y="221.83076923076922" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="172.67307692307696" y="211.41076923076923" width="8.5" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="173.67307692307696" y="223.37076923076924" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 c
 </text>
-<rect x="522.8846153846154" y="204.5376923076923" width="22.215000000000032" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="523.8846153846154" y="216.08769230769232" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="522.8846153846154" y="204.89769230769232" width="22.215000000000032" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="523.8846153846154" y="216.85769230769233" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">F</tspan>(<tspan font-style="italic">t</tspan>)
 </text>
 </g>

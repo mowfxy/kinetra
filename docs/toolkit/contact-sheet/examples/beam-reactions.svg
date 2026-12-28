@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 97 760 337" width="760" height="337">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 98 760 336" width="760" height="336">
 
-<rect x="30" y="97" width="760" height="337" fill="#fff"/>
+<rect x="30" y="98" width="760" height="336" fill="#fff"/>
 <g>
-<text x="410" y="118" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="410" y="119" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Simply supported beam: reactions
 </text>
 <defs>
@@ -155,39 +155,39 @@ Simply supported beam: reactions
 <path d="M 410.00000000000006 395.241935483871 L 403.00000000000006 397.76193548387096 L 403.00000000000006 392.721935483871 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 244.67741935483872 395.241935483871 L 84.95483870967742 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 79.35483870967742 395.241935483871 L 86.35483870967742 392.721935483871 L 86.35483870967742 397.76193548387096 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="234.50891935483872" y="379.281935483871" width="20.33699999999999" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="244.67741935483872" y="389.131935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="234.50891935483872" y="379.701935483871" width="20.33699999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="244.67741935483872" y="389.821935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 5 m
 </text>
 <path d="M 492.6612903225807 395.241935483871 L 569.7225806451613 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 575.3225806451613 395.241935483871 L 568.3225806451613 397.76193548387096 L 568.3225806451613 392.721935483871 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 492.6612903225807 395.241935483871 L 415.6000000000001 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 410.00000000000006 395.241935483871 L 417.00000000000006 392.721935483871 L 417.00000000000006 397.76193548387096 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="477.90579032258074" y="379.281935483871" width="29.511000000000024" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="492.6612903225807" y="389.131935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="477.90579032258074" y="379.701935483871" width="29.511000000000024" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="492.6612903225807" y="389.821935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2.5 m
 </text>
 <path d="M 657.9838709677421 395.241935483871 L 735.0451612903227 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 740.6451612903227 395.241935483871 L 733.6451612903227 397.76193548387096 L 733.6451612903227 392.721935483871 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 657.9838709677421 395.241935483871 L 580.9225806451614 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 575.3225806451613 395.241935483871 L 582.3225806451613 392.721935483871 L 582.3225806451613 397.76193548387096 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="643.2283709677421" y="379.281935483871" width="29.510999999999967" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="657.9838709677421" y="389.131935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="643.2283709677421" y="379.701935483871" width="29.510999999999967" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="657.9838709677421" y="389.821935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2.5 m
 </text>
-<rect x="210.98891935483874" y="141.84032258064516" width="67.37700000000001" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="211.98891935483874" y="153.39032258064518" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="210.98891935483874" y="142.9703225806452" width="67.37700000000001" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="211.98891935483874" y="154.9303225806452" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">w</tspan> = 2 kN/m
 </text>
-<rect x="545.5990806451614" y="135.2274193548387" width="59.447" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="546.5990806451614" y="146.7774193548387" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="545.5990806451614" y="136.35741935483873" width="59.447" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="546.5990806451614" y="148.31741935483873" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">P</tspan> = 12 kN
 </text>
-<rect x="55.23483870967742" y="355.7541935483871" width="16.95156" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="56.23483870967742" y="367.3041935483871" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="56.40327870967742" y="355.3441935483871" width="16.95156" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="57.40327870967742" y="367.3041935483871" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">1</tspan>
 </text>
-<rect x="746.6451612903227" y="372.9477419354839" width="16.951559999999972" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="746.6451612903227" y="372.53774193548395" width="16.951559999999972" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="747.6451612903227" y="384.49774193548393" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">2</tspan>
 </text>

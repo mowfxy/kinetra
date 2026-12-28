@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Titration of hydrochloric acid with sodium hydroxide",
   "caption": "25.0 mL HCl needs 22.4 mL of 0.100 mol/L NaOH: c(HCl) = c V_b / V_a = 0.0896 mol/L",
-  "canvas": { "width": 620, "height": 640, "world": { "xMin": -2.6, "xMax": 4, "yMin": -0.5, "yMax": 6.3 } },
+  "canvas": { "width": 564, "height": 640, "world": { "xMin": -2.6, "xMax": 3.4, "yMin": -0.5, "yMax": 6.3 } },
   "vars": { "V1": "1.6", "V2": "24", "Vb": "V2 - V1", "Va": "25", "cb": "0.1", "ca": "cb*Vb/Va" },
   "elements": [
     { "id": "st", "type": "retortStand", "at": { "x": -1.2, "y": 0 }, "h": 5.9, "clampHeight": 3.72, "arm": 1, "grip": 0.4 },
