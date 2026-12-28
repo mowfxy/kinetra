@@ -80,6 +80,7 @@ export function modelExpectations(m, report) {
   const point = (p) => {
     if (typeof p === "string") {
       const [id, a] = p.split("."), e = els.get(id); if (!e) throw new Unknown("reference"); if (/\(/.test(p)) throw new Unknown("anchor argument");
+      if (["segment", "line", "beam", "bar"].includes(e.type) && ["start", "end", "mid"].includes(a)) { const u = point(e.from), v = point(e.to); return a === "start" ? u : a === "end" ? v : { x: (u.x + v.x) / 2, y: (u.y + v.y) / 2 }; }
       const c = centre(id); if (!a || a === "center") return c;
       const at = { top: [0, 1], bottom: [0, -1], left: [-1, 0], right: [1, 0], topLeft: [-1, 1], topRight: [1, 1], bottomLeft: [-1, -1], bottomRight: [1, -1] }[a]; if (!at || (ROUND.has(e.type) && at[0] && at[1])) throw new Unknown("anchor");
       const s = size(e), t = rot(e) * RAD, x = (at[0] * s.w) / 2, y = (at[1] * s.h) / 2; return { x: c.x + x * Math.cos(t) - y * Math.sin(t), y: c.y + x * Math.sin(t) + y * Math.cos(t) };
@@ -121,5 +122,6 @@ export function modelExpectations(m, report) {
     }
   }
   out.fieldArrows = m.elements.some((e) => e.type === "fieldGrid");
+  out.slopes = m.elements.some((e) => e.type === "compositeWall"); // draws a temperature profile
   out.skipped = skipped.length; return out;
 }

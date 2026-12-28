@@ -19,7 +19,9 @@ export function galleryCases(root) {
   const script = join(root, "examples/render-diagrams.mjs"), out = join(root, "out/diagrams"); if (!existsSync(script)) return [];
   const t = Date.now() - 2000;
   execFileSync(process.execPath, ["--experimental-strip-types", "--no-warnings", "--import", "./scripts/_register.mjs", "examples/render-diagrams.mjs"], { cwd: root, stdio: "ignore" });
-  return walk(out).filter((f) => f.endsWith(".svg") && statSync(f).mtimeMs >= t).sort().map((f) => { const svg = readFileSync(f, "utf8"), n = basename(f, ".svg"); return { id: `gallery/${n}`, group: "examples", family: "gallery", mustDraw: true, untimed: true, render: () => svg, expect: { layout: true, ...(GALLERY[n] ?? {}) } }; });
+  return walk(out).filter((f) => f.endsWith(".svg") && statSync(f).mtimeMs >= t).sort().map((f) => { const svg = readFileSync(f, "utf8"), n = basename(f, ".svg"); return { id: `gallery/${n}`, group: "examples", family: "gallery", mustDraw: true, untimed: true, render: () => svg, asked: SIZES[n] ?? (/mirror|lens/.test(n) ? [800, 460] : null), expect: { layout: true, ...(GALLERY[n] ?? {}) } }; });
 }
+// The canvas sizes the script asks for, so that a figure returned at another size is noticed.
+const SIZES = { "charged-rods": [900, 760], "charged-rods-repulsion": [900, 760], projectile: [800, 460], "incline-freebody": [800, 520], atwood: [600, 520], "movable-pulley": [600, 520], contours: [600, 500], "radial-field": [600, 500], "rc-circuit": [800, 460] };
 // The one gallery figure whose netlist the script states in words (source, resistor and capacitor in one loop).
 const GALLERY = { "rc-circuit": { circuit: { parts: [{ id: "V", kind: "voltage-source", from: "0", to: "in" }, { id: "R", kind: "resistor", from: "in", to: "out" }, { id: "C", kind: "capacitor", from: "0", to: "out" }] } } };

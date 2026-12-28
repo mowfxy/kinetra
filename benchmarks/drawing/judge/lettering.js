@@ -3,7 +3,7 @@
   const J = (globalThis.KJ ??= {}), L = J.LIMITS;
   Object.assign(L, {
     offCentre: [3, 5],  // px a lone label may sit off the middle of its box, across and up (glyph shapes alone account for about 2)
-    pieces: 1,          // px two pieces of a formula may overlap both ways: the hook of an f leans up to 0.9 over the next letter
+    pieces: 0.4,        // px² of ink two pieces of a formula may share: a spot about 0.6 px wide, where they visibly touch. Boxes do not count: a slanted V leans over its subscript without touching it
     stray: 45,          // px from a label to the point it names: about three line heights, beyond which it reads as something else's
   });
   // A command, a dollar sign, a brace, or an underscore or caret joining two characters: never meant to be read.
@@ -17,11 +17,17 @@
   /** A character no installed font has is drawn as the same empty box as an unassigned code point. */
   const noGlyph = (ch, font) => { const k = ch + font; if (!missing.has(k)) missing.set(k, /[\uE000-\uF8FF\uFFFD]/.test(ch) || (!/[\p{M}\s]/u.test(ch) && shot(ch, font) === shot("\u{E0FFF}", font)) || shot(ch, font) === shot("\u0378", font) && !/[\p{M}\s]/u.test(ch)); return missing.get(k); };
 
+  /** Ink that two runs of one text have in common, in px². */
+  const shared = (t, a, b) => {
+    const p = J.bbox(a.quad), q = J.bbox(b.quad), x0 = Math.floor(Math.max(p.x0, q.x0)) - 2, y0 = Math.floor(Math.max(p.y0, q.y0)) - 2, w = Math.ceil(Math.min(p.x1, q.x1)) + 2 - x0, h = Math.ceil(Math.min(p.y1, q.y1)) + 2 - y0, S = 4; if (w <= 0 || h <= 0) return 0;
+    const [A, B] = [a, b].map((r) => { const k = new OffscreenCanvas(w * S, h * S).getContext("2d", { willReadFrequently: true }); k.scale(S, S); k.translate(-x0, -y0); k.transform(t.m.a, t.m.b, t.m.c, t.m.d, t.m.e, t.m.f); k.font = r.font; k.fillText(r.text, r.at.x, r.at.y); return k.getImageData(0, 0, w * S, h * S).data; });
+    let n = 0; for (let i = 3; i < A.length; i += 4) if (A[i] > 127 && B[i] > 127) n++; return n / (S * S);
+  };
   /** Whether a box holds nothing but its text. */
   J.alone = (pic, s) => {
     const inner = { x0: s.box.x0 + 3, y0: s.box.y0 + 3, x1: s.box.x1 - 3, y1: s.box.y1 - 3 }, within = (p) => p.x > inner.x0 && p.x < inner.x1 && p.y > inner.y0 && p.y < inner.y1 && J.inPoly(p, s.poly);
     const around = (b) => b.x0 <= s.box.x0 && b.x1 >= s.box.x1 && b.y0 <= s.box.y0 && b.y1 >= s.box.y1;
-    return !pic.items.some((i) => !s.items.includes(i) && !J.isBackdrop(pic, i) && !i.cell && J.boxesMeet(i.box, inner) && !around(i.box) && i.subs.some((q) => J.walk(q.pts, 2).some(within)));
+    return !pic.items.some((i) => !s.items.includes(i) && !J.isBackdrop(pic, i) && !i.cell && J.boxesMeet(i.box, inner) && !around(i.box) && (i.subs.some((q) => J.walk(q.pts, 2).some(within)) || i.heads.some((h) => h.poly.some(within))));
   };
 
   J.lettering = (pic, out, measures, expect) => {
@@ -31,8 +37,8 @@
     }
     // The pieces of one formula (letters, scripts, accents, numerator and denominator) must not run into each other.
     for (const t of pic.texts) {
-      let d = 0; t.runs.forEach((a, i) => t.runs.slice(i + 1).forEach((b) => { if (!/^\p{M}+$/u.test(a.text) && !/^\p{M}+$/u.test(b.text)) d = Math.max(d, J.penetration(a.quad, b.quad)); }));
-      if (d > L.pieces) J.fault(out, "formula-collides", `parts of "${short(t.text)}" run into each other by ${d.toFixed(1)} px`, t.box, d);
+      let d = 0; t.runs.forEach((a, i) => t.runs.slice(i + 1).forEach((b) => { if (!/^\p{M}+$/u.test(a.text) && !/^\p{M}+$/u.test(b.text) && J.penetration(a.quad, b.quad) > 0.2) d = Math.max(d, shared(t, a, b)); }));
+      if (d > L.pieces) J.fault(out, "formula-collides", `parts of "${short(t.text)}" touch or overlap over ${d.toFixed(1)} px²`, t.box, d);
     }
     // A box or circle holding one piece of text is a label for the whole box, so it belongs in the middle.
     for (const s of J.symbols(pic)) {
@@ -62,7 +68,7 @@
   /** Shapes the model needs seen whole, such as a hinge pin, must not be painted over. */
   J.visible = (pic, out, expect) => {
     for (const e of expect.visible ?? []) {
-      const it = pic.items.find((i) => i.subs[0].closed && Math.hypot((i.box.x0 + i.box.x1) / 2 - e.x, (i.box.y0 + i.box.y1) / 2 - e.y) < 1.5 && Math.abs(i.box.x1 - i.box.x0 - 2 * e.r) < 2); if (!it) continue;
+      const it = pic.items.find((i) => i.subs[0].closed && Math.hypot((i.box.x0 + i.box.x1) / 2 - e.x, (i.box.y0 + i.box.y1) / 2 - e.y) < 1.5 && Math.abs(i.box.x1 - i.box.x0 - 2 * e.r) < 2); if (!it) { J.fault(out, "part-covered", `${e.what} cannot be found`, { x0: e.x - e.r, y0: e.y - e.r, x1: e.x + e.r, y1: e.y + e.r }, 1); continue; }
       const rim = it.subs[0].pts, lost = rim.filter((p) => J.covered(pic, p, it.z, it)).length / rim.length; if (lost > 0.1) J.fault(out, "part-covered", `${e.what} is ${(lost * 100).toFixed(0)}% painted over`, it.box, lost);
     }
   };

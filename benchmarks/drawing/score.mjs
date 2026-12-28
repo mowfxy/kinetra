@@ -12,6 +12,8 @@ export const CHECKS = {
   "broken-svg": ["overlap", "invalid coordinates or references", () => true], empty: ["overlap", "nothing drawn", () => true],
 };
 const NOT_PLANTED = new Set(["broken-svg", "empty", "text-refused", "label-collides"]); // plain facts about the file, not judgements
+/** Checks that can only speak when the model gave them something to compare; the others look at every picture. */
+const needed = (c, k) => (CHECKS[k][2] === null || ["part-covered", "dangling-end", "wire-loop"].includes(k) ? applies(c, k) : true);
 const quantile = (s, q) => (s.length ? s[Math.min(s.length - 1, Math.floor(q * s.length))] : null), r3 = (v) => (v === null ? null : Math.round(v * 1000) / 1000);
 const spread = (list) => { const s = [...list].sort((a, b) => a - b); return { n: s.length, median: r3(quantile(s, 0.5)), p95: r3(quantile(s, 0.95)), max: r3(s.at(-1) ?? null) }; };
 const applies = (c, check) => { const f = CHECKS[check][2]; return f ? !!f(c.has, c.shape) : c.measures.some((m) => m.check === check); };
@@ -31,13 +33,14 @@ export function score(every, validation) {
   const hits = Object.values(bySlot).flat().map((c) => c.faults.filter((q) => bump.has(q.check) && !shared.get(c.family).has(q.message)).length);
   checks["label-collides"] = { category: "text", title: CHECKS["label-collides"][1], drawings: hits.length, faulty: hits.filter(Boolean).length, faults: hits.reduce((s, n) => s + n, 0), groups: {} };
   const slots = {}; for (const c of written) { const s = (slots[c.family] ??= { asked: 0, refused: 0, markup: 0, wrong: 0, good: 0 }); s.asked++; if (c.status !== "drawn") s.refused++; else { const has = (k) => c.faults.some((f) => f.check === k); if (has("markup-visible")) s.markup++; else if (has("text-wrong") || has("glyph-missing")) s.wrong++; else s.good++; } }
-  const named = byId.size && [...byId.keys()].some((k) => k.startsWith("named/")) ? NAMED.map((n) => ({ name: n.name, title: n.title, state: namedState(n, byId.get(`named/${n.name}`)) })) : [];
+  const named = byId.size && [...byId.keys()].some((k) => k.startsWith("named/")) ? NAMED.map((n) => ({ name: n.name, title: n.title, state: namedState(n, byId.get(`named/${n.name}`), needed) })) : [];
   const accuracy = {};
   for (const m of drawn.flatMap((c) => c.measures)) { const k = `${m.check} (${m.unit || "abs"})`; const a = (accuracy[k] ??= { list: [], missing: 0, check: m.check }); if (m.value === null) a.missing++; else a.list.push(m.value); }
   for (const [k, a] of Object.entries(accuracy)) { if (CHECKS[a.check] && !trusted(a.check)) delete accuracy[k]; else accuracy[k] = { ...spread(a.list), missing: a.missing }; }
   const tally = (list) => { const n = (f) => list.filter(f).length; return { asked: list.length, drawn: n((c) => c.status === "drawn"), clean: n((c) => c.status === "drawn" && !c.faults.some((f) => trusted(f.check))), crashed: n((c) => c.status === "crashed"), refusedNeedlessly: n((c) => c.status === "refused" && c.should === "draw"), refusedRightly: n((c) => c.status === "refused" && c.should === "refuse"), refusedUndecided: n((c) => c.status === "refused" && c.should === "either"), drewWhatItShouldRefuse: n((c) => c.status === "drawn" && c.should === "refuse") }; };
   const families = {}; for (const c of cases) (families[`${c.group}/${c.group === "parts" ? "all parts" : c.family}`] ??= []).push(c);
-  return { named, slots, drawings: Object.fromEntries([...groups.map((g) => [g, tally(cases.filter((c) => c.group === g))]), ["all", tally(cases)]]), checks, accuracy, renderMs: Object.fromEntries(Object.entries(families).filter(([, l]) => l.some((c) => c.renderMs != null)).map(([k, l]) => [k, spread(l.filter((c) => c.renderMs != null).map((c) => c.renderMs))])) };
+  const cut = general.filter((c) => c.shape.trimmed).length;
+  return { named, slots, trimmed: { drawings: cut, of: general.filter((c) => c.shape.layout || c.shape.trimmed).length }, drawings: Object.fromEntries([...groups.map((g) => [g, tally(cases.filter((c) => c.group === g))]), ["all", tally(cases)]]), checks, accuracy, renderMs: Object.fromEntries(Object.entries(families).filter(([, l]) => l.some((c) => c.renderMs != null)).map(([k, l]) => [k, spread(l.filter((c) => c.renderMs != null).map((c) => c.renderMs))])) };
 }
 
 /** What changed between two results. With the same seed, both are scored again on the drawings they share, so that a
@@ -58,5 +61,5 @@ export function compare(a, b) {
     rows.push(row);
   }
   if (paired) for (const c of both) if (A.get(c.id).status !== c.status) moved.push({ id: c.id, before: A.get(c.id).status, after: c.status });
-  return { named, paired, before: a.meta, after: b.meta, rows, moved, dropped, added, accuracy: Object.fromEntries([...new Set([...Object.keys(a.summary.accuracy), ...Object.keys(b.summary.accuracy)])].map((k) => [k, [a.summary.accuracy[k] ?? null, b.summary.accuracy[k] ?? null]])), drawings: [a.summary.drawings, b.summary.drawings], renderMs: [a.summary.renderMs, b.summary.renderMs] };
+  return { trimmed: [a.summary.trimmed, b.summary.trimmed], named, paired, before: a.meta, after: b.meta, rows, moved, dropped, added, accuracy: Object.fromEntries([...new Set([...Object.keys(a.summary.accuracy), ...Object.keys(b.summary.accuracy)])].map((k) => [k, [a.summary.accuracy[k] ?? null, b.summary.accuracy[k] ?? null]])), drawings: [a.summary.drawings, b.summary.drawings], renderMs: [a.summary.renderMs, b.summary.renderMs] };
 }

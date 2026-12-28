@@ -69,6 +69,21 @@ test("a clean drawing passes and each kind of overlap is named", { skip }, async
   assert.deepEqual(await kinds(`<line x1="20" y1="100" x2="280" y2="100" stroke="#eee"/>` + text(100, 104)), [], "text may sit on a grid line");
 });
 
+test("edits made for new drawing styles do not hide faults", { skip }, async () => {
+  const page = (body: string, vb = "0 0 300 200", w = 300, h = 200) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}"><rect x="0" y="0" width="300" height="200" fill="#fff"/>${body}</svg>`;
+  const kinds = async (svg: string, expect: object) => (await pool!.judge(svg, expect)).faults.map((f: { check: string }) => f.check);
+  // A trimmed or scaled figure is read through its own window, and a part that is off stays off.
+  const box = (x: number) => `<rect x="${x}" y="80" width="60" height="40" fill="none" stroke="#222"/>`, places = { places: [{ kind: "centre", what: "box", x: 130, y: 100, w: 60, h: 40 }] };
+  for (const [vb, w, h] of [["0 0 300 200", 300, 200], ["50 40 200 120", 200, 120], ["50 40 200 120", 400, 240]] as const) { assert.deepEqual(await kinds(page(box(100), vb, w, h), places), [], vb); assert.deepEqual(await kinds(page(box(104), vb, w, h), places), ["placement"], vb); }
+  // A line that its dash pattern stops early is measured where it stops.
+  const ray = { segments: [{ check: "rays", what: "ray", a: { x: 20, y: 50 }, b: { x: 220, y: 50 } }] }, line = (dash: string) => page(`<line x1="20" y1="50" x2="220" y2="50" stroke="#222" stroke-dasharray="${dash}"/>`);
+  assert.deepEqual(await kinds(line("199 200"), ray), []); assert.deepEqual(await kinds(line("120 200"), ray), ["rays"]);
+  // A gate input fed from a written name counts only when it is that signal's own name.
+  const gate = (name: string) => page(`<path data-net="A" data-input="g:0" d="M 60 100 H 140" fill="none" stroke="#333"/><rect x="140" y="80" width="50" height="40" fill="#fff" stroke="#333"/><text x="46" y="104" font-size="12" font-family="Arial" fill="#222">${name}</text>`);
+  const logic = { logic: { wires: [{ net: "A", input: "g:0" }], names: { A: "A" }, drivers: { A: "in" } } };
+  assert.deepEqual(await kinds(gate("A"), logic), []); assert.deepEqual(await kinds(gate("B"), logic), ["connectivity"]);
+});
+
 test("planted faults are caught and drawings checked by eye raise no false alarm", { skip }, async () => {
   const v = await validate(pool!, { perKind: 2, only: /^(gallery\/(projectile|rc-circuit|concave)|example\/toolkit\/proof\/(02|24|27)|template\/(optics|pulley|logic|timing|plot|netlist)\/0|random\/(flow|forces)\/1)/ });
   assert.deepEqual(v.falseAlarms, []);

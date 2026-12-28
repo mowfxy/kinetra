@@ -42,12 +42,17 @@ export async function run(o, log = console.log) {
   try {
     const cases = allCases(E, o.root, { seed: o.seed, ...size }).filter((c) => !o.only || o.only.test(c.id)), svgs = new Map(), rows = []; if (!cases.length) throw new Error("No case matches --only");
     log(`${cases.length} cases, ${pool.size} pages`);
+    const sizeOf = new Map(cases.map((c) => { const m = c.model?.canvas ?? c.model?.opts ?? c.model; return [c.id, Number.isFinite(m?.width) && Number.isFinite(m?.height) ? [m.width, m.height] : c.asked ?? null]; })), asks = (id) => sizeOf.get(id);
     const drawn = []; for (const c of cases) { const { row, svg } = draw(c); rows.push(row); if (svg !== undefined) { svgs.set(c.id, svg); const expect = c.expect; drawn.push({ row, svg, expect }); } } // drawn before judging, so that timing is not disturbed
     log(`drawn in ${((performance.now() - t0) / 1000).toFixed(0)} s`);
     await Promise.all(drawn.map(async ({ row, svg, expect }) => {
       let r; try { r = await pool.judge(svg, expect); } catch (e) { throw new Error(`The judge failed on ${row.id}: ${e.message}`); }
+      // A figure returned at another size than the one asked for has had its canvas cut to it, so how it fills and sits on that
+      // canvas says nothing; those two checks are left out rather than counted as passed. (Netlists never take a size.)
+      const want = asks(row.id), trimmed = !!want && (Math.abs(want[0] - r.width) > 1 || Math.abs(want[1] - r.height) > 1);
+      if (trimmed) { r.faults = r.faults.filter((f) => f.check !== "poor-fill" && f.check !== "off-centre"); row.askedFor = want; }
       const wired = !!(expect.circuit || expect.contacts?.length);
-      Object.assign(row, { status: "drawn", width: r.width, height: r.height, faults: r.faults, measures: r.measures, has: r.has, shape: { layout: !!expect.layout, wired, circuit: !!expect.circuit, labels: !!expect.labels, visible: !!expect.visible?.length }, ...(expect.skipped ? { unchecked: expect.skipped } : {}), ...(r.notes.length ? { notes: r.notes } : {}) });
+      Object.assign(row, { status: "drawn", width: r.width, height: r.height, faults: r.faults, measures: r.measures, has: r.has, shape: { layout: !!expect.layout && !trimmed, ...(trimmed ? { trimmed } : {}), wired, circuit: !!expect.circuit, labels: !!expect.labels, visible: !!expect.visible?.length }, ...(expect.skipped ? { unchecked: expect.skipped } : {}), ...(r.notes.length ? { notes: r.notes } : {}) });
     }));
     log(`judged in ${((performance.now() - t0) / 1000).toFixed(0)} s`);
     const validation = await validate(pool, { perKind: size.perKind }); log(`judge validated in ${((performance.now() - t0) / 1000).toFixed(0)} s: ${validation.caught} of ${validation.planted} planted faults caught`);
@@ -62,6 +67,7 @@ export const resultJson = (r) => { const { cases, ...rest } = r; return JSON.str
 function printSummary(r) {
   const n = r.summary.named; if (n.length) console.log(`\nreported faults: ${n.filter((x) => x.state === "fixed").length} fixed, ${n.filter((x) => x.state !== "fixed").length} not (${n.filter((x) => x.state !== "fixed").map((x) => x.state === "present" ? x.name : `${x.name}: ${x.state}`).join(", ")})`);
   const d = r.summary.drawings.all; console.log(`\n${d.drawn} of ${d.asked} drawn, ${d.clean} without a fault; ${d.refusedNeedlessly} refused needlessly, ${d.crashed} crashed`);
+  if (r.summary.trimmed.drawings) console.log(`${r.summary.trimmed.drawings} of ${r.summary.trimmed.of} figures came back at another size than asked for; canvas fill and centring are not judged on those`);
   for (const cat of ["overlap", "tidiness", "text", "placement", "physics"]) { console.log(`\n${cat}`); for (const [k, c] of Object.entries(r.summary.checks)) if (c.category === cat) console.log(`  ${k.padEnd(20)} ${c.withheld ? "withheld (check not validated)" : `${String(c.faulty).padStart(4)} of ${String(c.drawings).padEnd(5)} drawings, ${c.faults} faults`}`); }
 }
 

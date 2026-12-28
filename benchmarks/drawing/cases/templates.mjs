@@ -140,7 +140,7 @@ function logic(E, r) {
   for (let i = 0; i < n; i++) { const kind = r.of(["AND", "OR", "NAND", "NOR", "XOR", "NOT"]), k = kind === "NOT" ? 1 : 2, inputs = r.shuffle(nets).slice(0, k); gates.push({ id: `g${i}`, kind, inputs, output: `n${i}` }); nets.push(`n${i}`); }
   const circuit = { id: "c", name: "c", inputs: gates.slice(0, ins).map((g) => ({ id: g.id, label: g.output })), outputs: [], gates, nets: [], metadata: {} }, m = { circuit, width: 900, height: 480, title: "Logic" };
   const wires = gates.filter((g) => g.kind !== "INPUT").flatMap((g) => g.inputs.map((net, i) => ({ net, input: `${g.id}:${i}` })));
-  return { model: m, render: () => E.logic.renderLogicSchematic(m), expect: { layout: true, logic: { wires, drivers: Object.fromEntries(gates.map((g) => [g.output, g.id])) } } };
+  return { model: m, render: () => E.logic.renderLogicSchematic(m), expect: { layout: true, logic: { wires, names: Object.fromEntries(gates.slice(0, ins).map((g) => [g.output, g.output])), drivers: Object.fromEntries(gates.map((g) => [g.output, g.id])) } } };
 }
 function timing(E, r) {
   const names = ["CLK", "D", "EN", "Q"].slice(0, r.int(2, 4)), duration = 8, transitions = [], signals = [];
