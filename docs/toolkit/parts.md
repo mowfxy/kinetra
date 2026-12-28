@@ -86,7 +86,7 @@ Multi-line text, optionally framed; origin at the block centre. Lines are given 
 | `size` | 11-13 |
 | `align` | left \| center \| right |
 | `frame` | draw a box |
-| `padding` | px inside the frame (default 4) |
+| `padding` | px inside the frame (default 9 framed, 4 not) |
 | `fill` | frame fill |
 | `color` | text colour |
 
@@ -158,7 +158,7 @@ Line between two anchors: straight, orthogonal (routed around the endpoint parts
 | `margin` | px clearance from bodies (default 12) |
 | `labelAt` | label slot t |
 | `color` | palette colour |
-| `width` | px (default 1.4) |
+| `width` | px (default 1.6) |
 | `dashed` | boolean |
 
 **Anchors:** `start`, `end`, `mid`, `at(t)`, `slot(t)`, `bend(i)`
@@ -182,7 +182,7 @@ Curly brace spanning `from` to `to`; its tip points to the left of the direction
 | `side` | left (default) \| right of from->to |
 | `depth` | tip depth (world, default 12% of the span, at most 0.4) |
 | `color` | palette colour |
-| `width` | px (default 1.2) |
+| `width` | px (default 1.4) |
 
 **Anchors:** `start`, `end`, `mid`, `tip`
 
@@ -294,7 +294,7 @@ Table of text cells with ruled lines; a header row is separated by a heavier rul
 | `rows` | list of rows, each a list of strings or numbers |
 | `header` | first row is a header (default true) |
 | `size` | 11-13 (default 11) |
-| `padding` | px (default 5) |
+| `padding` | px (default 6) |
 | `align` | left \| center |
 
 **Anchors:** `center`, `top`, `bottom`, `left`, `right`, `topLeft`, `topRight`, `bottomLeft`, `bottomRight`, `row(i)`, `col(j)`, `cell(k)`
@@ -395,9 +395,9 @@ Internal hinge or pin joint: a small open circle (white fill) at the origin. It 
 **Anchors:** `center`, `rim(angle)`
 
 ```json
-{ "id": "hinge", "type": "hinge", "at": { "x": 2, "y": 1.5 }, "r": 0.12, "mayTouch": ["hinge_a", "hinge_b"]}
-{ "id": "hinge_a", "type": "beam", "from": { "x": 0.6, "y": 1.5 }, "to": { "x": 1.95, "y": 1.5 }, "depth": 0.16 }
+{ "id": "hinge", "type": "hinge", "at": { "ref": "hinge_a.end", "dx": 0.05 }, "r": 0.12, "mayTouch": ["hinge_a", "hinge_b"]}
 { "id": "hinge_b", "type": "beam", "from": { "x": 2.05, "y": 1.5 }, "to": { "x": 3.4, "y": 1.2 }, "depth": 0.16 }
+{ "id": "hinge_a", "type": "beam", "from": { "x": 0.6, "y": 1.5 }, "to": { "x": 1.95, "y": 1.5 }, "depth": 0.16 }
 ```
 
 ### `ground`
@@ -411,7 +411,7 @@ Hatched surface from `from` to `to`. Hatching goes on the `side` of the directio
 | `from` | point |
 | `to` | point |
 | `side` | left \| right of from->to |
-| `width` | surface line px (default 1.5) |
+| `width` | surface line px (default 2) |
 | `color` | palette colour (default ink) |
 
 **Anchors:** `start`, `end`, `mid`, `at(t)`
@@ -430,7 +430,7 @@ Pulley wheel with its axle; origin at the centre. Ropes wrap it with exact tange
 | --- | --- |
 | `r` | radius |
 | `fill` | palette colour (default surfaceFill) |
-| `stroke` | palette colour (default mechanismLight) |
+| `stroke` | palette colour (default mechanism) |
 
 **Anchors:** `center`, `axle`, `top`, `bottom`, `left`, `right`, `rim(angle)`
 
@@ -448,7 +448,7 @@ Rope along `route`: point references and {around: pulleyId, dir: cw|ccw} items. 
 | --- | --- |
 | `route` | [point, {around: id, dir: "cw"\|"ccw"}, ..., point] |
 | `color` | palette colour (default dimension #444) |
-| `width` | px (default 1.5) |
+| `width` | px (default 1.6) |
 
 **Anchors:** `start`, `end`, `mid`, `at(t)`, `contact(k)`
 
@@ -473,7 +473,7 @@ Zig-zag spring from `from` to `to`. The coil count adapts to the length (about o
 | `amplitude` | half-width (world, default 7 px) |
 | `lead` | straight end fraction (default 0.15) |
 | `color` | palette colour |
-| `width` | px (default 1.4) |
+| `width` | px (default 1.6) |
 
 **Anchors:** `start`, `end`, `mid`
 
@@ -495,7 +495,7 @@ Viscous damper (dashpot) from `from` to `to`: a cylinder on the `from` side and 
 | `to` | point |
 | `bodyWidth` | cylinder width (world, default 14 px) |
 | `color` | palette colour |
-| `width` | px (default 1.4) |
+| `width` | px (default 1.6) |
 
 **Anchors:** `start`, `end`, `mid`
 
@@ -557,7 +557,7 @@ Wheel with a hub and spokes; origin at the centre. Round, so it can be tangentTo
 | `r` | radius |
 | `spokes` | 0-12 (default 6) |
 | `fill` | palette colour (default surfaceFill) |
-| `stroke` | palette colour (default mechanismLight) |
+| `stroke` | palette colour (default mechanism) |
 
 **Anchors:** `center`, `hub`, `top`, `bottom`, `left`, `right`, `contact`, `rim(angle)`
 
@@ -621,7 +621,7 @@ Hanging cable from `from` to `to` that sags `sag` below the chord at mid-span (p
 | `to` | point |
 | `sag` | mid-span sag below the chord (world, default 15% of the span) |
 | `color` | palette colour (default steel) |
-| `width` | px (default 1.6) |
+| `width` | px (default 2) |
 
 **Anchors:** `start`, `end`, `mid`, `lowest`, `at(t)`
 
@@ -803,7 +803,7 @@ Bar magnet (N half in force red, S half in rayAlt blue, letters in their halves)
 
 ### `solenoid`
 
-Solenoid seen from the side along the axis `from` -> `to`: each turn is an ellipse whose front half is solid and back half dashed in guide grey, with optional leads and an iron core.
+Solenoid seen from the side along the axis `from` -> `to`: each turn is an ellipse whose front half is heavy and back half lighter (behind the core), with optional leads and an iron core.
 
 **Positioning:** by point references · **Aliases:** `coil`
 
@@ -816,7 +816,7 @@ Solenoid seen from the side along the axis `from` -> `to`: each turn is an ellip
 | `leads` | draw the two leads (default true) |
 | `core` | draw an iron core (default false) |
 | `color` | palette colour (default mechanism) |
-| `width` | px (default 1.4) |
+| `width` | px (default 2) |
 
 **Anchors:** `start`, `end`, `mid`, `leadStart`, `leadEnd`, `top`, `bottom`
 
@@ -881,7 +881,7 @@ Field or flow line through `points` (smoothed with Catmull-Rom), with arrowheads
 | `points` | list of points (at least 2) |
 | `arrows` | head positions along the line, fractions in (0, 1] |
 | `color` | palette colour (default #225) |
-| `width` | px (default 1.2) |
+| `width` | px (default 1.6) |
 | `dashed` | boolean |
 
 **Anchors:** `start`, `end`, `mid`, `at(t)`
@@ -1109,7 +1109,7 @@ Resistor (zig-zag), as in the template schematic: 0.6 wide, pins pin0/pin1 at ±
 
 ### `capacitor`
 
-Capacitor: two plates 0.3 apart (template geometry); `variant: "polarized"` curves the minus plate and adds a + mark.
+Capacitor: two plates between pins at ±0.15; `variant: "polarized"` curves the minus plate and adds a + mark.
 
 **Positioning:** placed (origin by `at` / `place`)
 
@@ -1618,7 +1618,7 @@ Operational amplifier: a triangle pointing +x; inverting input (inMinus) on top 
 
 ### `wire`
 
-Circuit wire through `points` (pins and corners), 1.2 px ink like the template. `orthogonal: "hv"` or `"vh"` inserts a corner between points that are not axis-aligned. Crossing wires are not connected; mark real nodes with a junction. It may touch the parts whose pins it names.
+Circuit wire through `points` (pins and corners), 1.4 px ink. `orthogonal: "hv"` or `"vh"` inserts a corner between points that are not axis-aligned. Crossing wires are not connected; mark real nodes with a junction. It may touch the parts whose pins it names.
 
 **Positioning:** by point references · **Aliases:** `conductor`
 
@@ -1627,7 +1627,7 @@ Circuit wire through `points` (pins and corners), 1.2 px ink like the template. 
 | `points` | pins and corner points |
 | `orthogonal` | none (default) \| hv \| vh |
 | `color` | palette colour |
-| `width` | px (default 1.2) |
+| `width` | px (default 1.4) |
 
 **Anchors:** `start`, `end`, `vertex(k)`, `at(t)`
 
@@ -1770,7 +1770,7 @@ Transition arrow between two round parts (states): straight when bend is 0, othe
 | `to` | state id |
 | `bend` | -0.45..0.45 (default 0) |
 | `color` | palette colour |
-| `width` | px (default 1.4) |
+| `width` | px (default 1.6) |
 | `labelAt` | label slot t (default 0.5) |
 
 **Anchors:** `start`, `end`, `mid`, `slot(t)`
@@ -1795,7 +1795,7 @@ Self-loop on a round part (a state): a loop centred in direction `angle` (defaul
 | `size` | loop radius as a fraction of the state radius (default 0.7) |
 | `direction` | ccw (default) \| cw |
 | `color` | palette colour |
-| `width` | px (default 1.4) |
+| `width` | px (default 1.6) |
 
 **Anchors:** `apex`, `start`, `end`, `center`
 
@@ -1848,7 +1848,7 @@ A data series on an axes (or polarAxes) element: y = fn(x) over `domain` (defaul
 | `axis` | y (default) \| y2 |
 | `samples` | 2-2000 (default 200) |
 | `color` | palette colour |
-| `width` | px (default 1.6) |
+| `width` | px (default 2) |
 | `dashed` | boolean |
 
 **Anchors:** `start`, `end`, `max`, `min`, `at(x)`, `point(k)`

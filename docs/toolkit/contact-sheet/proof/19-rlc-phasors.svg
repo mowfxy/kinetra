@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="640" height="600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21 -4 584 599" width="584" height="599">
 
-<rect x="0" y="0" width="640" height="600" fill="#fff"/>
+<rect x="21" y="-4" width="584" height="599" fill="#fff"/>
 <g>
-<text x="320" y="16" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="313" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Series RLC circuit: voltage phasors
 </text>
 <line x1="320" y1="292.7272727272727" x2="567.2727272727273" y2="292.7272727272727" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
@@ -24,7 +24,7 @@ Series RLC circuit: voltage phasors
 <ellipse cx="320" cy="292.7272727272727" rx="141.29870129870127" ry="141.29870129870127" fill="none" stroke="#eee" stroke-width="1"/>
 <ellipse cx="320" cy="292.7272727272727" rx="176.6233766233766" ry="176.6233766233766" fill="none" stroke="#eee" stroke-width="1"/>
 <ellipse cx="320" cy="292.7272727272727" rx="211.94805194805193" ry="211.94805194805193" fill="none" stroke="#eee" stroke-width="1"/>
-<ellipse cx="320" cy="292.7272727272727" rx="247.27272727272725" ry="247.27272727272725" fill="none" stroke="#777" stroke-width="1"/>
+<ellipse cx="320" cy="292.7272727272727" rx="247.27272727272725" ry="247.27272727272725" fill="none" stroke="#444" stroke-width="1.2"/>
 <rect x="572.8347272727272" y="286.7272727272727" width="12.515999999999963" height="13.649999999999999" fill="#ffffff" stroke="none"/>
 <text x="579.0927272727272" y="296.5772727272727" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 0°
@@ -74,57 +74,57 @@ Series RLC circuit: voltage phasors
 330°
 </text>
 <defs>
-<marker id="arr-23323232-44" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#222"/>
+<marker id="arr-23323232-43-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#222"/>
 </marker>
 </defs>
-<line x1="320" y1="292.7272727272727" x2="461.2987012987013" y2="292.7272727272727" stroke="#222" stroke-width="1.6" marker-end="url(#arr-23323232-44)" stroke-dasharray=""/>
+<line x1="320" y1="292.7272727272727" x2="461.2987012987013" y2="292.7272727272727" stroke="#222" stroke-width="2" marker-end="url(#arr-23323232-43-1100)" stroke-dasharray="132.5 142.3"/>
 <defs>
-<marker id="arr-23333537616136-46" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#357aa6"/>
+<marker id="arr-23333537616136-45-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#357aa6"/>
 </marker>
 </defs>
-<line x1="320" y1="292.7272727272727" x2="320" y2="80.77922077922076" stroke="#357aa6" stroke-width="1.6" marker-end="url(#arr-23333537616136-46)" stroke-dasharray=""/>
+<line x1="320" y1="292.7272727272727" x2="320" y2="80.77922077922076" stroke="#357aa6" stroke-width="2" marker-end="url(#arr-23333537616136-45-1100)" stroke-dasharray="203.15 212.95"/>
 <defs>
-<marker id="arr-23333737663563-48" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#377f5c"/>
+<marker id="arr-23333737663563-47-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#377f5c"/>
 </marker>
 </defs>
-<line x1="320" y1="292.7272727272727" x2="320" y2="405.7662337662337" stroke="#377f5c" stroke-width="1.6" marker-end="url(#arr-23333737663563-48)" stroke-dasharray=""/>
+<line x1="320" y1="292.7272727272727" x2="320" y2="405.7662337662337" stroke="#377f5c" stroke-width="2" marker-end="url(#arr-23333737663563-47-1100)" stroke-dasharray="104.24 114.04"/>
 <defs>
-<marker id="arr-23633033393262-50" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-49-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="320" y1="292.7272727272727" x2="461.2987012987013" y2="193.8181818181818" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-50)" stroke-dasharray=""/>
+<line x1="320" y1="292.7272727272727" x2="461.2987012987013" y2="193.8181818181818" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-23633033393262-49-1100)" stroke-dasharray="163.68 173.48"/>
 <line x1="461.2987012987013" y1="292.7272727272727" x2="461.2987012987013" y2="193.8181818181818" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
-<path d="M 400 292.7272727272727 L 399.8964150827727 288.6575237274829 L 399.5859285769677 284.5983138430251 L 399.06934452556027 280.5601548968965 L 398.3480006864553 276.5535041981018 L 397.4237650681996 272.58873746116575 L 396.29903109254354 268.6761219369452 L 394.9767113963814 264.82578982432057 L 393.46023028912003 261.0477120316215 L 391.75351488500877 257.35167235573374 L 389.8609849333942 253.74724214575483 L 387.7875413732361 250.2437555168085 L 385.5385536415232 246.85028517820643" fill="none" stroke="#444" stroke-width="1"/>
-<rect x="401.85792495301087" y="258.93598608389595" width="9.439999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="406.5779249530109" y="269.63598608389594" fill="#333" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<path d="M 400 292.7272727272727 L 399.8964150827727 288.6575237274829 L 399.5859285769677 284.5983138430251 L 399.06934452556027 280.5601548968965 L 398.3480006864553 276.5535041981018 L 397.4237650681996 272.58873746116575 L 396.29903109254354 268.6761219369452 L 394.9767113963814 264.82578982432057 L 393.46023028912003 261.0477120316215 L 391.75351488500877 257.35167235573374 L 389.8609849333942 253.74724214575483 L 387.7875413732361 250.2437555168085 L 385.5385536415232 246.85028517820643" fill="none" stroke="#444" stroke-width="1" stroke-linejoin="round"/>
+<rect x="402.00481191572214" y="258.2919651562779" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="407.0348119157221" y="269.8419651562779" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 φ
 </text>
-<rect x="467.2987012987013" y="284.4172727272727" width="55.03927999999996" height="16.620000000000005" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
-<rect x="467.2987012987013" y="284.7572727272727" width="55.03927999999996" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="468.2987012987013" y="295.4572727272727" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-V<tspan font-size="9" dy="3.6">R</tspan><tspan dy="-3.6"> = 20 V</tspan>
+<rect x="467.2987012987013" y="283.69727272727266" width="59.45921999999996" height="18.060000000000002" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<rect x="467.2987012987013" y="284.10727272727263" width="59.45921999999996" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="468.2987012987013" y="295.65727272727264" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">V</tspan><tspan font-size="10" dy="3.9">R</tspan><tspan dy="-3.9"> = 20 V</tspan>
 </text>
-<rect x="285.52" y="58.15922077922076" width="53.50544000000002" height="16.620000000000005" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
-<rect x="285.52" y="58.49922077922075" width="53.50544000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="286.52" y="69.19922077922075" fill="#357aa6" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-V<tspan font-size="9" dy="3.6">L</tspan><tspan dy="-3.6"> = 30 V</tspan>
+<rect x="282.73" y="56.71922077922076" width="57.797559999999976" height="18.060000000000002" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<rect x="282.73" y="57.12922077922077" width="57.797559999999976" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="283.73" y="68.67922077922077" fill="#357aa6" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">V</tspan><tspan font-size="10" dy="3.9">L</tspan><tspan dy="-3.9"> = 30 V</tspan>
 </text>
-<rect x="285.52" y="411.7662337662337" width="55.03928000000002" height="16.620000000000005" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
-<rect x="285.52" y="412.10623376623374" width="55.03928000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="286.52" y="422.80623376623373" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-V<tspan font-size="9" dy="3.6">C</tspan><tspan dy="-3.6"> = 16 V</tspan>
+<rect x="282.73" y="411.7662337662337" width="59.459220000000016" height="18.060000000000002" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<rect x="282.73" y="412.1762337662337" width="59.459220000000016" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="283.73" y="423.7262337662337" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">V</tspan><tspan font-size="10" dy="3.9">C</tspan><tspan dy="-3.9"> = 16 V</tspan>
 </text>
-<rect x="404.4987012987013" y="172.67818181818183" width="91.856" height="15.139999999999986" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
-<rect x="404.4987012987013" y="173.01818181818183" width="91.856" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="405.4987012987013" y="183.71818181818182" fill="#c0392b" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-V = 24.4 V ∠35°
+<rect x="399.8487012987013" y="171.4581818181818" width="99.344" height="16.360000000000014" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<rect x="399.8487012987013" y="171.8681818181818" width="99.344" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="400.8487012987013" y="183.4181818181818" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">V</tspan> = 24.4 V ∠35°
 </text>
-<text x="320" y="592" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-I = 2 A at 0° (reference); R = 10 Ω, X<tspan font-size="8" dy="3.3">L</tspan><tspan dy="-3.3"> = 15 Ω, X</tspan><tspan font-size="8" dy="3.3">C</tspan><tspan dy="-3.3"> = 8 Ω; V = V</tspan><tspan font-size="8" dy="3.3">R</tspan><tspan dy="-3.3"> + V</tspan><tspan font-size="8" dy="3.3">L</tspan><tspan dy="-3.3"> + V</tspan><tspan font-size="8" dy="3.3">C</tspan>
+<text x="313" y="583" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">I</tspan> = 2 A at 0° (reference); <tspan font-style="italic">R</tspan> = 10 Ω, <tspan font-style="italic">X</tspan><tspan font-size="9" dy="3.6">L</tspan><tspan dy="-3.6"> = 15 Ω, </tspan><tspan font-style="italic">X</tspan><tspan font-size="9" dy="3.6">C</tspan><tspan dy="-3.6"> = 8 Ω; </tspan><tspan font-style="italic">V</tspan> = <tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6">R</tspan><tspan dy="-3.6"> + </tspan><tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6">L</tspan><tspan dy="-3.6"> + </tspan><tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6">C</tspan>
 </text>
 </g>
 </svg>

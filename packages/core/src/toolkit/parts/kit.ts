@@ -14,7 +14,9 @@ import type { CollisionShape } from "../geometry.js";
 import { pointInPolygon, pointPolylineDist } from "../geometry.js";
 import { ARROW_HEAD, angleProp, textBox, boolProp, colorProp, lengthProp, propPath, registerPart, strokeWidthProp, textBaselineOffset, textBoxPolygon } from "../parts.js";
 import type { ArrowQuantity, LinkLookup, PartContext, PartDefinition, PartInstance } from "../parts.js";
-import { TOOLKIT_TEXT } from "../style.js";
+import { arrowHead } from "../../diagram/visual.js";
+import type { Shade } from "../../diagram/visual.js";
+import { TOOLKIT_LINE, TOOLKIT_TEXT } from "../style.js";
 import { formatLabelMarkup } from "../text_metrics.js";
 import type { ElementSpec, LabelPosition, NumLike } from "../types.js";
 
@@ -43,28 +45,40 @@ export const fa = (f: Frame, a: number): number => (f.flip ? -a : a) + f.rot;
 
 // --- primitives ------------------------------------------------------------------
 
-/** World-space drawing primitives. Widths are px; text sizes 11-13. */
+/**
+ * World-space drawing primitives. Widths are px; text sizes 11-13. Closed
+ * shapes are outlined at the body weight unless `w` says otherwise, and `lit`
+ * shades their fill (a flat face lit from above, a cylinder, a ball).
+ */
 export type Prim =
   | { k: "line"; a: Vec2; b: Vec2; w: number; color: string; dashed?: boolean }
   | { k: "poly"; pts: Vec2[]; w: number; color: string; dashed?: boolean; closed?: boolean }
-  | { k: "shape"; pts: Vec2[]; fill: string; stroke: string }
-  | { k: "circle"; c: Vec2; r: number; fill: string; stroke: string }
+  | { k: "shape"; pts: Vec2[]; fill: string; stroke: string; w?: number; lit?: Shade }
+  | { k: "circle"; c: Vec2; r: number; fill: string; stroke: string; w?: number; lit?: Shade }
   | { k: "arc"; c: Vec2; r: number; from: number; to: number; w: number; color: string }
-  | { k: "text"; at: Vec2; text: string; size: number; color: string; anchor?: "start" | "middle" | "end" }
-  | { k: "vector"; a: Vec2; b: Vec2; color: string; dashed?: boolean }
-  | { k: "head"; tip: Vec2; dir: number; color: string }
+  | { k: "text"; at: Vec2; text: string; size: number; color: string; anchor?: "start" | "middle" | "end"; upright?: boolean }
+  | { k: "vector"; a: Vec2; b: Vec2; color: string; dashed?: boolean; w?: number }
+  | { k: "head"; tip: Vec2; dir: number; color: string; size?: number }
   | { k: "dot"; c: Vec2; color: string }
-  | { k: "rect"; c: Vec2; w: number; h: number; rxPx: number; fill: string; stroke: string };
+  | { k: "rect"; c: Vec2; w: number; h: number; rxPx: number; fill: string; stroke: string; line?: number; lit?: Shade };
 
 export const line = (a: Vec2, b: Vec2, color = "#222", w = 1.4, dashed = false): Prim => ({ k: "line", a, b, w, color, dashed });
 export const poly = (pts: Vec2[], color = "#222", w = 1.4, closed = false, dashed = false): Prim => ({ k: "poly", pts, w, color, closed, dashed });
-export const shape = (pts: Vec2[], fill: string, stroke = "#222"): Prim => ({ k: "shape", pts, fill, stroke });
-export const circle = (c: Vec2, r: number, fill = "none", stroke = "#222"): Prim => ({ k: "circle", c, r, fill, stroke });
+export const shape = (pts: Vec2[], fill: string, stroke = "#222", w?: number): Prim => ({ k: "shape", pts, fill, stroke, w });
+export const circle = (c: Vec2, r: number, fill = "none", stroke = "#222", w?: number): Prim => ({ k: "circle", c, r, fill, stroke, w });
+/** The same shape with its fill shaded, so that a body reads as solid. White and unfilled shapes stay flat. */
+export const lit = (p: Prim, how: Shade): Prim => (p.k === "shape" || p.k === "circle" || p.k === "rect") && p.fill !== "none" && !/^#f{3}(f{3})?$/i.test(p.fill) ? { ...p, lit: how } : p;
+/** Text that is a symbol's name rather than a variable (a meter's letter, a magnet's pole): never set in italics. */
+export const upright = (p: Prim): Prim => (p.k === "text" ? { ...p, upright: true } : p);
 export const arc = (c: Vec2, r: number, from: number, to: number, color = "#222", w = 1.4): Prim => ({ k: "arc", c, r, from, to, w, color });
 /** Text whose box is vertically centred on `at`; `anchor` says which x it starts, centres or ends at. */
-export const text = (at: Vec2, t: string, size = 12, color = "#222", anchor: "start" | "middle" | "end" = "middle"): Prim => ({ k: "text", at, text: t, size, color, anchor });
-export const vector = (a: Vec2, b: Vec2, color = "#222", dashed = false): Prim => ({ k: "vector", a, b, color, dashed });
-export const head = (tip: Vec2, dir: number, color = "#222"): Prim => ({ k: "head", tip, dir, color });
+export const text = (at: Vec2, t: string, size: number = TOOLKIT_TEXT.defaultLabelSize, color = "#222", anchor: "start" | "middle" | "end" = "middle"): Prim => ({ k: "text", at, text: t, size, color, anchor });
+export const vector = (a: Vec2, b: Vec2, color = "#222", dashed = false, w?: number): Prim => ({ k: "vector", a, b, color, dashed, w });
+/** A solid arrowhead with its point at `tip`; `size` is its length in px (default HEAD_PX). */
+export const head = (tip: Vec2, dir: number, color = "#222", size?: number): Prim => ({ k: "head", tip, dir, color, size });
+/** Head lengths (px) for shafts drawn as lines: proportionate to a shaft of width `w`. */
+export const HEAD_PX = 9;
+export const headFor = (w: number) => (w >= 1.8 ? 11 : w >= 1.4 ? HEAD_PX : w > 1 ? 8 : 7);
 export const dot = (c: Vec2, color = "#222"): Prim => ({ k: "dot", c, color });
 
 /** Same sampling as Scene2D arcs (3 degree steps). Angles in radians. */
@@ -86,14 +100,16 @@ export function roundedRectPoints(c: Vec2, w: number, h: number, r: number, step
   return out;
 }
 
-/** The marker triangle Scene2D draws at a vector tip, in view px. */
-function headView(tip: Vec2, u: Vec2): Vec2[] {
-  const n = perp(u), base = sub(tip, mul(u, ARROW_HEAD.back));
-  return [add(tip, mul(u, ARROW_HEAD.forward)), add(base, mul(n, ARROW_HEAD.halfWidth)), sub(base, mul(n, ARROW_HEAD.halfWidth))];
+/** The arrowhead triangle with its point at `tip`, in view px; the proportions of every head in the figure. */
+function headView(tip: Vec2, u: Vec2, size: number): Vec2[] {
+  const n = perp(u), base = sub(tip, mul(u, size)), hw = size * ARROW_HEAD.halfWidth / ARROW_HEAD.back;
+  return [tip, add(base, mul(n, hw)), sub(base, mul(n, hw))];
 }
 
 /** World direction (radians) -> view unit vector (view y points down). */
 const viewDir = (dir: number): Vec2 => ({ x: Math.cos(dir), y: -Math.sin(dir) });
+
+const bodyW = (w: number | undefined) => w ?? TOOLKIT_LINE.body;
 
 export function drawPrims(prims: Prim[], ctx: PartContext): Scene2DShape[] {
   const out: Scene2DShape[] = [];
@@ -101,15 +117,15 @@ export function drawPrims(prims: Prim[], ctx: PartContext): Scene2DShape[] {
   for (const p of prims) {
     switch (p.k) {
       case "line": out.push({ kind: "segment", from: p.a, to: p.b, color: p.color, width: p.w, dashed: !!p.dashed }); break;
-      case "poly": { const pts = p.closed ? [...p.pts, p.pts[0]!] : p.pts; for (let i = 1; i < pts.length; i++) out.push({ kind: "segment", from: pts[i - 1]!, to: pts[i]!, color: p.color, width: p.w, dashed: !!p.dashed }); break; }
-      case "shape": out.push({ kind: "polygon", points: p.pts, fill: p.fill, stroke: p.stroke }); break;
-      case "circle": out.push({ kind: "circle", center: p.c, r: p.r, fill: p.fill, stroke: p.stroke }); break;
+      case "poly": out.push({ kind: "polyline", points: p.closed ? [...p.pts, p.pts[0]!] : p.pts, color: p.color, width: p.w, dashed: !!p.dashed }); break;
+      case "shape": out.push({ kind: "polygon", points: p.pts, fill: p.fill, stroke: p.stroke, width: bodyW(p.w), shade: p.lit }); break;
+      case "circle": out.push({ kind: "circle", center: p.c, r: p.r, fill: p.fill, stroke: p.stroke, width: bodyW(p.w), shade: p.lit }); break;
       case "arc": out.push({ kind: "arc", center: p.c, r: p.r, fromDeg: p.from / DEG, toDeg: p.to / DEG, color: p.color, width: p.w }); break;
-      case "text": { const c = ctx.view.toView(p.at); out.push({ kind: "label", at: W({ x: c.x, y: c.y + textBaselineOffset(p.size) }), text: p.text, color: p.color, size: p.size, anchor: p.anchor ?? "middle" }); break; }
-      case "vector": out.push({ kind: "vector", at: p.a, v: sub(p.b, p.a), color: p.color, dashed: !!p.dashed }); break;
-      case "head": { const t = ctx.view.toView(p.tip); out.push({ kind: "polygon", points: headView(t, viewDir(p.dir)).map(W), fill: p.color, stroke: "none" }); break; }
+      case "text": { const c = ctx.view.toView(p.at); out.push({ kind: "label", at: W({ x: c.x, y: c.y + textBaselineOffset(p.size) }), text: p.text, color: p.color, size: p.size, anchor: p.anchor ?? "middle", upright: p.upright }); break; }
+      case "vector": out.push({ kind: "vector", at: p.a, v: sub(p.b, p.a), color: p.color, dashed: !!p.dashed, width: p.w }); break;
+      case "head": { const t = ctx.view.toView(p.tip); out.push({ kind: "polygon", points: headView(t, viewDir(p.dir), p.size ?? HEAD_PX).map(W), fill: p.color, stroke: "none" }); break; }
       case "dot": out.push({ kind: "point", at: p.c, color: p.color }); break;
-      case "rect": out.push({ kind: "rect", origin: { x: p.c.x - p.w / 2, y: p.c.y - p.h / 2 }, size: { w: p.w, h: p.h }, fill: p.fill, stroke: p.stroke, rx: p.rxPx }); break;
+      case "rect": out.push({ kind: "rect", origin: { x: p.c.x - p.w / 2, y: p.c.y - p.h / 2 }, size: { w: p.w, h: p.h }, fill: p.fill, stroke: p.stroke, rx: p.rxPx, width: bodyW(p.line), shade: p.lit }); break;
     }
   }
   return out;
@@ -122,37 +138,38 @@ const soft = (color: string): { soft?: true } => color === GRID_COLOR ? { soft: 
 export function collidePrims(prims: Prim[], ctx: PartContext): CollisionShape[] {
   const out: CollisionShape[] = [];
   const V = (p: Vec2) => ctx.view.toView(p);
-  const closed = (pts: Vec2[], fill: string, stroke: string) => {
+  const closed = (pts: Vec2[], fill: string, stroke: string, w: number) => {
     if (fill !== "none") out.push({ kind: "area", points: pts });
-    if (stroke !== "none") out.push({ kind: "stroke", points: pts, r: 0.5, closed: true });
+    if (stroke !== "none") out.push({ kind: "stroke", points: pts, r: w / 2, closed: true });
   };
   for (const p of prims) {
     switch (p.k) {
       case "line": out.push({ kind: "stroke", points: [V(p.a), V(p.b)], r: p.w / 2, ...soft(p.color) }); break;
       case "poly": out.push({ kind: "stroke", points: p.pts.map(V), r: p.w / 2, closed: !!p.closed, ...soft(p.color) }); break;
-      case "shape": closed(p.pts.map(V), p.fill, p.stroke); break;
+      case "shape": closed(p.pts.map(V), p.fill, p.stroke, bodyW(p.w)); break;
       case "circle": {
         const c = V(p.c), r = p.r * ctx.view.scale;
-        if (p.fill !== "none") out.push({ kind: "disc", c, r: r + (p.stroke !== "none" ? 0.5 : 0) });
-        else out.push({ kind: "stroke", points: circlePoly(c, r, 96), r: 0.5 + r * (1 - Math.cos(Math.PI / 96)), closed: true, ...soft(p.stroke) });
+        if (p.fill !== "none") out.push({ kind: "disc", c, r: r + (p.stroke !== "none" ? bodyW(p.w) / 2 : 0) });
+        else out.push({ kind: "stroke", points: circlePoly(c, r, 96), r: bodyW(p.w) / 2 + r * (1 - Math.cos(Math.PI / 96)), closed: true, ...soft(p.stroke) });
         break;
       }
       case "arc": out.push({ kind: "stroke", points: arcSamples(p.c, p.r, p.from, p.to).map(V), r: p.w / 2, ...soft(p.color) }); break;
       case "text": { const c = V(p.at); out.push({ kind: "area", points: textBoxPolygon(c.x, c.y + textBaselineOffset(p.size), p.text, p.size, p.anchor ?? "middle"), strict: true }); break; }
       case "vector": {
         const a = V(p.a), b = V(p.b), l = dist(a, b);
-        if (l === 0) { out.push({ kind: "disc", c: a, r: 0.8 }); break; }
+        const hw = (p.w ?? TOOLKIT_LINE.vector) / 2;
+        if (l === 0) { out.push({ kind: "disc", c: a, r: hw }); break; }
         const u = unit(sub(b, a));
-        out.push({ kind: "stroke", points: [a, b], r: 0.8 }, { kind: "area", points: headView(b, u) });
+        out.push({ kind: "stroke", points: [a, b], r: hw }, { kind: "area", points: headView(b, u, arrowHead(l).length) });
         break;
       }
-      case "head": out.push({ kind: "area", points: headView(V(p.tip), viewDir(p.dir)) }); break;
+      case "head": out.push({ kind: "area", points: headView(V(p.tip), viewDir(p.dir), p.size ?? HEAD_PX) }); break;
       case "dot": out.push({ kind: "disc", c: V(p.c), r: 3 }); break;
       case "rect": {
         // Chords of the 5-degree sampled corners lie inside the true arc by at most rx(1 - cos 2.5deg).
         const pts = roundedRectPoints(p.c, p.w, p.h, p.rxPx / ctx.view.scale).map(V);
         if (p.fill !== "none") out.push({ kind: "area", points: pts });
-        if (p.stroke !== "none") out.push({ kind: "stroke", points: pts, r: 0.5 + p.rxPx * (1 - Math.cos(2.5 * DEG)), closed: true });
+        if (p.stroke !== "none") out.push({ kind: "stroke", points: pts, r: bodyW(p.line) / 2 + p.rxPx * (1 - Math.cos(2.5 * DEG)), closed: true });
         break;
       }
     }
@@ -422,18 +439,19 @@ export const px = (ctx: PartContext, n: number) => n / ctx.view.scale;
 /** Arrow-shaft polyline with a head at its last point; the shaft stops under the head. */
 export function arrowPath(pts: Vec2[], ctx: PartContext, color: string, w = 1.6, dashed = false, startHead = false): Prim[] {
   const out: Prim[] = [];
-  const trim = px(ctx, 3);
+  // The shaft's ink stops inside the head, so the point stays sharp.
+  const size = headFor(w), trimAt = (a: Vec2, b: Vec2) => Math.min(px(ctx, size * 0.8), dist(a, b) * 0.95);
   const shaft = pts.map(p => ({ ...p }));
   const endDir = (a: Vec2, b: Vec2) => angleOf(sub(b, a));
   const n = shaft.length;
   if (n < 2) return out;
   const de = endDir(shaft[n - 2]!, shaft[n - 1]!), tipE = shaft[n - 1]!;
-  shaft[n - 1] = sub(tipE, mul(v(Math.cos(de), Math.sin(de)), trim));
+  shaft[n - 1] = sub(tipE, mul(v(Math.cos(de), Math.sin(de)), trimAt(shaft[n - 2]!, tipE)));
   let tipS: Vec2 | undefined, ds = 0;
-  if (startHead) { ds = endDir(shaft[1]!, shaft[0]!); tipS = shaft[0]!; shaft[0] = sub(tipS, mul(v(Math.cos(ds), Math.sin(ds)), trim)); }
+  if (startHead) { ds = endDir(shaft[1]!, shaft[0]!); tipS = shaft[0]!; shaft[0] = sub(tipS, mul(v(Math.cos(ds), Math.sin(ds)), trimAt(shaft[1]!, tipS))); }
   out.push(poly(shaft, color, w, false, dashed));
-  out.push(head(tipE, de, color));
-  if (tipS) out.push(head(tipS, ds, color));
+  out.push(head(tipE, de, color, size));
+  if (tipS) out.push(head(tipS, ds, color, size));
   return out;
 }
 
