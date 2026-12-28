@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+
+<rect x="0" y="0" width="800" height="520" fill="#fff"/>
+<g>
+<path d="M 371.318510914304 312.31572119188553 L 459.60293262094905 257.3442660181023 L 428.681489085696 207.68427880811447 L 340.39706737905095 262.6557339818977 Z" fill="#cfe4ff" stroke="#1f4f8b" stroke-width="1"/>
+<defs>
+<marker id="arr-23363637313761-1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#66717a"/>
+</marker>
+</defs>
+<line x1="400" y1="260" x2="554.4977379866289" y2="163.7999534458794" stroke="#66717a" stroke-width="1.6" marker-end="url(#arr-23363637313761-1)" stroke-dasharray="4 4"/>
+<defs>
+<marker id="arr-23363637313761-3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#66717a"/>
+</marker>
+</defs>
+<line x1="400" y1="260" x2="303.7999534458794" y2="105.50226201337111" stroke="#66717a" stroke-width="1.6" marker-end="url(#arr-23363637313761-3)" stroke-dasharray="4 4"/>
+<defs>
+<marker id="arr-23633033393262-5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+</marker>
+</defs>
+<line x1="400" y1="260" x2="400" y2="400.4" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-5)" stroke-dasharray=""/>
+<defs>
+<marker id="arr-23633033393262-7" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+</marker>
+</defs>
+<line x1="400" y1="260" x2="337.00272859589626" y2="158.82607878169614" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-7)" stroke-dasharray=""/>
+<defs>
+<marker id="arr-23633033393262-9" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+</marker>
+</defs>
+<line x1="400" y1="260" x2="462.9972714041037" y2="220.77392121830388" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-9)" stroke-dasharray=""/>
+<rect x="413" y="304.72499999999997" width="50.36" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="438.18" y="316.275" fill="#1f4f8b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+8.6 kg
+</text>
+<text x="560.4977379866289" y="155.09995344587938" fill="#66717a" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+x
+</text>
+<text x="309.7999534458794" y="96.8022620133711" fill="#66717a" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+y
+</text>
+<text x="406" y="415.7" fill="#c0392b" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+W = 84.37 N
+</text>
+<text x="343.00272859589626" y="150.12607878169612" fill="#c0392b" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+N = 71.62 N
+</text>
+<text x="468.9972714041037" y="236.07392121830387" fill="#c0392b" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+f = 44.59 N
+</text>
+<text x="400" y="512" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Force arrows share one scale; components refer to the displayed frame
+</text>
+</g>
+</svg>

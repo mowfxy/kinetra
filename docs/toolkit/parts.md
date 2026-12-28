@@ -145,7 +145,7 @@ Straight arrow with heads at both ends (drawn as two Scene2D vectors from the mi
 
 ### `connector`
 
-Line between two anchors: straight, orthogonal (routed around the endpoint parts and any `avoid` parts with few bends and few crossings of other connectors in `avoid`) or curved. Ends: arrow, dot or none. It may touch the parts it connects, and it may cross another straight or orthogonal connector cleanly (at 30° or more, 10 px from corners and ends) without mayTouch.
+Line between two anchors: straight, orthogonal (routed around every part, with the fewest bends and crossings) or curved. Ends: arrow, dot or none. It may touch the parts it connects, and it may cross another straight or orthogonal connector cleanly (at 30° or more, 10 px from corners and ends) without mayTouch.
 
 **Positioning:** by point references · **Aliases:** `wireArrow`, `link`, `signal`
 
@@ -154,12 +154,12 @@ Line between two anchors: straight, orthogonal (routed around the endpoint parts
 | `from` | point |
 | `to` | point |
 | `route` | straight \| orthogonal \| curved |
-| `via` | explicit corner points (orthogonal; skips routing) |
+| `via` | explicit corner points (orthogonal; skips routing; corners up to 6 px off an axis are squared up) |
 | `start` | none \| arrow \| dot |
 | `end` | arrow (default) \| dot \| none |
 | `fromSide` | exit direction left/right/up/down (default: inferred) |
 | `toSide` | entry side of the target |
-| `avoid` | element ids to route around |
+| `avoid` | element ids that must be cleared at the full margin (all other parts are avoided anyway) |
 | `margin` | px clearance from bodies (default 12) |
 | `labelAt` | label slot t |
 | `color` | palette colour |
@@ -244,7 +244,7 @@ Angle mark at `vertex` from the ray toward `start` counter-clockwise to the ray 
 ```json
 { "id": "angleArc", "type": "angleArc", "vertex": "angleArc_a.start", "start": "angleArc_a.end", "end": "angleArc_b.end", "r": 0.6, "text": "θ", "arrow": true}
 { "id": "angleArc_a", "type": "segment", "from": { "x": 0.8, "y": 0.8 }, "to": { "x": 3.3, "y": 0.8 }}
-{ "id": "angleArc_b", "type": "segment", "from": { "x": 0.8, "y": 0.8 }, "to": { "x": 2.515, "y": 1.619 }, "mayTouch": ["angleArc_a"]}
+{ "id": "angleArc_b", "type": "segment", "from": { "x": 0.8, "y": 0.8 }, "to": { "x": 2.438, "y": 1.763 }, "mayTouch": ["angleArc_a"]}
 ```
 
 ### `leader`

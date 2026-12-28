@@ -216,7 +216,7 @@ sketch<{ h: number; clampH: number; arm: number; kind: "clamp" | "ring"; grip: n
     pen.fill(box(p.h * 0.09, b / 2, p.h * 0.36, b), C.mechanismMid, GLASS, 1).fill(box(0, (p.h + b) / 2, 2 * t, p.h - b), C.steel, GLASS, 1);
     if (p.kind === "ring") { pen.fill(box((p.arm - g) / 2, y, p.arm - g, 1.4 * t), C.steel, GLASS, 1).fill(box(p.arm, y, 2 * g, 1.6 * t), C.steel, GLASS, 1); }
     else {
-      const jw = Math.max(p.h * 0.012, pen.px(2.5)), jh = Math.max(p.h * 0.035, pen.px(5));
+      const jw = Math.max(p.h * 0.012, pen.px(2.5)), jh = Math.max(p.h * 0.022, pen.px(5));
       pen.fill(box((p.arm - g - jw) / 2, y, p.arm - g - jw, 1.4 * t), C.steel, GLASS, 1);
       for (const s of [1, -1]) pen.fill(box(p.arm + s * (g + jw / 2), y, jw, 2 * jh), C.mechanismMid, GLASS, 1);
     }

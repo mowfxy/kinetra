@@ -42,16 +42,16 @@ Ladder against a smooth wall: free-body diagram
 <text x="325.88235294117646" y="203.0235294117647" fill="#333" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 L = 5 m
 </text>
-<rect x="231.7771764705883" y="408.1586728059162" width="12.328000000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="232.7771764705883" y="418.85867280591617" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="231.2771764705883" y="408.1586728059162" width="12.328000000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="232.2771764705883" y="418.85867280591617" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 W
 </text>
-<rect x="325.08941176470597" y="236.22" width="13.232719999999972" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="326.08941176470597" y="246.92" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="326.913051764706" y="236.22" width="13.232719999999972" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="327.913051764706" y="246.92" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 N<tspan font-size="9" dy="3.6">f</tspan>
 </text>
-<rect x="284.6590970619698" y="420.78117647058826" width="5.336000000000013" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="285.6590970619698" y="431.48117647058825" fill="#357aa6" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="286.71109706196984" y="420.78117647058826" width="5.336000000000013" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="287.71109706196984" y="431.48117647058825" fill="#357aa6" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 f
 </text>
 <rect x="194.0032558792067" y="73.84381620006762" width="16.879999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>

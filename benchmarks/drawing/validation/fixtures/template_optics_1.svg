@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+
+<rect x="0" y="0" width="800" height="460" fill="#fff"/>
+<g>
+<text x="400" y="16" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+thin lens diverging
+</text>
+<line x1="65.71428571428572" y1="227" x2="734.2857142857142" y2="227" stroke="#a0a0a0" stroke-width="1" stroke-linecap="round"/>
+<line x1="400" y1="305" x2="400" y2="149" stroke="#526873" stroke-width="2" stroke-linecap="round"/>
+<path d="M -0.189 -1.6520000000000001 L 0 -1.4000000000000001 L 0.189 -1.6520000000000001" fill="none" stroke="#526873" stroke-width="2" vector-effect="non-scaling-stroke" transform="matrix(55.714285714285715 0 0 -55.714285714285715 400 227)"/>
+<path d="M -0.189 1.6520000000000001 L 0 1.4000000000000001 L 0.189 1.6520000000000001" fill="none" stroke="#526873" stroke-width="2" vector-effect="non-scaling-stroke" transform="matrix(55.714285714285715 0 0 -55.714285714285715 400 227)"/>
+<line x1="315.70428571428573" y1="234.02" x2="315.70428571428573" y2="219.98" stroke="#666" stroke-width="1" stroke-linecap="round"/>
+<line x1="484.29571428571427" y1="234.02" x2="484.29571428571427" y2="219.98" stroke="#666" stroke-width="1" stroke-linecap="round"/>
+<line x1="253.19285714285715" y1="187.49857142857144" x2="400" y2="187.49857142857144" stroke="#ba4b37" stroke-width="1.3" stroke-linecap="round"/>
+<defs>
+<marker id="arr-23626134623337-8" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#ba4b37"/>
+</marker>
+</defs>
+<line x1="323.6602857142857" y1="187.49857142857144" x2="341.27714285714285" y2="187.49857142857144" stroke="#ba4b37" stroke-width="1.6" marker-end="url(#arr-23626134623337-8)" stroke-dasharray=""/>
+<line x1="400" y1="187.49857142857144" x2="731.8326355027201" y2="32" stroke="#ba4b37" stroke-width="1.3" stroke-linecap="round"/>
+<defs>
+<marker id="arr-23626134623337-11" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#ba4b37"/>
+</marker>
+</defs>
+<line x1="559.2796650413056" y1="112.85925714285713" x2="599.099581301632" y2="94.19942857142857" stroke="#ba4b37" stroke-width="1.6" marker-end="url(#arr-23626134623337-11)" stroke-dasharray=""/>
+<line x1="400" y1="187.49857142857144" x2="346.4514929742389" y2="212.59169203747072" stroke="#ba4b37" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="253.19285714285715" y1="187.49857142857144" x2="400" y2="227" stroke="#2679a0" stroke-width="1.3" stroke-linecap="round"/>
+<defs>
+<marker id="arr-23323637396130-15" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#2679a0"/>
+</marker>
+</defs>
+<line x1="323.6602857142857" y1="206.45925714285715" x2="341.27714285714285" y2="211.19942857142857" stroke="#2679a0" stroke-width="1.6" marker-end="url(#arr-23323637396130-15)" stroke-dasharray=""/>
+<line x1="400" y1="227" x2="734.2857142857142" y2="316.9463269178639" stroke="#2679a0" stroke-width="1.3" stroke-linecap="round"/>
+<defs>
+<marker id="arr-23323637396130-18" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#2679a0"/>
+</marker>
+</defs>
+<line x1="560.4571428571428" y1="270.1742369205747" x2="600.5714285714286" y2="280.96779615071836" stroke="#2679a0" stroke-width="1.6" marker-end="url(#arr-23323637396130-18)" stroke-dasharray=""/>
+<line x1="400" y1="227" x2="346.4514929742389" y2="212.59169203747072" stroke="#2679a0" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4"/>
+<defs>
+<marker id="arr-23333333-21" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#333"/>
+</marker>
+</defs>
+<line x1="253.19285714285715" y1="227" x2="253.19285714285715" y2="187.49857142857144" stroke="#333" stroke-width="1.6" marker-end="url(#arr-23333333-21)" stroke-dasharray=""/>
+<defs>
+<marker id="arr-23333837373563-23" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#38775c"/>
+</marker>
+</defs>
+<line x1="346.4514929742389" y1="227" x2="346.4514929742389" y2="212.59169203747072" stroke="#38775c" stroke-width="1.6" marker-end="url(#arr-23333837373563-23)" stroke-dasharray="4 4"/>
+<rect x="310.42748571428575" y="249.36" width="10.553600000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="315.70428571428573" y="260.06" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+F
+</text>
+<rect x="461.4845142857143" y="260.46000000000004" width="17.811200000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="470.3901142857143" y="271.16" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+F′
+</text>
+<rect x="199.55285714285714" y="164.79857142857145" width="46.64" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="245.19285714285712" y="175.49857142857144" fill="#222" font-size="12" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+object
+</text>
+<rect x="256.73149297423885" y="156.09169203747072" width="98.72" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="257.73149297423885" y="166.7916920374707" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+virtual image
+</text>
+<text x="400" y="452" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Paraxial model · solid: light rays · dashed: backward extensions
+</text>
+</g>
+</svg>

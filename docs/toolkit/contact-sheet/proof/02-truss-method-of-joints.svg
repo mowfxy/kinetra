@@ -137,16 +137,16 @@ Free body of joint B
 </marker>
 </defs>
 <line x1="739.2857142857142" y1="182.85714285714286" x2="739.2857142857142" y2="290" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-72)" stroke-dasharray=""/>
-<rect x="244.09142857142857" y="162.05714285714285" width="55.02799999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="245.09142857142857" y="172.75714285714284" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="251.05742857142855" y="162.05714285714285" width="55.02800000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="252.05742857142855" y="172.75714285714284" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 P = 20 kN
 </text>
-<rect x="55.84571428571428" y="378.71500000000003" width="16.827079999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="56.84571428571428" y="389.415" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="55.87217428571428" y="378.71500000000003" width="16.82708000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="56.87217428571428" y="389.415" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 R<tspan font-size="9" dy="3.6">A</tspan>
 </text>
-<rect x="484.41714285714284" y="385.67928571428575" width="16.879999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="485.41714285714284" y="396.37928571428574" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="484.1895028571428" y="385.67928571428575" width="16.879999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="485.1895028571428" y="396.37928571428574" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 R<tspan font-size="9" dy="3.6">C</tspan>
 </text>
 <rect x="676.5362355791269" y="174.88714285714286" width="21.658159999999953" height="14.799999999999999" fill="#ffffff" stroke="none"/>
@@ -165,8 +165,8 @@ F<tspan font-size="9" dy="3.6">BE</tspan>
 <text x="778.7151929923014" y="185.58714285714285" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 F<tspan font-size="9" dy="3.6">BC</tspan>
 </text>
-<rect x="734.5657142857142" y="297.84000000000003" width="9.440000000000055" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="735.5657142857142" y="308.54" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="734.2837142857143" y="297.84000000000003" width="9.440000000000055" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="735.2837142857143" y="308.54" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 P
 </text>
 <text x="450" y="422" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

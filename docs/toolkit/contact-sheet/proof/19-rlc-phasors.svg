@@ -108,19 +108,19 @@ Series RLC circuit: voltage phasors
 <text x="468.2987012987013" y="295.4572727272727" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 V<tspan font-size="9" dy="3.6">R</tspan><tspan dy="-3.6"> = 20 V</tspan>
 </text>
-<rect x="285.52" y="58.15922077922076" width="53.50544000000002" height="16.620000000000005" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
-<rect x="285.52" y="58.49922077922075" width="53.50544000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="286.52" y="69.19922077922075" fill="#357aa6" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="293.24728" y="58.15922077922076" width="53.50544000000002" height="16.620000000000005" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<rect x="293.24728" y="58.49922077922075" width="53.50544000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="294.24728" y="69.19922077922075" fill="#357aa6" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 V<tspan font-size="9" dy="3.6">L</tspan><tspan dy="-3.6"> = 30 V</tspan>
 </text>
-<rect x="285.52" y="411.7662337662337" width="55.03928000000002" height="16.620000000000005" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
-<rect x="285.52" y="412.10623376623374" width="55.03928000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="286.52" y="422.80623376623373" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="292.48036" y="411.7662337662337" width="55.03928000000002" height="16.620000000000005" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<rect x="292.48036" y="412.10623376623374" width="55.03928000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="293.48036" y="422.80623376623373" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 V<tspan font-size="9" dy="3.6">C</tspan><tspan dy="-3.6"> = 16 V</tspan>
 </text>
-<rect x="404.4987012987013" y="172.67818181818183" width="91.856" height="15.139999999999986" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
-<rect x="404.4987012987013" y="173.01818181818183" width="91.856" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="405.4987012987013" y="183.71818181818182" fill="#c0392b" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="415.3707012987013" y="172.67818181818183" width="91.856" height="15.139999999999986" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<rect x="415.3707012987013" y="173.01818181818183" width="91.856" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="416.3707012987013" y="183.71818181818182" fill="#c0392b" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 V = 24.4 V ∠35°
 </text>
 <text x="320" y="592" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

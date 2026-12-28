@@ -686,13 +686,13 @@ yield σ<tspan font-size="9" dy="3.6">Y</tspan><tspan dy="-3.6"> = 250 MPa</tspa
 <ellipse cx="407.02702702702703" cy="110.36036036036035" rx="3.5" ry="3.5" fill="#fff" stroke="#222" stroke-width="1"/>
 <line x1="606.2297297297297" y1="171.518018018018" x2="613.2297297297297" y2="164.518018018018" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="606.2297297297297" y1="164.518018018018" x2="613.2297297297297" y2="171.518018018018" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<rect x="473.89837837837837" y="254.1417117117117" width="57.367999999999995" height="15.139999999999986" fill="#cfe4ff" stroke="none" stroke-width="1" rx="0"/>
-<rect x="473.89837837837837" y="254.48171171171174" width="57.367999999999995" height="14.799999999999999" fill="#cfe4ff" stroke="none"/>
-<text x="474.89837837837837" y="265.1817117117117" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="479.69437837837836" y="254.1417117117117" width="57.36800000000005" height="15.139999999999986" fill="#cfe4ff" stroke="none" stroke-width="1" rx="0"/>
+<rect x="479.69437837837836" y="254.48171171171174" width="57.36800000000005" height="14.799999999999999" fill="#cfe4ff" stroke="none"/>
+<text x="480.69437837837836" y="265.1817117117117" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 toughness
 </text>
-<rect x="346.50702702702705" y="87.08036036036036" width="105.12727999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="347.50702702702705" y="97.78036036036036" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="354.463387027027" y="87.08036036036036" width="105.12727999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="355.463387027027" y="97.78036036036036" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 UTS σ<tspan font-size="9" dy="3.6">U</tspan><tspan dy="-3.6"> = 400 MPa</tspan>
 </text>
 <rect x="615.7297297297296" y="147.218018018018" width="42.67999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>

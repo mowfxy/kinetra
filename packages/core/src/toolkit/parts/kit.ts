@@ -160,14 +160,22 @@ export function collidePrims(prims: Prim[], ctx: PartContext): CollisionShape[] 
   return out;
 }
 
-/** World bounding box of the primitives (text measured at the view scale). */
+/**
+ * World bounding box of the primitives without stroke widths, so relations
+ * measure the nominal size: a 1.4 wide box is 1.4 wide and a chain of rightOf
+ * parts lands exactly where the arithmetic says. Collision shapes
+ * (collidePrims) still cover the strokes. Text is measured at the view scale.
+ */
 export function boxPrims(prims: Prim[], ctx: PartContext) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  const grow = (p: Vec2) => { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); };
-  for (const s of collidePrims(prims, ctx)) {
-    if (s.kind === "disc") { const c = ctx.view.toWorld(s.c), r = s.r / ctx.view.scale; grow(v(c.x - r, c.y - r)); grow(v(c.x + r, c.y + r)); continue; }
-    const r = s.kind === "stroke" ? s.r / ctx.view.scale : 0;
-    for (const q of s.points) { const w = ctx.view.toWorld(q); grow(v(w.x - r, w.y - r)); grow(v(w.x + r, w.y + r)); }
+  const grow = (p: Vec2, r = 0) => { x0 = Math.min(x0, p.x - r); y0 = Math.min(y0, p.y - r); x1 = Math.max(x1, p.x + r); y1 = Math.max(y1, p.y + r); };
+  for (const p of prims) {
+    if (p.k === "circle") { grow(p.c, p.r); continue; }
+    if (p.k === "rect") { grow(v(p.c.x - p.w / 2, p.c.y - p.h / 2)); grow(v(p.c.x + p.w / 2, p.c.y + p.h / 2)); continue; }
+    for (const s of collidePrims([p], ctx)) {
+      if (s.kind === "disc") grow(ctx.view.toWorld(s.c), s.r / ctx.view.scale);
+      else for (const q of s.points) grow(ctx.view.toWorld(q));
+    }
   }
   return { x0, y0, x1, y1 };
 }
