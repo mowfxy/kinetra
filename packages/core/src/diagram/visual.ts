@@ -329,7 +329,8 @@ export function frameOf(ink: Extent, w: number, h: number, title: string | undef
   }
   // The title keeps its canvas position when the drawing reaches up beside it, likewise the caption.
   // Further lines and fractions extend the title upwards and the caption downwards.
-  const T = title ? textSpan(title, size.title) : { above: 0, below: 0 }, K = caption ? textSpan(caption, size.caption) : { above: 0, below: 0 };
+  const span = (t: string, k: number) => (isStructured(t) ? textSpan(t, k) : { above: k * 0.85, below: k * 0.3 });
+  const T = title ? span(title, size.title) : { above: 0, below: 0 }, K = caption ? span(caption, size.caption) : { above: 0, below: 0 };
   const titleUp = title ? T.above - size.title * 0.85 : 0, titleDown = title ? T.below - size.title * 0.3 : 0, capUp = caption ? K.above - size.caption * 0.85 : 0, capDown = caption ? K.below - size.caption * 0.3 : 0;
   const titleY = Math.max(17, i.y0 - FRAME.gap - size.title * 0.22), captionY = Math.min(h - 8, i.y1 + FRAME.gap + size.caption * 0.85);
   const beside = (title && i.y0 < 17 + size.title * 0.25) || (caption && i.y1 > h - 8 - size.caption);
