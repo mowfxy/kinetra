@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 -4 532 459" width="532" height="459">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="52 -4 517 459" width="517" height="459">
 
-<rect x="42" y="-4" width="532" height="459" fill="#fff"/>
+<rect x="52" y="-4" width="517" height="459" fill="#fff"/>
 <g>
-<text x="308" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="310.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Three-process cycle on a P–V diagram
 </text>
 <path d="M 90.74626865671645 50.149253731343265 L 90.74626865671645 379.7014925373134 L 549.2537313432837 379.7014925373134" fill="none" stroke="#444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -93,7 +93,7 @@ W
 <text x="440.4268656716419" y="308.580895522388" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 3
 </text>
-<text x="308" y="443" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="310.5" y="443" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 1→2 isobaric, 2→3 isochoric, 3→1 isothermal; shaded area = net work
 </text>
 </g>

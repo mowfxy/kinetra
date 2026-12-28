@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 9 836 425" width="836" height="425">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 9 801 425" width="801" height="425">
 
-<rect x="4" y="9" width="836" height="425" fill="#fff"/>
+<rect x="17" y="9" width="801" height="425" fill="#fff"/>
 <g>
-<text x="422" y="30" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="417.5" y="30" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Truss: method of joints
 </text>
 <line x1="64.28571428571428" y1="290" x2="278.57142857142856" y2="290" stroke="#526873" stroke-width="2.5" stroke-linecap="round"/>
@@ -176,7 +176,7 @@ Free body of joint <tspan font-style="italic">B</tspan>
 <text x="734.9502142857141" y="309.46" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 P
 </text>
-<text x="422" y="422" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="417.5" y="422" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Equilateral panels (4 m), <tspan font-style="italic">P</tspan> = 20 kN at <tspan font-style="italic">B</tspan><tspan dx="0.72">; </tspan><tspan font-style="italic">T</tspan> = tension, <tspan font-style="italic">C</tspan> = compression · Arrow scale: 1 unit = 10 kN (force)
 </text>
 </g>

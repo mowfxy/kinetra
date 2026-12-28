@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="63 -4 539 608" width="539" height="608">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 -4 476 608" width="476" height="608">
 
-<rect x="63" y="-4" width="539" height="608" fill="#fff"/>
+<rect x="82" y="-4" width="476" height="608" fill="#fff"/>
 <g>
-<text x="332.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="320" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Electric dipole: field lines and equipotentials
 </text>
 <ellipse cx="229.77443609022555" cy="297.7443609022556" rx="14.43609022556391" ry="14.43609022556391" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>
@@ -46,7 +46,7 @@ Electric dipole: field lines and equipotentials
 <text x="327" y="572.971052631579" fill="#38775c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">V</tspan> = 0
 </text>
-<text x="332.5" y="592" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="320" y="592" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Streamlines integrated from <tspan font-style="italic">E</tspan><tspan dx="0.72">; equipotentials of </tspan><tspan font-style="italic">V</tspan> = <tspan font-style="italic">kq</tspan><tspan dx="0.72">(1/</tspan><tspan dx="0.72" font-style="italic">r</tspan><tspan font-size="9" dy="3.6" dx="0.72">+</tspan><tspan dy="-3.6"> − 1/</tspan><tspan dx="0.72" font-style="italic">r</tspan><tspan font-size="9" dy="3.6" dx="0.72">−</tspan><tspan dy="-3.6">)</tspan>
 </text>
 </g>

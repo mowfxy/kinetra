@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="51 8 669 384" width="669" height="384">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="51 8 645 384" width="645" height="384">
 
-<rect x="51" y="8" width="669" height="384" fill="#fff"/>
+<rect x="51" y="8" width="645" height="384" fill="#fff"/>
 <g>
-<text x="385.5" y="29" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="373.5" y="29" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Inverting amplifier with an ideal op-amp
 </text>
 <path d="M 358.3636363636364 171.54545454545456 L 358.3636363636364 289.3636363636364 L 476.18181818181813 230.45454545454547 Z" fill="#fff" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
@@ -59,7 +59,7 @@ Inverting amplifier with an ideal op-amp
 <text x="508.9574281818183" y="70.84181818181821" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">i</tspan><tspan font-size="10" dy="3.9" dx="0.78">f</tspan>
 </text>
-<text x="385.5" y="380" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="373.5" y="380" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Virtual ground at the inverting input: <tspan font-style="italic">i</tspan><tspan font-size="9" dy="3.6" dx="0.72">in</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">i</tspan><tspan font-size="9" dy="3.6" dx="0.72">f</tspan><tspan dy="-3.6">, so </tspan><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6" dx="1.2">out</tspan><tspan dy="-3.6"> = −(</tspan><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6" dx="0.72">f</tspan><tspan dy="-3.6">/</tspan><tspan dx="0.72" font-style="italic">R</tspan><tspan font-size="9" dy="3.6" dx="0.72">in</tspan><tspan dy="-3.6">) </tspan><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6" dx="1.2">in</tspan>
 </text>
 </g>

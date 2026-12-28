@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 64 702 386" width="702" height="386">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 64 638 386" width="638" height="386">
 
-<rect x="8" y="64" width="702" height="386" fill="#fff"/>
+<rect x="40" y="64" width="638" height="386" fill="#fff"/>
 <g>
 <text x="359" y="85" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Moore machine: output 1 after two or more consecutive 1s

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 35 776 368" width="776" height="368">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 35 772 368" width="772" height="368">
 
-<rect x="32" y="35" width="776" height="368" fill="#fff"/>
+<rect x="32" y="35" width="772" height="368" fill="#fff"/>
 <g>
-<text x="420" y="56" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="418" y="56" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Archimedes: cone, sphere and cylinder
 </text>
 <defs>
@@ -141,7 +141,7 @@ r
 <text x="680.5999999999999" y="362.15000000000003" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">V</tspan> = 2πr<tspan font-size="10" dy="-5.2">3</tspan>
 </text>
-<text x="420" y="391" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="418" y="391" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 With height <tspan font-style="italic">h</tspan> = 2<tspan font-style="italic">r</tspan> the volumes are in the ratio 1 : 2 : 3
 </text>
 </g>

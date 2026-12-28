@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 17 760 545" width="760" height="545">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 17 694 545" width="694" height="545">
 
-<rect x="0" y="17" width="760" height="545" fill="#fff"/>
+<rect x="33" y="17" width="694" height="545" fill="#fff"/>
 <g>
 <text x="380" y="38" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Binary search for 23

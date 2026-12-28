@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 27 720 501" width="720" height="501">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="78 27 564 501" width="564" height="501">
 
-<rect x="0" y="27" width="720" height="501" fill="#fff"/>
+<rect x="78" y="27" width="564" height="501" fill="#fff"/>
 <g>
 <text x="360" y="48" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 A max-heap and its array

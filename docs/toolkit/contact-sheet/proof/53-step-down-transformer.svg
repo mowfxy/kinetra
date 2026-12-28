@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 25 760 318" width="760" height="318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="57 25 688 318" width="688" height="318">
 
-<rect x="0" y="25" width="760" height="318" fill="#fff"/>
+<rect x="57" y="25" width="688" height="318" fill="#fff"/>
 <g>
-<text x="380" y="46" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="401" y="46" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Step-down transformer feeding a load
 </text>
 <ellipse cx="110" cy="210" rx="36" ry="36" fill="#fff" stroke="#222" stroke-width="1.6"/>
@@ -52,7 +52,7 @@ Step-down transformer feeding a load
 <text x="541.134" y="101.66" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">I</tspan><tspan font-size="10" dy="3.9" dx="0.78">s</tspan><tspan dy="-3.9"> = 5 A</tspan>
 </text>
-<text x="380" y="331" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="401" y="331" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Ideal, <tspan font-style="italic">N</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> : </tspan><tspan font-style="italic">N</tspan><tspan font-size="9" dy="3.6" dx="0.72">s</tspan><tspan dy="-3.6"> = 10 : 1: 230 V becomes 23 V, the 4.6 Ω load takes 5 A and the supply 0.5 A (115 W each side)</tspan>
 </text>
 </g>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 7 651 535" width="651" height="535">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="41 7 610 535" width="610" height="535">
 
-<rect x="18" y="7" width="651" height="535" fill="#fff"/>
+<rect x="41" y="7" width="610" height="535" fill="#fff"/>
 <g>
-<text x="343.5" y="28" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="346" y="28" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Histogram and box plot of the same marks
 </text>
 <line x1="81.60000000000001" y1="230.13333333333327" x2="625.6" y2="230.13333333333327" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
@@ -109,7 +109,7 @@ mark
 <line x1="603.84" y1="431.1866666666666" x2="603.84" y2="418.9466666666666" stroke="#1f4f8b" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M 299.20000000000005 437.3066666666666 L 435.20000000000005 437.3066666666666 L 435.20000000000005 412.8266666666666 L 299.20000000000005 412.8266666666666 Z" fill="#cfe4ff" stroke="#1f4f8b" stroke-width="1.6" stroke-linejoin="round"/>
 <line x1="364.4800000000001" y1="437.3066666666666" x2="364.4800000000001" y2="412.8266666666666" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/>
-<text x="343.5" y="530" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="346" y="530" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 30 marks: grouped mean 54.7; median 52, quartiles 40 and 65, interquartile range 25
 </text>
 </g>

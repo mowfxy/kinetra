@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 10 1180 370" width="1180" height="370">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="13 10 1179 370" width="1179" height="370">
 
-<rect x="12" y="10" width="1180" height="370" fill="#fff"/>
+<rect x="13" y="10" width="1179" height="370" fill="#fff"/>
 <g>
-<text x="602" y="31" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="602.5" y="31" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Kinetra toolkit parts: plots
 </text>
 <line x1="75" y1="142.5" x2="75" y2="70" stroke="#eee" stroke-width="1" stroke-linecap="round"/>

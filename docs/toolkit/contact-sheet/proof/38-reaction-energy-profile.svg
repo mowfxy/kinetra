@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 -4 658 454" width="658" height="454">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 -4 609 454" width="609" height="454">
 
-<rect x="17" y="-4" width="658" height="454" fill="#fff"/>
+<rect x="42" y="-4" width="609" height="454" fill="#fff"/>
 <g>
-<text x="346" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="346.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Catalysed and uncatalysed reaction
 </text>
 <path d="M 64 395.6 L 64 44.00000000000006" fill="none" stroke="#777" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -97,7 +97,7 @@ with catalyst: 60
 <text x="448.3415" y="77.78200000000004" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 transition state
 </text>
-<text x="346" y="438" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="346.5" y="438" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 kJ/mol at 298 K: lowering <tspan font-style="italic">E</tspan><tspan font-size="9" dy="3.6" dx="0.72">a</tspan><tspan dy="-3.6"> from 90 to 60 makes the reaction 1.8 × 10</tspan><tspan font-size="9" dy="-4.8">5</tspan><tspan dy="4.8"> times faster</tspan>
 </text>
 </g>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 25 738 457" width="738" height="457">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 25 737 457" width="737" height="457">
 
-<rect x="54" y="25" width="738" height="457" fill="#fff"/>
+<rect x="54" y="25" width="737" height="457" fill="#fff"/>
 <g>
-<text x="423" y="46" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="422.5" y="46" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Pumping between two open tanks
 </text>
 <defs>
@@ -86,7 +86,7 @@ pump
 <text x="463.56140579710154" y="373.944347826087" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 gate valve
 </text>
-<text x="423" y="470" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="422.5" y="470" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">Q</tspan> = 12 L/s through <tspan font-style="italic">D</tspan> = 80 mm pipe; pump head <tspan font-style="italic">H</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> = Δ</tspan><tspan dx="0.72" font-style="italic">z</tspan> + <tspan font-style="italic">h</tspan><tspan font-size="9" dy="3.6" dx="0.72">L</tspan>
 </text>
 </g>

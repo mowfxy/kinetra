@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 10 532 397" width="532" height="397">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="79 10 484 397" width="484" height="397">
 
-<rect x="55" y="10" width="532" height="397" fill="#fff"/>
+<rect x="79" y="10" width="484" height="397" fill="#fff"/>
 <g>
 <text x="321" y="31" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 TCP three-way handshake
