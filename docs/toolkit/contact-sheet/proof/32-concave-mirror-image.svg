@@ -81,7 +81,7 @@ object
 image
 </text>
 <text x="329" y="386" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan> = 3 m, <tspan font-style="italic">f</tspan> = <tspan font-style="italic">R</tspan>/2 = 1.5 m, object at 4 m: image at 2.4 m, real, inverted, reduced
+<tspan font-style="italic">R</tspan> = 3 m, <tspan font-style="italic">f</tspan> = <tspan font-style="italic">R</tspan><tspan dx="1.2">/2 = 1.5 m, object at 4 m: image at 2.4 m, real, inverted, reduced</tspan>
 </text>
 </g>
 </svg>

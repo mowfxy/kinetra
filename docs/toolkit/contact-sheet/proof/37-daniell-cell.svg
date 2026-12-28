@@ -49,24 +49,24 @@ V
 <path d="M 404 60 L 527.1 60 L 527.1 130" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 245 60 L 236 63.24000000000001 L 236 56.75999999999999 Z" fill="#2679a0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 469.5 60 L 460.5 63.24000000000001 L 460.5 56.75999999999999 Z" fill="#2679a0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="93.83237999999999" y="435.15000000000003" width="162.33524" height="17.26" fill="#ffffff" stroke="none"/>
+<rect x="93.44237999999999" y="435.15000000000003" width="163.11524000000006" height="17.26" fill="#ffffff" stroke="none"/>
 <text x="175" y="449.55" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-anode (−): Zn → Zn<tspan font-size="10" dy="-5.2">2+</tspan><tspan dy="5.2"> + 2</tspan><tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2">−</tspan>
+anode (−): Zn → Zn<tspan font-size="10" dy="-5.2">2+</tspan><tspan dy="5.2"> + 2</tspan><tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2" dx="0.78">−</tspan>
 </text>
-<rect x="437.33238" y="435.15000000000003" width="175.33523999999994" height="17.26" fill="#ffffff" stroke="none"/>
+<rect x="436.94238" y="435.15000000000003" width="176.11524000000003" height="17.26" fill="#ffffff" stroke="none"/>
 <text x="525" y="449.55" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-cathode (+): Cu<tspan font-size="10" dy="-5.2">2+</tspan><tspan dy="5.2"> + 2</tspan><tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2">−</tspan><tspan dy="5.2"> → Cu</tspan>
+cathode (+): Cu<tspan font-size="10" dy="-5.2">2+</tspan><tspan dy="5.2"> + 2</tspan><tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2" dx="0.78">−</tspan><tspan dy="5.2"> → Cu</tspan>
 </text>
-<rect x="232.96308000000002" y="36.49999999999997" width="15.07383999999999" height="17.26" fill="#ffffff" stroke="none"/>
-<text x="233.96308000000002" y="50.89999999999998" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2">−</tspan>
+<rect x="232.57308000000003" y="36.49999999999997" width="15.853839999999991" height="17.26" fill="#ffffff" stroke="none"/>
+<text x="233.57308000000003" y="50.89999999999998" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2" dx="0.78">−</tspan>
 </text>
-<rect x="457.46308" y="36.49999999999997" width="15.073840000000018" height="17.26" fill="#ffffff" stroke="none"/>
-<text x="458.46308" y="50.89999999999998" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2">−</tspan>
+<rect x="457.07308" y="36.49999999999997" width="15.853839999999991" height="17.26" fill="#ffffff" stroke="none"/>
+<text x="458.07308" y="50.89999999999998" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2" dx="0.78">−</tspan>
 </text>
 <text x="354" y="472" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">E</tspan>°(Cu<tspan font-size="9" dy="-4.8">2+</tspan><tspan dy="4.8">/Cu) = +0.34 V, </tspan><tspan font-style="italic">E</tspan>°(Zn<tspan font-size="9" dy="-4.8">2+</tspan><tspan dy="4.8">/Zn) = −0.76 V: </tspan><tspan font-style="italic">E</tspan>° = 1.10 V, Δ<tspan font-style="italic">G</tspan>° = −nFE° = −212 kJ/mol
+<tspan font-style="italic">E</tspan><tspan dx="0.72">°(Cu</tspan><tspan font-size="9" dy="-4.8">2+</tspan><tspan dy="4.8">/Cu) = +0.34 V, </tspan><tspan font-style="italic">E</tspan><tspan dx="0.72">°(Zn</tspan><tspan font-size="9" dy="-4.8">2+</tspan><tspan dy="4.8">/Zn) = −0.76 V: </tspan><tspan font-style="italic">E</tspan><tspan dx="0.72">° = 1.10 V, Δ</tspan><tspan dx="0.72" font-style="italic">G</tspan><tspan dx="0.72">° = −nFE° = −212 kJ/mol</tspan>
 </text>
 </g>
 </svg>

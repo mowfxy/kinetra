@@ -45,9 +45,9 @@ FA<tspan font-size="9" dy="3.6">0</tspan>
 <text x="764.0625" y="113.69062500000001" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 1
 </text>
-<rect x="726.17022" y="278.91812500000003" width="38.284560000000056" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="725.78022" y="278.91812500000003" width="39.06456000000003" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="745.3125" y="290.878125" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">S</tspan><tspan font-size="10" dy="3.9">0</tspan><tspan dy="-3.9"> = 1</tspan>
+<tspan font-style="italic">S</tspan><tspan font-size="10" dy="3.9" dx="0.78">0</tspan><tspan dy="-3.9"> = 1</tspan>
 </text>
 <path d="M 492.1875 246.25 L 604.6875 246.25 L 604.6875 147.8125 L 492.1875 147.8125 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 492.1875 246.25 L 604.6875 246.25 L 604.6875 147.8125 L 492.1875 147.8125 L 492.1875 246.25" fill="none" stroke="#50616b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -88,9 +88,9 @@ FA<tspan font-size="9" dy="3.6">1</tspan>
 <text x="567.1875" y="113.69062500000001" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 1
 </text>
-<rect x="529.29522" y="278.91812500000003" width="38.284560000000056" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="528.90522" y="278.91812500000003" width="39.06456000000003" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="548.4375" y="290.878125" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">S</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9"> = 0</tspan>
+<tspan font-style="italic">S</tspan><tspan font-size="10" dy="3.9" dx="0.78">1</tspan><tspan dy="-3.9"> = 0</tspan>
 </text>
 <path d="M 664.453125 197.03125 L 636.496875 197.03125" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 629.296875 197.03125 L 638.296875 193.79125 L 638.296875 200.27125 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
@@ -133,9 +133,9 @@ FA<tspan font-size="9" dy="3.6">2</tspan>
 <text x="370.3125" y="113.69062500000001" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 1
 </text>
-<rect x="332.4202200000001" y="278.91812500000003" width="38.28456" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="351.5625000000001" y="290.878125" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">S</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9"> = 1</tspan>
+<rect x="332.03022000000004" y="278.91812500000003" width="39.06455999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="351.56250000000006" y="290.878125" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">S</tspan><tspan font-size="10" dy="3.9" dx="0.78">2</tspan><tspan dy="-3.9"> = 1</tspan>
 </text>
 <path d="M 467.57812500000006 197.03125 L 439.62187500000005 197.03125" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 432.42187500000006 197.03125 L 441.42187500000006 193.79125 L 441.42187500000006 200.27125 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
@@ -178,9 +178,9 @@ FA<tspan font-size="9" dy="3.6">3</tspan>
 <text x="173.4375000000001" y="113.69062500000001" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 0
 </text>
-<rect x="135.5452200000001" y="278.91812500000003" width="38.28456" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="135.1552200000001" y="278.91812500000003" width="39.06456" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="154.6875000000001" y="290.878125" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">S</tspan><tspan font-size="10" dy="3.9">3</tspan><tspan dy="-3.9"> = 1</tspan>
+<tspan font-style="italic">S</tspan><tspan font-size="10" dy="3.9" dx="0.78">3</tspan><tspan dy="-3.9"> = 1</tspan>
 </text>
 <path d="M 270.70312500000006 197.03125 L 242.7468750000001 197.03125" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 235.5468750000001 197.03125 L 244.5468750000001 193.79125 L 244.5468750000001 200.27125 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>

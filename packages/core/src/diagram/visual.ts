@@ -5,7 +5,7 @@
  * with even margins. See docs/toolkit/style-contract.md.
  */
 import { isStructured, textMetrics, typesetText, wrapText } from "../toolkit/formula.js";
-import { measureLabelWidth, scriptOf } from "../toolkit/text_metrics.js";
+import { measureLabelWidth, scriptFontSize, scriptOf } from "../toolkit/text_metrics.js";
 import type { SvgElement, Vec2 } from "./primitives.js";
 
 // --- line weights ------------------------------------------------------------------
@@ -156,7 +156,7 @@ export function italicFlags(chars: string[]): boolean[] {
       const operator = /[=+−\-*/(<>·^]\s*$/.test(before) || /^\s*(?:[=+−*/()<>·,\u0001]|\d)/.test(flat.slice(w.j)) || !base[w.j - 1] || (w.j < n && !base[w.j]);
       if (/[aAI]/.test(w.t) && prose && !operator) continue;
       mark(w.i, w.j);
-    } else if (/^Δ[A-Za-z\u0370-\u03ff]$/.test(w.t)) mark(w.i + 1, w.j);
+    } else if (/^[ΔΣ][A-Za-z\u0370-\u03ff]$/.test(w.t)) mark(w.i + 1, w.j);
     else if ((PRODUCT.test(w.t) && !NOT_PRODUCT.has(w.t)) || /^[αβγδεζηθκλμνξρστφχψω][A-Za-z\u0370-\u03ff]{1,3}$/.test(w.t)) for (let k = w.i; k < w.j; k++) out[k] = chars[k] !== "π";
   }
   // Index scripts are variables (x, y, i, n); descriptive scripts (max, in, N) stay upright.
@@ -169,6 +169,37 @@ export function italicFlags(chars: string[]): boolean[] {
     i = j - 1;
   }
   return out;
+}
+
+/** How far (em) an italic letter leans over whatever upright mark follows it. */
+const lean = (c: string) => (/[vwxyFPVWYTfγσ]/.test(c) ? 0.1 : /[A-Za-z\u0370-\u03ff]/.test(c) ? 0.06 : 0);
+/**
+ * Italic correction: the gap (em of the letter's own size) after each code
+ * point, so that "F" does not lean into its subscript nor "x" into a bracket.
+ * An italic letter straight after an upright Δ, a slash or a bracket gets a
+ * little room too.
+ */
+export function italicGaps(chars: string[], flags: boolean[]): number[] {
+  return chars.map((c, i) => {
+    const next = chars[i + 1];
+    if (next === undefined || /[\s\u2009\u0001]/.test(next)) return 0;
+    const here = scriptOf(c), kind = scriptOf(next)?.kind;
+    if (flags[i] && (!flags[i + 1] || kind !== here?.kind)) return lean(here?.ch ?? c) + (next === "/" || (kind && /[xyzj]/.test(scriptOf(next)!.ch)) ? 0.04 : 0);
+    return !flags[i] && flags[i + 1] && (/[ΔΣ/]/.test(c) || (c === "(" && /[xyzjf]/.test(next))) ? 0.06 : 0;
+  });
+}
+const gapMemo = new Map<string, { base: number; script: number }>();
+/** The italic correction in a whole label: em of its base size and of its script size. */
+export function gapsOf(t: string): { base: number; script: number } {
+  let g = gapMemo.get(t);
+  if (!g) {
+    if (gapMemo.size > 4000) gapMemo.clear();
+    const chars = [...t];
+    g = { base: 0, script: 0 };
+    for (const [i, e] of italicGaps(chars, italicFlags(chars)).entries()) if (e) g[scriptOf(chars[i]!) ? "script" : "base"] += e;
+    gapMemo.set(t, g);
+  }
+  return g;
 }
 
 const decode = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
@@ -187,7 +218,7 @@ export function italiciseVariables(svg: string): string {
     const runs = [...body!.matchAll(/<tspan([^>]*)>([^<]*)<\/tspan>|([^<]+)/g)].map(m => ({ a: m[1] ?? null, chars: [...decode(m[2] ?? m[3] ?? "")].map(c => (m[1] && /font-size=/.test(m[1]) && c === "−" ? "-" : c)) }));
     // A run in a smaller size is a script; carry it as one so the rules see it.
     const chars = runs.flatMap(r => r.chars.map(c => (r.a !== null && /font-size=/.test(r.a) && c.codePointAt(0)! < 0x400 ? String.fromCodePoint((/dy="-/.test(r.a) ? 0xe400 : 0xe000) + c.codePointAt(0)!) : c)));
-    const flags = italicFlags(chars);
+    const flags = italicFlags(chars), size = Number(/font-size="([^"]*)"/.exec(attrs)?.[1] ?? 12), gaps = italicGaps(chars, flags).map((e, i) => Math.round(e * (scriptOf(chars[i]!) ? scriptFontSize(size) : size) * 100) / 100);
     if (!flags.some(Boolean)) return whole;
     if (runs.length === 1 && runs[0]!.a === null && flags.every(Boolean)) return `<text ${attrs} font-style="italic">${content}</text>`;
     let k = 0, out = "";
@@ -195,9 +226,9 @@ export function italiciseVariables(svg: string): string {
       let first = true;
       for (let i = 0; i < r.chars.length;) {
         let j = i + 1;
-        while (j < r.chars.length && flags[k + j] === flags[k + i]) j++;
+        while (j < r.chars.length && flags[k + j] === flags[k + i] && !gaps[k + j - 1]) j++;
         const it = flags[k + i]!, t = encode(r.chars.slice(i, j).join("")).replace(/-/g, r.a !== null && /font-size=/.test(r.a) ? "−" : "-");
-        const a = `${r.a === null ? "" : first ? r.a : r.a.replace(/ dy="[^"]*"/, "")}${it ? ' font-style="italic"' : ""}`;
+        const a = `${r.a === null ? "" : first ? r.a : r.a.replace(/ dy="[^"]*"/, "")}${gaps[k + i - 1] ? ` dx="${gaps[k + i - 1]}"` : ""}${it ? ' font-style="italic"' : ""}`;
         out += a ? `<tspan${a}>${t}</tspan>` : r.a === null || !first ? t : `<tspan>${t}</tspan>`;
         first = false; i = j;
       }

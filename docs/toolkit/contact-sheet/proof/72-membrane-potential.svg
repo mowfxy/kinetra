@@ -108,16 +108,16 @@ outside: 5 mmol/L K<tspan font-size="10" dy="-5.2">+</tspan>
 <text x="160" y="354.55" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 inside: 140 mmol/L K<tspan font-size="10" dy="-5.2">+</tspan>
 </text>
-<rect x="581.335165" y="342.59000000000003" width="77.32966999999996" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="580.945165" y="342.59000000000003" width="78.10966999999994" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="620" y="354.55" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">E</tspan><tspan font-size="10" dy="3.9">K</tspan><tspan dy="-3.9"> = −89 mV</tspan>
+<tspan font-style="italic">E</tspan><tspan font-size="10" dy="3.9" dx="0.78">K</tspan><tspan dy="-3.9"> = −89 mV</tspan>
 </text>
-<rect x="371.74158" y="60.23999999999998" width="16.516840000000002" height="17.26" fill="#ffffff" stroke="none"/>
-<text x="372.74158" y="74.63999999999999" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">K</tspan><tspan font-size="10" dy="-5.2">+</tspan>
+<rect x="371.35158" y="60.23999999999998" width="17.296839999999975" height="17.26" fill="#ffffff" stroke="none"/>
+<text x="372.35158" y="74.63999999999999" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">K</tspan><tspan font-size="10" dy="-5.2" dx="0.78">+</tspan>
 </text>
 <text x="380" y="384" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-37 °<tspan font-style="italic">C</tspan>, [<tspan font-style="italic">K</tspan><tspan font-size="9" dy="-4.8">+</tspan><tspan dy="4.8">]</tspan><tspan font-size="9" dy="3.6">in</tspan><tspan dy="-3.6"> = 140, [</tspan><tspan font-style="italic">K</tspan><tspan font-size="9" dy="-4.8">+</tspan><tspan dy="4.8">]</tspan><tspan font-size="9" dy="3.6">out</tspan><tspan dy="-3.6"> = 5 mmol/L: </tspan><tspan font-style="italic">E</tspan><tspan font-size="9" dy="3.6">K</tspan><tspan dy="-3.6"> = (</tspan><tspan font-style="italic">RT</tspan>/<tspan font-style="italic">F</tspan>) ln(5/140) = −89 mV
+37 °<tspan font-style="italic">C</tspan><tspan dx="0.72">, [</tspan><tspan font-style="italic">K</tspan><tspan font-size="9" dy="-4.8" dx="0.72">+</tspan><tspan dy="4.8">]</tspan><tspan font-size="9" dy="3.6">in</tspan><tspan dy="-3.6"> = 140, [</tspan><tspan font-style="italic">K</tspan><tspan font-size="9" dy="-4.8" dx="0.72">+</tspan><tspan dy="4.8">]</tspan><tspan font-size="9" dy="3.6">out</tspan><tspan dy="-3.6"> = 5 mmol/L: </tspan><tspan font-style="italic">E</tspan><tspan font-size="9" dy="3.6" dx="0.72">K</tspan><tspan dy="-3.6"> = (</tspan><tspan font-style="italic">RT</tspan><tspan dx="1.68">/</tspan><tspan dx="0.72" font-style="italic">F</tspan><tspan dx="1.2">) ln(5/140) = −89 mV</tspan>
 </text>
 </g>
 </svg>

@@ -120,36 +120,36 @@ H
 <text x="808.5180669809067" y="192.74951875747576" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
 H
 </text>
-<rect x="317.898" y="256.94148148148145" width="224.20399999999995" height="49.079999999999984" fill="none" stroke="#444" stroke-width="1.4" rx="0"/>
-<line x1="317.898" y1="281.4814814814814" x2="542.102" y2="281.4814814814814" stroke="#444" stroke-width="1.6" stroke-linecap="round"/>
-<line x1="399.152" y1="256.94148148148145" x2="399.152" y2="306.0214814814814" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
-<line x1="489.58000000000004" y1="256.94148148148145" x2="489.58000000000004" y2="306.0214814814814" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
-<rect x="324.2005" y="262.94148148148145" width="68.649" height="12.540000000000001" fill="#ffffff" stroke="none"/>
-<text x="358.525" y="273.06148148148145" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="317.568" y="256.94148148148145" width="224.86400000000003" height="49.079999999999984" fill="none" stroke="#444" stroke-width="1.4" rx="0"/>
+<line x1="317.568" y1="281.4814814814814" x2="542.432" y2="281.4814814814814" stroke="#444" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="398.822" y1="256.94148148148145" x2="398.822" y2="306.0214814814814" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="489.90999999999997" y1="256.94148148148145" x2="489.90999999999997" y2="306.0214814814814" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="323.8705" y="262.94148148148145" width="68.649" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="358.195" y="273.06148148148145" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 bonds broken
 </text>
-<rect x="405.152" y="262.94148148148145" width="78.428" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<rect x="404.822" y="262.94148148148145" width="79.08799999999997" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="444.366" y="273.06148148148145" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-4 C–<tspan font-style="italic">H</tspan> + 2 <tspan font-style="italic">O</tspan>=<tspan font-style="italic">O</tspan>
+4 C–<tspan font-style="italic">H</tspan> + 2 <tspan font-style="italic">O</tspan><tspan dx="0.66">=</tspan><tspan font-style="italic">O</tspan>
 </text>
-<rect x="495.58" y="262.94148148148145" width="40.52199999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
-<text x="515.841" y="273.06148148148145" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="495.9099999999999" y="262.94148148148145" width="40.52199999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="516.1709999999999" y="273.06148148148145" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2648 kJ
 </text>
-<rect x="323.89799999999997" y="287.4814814814814" width="69.25400000000002" height="12.540000000000001" fill="#ffffff" stroke="none"/>
-<text x="358.525" y="297.6014814814814" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="323.568" y="287.4814814814814" width="69.25400000000002" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="358.195" y="297.6014814814814" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 bonds formed
 </text>
-<rect x="405.152" y="287.4814814814814" width="78.428" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<rect x="404.822" y="287.4814814814814" width="79.08799999999997" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="444.366" y="297.6014814814814" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-2 C=<tspan font-style="italic">O</tspan> + 4 <tspan font-style="italic">O</tspan>–<tspan font-style="italic">H</tspan>
+2 C=<tspan font-style="italic">O</tspan> + 4 <tspan font-style="italic">O</tspan><tspan dx="0.66">–</tspan><tspan font-style="italic">H</tspan>
 </text>
-<rect x="495.58" y="287.4814814814814" width="40.52199999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
-<text x="515.841" y="297.6014814814814" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="495.9099999999999" y="287.4814814814814" width="40.52199999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="516.1709999999999" y="297.6014814814814" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 3466 kJ
 </text>
 <text x="422" y="331" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-CH<tspan font-size="9" dy="3.6">4</tspan><tspan dy="-3.6"> + 2 </tspan><tspan font-style="italic">O</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> → CO</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> + 2 H</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6" font-style="italic">O</tspan>; mean bond energies 413, 498, 805, 464 kJ/mol give Δ<tspan font-style="italic">H</tspan> ≈ −818 kJ/mol
+CH<tspan font-size="9" dy="3.6">4</tspan><tspan dy="-3.6"> + 2 </tspan><tspan font-style="italic">O</tspan><tspan font-size="9" dy="3.6" dx="0.72">2</tspan><tspan dy="-3.6"> → CO</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> + 2 H</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6" font-style="italic">O</tspan><tspan dx="0.72">; mean bond energies 413, 498, 805, 464 kJ/mol give Δ</tspan><tspan dx="0.72" font-style="italic">H</tspan> ≈ −818 kJ/mol
 </text>
 </g>
 </svg>

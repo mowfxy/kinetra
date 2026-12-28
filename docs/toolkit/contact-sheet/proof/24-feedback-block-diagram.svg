@@ -6,9 +6,9 @@
 <text x="435.5" y="89" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Unity-feedback control loop
 </text>
-<rect x="43.12144262295088" y="109.14737704918028" width="26.543999999999997" height="14.82" fill="#ffffff" stroke="none"/>
+<rect x="42.34144262295088" y="109.14737704918028" width="28.104" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="56.39344262295088" y="121.10737704918029" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan>(<tspan font-style="italic">s</tspan>)
+<tspan font-style="italic">R</tspan><tspan dx="0.78">(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.78">)</tspan>
 </text>
 <ellipse cx="176.22950819672135" cy="141.22950819672127" rx="19.737704918032787" ry="19.737704918032787" fill="#fff" stroke="#222" stroke-width="1.6"/>
 <line x1="162.2728432041213" y1="155.18617318932132" x2="190.1861731893214" y2="127.27284320412122" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
@@ -22,18 +22,18 @@ Unity-feedback control loop
 <tspan font-style="italic">K</tspan> = 4
 </text>
 <rect x="472.2950819672131" y="107.74590163934423" width="155.08196721311486" height="66.96721311475409" fill="#fff" stroke="#222" stroke-width="1.6" rx="5.639344262295082"/>
-<rect x="497.1870655737705" y="133.81950819672127" width="105.298" height="14.82" fill="#ffffff" stroke="none"/>
+<rect x="496.0170655737705" y="133.81950819672127" width="107.63799999999998" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="549.8360655737705" y="145.77950819672128" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">G</tspan>(<tspan font-style="italic">s</tspan>) = 1/(<tspan font-style="italic">s</tspan>(<tspan font-style="italic">s</tspan> + 1))
+<tspan font-style="italic">G</tspan><tspan dx="0.78">(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.78">) = 1/(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.78">(</tspan><tspan font-style="italic">s</tspan> + 1))
 </text>
 <rect x="377.13114754098365" y="252.2540983606557" width="133.93442622950818" height="59.91803278688519" fill="#fff" stroke="#222" stroke-width="1.6" rx="5.639344262295082"/>
-<rect x="419.80236065573774" y="274.8031147540984" width="48.591999999999985" height="14.82" fill="#ffffff" stroke="none"/>
+<rect x="419.0223606557377" y="274.8031147540984" width="50.15199999999999" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="444.09836065573774" y="286.76311475409835" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">H</tspan>(<tspan font-style="italic">s</tspan>) = 1
+<tspan font-style="italic">H</tspan><tspan dx="0.78">(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.78">) = 1</tspan>
 </text>
-<rect x="797.741237704918" y="109.14737704918028" width="25.82899999999995" height="14.82" fill="#ffffff" stroke="none"/>
+<rect x="796.701237704918" y="109.14737704918028" width="27.908999999999992" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="810.655737704918" y="121.10737704918029" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">Y</tspan>(<tspan font-style="italic">s</tspan>)
+<tspan font-style="italic">Y</tspan><tspan dx="1.3">(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.78">)</tspan>
 </text>
 <path d="M 28.196721311475464 141.22950819672127 L 149.29180327868858 141.22950819672127" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 156.49180327868856 141.22950819672127 L 147.49180327868856 144.46950819672128 L 147.49180327868856 137.98950819672126 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
@@ -49,20 +49,20 @@ Unity-feedback control loop
 <circle cx="719.016393442623" cy="141.22950819672127" r="3" fill="#222"/>
 <path d="M 377.13114754098365 282.21311475409834 L 176.22950819672135 282.21311475409834 L 176.22950819672135 168.16721311475405" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 176.22950819672135 160.96721311475406 L 179.46950819672136 169.96721311475406 L 172.98950819672135 169.96721311475406 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="220.76582786885248" y="120.40950819672128" width="25.829000000000008" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="221.76582786885248" y="132.36950819672128" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">E</tspan>(<tspan font-style="italic">s</tspan>)
+<rect x="219.98582786885254" y="120.40950819672128" width="27.38900000000001" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="220.98582786885254" y="132.36950819672128" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">E</tspan><tspan dx="0.78">(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.78">)</tspan>
 </text>
-<rect x="425.5394754098361" y="120.40950819672128" width="26.543999999999983" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="426.5394754098361" y="132.36950819672128" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">U</tspan>(<tspan font-style="italic">s</tspan>)
+<rect x="424.759475409836" y="120.40950819672128" width="28.103999999999985" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="425.759475409836" y="132.36950819672128" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">U</tspan><tspan dx="0.78">(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.78">)</tspan>
 </text>
-<rect x="203.14287704918038" y="261.39311475409835" width="25.829000000000008" height="14.82" fill="#ffffff" stroke="none"/>
-<text x="204.14287704918038" y="273.3531147540983" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">B</tspan>(<tspan font-style="italic">s</tspan>)
+<rect x="202.36287704918038" y="261.39311475409835" width="27.38900000000001" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="203.36287704918038" y="273.3531147540983" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">B</tspan><tspan dx="0.78">(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.78">)</tspan>
 </text>
 <text x="435.5" y="338" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">T</tspan>(<tspan font-style="italic">s</tspan>) = <tspan font-style="italic">KG</tspan>/(1 + <tspan font-style="italic">KGH</tspan>) = <tspan font-style="italic">K</tspan>/(<tspan font-style="italic">s</tspan><tspan font-size="9" dy="-4.8">2</tspan><tspan dy="4.8"> + </tspan><tspan font-style="italic">s</tspan> + <tspan font-style="italic">K</tspan>); <tspan font-style="italic">K</tspan> = 4 gives <tspan font-style="italic">ω</tspan><tspan font-size="9" dy="3.6" font-style="italic">n</tspan><tspan dy="-3.6"> = 2 rad/s, </tspan><tspan font-style="italic">ζ</tspan> = 0.25, zero steady-state step error
+<tspan font-style="italic">T</tspan><tspan dx="1.2">(</tspan><tspan font-style="italic">s</tspan><tspan dx="0.72">) = </tspan><tspan font-style="italic">KG</tspan><tspan dx="1.2">/(1 + </tspan><tspan font-style="italic">KGH</tspan><tspan dx="0.72">) = </tspan><tspan font-style="italic">K</tspan><tspan dx="1.2">/(</tspan><tspan font-style="italic">s</tspan><tspan font-size="9" dy="-4.8" dx="0.72">2</tspan><tspan dy="4.8"> + </tspan><tspan font-style="italic">s</tspan> + <tspan font-style="italic">K</tspan><tspan dx="0.72">); </tspan><tspan font-style="italic">K</tspan> = 4 gives <tspan font-style="italic">ω</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">n</tspan><tspan dy="-3.6"> = 2 rad/s, </tspan><tspan font-style="italic">ζ</tspan> = 0.25, zero steady-state step error
 </text>
 </g>
 </svg>

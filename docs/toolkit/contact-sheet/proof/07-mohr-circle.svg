@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 2 803 511" width="803" height="511">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 2 802 511" width="802" height="511">
 
-<rect x="56" y="2" width="803" height="511" fill="#fff"/>
+<rect x="56" y="2" width="802" height="511" fill="#fff"/>
 <g>
-<text x="457.5" y="23" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="457" y="23" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Mohr's circle for plane stress
 </text>
 <line x1="73.58490566037736" y1="271.5094339622641" x2="485.13207547169816" y2="271.5094339622641" stroke="#444" stroke-width="1.2" stroke-linecap="round"/>
@@ -123,9 +123,9 @@ Mohr's circle for plane stress
 <text x="718.867924528302" y="123.22924528301888" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Stress element
 </text>
-<rect x="648.4401045283018" y="418.06962264150945" width="140.85564" height="15.18" fill="#ffffff" stroke="none"/>
+<rect x="647.7801045283019" y="418.06962264150945" width="142.17564000000004" height="15.18" fill="#ffffff" stroke="none"/>
 <text x="718.8679245283018" y="428.18962264150946" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">θ</tspan><tspan font-size="8" dy="3.3">p</tspan><tspan dy="-3.3"> = 13.3° (2</tspan><tspan font-style="italic">θ</tspan><tspan font-size="8" dy="3.3">p</tspan><tspan dy="-3.3"> on the circle)</tspan>
+<tspan font-style="italic">θ</tspan><tspan font-size="8" dy="3.3" dx="0.66">p</tspan><tspan dy="-3.3"> = 13.3° (2</tspan><tspan font-style="italic">θ</tspan><tspan font-size="8" dy="3.3" dx="0.66">p</tspan><tspan dy="-3.3"> on the circle)</tspan>
 </text>
 <rect x="440.6490566037735" y="183.96490566037735" width="59.08299999999997" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="441.6490566037735" y="195.92490566037736" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
@@ -139,28 +139,28 @@ Stress element
 <text x="295.307" y="261.4494339622641" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 C
 </text>
-<rect x="457.6838626226271" y="247.64943396226406" width="55.71756000000005" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="457.6838626226271" y="247.64943396226406" width="57.01756" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="458.6838626226271" y="259.60943396226406" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9"> = 87.1</tspan>
+<tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9" dx="1.3">1</tspan><tspan dy="-3.9"> = 87.1</tspan>
 </text>
-<rect x="79.00657737737276" y="247.64943396226406" width="63.309560000000005" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="80.00657737737276" y="259.60943396226406" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9"> = −47.1</tspan>
+<rect x="77.70657737737278" y="247.64943396226406" width="64.60955999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="78.70657737737278" y="259.60943396226406" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9" dx="1.3">2</tspan><tspan dy="-3.9"> = −47.1</tspan>
 </text>
-<rect x="825.6880471698114" y="279.0094339622641" width="15.038999999999987" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="826.6880471698114" y="290.9694339622641" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9" font-style="italic">x</tspan>
+<rect x="824.7780471698114" y="279.0094339622641" width="16.859000000000037" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="825.7780471698114" y="290.9694339622641" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9" dx="1.82" font-style="italic">x</tspan>
 </text>
-<rect x="725.1679245283018" y="183.75320754716975" width="15.038999999999987" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="725.1679245283018" y="183.75320754716975" width="16.859000000000037" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="726.1679245283018" y="195.71320754716976" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9" font-style="italic">y</tspan>
+<tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9" dx="1.82" font-style="italic">y</tspan>
 </text>
-<rect x="781.8396226415094" y="231.347358490566" width="17.144999999999982" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<rect x="781.8396226415094" y="231.347358490566" width="18.44500000000005" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="782.8396226415094" y="243.307358490566" fill="#357aa6" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">τ</tspan><tspan font-size="10" dy="3.9" font-style="italic">xy</tspan>
+<tspan font-style="italic">τ</tspan><tspan font-size="10" dy="3.9" dx="1.3" font-style="italic">xy</tspan>
 </text>
-<text x="457.5" y="501" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">x</tspan><tspan dy="-3.6"> = 80 MPa, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">y</tspan><tspan dy="-3.6"> = −40 MPa, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" font-style="italic">xy</tspan><tspan dy="-3.6"> = 30 MPa; point </tspan><tspan font-style="italic">X</tspan> = (<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">x</tspan><tspan dy="-3.6">, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" font-style="italic">xy</tspan><tspan dy="-3.6">), </tspan><tspan font-style="italic">Y</tspan> = (<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">y</tspan><tspan dy="-3.6">, −</tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" font-style="italic">xy</tspan><tspan dy="-3.6">)</tspan>
+<text x="457" y="501" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.68" font-style="italic">x</tspan><tspan dy="-3.6"> = 80 MPa, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.68" font-style="italic">y</tspan><tspan dy="-3.6"> = −40 MPa, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" dx="1.2" font-style="italic">xy</tspan><tspan dy="-3.6"> = 30 MPa; point </tspan><tspan font-style="italic">X</tspan> = (<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.68" font-style="italic">x</tspan><tspan dy="-3.6" dx="0.9">, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" dx="1.2" font-style="italic">xy</tspan><tspan dy="-3.6" dx="0.9">), </tspan><tspan font-style="italic">Y</tspan> = (<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.68" font-style="italic">y</tspan><tspan dy="-3.6" dx="0.9">, −</tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" dx="1.2" font-style="italic">xy</tspan><tspan dy="-3.6" dx="0.9">)</tspan>
 </text>
 </g>
 </svg>

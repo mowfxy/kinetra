@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 25 739 457" width="739" height="457">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 25 738 457" width="738" height="457">
 
-<rect x="54" y="25" width="739" height="457" fill="#fff"/>
+<rect x="54" y="25" width="738" height="457" fill="#fff"/>
 <g>
-<text x="423.5" y="46" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="423" y="46" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Pumping between two open tanks
 </text>
 <defs>
@@ -47,28 +47,28 @@ Pumping between two open tanks
 <path d="M 772.463768115942 101.44927536231887 L 774.983768115942 108.44927536231887 L 769.943768115942 108.44927536231887 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 772.463768115942 226.23188405797106 L 772.463768115942 345.4144927536232" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 772.463768115942 351.01449275362324 L 769.943768115942 344.01449275362324 L 774.983768115942 344.01449275362324 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="714.5647681159421" y="219.96188405797105" width="54.899" height="12.540000000000001" fill="#ffffff" stroke="none"/>
-<text x="742.0142681159421" y="230.08188405797105" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-Δ<tspan font-style="italic">z</tspan> = 4.2 m
+<rect x="713.904768115942" y="219.96188405797105" width="55.55899999999997" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="741.684268115942" y="230.08188405797105" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Δ<tspan dx="0.66" font-style="italic">z</tspan> = 4.2 m
 </text>
 <line x1="136.66666666666666" y1="351.01449275362324" x2="772.463768115942" y2="351.01449275362324" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
 <line x1="683.3333333333334" y1="101.44927536231887" x2="772.463768115942" y2="101.44927536231887" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
-<rect x="247.87687420289853" y="114.12956521739136" width="157.86943999999994" height="93.47999999999996" fill="#fff" stroke="#444" stroke-width="1.2" rx="0"/>
-<rect x="256.87687420289853" y="124.59956521739134" width="102.05599999999998" height="13.680000000000001" fill="#ffffff" stroke="none"/>
-<text x="257.87687420289853" y="135.63956521739135" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">v</tspan> = <tspan font-style="italic">Q</tspan>/<tspan font-style="italic">A</tspan> = 2.39 m/s
+<rect x="247.51687420289852" y="114.12956521739136" width="158.58943999999997" height="93.47999999999996" fill="#fff" stroke="#444" stroke-width="1.2" rx="0"/>
+<rect x="256.5168742028985" y="124.59956521739134" width="103.976" height="13.680000000000001" fill="#ffffff" stroke="none"/>
+<text x="257.5168742028985" y="135.63956521739135" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">v</tspan> = <tspan font-style="italic">Q</tspan><tspan dx="1.2">/</tspan><tspan dx="0.72" font-style="italic">A</tspan> = 2.39 m/s
 </text>
-<rect x="256.87687420289853" y="144.2195652173913" width="139.86944" height="16.62" fill="#ffffff" stroke="none"/>
-<text x="257.87687420289853" y="155.2595652173913" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">h</tspan><tspan font-size="9" dy="3.6">L</tspan><tspan dy="-3.6"> = 1.35 m (pipe + valve)</tspan>
+<rect x="256.5168742028985" y="144.2195652173913" width="140.58943999999997" height="16.62" fill="#ffffff" stroke="none"/>
+<text x="257.5168742028985" y="155.2595652173913" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">h</tspan><tspan font-size="9" dy="3.6" dx="0.72">L</tspan><tspan dy="-3.6"> = 1.35 m (pipe + valve)</tspan>
 </text>
-<rect x="256.87687420289853" y="163.83956521739134" width="119.35088000000002" height="16.62" fill="#ffffff" stroke="none"/>
-<text x="257.87687420289853" y="174.87956521739133" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">H</tspan><tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = Δ</tspan><tspan font-style="italic">z</tspan> + <tspan font-style="italic">h</tspan><tspan font-size="9" dy="3.6">L</tspan><tspan dy="-3.6"> = 5.55 m</tspan>
+<rect x="256.5168742028985" y="163.83956521739134" width="121.51087999999999" height="16.62" fill="#ffffff" stroke="none"/>
+<text x="257.5168742028985" y="174.87956521739133" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">H</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> = Δ</tspan><tspan dx="0.72" font-style="italic">z</tspan> + <tspan font-style="italic">h</tspan><tspan font-size="9" dy="3.6" dx="0.72">L</tspan><tspan dy="-3.6"> = 5.55 m</tspan>
 </text>
-<rect x="256.87687420289853" y="183.45956521739132" width="108.70543999999995" height="16.62" fill="#ffffff" stroke="none"/>
-<text x="257.87687420289853" y="194.4995652173913" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">P</tspan> = <tspan font-style="italic">ρgQH</tspan><tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = 653 W</tspan>
+<rect x="256.5168742028985" y="183.45956521739132" width="109.42543999999998" height="16.62" fill="#ffffff" stroke="none"/>
+<text x="257.5168742028985" y="194.4995652173913" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">P</tspan> = <tspan font-style="italic">ρgQH</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> = 653 W</tspan>
 </text>
 <rect x="117.23916666666666" y="321.36231884057975" width="38.855000000000004" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="118.23916666666666" y="333.3223188405797" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
@@ -86,8 +86,8 @@ pump
 <text x="463.56140579710154" y="373.944347826087" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 gate valve
 </text>
-<text x="423.5" y="470" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">Q</tspan> = 12 L/s through <tspan font-style="italic">D</tspan> = 80 mm pipe; pump head <tspan font-style="italic">H</tspan><tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = Δ</tspan><tspan font-style="italic">z</tspan> + <tspan font-style="italic">h</tspan><tspan font-size="9" dy="3.6">L</tspan>
+<text x="423" y="470" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">Q</tspan> = 12 L/s through <tspan font-style="italic">D</tspan> = 80 mm pipe; pump head <tspan font-style="italic">H</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> = Δ</tspan><tspan dx="0.72" font-style="italic">z</tspan> + <tspan font-style="italic">h</tspan><tspan font-size="9" dy="3.6" dx="0.72">L</tspan>
 </text>
 </g>
 </svg>
