@@ -37,7 +37,7 @@ const PROOFS: Record<string, Proof> = {
   },
   "32": {
     // Mirror ray geometry: the vertex ray reflects at an equal angle, the parallel ray passes F.
-    verify: m => { const y = (x: number) => -0.6 / 4 * x, f = (x: number) => 0.6 - 0.6 / 1.5 * x; let lo = 0, hi = 10; for (let k = 0; k < 80; k++) { const c = (lo + hi) / 2; if (f(c) > y(c)) lo = c; else hi = c; } near(val(m, "di"), lo); near(val(m, "hi"), y(lo)); },
+    verify: m => { const y = (x: number) => -0.9 / 4 * x, f = (x: number) => 0.9 - 0.9 / 1.5 * x; let lo = 0, hi = 10; for (let k = 0; k < 80; k++) { const c = (lo + hi) / 2; if (f(c) > y(c)) lo = c; else hi = c; } near(val(m, "di"), lo); near(val(m, "hi"), y(lo)); },
     mutate: patch("M", { R: 3.4 }),
   },
   "33": {

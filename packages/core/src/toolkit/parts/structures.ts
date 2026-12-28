@@ -134,7 +134,7 @@ sketch<{ d: number; L: number; thread: number; nut?: number }>({
   draw: (pen, p) => {
     const r = p.d / 2, H = 0.7 * p.d, e = 0.9 * p.d, ch = p.d * 0.1, xt = p.L - p.thread;
     const shank: Pt[] = [[0, -r], [p.L - ch, -r], [p.L, -r + ch], [p.L, r - ch], [p.L - ch, r], [0, r]];
-    pen.fill(shank, METAL, EDGE);
+    pen.fill(shank, METAL, EDGE).shade("across");
     // Thread: thin minor-diameter lines and the thread limit, as in engineering drawing.
     if (p.thread > 0) { pen.line([xt, -r], [xt, r], EDGE, 1.4); for (const s of [1, -1]) pen.line([xt, s * r * 0.8], [p.L - ch * 0.3, s * r * 0.8], EDGE, 0.8); }
     const hex = (x0: number, x1: number, dir: number) => { const c = Math.min(0.12 * p.d, (x1 - x0) * 0.3), o = dir < 0 ? x0 : x1, i = dir < 0 ? x1 : x0, q = (y: number): Pt => [o - dir * c, y]; pen.fill([[i, -e], q(-e), [o, -e * 0.78], [o, e * 0.78], q(e), [i, e]], METAL, EDGE); for (const s of [1, -1]) pen.line([i, s * e * 0.5], [o - dir * c * 0.4, s * e * 0.5], EDGE, 1); };
@@ -157,7 +157,7 @@ sketch<{ r: number; bore: number; n: number; plain: boolean }>({
     const t = p.r - p.bore, m = (p.r + p.bore) / 2, b = Math.min(t * 0.27, m * Math.sin(Math.PI / p.n) * 0.86), g = b * 0.62;
     pen.circle(0, 0, p.r, METAL, EDGE);
     if (p.plain) { pen.circle(0, 0, p.bore + t * 0.28, C.surfaceFill, EDGE); }
-    else { const inner = [...ring(0, 0, m - g), [m - g, 0] as Pt, [p.bore, 0] as Pt, ...ring(0, 0, p.bore).reverse()]; pen.circle(0, 0, m + g, C.white, EDGE).fill(inner, METAL).loop(ring(0, 0, m - g), EDGE, 1); for (let k = 0; k < p.n; k++) { const a = Math.PI / 2 + 2 * Math.PI * k / p.n; pen.circle(m * Math.cos(a), m * Math.sin(a), b, C.steel, EDGE); } }
+    else { const inner = [...ring(0, 0, m - g), [m - g, 0] as Pt, [p.bore, 0] as Pt, ...ring(0, 0, p.bore).reverse()]; pen.circle(0, 0, m + g, C.white, EDGE).fill(inner, METAL).loop(ring(0, 0, m - g), EDGE, 1); for (let k = 0; k < p.n; k++) { const a = Math.PI / 2 + 2 * Math.PI * k / p.n; pen.circle(m * Math.cos(a), m * Math.sin(a), b, C.steel, EDGE).shade("ball"); } }
     pen.circle(0, 0, p.bore, C.white, EDGE);
     pen.radius = p.r; pen.body(ring(0, 0, p.r)).anchor("center", 0, 0);
     pen.argAnchors.rim = a => pen.at(p.r * Math.cos(a), p.r * Math.sin(a)); pen.argAnchors.boreRim = a => pen.at(p.bore * Math.cos(a), p.bore * Math.sin(a));
@@ -175,7 +175,7 @@ sketch<{ steps: { d: number; l: number }[] }>({
   draw: (pen, p, ctx) => {
     const xs = [0]; for (const q of p.steps) xs.push(xs[xs.length - 1]! + q.l);
     const L = xs[xs.length - 1]!, up: Pt[] = p.steps.flatMap((q, k) => [[xs[k]!, q.d / 2], [xs[k + 1]!, q.d / 2]] as Pt[]), out = [...up, ...up.map(([x, y]) => [x, -y] as Pt).reverse()];
-    pen.fill(out, METAL, EDGE, 1.6);
+    pen.fill(out, METAL, EDGE, 1.6).shade("across");
     p.steps.slice(1).forEach((q, k) => { const m = Math.max(q.d, p.steps[k]!.d) / 2; pen.line([xs[k + 1]!, -m], [xs[k + 1]!, m], EDGE, 1.4); });
     centreLine(pen, [-pen.px(10), 0], [L + pen.px(10), 0]);
     const D = (x: number) => { const k = p.steps.findIndex((_, j) => x <= xs[j + 1]! + 1e-12); return k < 0 ? undefined : p.steps[k]!.d; };
@@ -279,7 +279,7 @@ sketch<{ L: number; th: number; r: number; text?: string; Lt?: string; arc: bool
       if (p.text) { const need = 9 / pen.toPx(1) / Math.max(1e-6, Math.sin(Math.min(Math.PI / 2, Math.abs(p.th) / 2))); if (need < p.L * 0.8 && gap > 0) { const q = Math.max(rt, need); pen.text(q * Math.sin(p.th / 2), -q * Math.cos(p.th / 2), p.text, { size: 12, color: C.ink }); } else pen.text(0, -ra, p.text, { size: 12, color: C.ink, anchor: s > 0 ? "end" : "start", dx: -5 * s }); }
       if (p.arc) pen.poly(ell(0, 0, p.L, p.L, -Math.PI / 2 - Math.abs(p.th), -Math.PI / 2 + Math.abs(p.th), 40), C.guide, 1, true);
     }
-    pen.line([0, 0], B, C.ink, 1.4).circle(B[0], B[1], p.r, p.color, EDGE).dot(0, 0, C.ink, 2.4);
+    pen.line([0, 0], B, C.ink, 1.4).circle(B[0], B[1], p.r, p.color, EDGE).shade("ball").dot(0, 0, C.ink, 2.4);
     if (p.Lt) pen.place(p.Lt, [0.55, 0.65, 0.45, 0.75].flatMap(t => [12.5, 15].map(d => ({ x: B[0] * t, y: B[1] * t, dx: s * d * Math.cos(p.th), dy: d * Math.abs(Math.sin(p.th)) }))), { size: 12, color: C.ink });
     pen.anchor("pivot", 0, 0).anchor("bob", ...B).anchor("rest", 0, -p.L).anchor("center", B[0] / 2, -p.L / 2).anchor("top", 0, 0);
     pen.argAnchors.string = t => t >= 0 && t <= 1 ? pen.at(B[0] * t, B[1] * t) : undefined;
@@ -302,20 +302,20 @@ sketch<{ kind: "car" | "truck" | "cart"; w: number; dir: 1 | -1; fill: string; t
     const wheel = (x: number, r: number) => { pen.circle(D * x * w, r * w, r * w, MID, C.ink); pen.circle(D * x * w, r * w, r * w * 0.5, C.surfaceFill, EDGE); };
     if (p.kind === "car") {
       const body = m([...bez([-0.5, 0.1], [-0.51, 0.18], [-0.49, 0.23], [-0.44, 0.24], 8), ...bez([-0.38, 0.25], [-0.31, 0.36], [-0.25, 0.375], [-0.14, 0.38], 10), ...bez([-0.02, 0.385], [0.07, 0.37], [0.14, 0.29], [0.21, 0.25], 12), ...bez([0.33, 0.235], [0.46, 0.22], [0.5, 0.19], [0.5, 0.1], 10), [0.5, 0.07], [-0.5, 0.07]]);
-      pen.fill(body, p.fill, C.body, 1.6).body(body);
+      pen.fill(body, p.fill, C.body, 1.6).shade("down").body(body);
       pen.fill(m([[-0.33, 0.25], [-0.265, 0.34], [-0.115, 0.35], [-0.115, 0.25]]), C.white, C.body, 1).fill(m([[-0.085, 0.25], [-0.085, 0.35], ...bez([-0.03, 0.35], [0.04, 0.34], [0.09, 0.3], [0.14, 0.25], 8)]), C.white, C.body, 1);
       pen.line(...m([[-0.1, 0.25], [-0.1, 0.09]]) as [Pt, Pt], C.body, 1).line(...m([[-0.07, 0.205], [-0.03, 0.205]]) as [Pt, Pt], C.body, 1.4);
       wheel(-0.29, 0.085); wheel(0.3, 0.085);
       pen.anchor("cg", 0, 0.18 * w).anchor("front", D * 0.5 * w, 0.14 * w).anchor("rear", -D * 0.5 * w, 0.14 * w).anchor("wheelFront", D * 0.3 * w, 0).anchor("wheelRear", -D * 0.29 * w, 0).anchor("top", -D * 0.12 * w, 0.38 * w);
     } else if (p.kind === "truck") {
       const bx = m([[-0.5, 0.12], [0.2, 0.12], [0.2, 0.48], [-0.5, 0.48]]), cab = m([[0.23, 0.09], [0.5, 0.09], [0.5, 0.24], [0.45, 0.26], [0.4, 0.4], [0.23, 0.4]]);
-      pen.fill(m([[-0.5, 0.085], [0.24, 0.085], [0.24, 0.12], [-0.5, 0.12]]), MID, EDGE, 1).fill(bx, p.fill, C.body, 1.6).fill(cab, p.fill, C.body, 1.6).fill(m([[0.32, 0.25], [0.425, 0.25], [0.38, 0.37], [0.32, 0.37]]), C.white, C.body, 1);
+      pen.fill(m([[-0.5, 0.085], [0.24, 0.085], [0.24, 0.12], [-0.5, 0.12]]), MID, EDGE, 1).fill(bx, p.fill, C.body, 1.6).shade("down").fill(cab, p.fill, C.body, 1.6).shade("down").fill(m([[0.32, 0.25], [0.425, 0.25], [0.38, 0.37], [0.32, 0.37]]), C.white, C.body, 1);
       wheel(-0.4, 0.075); wheel(-0.24, 0.075); wheel(0.37, 0.075);
       if (p.text) pen.fit(D * -0.15 * w, 0.3 * w, p.text, bx, 12);
       pen.body(m([[-0.5, 0.085], [0.5, 0.085], [0.5, 0.24], [0.4, 0.4], [0.2, 0.48], [-0.5, 0.48]])).anchor("cg", D * -0.08 * w, 0.26 * w).anchor("front", D * 0.5 * w, 0.17 * w).anchor("rear", -D * 0.5 * w, 0.17 * w).anchor("wheelFront", D * 0.37 * w, 0).anchor("wheelRear", -D * 0.32 * w, 0).anchor("top", -D * 0.15 * w, 0.48 * w);
     } else {
       const b = m([[-0.5, 0.14], [0.5, 0.14], [0.5, 0.42], [-0.5, 0.42]]);
-      pen.fill(b, p.fill, C.body, 1.6).body(b); wheel(-0.3, 0.08); wheel(0.3, 0.08);
+      pen.fill(b, p.fill, C.body, 1.6).shade("down").body(b); wheel(-0.3, 0.08); wheel(0.3, 0.08);
       if (p.text) pen.fit(0, 0.3 * w, p.text, b, 12);
       pen.anchor("cg", 0, 0.28 * w).anchor("front", D * 0.5 * w, 0.28 * w).anchor("rear", -D * 0.5 * w, 0.28 * w).anchor("wheelFront", D * 0.3 * w, 0).anchor("wheelRear", -D * 0.3 * w, 0).anchor("top", 0, 0.42 * w);
     }
@@ -376,7 +376,7 @@ sketch<{ h: number; flame: boolean }>({
     for (const s of [1, -1]) pen.fill([[s * r, yb + h * 0.24], [s * r * 2.3, yb + h * 0.04], [s * r * 2.3, yb - h * 0.05], [s * r, yb]], C.steel, EDGE);
     pen.fill([[-r * 0.45, yb], [r * 0.45, yb], [r * 0.75, y0], [-r * 0.75, y0]], MID, EDGE, 1);
     const body: Pt[] = [[-r, yb], [r, yb], ...bez([r, ys], [r, ys + h * 0.14], [r * 0.45, h / 2 - h * 0.05], [0, h / 2], 14), ...bez([0, h / 2], [-r * 0.45, h / 2 - h * 0.05], [-r, ys + h * 0.14], [-r, ys], 14).slice(1)];
-    pen.fill(body, METAL, EDGE, 1.6).line([-r, ys], [r, ys], EDGE, 1).circle(0, h * 0.08, r * 0.45, C.bodyFill, EDGE).body(body);
+    pen.fill(body, METAL, EDGE, 1.6).shade("side").line([-r, ys], [r, ys], EDGE, 1).circle(0, h * 0.08, r * 0.45, C.bodyFill, EDGE).body(body);
     pen.anchor("center", 0, 0).anchor("nose", 0, h / 2).anchor("nozzle", 0, y0).anchor("exhaust", 0, p.flame ? y0 - h * 0.3 : y0);
     pen.setLabel(r, h * 0.3, ["right", "left", "above-right"], 1);
   },

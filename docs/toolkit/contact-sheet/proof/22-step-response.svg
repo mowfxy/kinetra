@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 2 688 462" width="688" height="462">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 26 688 438" width="688" height="438">
 
-<rect x="44" y="2" width="688" height="462" fill="#fff"/>
+<rect x="44" y="26" width="688" height="438" fill="#fff"/>
 <g>
-<text x="388" y="23" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="388" y="47" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Unit step response of a second-order system (ζ = 0.3, ωₙ = 4 rad/s)
 </text>
 <path d="M 88.31168831168829 87.27272727272731 L 88.31168831168829 386.4935064935065 L 711.6883116883116 386.4935064935065" fill="none" stroke="#444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -77,14 +77,13 @@ peak 1 + <tspan font-style="italic">M</tspan><tspan font-size="10" dy="3.9">p</t
 </text>
 <line x1="190.9594994882645" y1="386.4935064935065" x2="190.9594994882645" y2="87.27272727272731" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
 <line x1="503.8961038961039" y1="386.4935064935065" x2="503.8961038961039" y2="87.27272727272731" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
-<line x1="190.9594994882645" y1="87.27272727272731" x2="190.9594994882645" y2="57.63744589848875" stroke="#777" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="195.7594994882645" y="364.04350649350647" width="61.41156000000001" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="196.7594994882645" y="375.5935064935065" fill="#333" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">t</tspan><tspan font-size="10" dy="3.9">p</tspan><tspan dy="-3.9"> = 0.82 s</tspan>
+</text>
 <rect x="509.8961038961039" y="78.65272727272732" width="60.851" height="15.95" fill="#ffffff" stroke="none"/>
 <text x="510.8961038961039" y="90.20272727272732" fill="#333" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">t</tspan><tspan font-size="10" dy="3.9">s</tspan><tspan dy="-3.9"> ≈ 3.33 s</tspan>
-</text>
-<rect x="184.29478086250305" y="39.98744589848873" width="61.41156000000001" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="185.29478086250305" y="51.53744589848873" fill="#333" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">t</tspan><tspan font-size="10" dy="3.9">p</tspan><tspan dy="-3.9"> = 0.82 s</tspan>
 </text>
 <text x="388" y="452" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Overshoot <tspan font-style="italic">M</tspan><tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = exp(−</tspan><tspan font-style="italic">ζ</tspan>π/√(1−<tspan font-style="italic">ζ</tspan><tspan font-size="9" dy="-4.8">2</tspan><tspan dy="4.8">)) = 37.2% at </tspan><tspan font-style="italic">t</tspan><tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = π/</tspan><tspan font-style="italic">ω</tspan><tspan font-size="9" dy="3.6">d</tspan><tspan dy="-3.6">; 2% settling time ≈ 4/(</tspan><tspan font-style="italic">ζω</tspan><tspan font-size="9" dy="3.6" font-style="italic">n</tspan><tspan dy="-3.6">)</tspan>

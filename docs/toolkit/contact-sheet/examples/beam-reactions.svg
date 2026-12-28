@@ -175,12 +175,12 @@ Simply supported beam: reactions
 <text x="657.9838709677421" y="389.131935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2.5 m
 </text>
-<rect x="203.3774193548387" y="141.84032258064516" width="67.37700000000001" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="204.3774193548387" y="153.39032258064518" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="210.98891935483874" y="141.84032258064516" width="67.37700000000001" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="211.98891935483874" y="153.39032258064518" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">w</tspan> = 2 kN/m
 </text>
-<rect x="538.0525806451614" y="135.2274193548387" width="59.447" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="539.0525806451614" y="146.7774193548387" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="545.5990806451614" y="135.2274193548387" width="59.447" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="546.5990806451614" y="146.7774193548387" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">P</tspan> = 12 kN
 </text>
 <rect x="55.23483870967742" y="355.7541935483871" width="16.95156" height="15.95" fill="#ffffff" stroke="none"/>

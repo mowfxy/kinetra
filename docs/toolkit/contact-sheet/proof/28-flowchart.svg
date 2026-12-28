@@ -51,16 +51,16 @@ End
 <path d="M 493.18181818181813 433.2386363636363 L 489.9418181818181 424.2386363636363 L 496.42181818181814 424.2386363636363 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 162.04545454545453 456.1363636363636 L 98.63636363636363 456.1363636363636 L 98.63636363636363 332.84090909090907 L 154.84545454545452 332.84090909090907" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 162.04545454545453 332.84090909090907 L 153.04545454545453 336.0809090909091 L 153.04545454545453 329.60090909090906 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="224.42636363636362" y="325.070909090909" width="42.11800000000002" height="15.95" fill="#e8edef" stroke="none"/>
-<text x="225.42636363636362" y="336.62090909090904" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="232.57736363636363" y="325.070909090909" width="42.11800000000002" height="15.95" fill="#e8edef" stroke="none"/>
+<text x="233.57736363636363" y="336.62090909090904" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">n</tspan> &gt; 1 ?
 </text>
 <rect x="259.6363636363636" y="392.00272727272716" width="22.22800000000001" height="15.95" fill="#ffffff" stroke="none"/>
 <text x="260.6363636363636" y="403.55272727272717" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 yes
 </text>
-<rect x="380.2013636363636" y="310.890909090909" width="16.456000000000017" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="381.2013636363636" y="322.44090909090903" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="381.0333636363636" y="310.890909090909" width="16.456000000000017" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="382.0333636363636" y="322.44090909090903" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 no
 </text>
 <rect x="58.39636363636362" y="386.71863636363634" width="26.569999999999993" height="15.95" fill="#ffffff" stroke="none"/>

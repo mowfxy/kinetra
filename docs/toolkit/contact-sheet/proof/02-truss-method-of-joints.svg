@@ -144,16 +144,16 @@ Free body of joint <tspan font-style="italic">B</tspan>
 </marker>
 </defs>
 <line x1="739.2857142857142" y1="182.85714285714286" x2="739.2857142857142" y2="290" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-23633033393262-72-1100)" stroke-dasharray="98.34 108.14"/>
-<rect x="241.30142857142854" y="160.90714285714287" width="59.44700000000003" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="242.30142857142854" y="172.45714285714288" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="248.84792857142855" y="160.90714285714287" width="59.447" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="249.84792857142855" y="172.45714285714288" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">P</tspan> = 20 kN
 </text>
-<rect x="55.225714285714275" y="378.78499999999997" width="18.062669999999997" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="56.225714285714275" y="390.335" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="55.25437928571428" y="378.78499999999997" width="18.062669999999997" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="56.25437928571428" y="390.335" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">A</tspan>
 </text>
-<rect x="483.79714285714283" y="385.7492857142857" width="18.120000000000005" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="484.79714285714283" y="397.2992857142857" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="483.55053285714285" y="385.7492857142857" width="18.120000000000005" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="484.55053285714285" y="397.2992857142857" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">C</tspan>
 </text>
 <rect x="674.676235579127" y="174.23714285714286" width="23.296339999999987" height="15.95" fill="#ffffff" stroke="none"/>
@@ -172,8 +172,8 @@ Free body of joint <tspan font-style="italic">B</tspan>
 <text x="778.7151929923014" y="185.78714285714287" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">BC</tspan>
 </text>
-<rect x="734.2557142857142" y="297.90999999999997" width="10.059999999999945" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="735.2557142857142" y="309.46" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="733.9502142857141" y="297.90999999999997" width="10.059999999999945" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="734.9502142857141" y="309.46" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 P
 </text>
 <text x="422" y="422" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

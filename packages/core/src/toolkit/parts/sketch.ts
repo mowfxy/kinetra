@@ -15,8 +15,8 @@ import { TOOLKIT_PALETTE } from "../style.js";
 import { formatLabelMarkup } from "../text_metrics.js";
 import type { LabelPosition, NumLike } from "../types.js";
 import {
-  add, angleOf, angleProp, arrowPath, boolProp, boxPrims, circle, collidePrims, definePart, dist, fa, fittedText, fp, head, line, mul, numProp, perp, pointInPolygon, poly,
-  propPath, px, shape, sub, text, unit, v,
+  add, angleOf, angleProp, arrowPath, boolProp, boxPrims, circle, collidePrims, definePart, dist, fa, fittedText, fp, head, line, lit, mul, numProp, perp, pointInPolygon, poly,
+  propPath, px, shape, sub, text, unit, upright, v,
 } from "./kit.js";
 import type { Category, ElementSpec, Frame, Geo, KitDef, LinkLookup, PartContext, PartInstance, Prim, Vec2 } from "./kit.js";
 
@@ -142,6 +142,8 @@ export class Pen {
     return this;
   }
   circle(x: number, y: number, r: number, fill = "none", stroke: string = C.ink): this { this.grow([[x - r, y - r], [x + r, y + r]]); this.prims.push(circle(this.at(x, y), r * this.f.s, fill, stroke)); return this; }
+  /** Shade the most recent filled shape so that it reads as solid. */
+  shade(how: Parameters<typeof lit>[1]): this { for (let k = this.prims.length - 1; k >= 0; k--) { const q = this.prims[k]!; if ((q.k === "shape" || q.k === "circle") && q.fill !== "none") { this.prims[k] = lit(q, how); break; } } return this; }
   dot(x: number, y: number, color: string = C.ink, r = 2.4): this { this.prims.push(circle(this.at(x, y), px(this.ctx, r), color, color)); return this; }
   hatch(loops: Pt[][], gapPx = 7, angle = Math.PI / 4, color: string = C.steel, w = 0.8): this { for (const [a, b] of hatchLines(loops, this.px(gapPx), angle)) this.prims.push(line(this.w(a), this.w(b), color, w)); return this; }
   /** Arrow along a local polyline; the head is at the last point. */
@@ -192,6 +194,8 @@ export interface SketchDef<P> {
   contactWith?: KitDef<P & FrameP>["contactWith"];
   touchPlacement?: boolean;
   labels?: boolean;
+  /** Set the part's own text upright: names and symbols, not variables. Default: true for chemistry, logic, computing and biology. */
+  upright?: boolean;
   elementRefs?: KitDef<P>["elementRefs"];
   link?(inst: PartInstance<P & FrameP>, get: LinkLookup, ctx: PartContext): void;
 }
@@ -216,7 +220,7 @@ export function sketch<P extends object>(d: SketchDef<P>): void {
       const e = pen.extent(), mx = (e.x0 + e.x1) / 2, my = (e.y0 + e.y1) / 2;
       const auto: Record<string, Vec2> = { center: pen.at(mx, my), top: pen.at(mx, e.y1), bottom: pen.at(mx, e.y0), left: pen.at(e.x0, my), right: pen.at(e.x1, my) };
       const bb = boxPrims(pen.prims, ctx);
-      return { prims: pen.prims, fits: pen.fits, anchors: { ...auto, ...pen.anchors }, argAnchors: pen.argAnchors, outline: pen.outline, radius: pen.radius, curve: pen.curve, refs: pen.refs, label: pen.label ?? { at: v((bb.x0 + bb.x1) / 2, bb.y1), candidates: TOP_LABEL } };
+      return { prims: d.upright ?? ["chemistry", "logic", "computing", "biology"].includes(d.category) ? pen.prims.map(upright) : pen.prims, fits: pen.fits, anchors: { ...auto, ...pen.anchors }, argAnchors: pen.argAnchors, outline: pen.outline, radius: pen.radius, curve: pen.curve, refs: pen.refs, label: pen.label ?? { at: v((bb.x0 + bb.x1) / 2, bb.y1), candidates: TOP_LABEL } };
     },
   });
 }

@@ -151,16 +151,16 @@ Magnetic field of a long straight wire
 <text x="154.01" y="216.38666666666668" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">I</tspan> (into page)
 </text>
-<rect x="266.14" y="288.2655555555556" width="16.236559999999997" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="267.14" y="299.8155555555556" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="267.08172" y="288.2655555555556" width="16.236559999999997" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="268.08172" y="299.8155555555556" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">B</tspan><tspan font-size="10" dy="3.9">1</tspan>
 </text>
 <rect x="350.3" y="267.95444444444445" width="16.236559999999997" height="15.95" fill="#ffffff" stroke="none"/>
 <text x="351.3" y="279.50444444444446" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">B</tspan><tspan font-size="10" dy="3.9">2</tspan>
 </text>
-<rect x="637.1033333333335" y="248.78333333333336" width="5.614000000000033" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="638.1033333333335" y="260.33333333333337" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="639.3263333333334" y="248.78333333333336" width="5.614000000000033" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="640.3263333333334" y="260.33333333333337" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 I
 </text>
 <text x="445.5" y="475" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

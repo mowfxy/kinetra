@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 1 814 512" width="814" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 1 815 512" width="815" height="512">
 
-<rect x="44" y="1" width="814" height="512" fill="#fff"/>
+<rect x="44" y="1" width="815" height="512" fill="#fff"/>
 <g>
-<text x="451" y="22" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="451.5" y="22" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Mohr's circle for plane stress
 </text>
 <line x1="73.58490566037736" y1="271.5094339622641" x2="485.13207547169816" y2="271.5094339622641" stroke="#444" stroke-width="1.2" stroke-linecap="round"/>
@@ -135,8 +135,8 @@ Stress element
 <text x="61.6309433962264" y="356.1939622641509" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">Y</tspan> (−40, −30)
 </text>
-<rect x="294.807" y="248.35943396226406" width="10.386000000000024" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="295.807" y="259.9094339622641" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="294.307" y="248.35943396226406" width="10.386000000000024" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="295.307" y="259.9094339622641" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 C
 </text>
 <rect x="457.6838626226271" y="248.05943396226405" width="55.71756000000005" height="15.95" fill="#ffffff" stroke="none"/>
@@ -147,8 +147,8 @@ C
 <text x="60.716137377372775" y="259.60943396226406" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9"> = −47.1</tspan>
 </text>
-<rect x="824.1475471698114" y="279.41943396226407" width="15.038999999999987" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="825.1475471698114" y="290.9694339622641" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="825.6880471698114" y="279.41943396226407" width="15.038999999999987" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="826.6880471698114" y="290.9694339622641" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">σ</tspan><tspan font-size="10" dy="3.9" font-style="italic">x</tspan>
 </text>
 <rect x="725.1679245283018" y="184.16320754716975" width="15.038999999999987" height="15.95" fill="#ffffff" stroke="none"/>
@@ -159,7 +159,7 @@ C
 <text x="782.8396226415094" y="243.307358490566" fill="#357aa6" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">τ</tspan><tspan font-size="10" dy="3.9" font-style="italic">xy</tspan>
 </text>
-<text x="451" y="501" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="451.5" y="501" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">x</tspan><tspan dy="-3.6"> = 80 MPa, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">y</tspan><tspan dy="-3.6"> = −40 MPa, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" font-style="italic">xy</tspan><tspan dy="-3.6"> = 30 MPa; point </tspan><tspan font-style="italic">X</tspan> = (<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">x</tspan><tspan dy="-3.6">, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" font-style="italic">xy</tspan><tspan dy="-3.6">), </tspan><tspan font-style="italic">Y</tspan> = (<tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" font-style="italic">y</tspan><tspan dy="-3.6">, −</tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" font-style="italic">xy</tspan><tspan dy="-3.6">)</tspan>
 </text>
 </g>

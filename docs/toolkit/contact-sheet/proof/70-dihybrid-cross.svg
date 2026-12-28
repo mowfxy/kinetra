@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 37 614 530" width="614" height="530">
+
+<rect x="62" y="37" width="614" height="530" fill="#fff"/>
+<g>
+<text x="369" y="58" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Dihybrid cross AaBb × AaBb
+</text>
+<path d="M 190 214.99999999999994 L 295 214.99999999999994 L 295 109.99999999999994 L 190 109.99999999999994 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 190 214.99999999999994 L 295 214.99999999999994 L 295 109.99999999999994 L 190 109.99999999999994 L 190 214.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="226.492" y="155.99999999999994" width="32.01599999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="242.5" y="166.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+AABB
+</text>
+<path d="M 295 214.99999999999994 L 400 214.99999999999994 L 400 109.99999999999994 L 295 109.99999999999994 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 295 214.99999999999994 L 400 214.99999999999994 L 400 109.99999999999994 L 295 109.99999999999994 L 295 214.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="331.62" y="155.99999999999994" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="347.5" y="166.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AABb
+</text>
+<path d="M 400 214.99999999999994 L 505 214.99999999999994 L 505 109.99999999999994 L 400 109.99999999999994 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 400 214.99999999999994 L 505 214.99999999999994 L 505 109.99999999999994 L 400 109.99999999999994 L 400 214.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="436.62" y="155.99999999999994" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="452.5" y="166.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AaBB
+</text>
+<path d="M 505.00000000000006 214.99999999999994 L 610 214.99999999999994 L 610 109.99999999999994 L 505.00000000000006 109.99999999999994 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 505.00000000000006 214.99999999999994 L 610 214.99999999999994 L 610 109.99999999999994 L 505.00000000000006 109.99999999999994 L 505.00000000000006 214.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="541.824" y="155.99999999999994" width="31.351999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="557.5" y="166.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AaBb
+</text>
+<path d="M 190 319.99999999999994 L 295 319.99999999999994 L 295 214.99999999999997 L 190 214.99999999999997 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 190 319.99999999999994 L 295 319.99999999999994 L 295 214.99999999999997 L 190 214.99999999999997 L 190 319.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="226.62" y="261" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="242.5" y="271.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AABb
+</text>
+<path d="M 295 319.99999999999994 L 400 319.99999999999994 L 400 214.99999999999997 L 295 214.99999999999997 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 295 319.99999999999994 L 400 319.99999999999994 L 400 214.99999999999997 L 295 214.99999999999997 L 295 319.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="331.824" y="261" width="31.351999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="347.5" y="271.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AAbb
+</text>
+<path d="M 400 319.99999999999994 L 505 319.99999999999994 L 505 214.99999999999997 L 400 214.99999999999997 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 400 319.99999999999994 L 505 319.99999999999994 L 505 214.99999999999997 L 400 214.99999999999997 L 400 319.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="436.824" y="261" width="31.351999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="452.5" y="271.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AaBb
+</text>
+<path d="M 505.00000000000006 319.99999999999994 L 610 319.99999999999994 L 610 214.99999999999997 L 505.00000000000006 214.99999999999997 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 505.00000000000006 319.99999999999994 L 610 319.99999999999994 L 610 214.99999999999997 L 505.00000000000006 214.99999999999997 L 505.00000000000006 319.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="542.49" y="261" width="30.019999999999982" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="557.5" y="271.7" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Aabb
+</text>
+<path d="M 190 424.99999999999994 L 295 424.99999999999994 L 295 319.99999999999994 L 190 319.99999999999994 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 190 424.99999999999994 L 295 424.99999999999994 L 295 319.99999999999994 L 190 319.99999999999994 L 190 424.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="226.62" y="365.99999999999994" width="31.75999999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="242.5" y="376.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AaBB
+</text>
+<path d="M 295 424.99999999999994 L 400 424.99999999999994 L 400 319.99999999999994 L 295 319.99999999999994 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 295 424.99999999999994 L 400 424.99999999999994 L 400 319.99999999999994 L 295 319.99999999999994 L 295 424.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="331.824" y="365.99999999999994" width="31.351999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="347.5" y="376.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AaBb
+</text>
+<path d="M 400 424.99999999999994 L 505 424.99999999999994 L 505 319.99999999999994 L 400 319.99999999999994 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 400 424.99999999999994 L 505 424.99999999999994 L 505 319.99999999999994 L 400 319.99999999999994 L 400 424.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="436.824" y="365.99999999999994" width="31.351999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="452.5" y="376.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+aaBB
+</text>
+<path d="M 505.00000000000006 424.99999999999994 L 610 424.99999999999994 L 610 319.99999999999994 L 505.00000000000006 319.99999999999994 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 505.00000000000006 424.99999999999994 L 610 424.99999999999994 L 610 319.99999999999994 L 505.00000000000006 319.99999999999994 L 505.00000000000006 424.99999999999994" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="542.49" y="365.99999999999994" width="30.019999999999982" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="557.5" y="376.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+aaBb
+</text>
+<path d="M 190 530 L 295 530 L 295 425 L 190 425 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 190 530 L 295 530 L 295 425 L 190 425 L 190 530" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="226.824" y="470.99999999999994" width="31.351999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="242.5" y="481.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AaBb
+</text>
+<path d="M 295 530 L 400 530 L 400 425 L 295 425 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 295 530 L 400 530 L 400 425 L 295 425 L 295 530" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="332.49" y="470.99999999999994" width="30.019999999999982" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="347.5" y="481.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Aabb
+</text>
+<path d="M 400 530 L 505 530 L 505 425 L 400 425 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 400 530 L 505 530 L 505 425 L 400 425 L 400 530" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="437.49" y="470.99999999999994" width="30.019999999999982" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="452.5" y="481.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+aaBb
+</text>
+<path d="M 505.00000000000006 530 L 610 530 L 610 425 L 505.00000000000006 425 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 505.00000000000006 530 L 610 530 L 610 425 L 505.00000000000006 425 L 505.00000000000006 530" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="543.156" y="470.99999999999994" width="28.687999999999988" height="14.799999999999999" fill="#cfe4ff" stroke="none"/>
+<text x="557.5" y="481.69999999999993" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+aabb
+</text>
+<rect x="234.06" y="92.49999999999994" width="16.879999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="242.5" y="103.19999999999995" fill="#c0392b" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+AB
+</text>
+<rect x="339.162" y="92.49999999999994" width="16.675999999999988" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="347.5" y="103.19999999999995" fill="#c0392b" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Ab
+</text>
+<rect x="444.162" y="92.49999999999994" width="16.675999999999988" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="452.5" y="103.19999999999995" fill="#c0392b" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+aB
+</text>
+<rect x="549.828" y="92.49999999999994" width="15.344000000000051" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="557.5" y="103.19999999999995" fill="#c0392b" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+ab
+</text>
+<rect x="166.992" y="155.99999999999994" width="17.00800000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="183" y="166.69999999999993" fill="#2679a0" font-size="12" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+AB
+</text>
+<rect x="167.324" y="261" width="16.675999999999988" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="183" y="271.7" fill="#2679a0" font-size="12" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Ab
+</text>
+<rect x="167.324" y="365.99999999999994" width="16.675999999999988" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="183" y="376.69999999999993" fill="#2679a0" font-size="12" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+aB
+</text>
+<rect x="168.656" y="470.99999999999994" width="15.343999999999994" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="183" y="481.69999999999993" fill="#2679a0" font-size="12" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+ab
+</text>
+<rect x="384.324" y="75.49999999999994" width="31.351999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="400" y="86.19999999999995" fill="#c0392b" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AaBb
+</text>
+<rect x="126.768" y="313.49999999999994" width="31.352000000000004" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="157.12" y="324.19999999999993" fill="#2679a0" font-size="12" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+AaBb
+</text>
+<text x="369" y="555" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Independent assortment gives phenotypes 9 : 3 : 3 : 1; the shaded cell is aabb
+</text>
+</g>
+</svg>

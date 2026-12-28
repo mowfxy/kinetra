@@ -49,16 +49,16 @@ Ladder against a smooth wall: free-body diagram
 <text x="325.88235294117646" y="203.37352941176474" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">L</tspan> = 5 m
 </text>
-<rect x="231.30517647058826" y="408.2286728059161" width="13.271999999999991" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="232.30517647058826" y="419.77867280591613" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="230.8051764705883" y="408.2286728059161" width="13.271999999999991" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="231.8051764705883" y="419.77867280591613" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 W
 </text>
-<rect x="324.46941176470597" y="234.85" width="14.168780000000027" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="325.46941176470597" y="246.4" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="326.445021764706" y="234.85" width="14.16877999999997" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="327.445021764706" y="246.4" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">N</tspan><tspan font-size="10" dy="3.9">f</tspan>
 </text>
-<rect x="284.34909706196987" y="420.8511764705882" width="5.613999999999976" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="285.34909706196987" y="432.4011764705882" fill="#357aa6" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="286.5720970619698" y="420.8511764705882" width="5.613999999999976" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="287.5720970619698" y="432.4011764705882" fill="#357aa6" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 f
 </text>
 <rect x="194.0032558792067" y="73.19381620006762" width="18.120000000000005" height="15.95" fill="#ffffff" stroke="none"/>

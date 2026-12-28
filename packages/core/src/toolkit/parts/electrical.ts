@@ -7,7 +7,7 @@
 import { DIMLESS } from "../expr.js";
 import { fail } from "../errors.js";
 import type { LabelPosition } from "../types.js";
-import { DEG, P, addSample, angleProp, boolProp, boxPrims, definePart, enumProp, lengthProp, numProp, pickOf, propPath, sizeProp, textProp, v } from "./kit.js";
+import { DEG, P, addSample, angleProp, boolProp, boxPrims, definePart, enumProp, lengthProp, numProp, pickOf, propPath, sizeProp, textProp, upright, v } from "./kit.js";
 import type { ElementSpec, PartContext } from "./kit.js";
 import { C, Pen, box, ell, ring, sketch } from "./sketch.js";
 import type { Pt } from "./sketch.js";
@@ -51,7 +51,7 @@ function component(d: SymDef): void {
       if (d.body) pen.body(d.body);
       const bb = boxPrims(pen.prims, ctx), vert = Math.abs(Math.sin(p.rotation)) > 0.7, mid = v((bb.x0 + bb.x1) / 2, (bb.y0 + bb.y1) / 2);
       const label = vert ? { at: v(bb.x1, mid.y), candidates: ["right", "left", "above-right", "below-right", "above", "below"] as LabelPosition[] } : { at: v(mid.x, bb.y1), candidates: ["above", "below", "above-right", "above-left", "below-right", "below-left", "right", "left"] as LabelPosition[] };
-      return { prims: pen.prims, fits: pen.fits, anchors: pen.anchors, outline: pen.outline, label, refs: { scale: { value: p.scale, dim: DIMLESS } } };
+      return { prims: d.type === "motor" || d.type === "generator" ? pen.prims.map(upright) : pen.prims, fits: pen.fits, anchors: pen.anchors, outline: pen.outline, label, refs: { scale: { value: p.scale, dim: DIMLESS } } };
     },
   });
 }

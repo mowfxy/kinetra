@@ -77,8 +77,8 @@ Three-process cycle on a P–V diagram
 <circle cx="205.37313432835828" cy="116.05970149253727" r="3" fill="#222"/>
 <circle cx="434.6268656716419" cy="116.05970149253727" r="3" fill="#222"/>
 <circle cx="434.6268656716419" cy="291.820895522388" r="3" fill="#222"/>
-<rect x="313.36400000000003" y="174.2001492537313" width="13.271999999999991" height="15.95" fill="#cfe4ff" stroke="none"/>
-<text x="314.36400000000003" y="185.7501492537313" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="312.86400000000003" y="174.2001492537313" width="13.271999999999991" height="15.95" fill="#cfe4ff" stroke="none"/>
+<text x="313.86400000000003" y="185.7501492537313" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 W
 </text>
 <rect x="190.51313432835826" y="95.30970149253729" width="9.228000000000009" height="15.95" fill="#ffffff" stroke="none"/>

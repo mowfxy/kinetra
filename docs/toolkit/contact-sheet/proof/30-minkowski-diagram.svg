@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 -4 609 668" width="609" height="668">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="47 -4 609 668" width="609" height="668">
 
-<rect x="46" y="-4" width="609" height="668" fill="#fff"/>
+<rect x="47" y="-4" width="609" height="668" fill="#fff"/>
 <g>
-<text x="350.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="351.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Minkowski diagram: frame S′ moving at β = 0.6 relative to S
 </text>
 <defs>
@@ -45,8 +45,8 @@ Minkowski diagram: frame S′ moving at β = 0.6 relative to S
 <text x="433.27459016393436" y="60.99852459016404" fill="#333" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">S′</tspan>: <tspan font-style="italic">x′</tspan> = 0.25, <tspan font-style="italic">ct′</tspan> = 2.25
 </text>
-<rect x="627.1011475409837" y="570.5329508196722" width="8.5" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="628.1011475409837" y="582.0829508196722" fill="#777" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="627.8811475409835" y="570.5329508196722" width="8.5" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="628.8811475409835" y="582.0829508196722" fill="#777" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 x
 </text>
 <rect x="108.80622950819671" y="57.148032786885395" width="12.114000000000004" height="15.95" fill="#ffffff" stroke="none"/>
@@ -57,8 +57,8 @@ ct
 <text x="372.84918032786885" y="346.76000000000005" fill="#ba4b37" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 light: <tspan font-style="italic">x</tspan> = <tspan font-style="italic">ct</tspan>
 </text>
-<rect x="382.96997267806347" y="103.11671220322741" width="14.59699999999998" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="383.96997267806347" y="114.6667122032274" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="388.76147267806346" y="103.11671220322741" width="14.59699999999998" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="389.76147267806346" y="114.6667122032274" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 ct′
 </text>
 <rect x="577.9824681246414" y="293.21920764980536" width="10.982999999999947" height="15.95" fill="#ffffff" stroke="none"/>
@@ -73,7 +73,7 @@ x′
 <text x="356.6196721311476" y="228.83278688524592" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 E
 </text>
-<text x="350.5" y="652" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="351.5" y="652" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">c</tspan> = 1; the hyperbola <tspan font-style="italic">ct</tspan><tspan font-size="9" dy="-4.8">2</tspan><tspan dy="4.8"> − </tspan><tspan font-style="italic">x</tspan><tspan font-size="9" dy="-4.8">2</tspan><tspan dy="4.8"> = 1 calibrates the primed axes</tspan>
 </text>
 </g>

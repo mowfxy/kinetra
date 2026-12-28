@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 65 816 279" width="816" height="279">
+
+<rect x="14" y="65" width="816" height="279" fill="#fff"/>
+<g>
+<text x="422" y="86" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Combustion of methane
+</text>
+<line x1="87.59259259259267" y1="155.13851851851848" x2="87.59259259259267" y2="121.15777777777774" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="78.28158486856739" y1="169.31571928257262" x2="44.36006535018356" y2="181.32795935249493" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="97.41877785342052" y1="168.74361525186438" x2="96.8715456240995" y2="170.24712344512184" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="101.10829123455551" y1="169.70811398242182" x2="100.31784468109174" y2="171.87984803934924" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="104.7978046156905" y1="170.67261271297926" x2="103.76414373808399" y2="173.51257263357667" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="108.48731799682542" y1="171.63711144353667" x2="107.21044279507623" y2="175.14529722780406" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="112.17683137796041" y1="172.6016101740941" x2="110.65674185206848" y2="176.7780218220315" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="115.86634475909534" y1="173.56610890465154" x2="114.10304090906078" y2="178.4107464162589" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="119.55585814023033" y1="174.53060763520898" x2="117.54933996605303" y2="180.04347101048631" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="123.24537152136531" y1="175.49510636576642" x2="120.99563902304533" y2="181.6761956047137" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="126.93488490250024" y1="176.45960509632386" x2="124.44193808003757" y2="183.30892019894114" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="130.62439828363517" y1="177.42410382688126" x2="127.88823713702982" y2="184.94164479316854" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 91.70639133253314 177.32108766468585 L 105.87877095727691 204.56416306295566 L 98.36122999098961 207.300324209561 Z" fill="#222" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="82.56259259259267" y="159.01851851851848" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="87.59259259259267" y="170.5685185185185" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+C
+</text>
+<rect x="82.56259259259267" y="103.27777777777773" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="87.59259259259267" y="114.82777777777773" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+H
+</text>
+<rect x="30.019057626158286" y="177.62516011654904" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="35.04905762615829" y="189.17516011654905" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+H
+</text>
+<rect x="134.94175534380716" y="178.08297465574557" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="139.97175534380716" y="189.63297465574558" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+H
+</text>
+<rect x="101.62704872981973" y="211.39768126973297" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="106.65704872981973" y="222.94768126973298" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+H
+</text>
+<rect x="174.37066666666672" y="159.01851851851848" width="9.592000000000013" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="179.1666666666667" y="170.5685185185185" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
++
+</text>
+<rect x="206.40451851851853" y="159.01851851851848" width="9.228000000000009" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="211.01851851851853" y="170.5685185185185" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+2
+</text>
+<line x1="267.95329629629634" y1="163.61851851851847" x2="313.343" y2="163.61851851851847" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="267.95329629629634" y1="168.41851851851848" x2="313.343" y2="168.41851851851848" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="253.73929629629632" y="159.01851851851848" width="10.114000000000004" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="258.7962962962963" y="170.5685185185185" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+O
+</text>
+<ellipse cx="249.27908472145808" cy="154.73422452451607" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="253.7824168211372" cy="152.13422452451604" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="253.7824168211372" cy="179.9028125125209" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="249.27908472145808" cy="177.3028125125209" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<rect x="317.443" y="159.01851851851848" width="10.113999999999976" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="322.5" y="170.5685185185185" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+O
+</text>
+<ellipse cx="332.01721157483826" cy="177.30281251252092" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="327.5138794751592" cy="179.9028125125209" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="327.5138794751592" cy="152.13422452451604" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="332.01721157483826" cy="154.73422452451607" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<defs>
+<marker id="arr-23323232-41-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#222"/>
+</marker>
+</defs>
+<line x1="362.31481481481484" y1="166.01851851851848" x2="430" y2="166.01851851851848" stroke="#222" stroke-width="2" marker-end="url(#arr-23323232-41-1100)" stroke-dasharray="58.89 68.69"/>
+<line x1="532.3514814814814" y1="168.41851851851848" x2="489.32366666666667" y2="168.41851851851848" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="532.3514814814814" y1="163.61851851851847" x2="489.32366666666667" y2="163.61851851851847" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="550.6114814814814" y1="163.61851851851847" x2="593.6392962962963" y2="163.61851851851847" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="550.6114814814814" y1="168.41851851851848" x2="593.6392962962963" y2="168.41851851851848" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="536.4514814814816" y="159.01851851851848" width="10.059999999999945" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="541.4814814814815" y="170.5685185185185" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+C
+</text>
+<rect x="475.1096666666666" y="159.01851851851848" width="10.113999999999976" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="480.16666666666663" y="170.5685185185185" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+O
+</text>
+<ellipse cx="470.64945509182843" cy="154.73422452451607" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="475.1527871915075" cy="152.13422452451604" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="475.1527871915075" cy="179.9028125125209" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="470.64945509182843" cy="177.3028125125209" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<rect x="597.7392962962963" y="159.01851851851848" width="10.114000000000033" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="602.7962962962963" y="170.5685185185185" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+O
+</text>
+<ellipse cx="612.3135078711344" cy="177.30281251252092" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="607.8101757714554" cy="179.9028125125209" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="607.8101757714554" cy="152.13422452451604" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="612.3135078711344" cy="154.73422452451607" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<rect x="644.1854814814815" y="159.01851851851848" width="9.591999999999985" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="648.9814814814815" y="170.5685185185185" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
++
+</text>
+<rect x="676.2193333333332" y="159.01851851851848" width="9.227999999999952" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="680.8333333333333" y="170.5685185185185" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+2
+</text>
+<line x1="755.1116362598011" y1="161.3003062537039" x2="729.6766300926254" y2="180.9941922114976" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="773.7772526290878" y1="161.3003062537039" x2="799.2122587962635" y2="180.9941922114976" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="759.3874444444443" y="147.07407407407402" width="10.114000000000033" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="764.4444444444443" y="158.62407407407403" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+O
+</text>
+<ellipse cx="752.3694314406762" cy="144.77731924314534" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="756.1981599869811" cy="141.2586777839015" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="772.6907289019077" cy="141.2586777839015" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<ellipse cx="776.5194574482127" cy="144.77731924314534" rx="1.3999999999999997" ry="1.3999999999999997" fill="#222" stroke="#222" stroke-width="1.6"/>
+<rect x="715.3408219079821" y="181.19951875747574" width="10.059999999999945" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="720.3708219079821" y="192.74951875747576" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+H
+</text>
+<rect x="803.4880669809068" y="181.19951875747574" width="10.059999999999945" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="808.5180669809067" y="192.74951875747576" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+H
+</text>
+<rect x="299.88" y="255.56148148148142" width="260.24" height="51.84" fill="none" stroke="#444" stroke-width="1.4" rx="0"/>
+<line x1="299.88" y1="281.4814814814814" x2="560.12" y2="281.4814814814814" stroke="#444" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="395.72" y1="255.56148148148142" x2="395.72" y2="307.4014814814814" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="498.38" y1="255.56148148148142" x2="498.38" y2="307.4014814814814" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="313.4755" y="262.52148148148143" width="68.649" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="347.8" y="272.37148148148145" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+bonds broken
+</text>
+<rect x="405.394" y="262.52148148148143" width="83.31200000000001" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="447.05" y="272.37148148148145" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+4 C–<tspan font-style="italic">H</tspan> + 2 <tspan font-style="italic">O</tspan>=<tspan font-style="italic">O</tspan>
+</text>
+<rect x="508.989" y="262.52148148148143" width="40.52199999999999" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="529.25" y="272.37148148148145" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+2648 kJ
+</text>
+<rect x="313.173" y="288.44148148148145" width="69.25400000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="347.8" y="298.29148148148147" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+bonds formed
+</text>
+<rect x="405.394" y="288.44148148148145" width="83.31200000000001" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="447.05" y="298.29148148148147" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+2 C=<tspan font-style="italic">O</tspan> + 4 <tspan font-style="italic">O</tspan>–<tspan font-style="italic">H</tspan>
+</text>
+<rect x="508.989" y="288.44148148148145" width="40.52199999999999" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="529.25" y="298.29148148148147" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+3466 kJ
+</text>
+<text x="422" y="332" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+CH<tspan font-size="9" dy="3.6">4</tspan><tspan dy="-3.6"> + 2 </tspan><tspan font-style="italic">O</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> → CO</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> + 2 H</tspan><tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6" font-style="italic">O</tspan>; mean bond energies 413, 498, 805, 464 kJ/mol give Δ<tspan font-style="italic">H</tspan> ≈ −818 kJ/mol
+</text>
+</g>
+</svg>

@@ -31,7 +31,6 @@ Unity-feedback control loop
 <text x="444.09836065573774" y="286.41311475409833" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">H</tspan>(<tspan font-style="italic">s</tspan>) = 1
 </text>
-<circle cx="719.016393442623" cy="141.22950819672127" r="3" fill="#222"/>
 <rect x="798.657737704918" y="110.05737704918029" width="23.99599999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="810.655737704918" y="120.75737704918029" fill="#333" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">Y</tspan>(<tspan font-style="italic">s</tspan>)
@@ -47,18 +46,19 @@ Unity-feedback control loop
 <path d="M 845.9016393442623 141.22950819672127 L 836.9016393442622 144.46950819672128 L 836.9016393442622 137.98950819672126 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 719.016393442623 141.22950819672127 L 719.016393442623 282.21311475409834 L 518.2655737704919 282.21311475409834" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 511.0655737704918 282.21311475409834 L 520.0655737704918 278.97311475409833 L 520.0655737704918 285.45311475409835 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="719.016393442623" cy="141.22950819672127" r="3" fill="#222"/>
 <path d="M 377.13114754098365 282.21311475409834 L 176.22950819672135 282.21311475409834 L 176.22950819672135 168.16721311475405" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 176.22950819672135 160.96721311475406 L 179.46950819672136 169.96721311475406 L 172.98950819672135 169.96721311475406 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="217.80032786885252" y="120.42950819672127" width="23.99600000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="218.80032786885252" y="131.12950819672128" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="221.68232786885252" y="120.42950819672127" width="23.99600000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="222.68232786885252" y="131.12950819672128" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">E</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
-<rect x="422.9314754098361" y="120.42950819672127" width="24.656000000000006" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="423.9314754098361" y="131.12950819672128" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="426.4834754098361" y="120.42950819672127" width="24.656000000000006" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="427.4834754098361" y="131.12950819672128" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">U</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
-<rect x="200.17737704918036" y="261.4131147540984" width="23.99600000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="201.17737704918036" y="272.1131147540984" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="204.05937704918043" y="261.4131147540984" width="23.99600000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="205.05937704918043" y="272.1131147540984" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">B</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
 <text x="435.5" y="338" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

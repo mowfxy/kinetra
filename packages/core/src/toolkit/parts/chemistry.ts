@@ -269,7 +269,7 @@ sketch<{ kind: "filter" | "separating"; w: number; h: number; level: number; pap
     pen.anchor("tip", 0, 0).anchor("bottom", 0, 0).anchor("center", 0, H * 0.6).setLabel(r, H * 0.75, ["right", "left", "above-right", "below-right"]);
   },
 });
-addSample("funnel", (id, c) => [{ id, type: "funnel", at: P(c.x - 0.8, c.y - 0.9), w: 1.3, h: 1.8 }, { id: `${id}_s`, type: "funnel", kind: "separating", at: P(c.x + 0.9, c.y - 1.2), w: 1, h: 2.3 }]);
+addSample("funnel", (id, c) => [{ id, type: "funnel", at: P(c.x - 0.8, c.y - 0.9), w: 1.3, h: 1.8 }, { id: `${id}_s`, type: "funnel", kind: "separating", at: P(c.x + 0.9, c.y - 1.25), w: 1, h: 2.3 }]);
 
 sketch<{ h: number; w: number; min: number; max: number; value: number; major: number; numbers: boolean; color: string }>({
   type: "thermometer", category: "chemistry",
@@ -535,7 +535,7 @@ addSample("atomicOrbital", (id, c, r) => [{ id, type: "atomicOrbital", at: P(c.x
 
 interface ProfProps { w: number; h: number; er: number; ep: number; ets: number; cat?: number; lab: Record<"reactants" | "products" | "transition" | "Ea" | "dH", string | undefined>; arrows: boolean; dim: import("../expr.js").QDim }
 sketch<ProfProps>({
-  type: "energyProfile", aliases: ["reactionProfile", "reactionCoordinate"], category: "chemistry",
+  type: "energyProfile", upright: false, aliases: ["reactionProfile", "reactionCoordinate"], category: "chemistry",
   description: "Reaction energy profile: energy against reaction coordinate from the reactants' level over the transition state to the products' level, drawn to scale, with arrows for the activation energy E_a and the enthalpy change ΔH. An optional `catalysed` barrier adds a dashed lower path. Origin at the bottom-left corner of the axes. Refs Ea, dH, EaCat are computed from the energies (EaCat equals Ea without a catalyst).",
   options: { reactants: "energy of the reactants (number or quantity)", products: "energy of the products", transition: "energy of the transition state", catalysed: "energy of the catalysed transition state (optional)", reactantsText: "text on the reactants' level (default Reactants)", productsText: "text on the products' level (default Products)", EaText: "text at the E_a arrow (default E_a)", dHText: "text at the ΔH arrow (default ΔH)", arrows: "draw the E_a and ΔH arrows (default true)", w: "width (default 3.4)", h: "height (default 2.4)" },
   anchors: ["reactantsLevel", "productsLevel", "transitionState", "catalysedState", "EaMid", "dHMid"], frame: "none",
@@ -583,7 +583,7 @@ sketch<{ kind: "sc" | "bcc" | "fcc"; a: number; r: number }>({
     const V: [number, number, number][] = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
     const E: [number, number, boolean][] = [[0, 4, true], [4, 5, true], [4, 7, true], [0, 1, false], [1, 2, false], [2, 3, false], [3, 0, false], [1, 5, false], [2, 6, false], [3, 7, false], [5, 6, false], [6, 7, false]];
     for (const [i, j, hid] of E) pen.line(Q(...V[i]!), Q(...V[j]!), hid ? C.component : C.ink, hid ? 1 : 1.4, hid);
-    const at = (q: [number, number, number], f: string, s: string) => { const [x, y] = Q(...q); pen.circle(x, y, p.r, f, s); };
+    const at = (q: [number, number, number], f: string, s: string) => { const [x, y] = Q(...q); pen.circle(x, y, p.r, f, s).shade("ball"); };
     if (p.kind === "bcc") { for (const v0 of V) pen.line(Q(...v0), Q(0.5, 0.5, 0.5), C.guide, 0.8, true); at([0.5, 0.5, 0.5], C.ray, C.force); }
     if (p.kind === "fcc") [[0.5, 0.5, 1], [0, 0.5, 0.5], [0.5, 0, 0.5], [1, 0.5, 0.5], [0.5, 1, 0.5], [0.5, 0.5, 0]].forEach((f, k) => at(f as [number, number, number], k < 3 ? C.white : C.ray, C.force)); // hollow: on the hidden faces
     for (const v0 of V) at(v0, C.bodyFill, C.body);

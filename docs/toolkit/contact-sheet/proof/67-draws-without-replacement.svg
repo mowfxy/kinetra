@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 539 359" width="539" height="359">
+
+<rect x="20" y="20" width="539" height="359" fill="#fff"/>
+<g>
+<text x="289.5" y="41" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Two draws without replacement
+</text>
+<line x1="60" y1="199.99999999999997" x2="260" y2="109.99999999999997" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="277.44" y1="109.99999999999997" x2="477.44000000000005" y2="64.99999999999997" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="499.88000000000005" y="58.999999999999964" width="17.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="500.88000000000005" y="68.84999999999997" fill="#c0392b" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+0.3
+</text>
+<line x1="277.44" y1="109.99999999999997" x2="477.44000000000005" y2="154.99999999999997" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="499.88000000000005" y="148.99999999999997" width="17.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="500.88000000000005" y="158.84999999999997" fill="#c0392b" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+0.3
+</text>
+<line x1="60" y1="199.99999999999997" x2="260" y2="290" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="277.44" y1="290" x2="477.44000000000005" y2="244.99999999999997" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="499.88000000000005" y="238.99999999999997" width="17.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="500.88000000000005" y="248.84999999999997" fill="#c0392b" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+0.3
+</text>
+<line x1="277.44" y1="290" x2="477.44000000000005" y2="335" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="499.88000000000005" y="329" width="17.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="500.88000000000005" y="338.85" fill="#c0392b" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+0.1
+</text>
+<rect x="263" y="103.49999999999997" width="9.663999999999987" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="264" y="114.19999999999997" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+R
+</text>
+<rect x="480.44000000000005" y="58.49999999999996" width="9.663999999999987" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="481.44000000000005" y="69.19999999999996" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+R
+</text>
+<rect x="480.44000000000005" y="148.49999999999997" width="9.439999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="481.44000000000005" y="159.19999999999996" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+B
+</text>
+<rect x="263" y="283.5" width="9.439999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="264" y="294.2" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+B
+</text>
+<rect x="480.44000000000005" y="238.49999999999997" width="9.663999999999987" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="481.44000000000005" y="249.19999999999996" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+R
+</text>
+<rect x="480.44000000000005" y="328.5" width="9.439999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="481.44000000000005" y="339.2" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+B
+</text>
+<rect x="155.62820950231716" y="131.77379889403807" width="17.289999999999992" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="164.27320950231717" y="141.62379889403806" fill="#2679a0" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+3/5
+</text>
+<rect x="376.1047977394408" y="67.29354550862578" width="17.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="384.7497977394408" y="77.14354550862578" fill="#2679a0" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+2/4
+</text>
+<rect x="376.1047977394408" y="140.70645449137416" width="17.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="384.7497977394408" y="150.55645449137415" fill="#2679a0" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+2/4
+</text>
+<rect x="155.62820950231716" y="256.2262011059619" width="17.289999999999992" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="164.27320950231717" y="266.0762011059619" fill="#2679a0" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+2/5
+</text>
+<rect x="376.1047977394408" y="247.29354550862578" width="17.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="384.7497977394408" y="257.1435455086258" fill="#2679a0" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+3/4
+</text>
+<rect x="376.1047977394408" y="320.7064544913742" width="17.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="384.7497977394408" y="330.5564544913742" fill="#2679a0" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+1/4
+</text>
+<ellipse cx="60" cy="199.99999999999997" rx="2.4" ry="2.4" fill="#222" stroke="#222" stroke-width="1.6"/>
+<text x="289.5" y="367" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+3 red and 2 blue balls: <tspan font-style="italic">P</tspan>(one of each) = 3/5 · 1/2 + 2/5 · 3/4 = 0.6
+</text>
+</g>
+</svg>

@@ -284,7 +284,7 @@ solid({
   dims: { r: [0.8, "radius"], h: [1.5, "height"] }, anchors: ["baseCenter", "topCenter", "side"], sample: r => ({ r: 0.75, h: between(r, 1.2, 1.6), texts: { r: "r", h: "h" } }),
   draw: (pen, { r, h }, p, ctx) => {
     const b = h! / 2, e = r! * EL, front = ell(0, -b, r!, e, Math.PI, 2 * Math.PI, 40), out: Pt[] = [...front, ...ell(0, b, r!, e, 0, Math.PI, 40)];
-    pen.fill(out, p.fill); if (p.hidden) pen.poly(ell(0, -b, r!, e, 0, Math.PI, 40), ...HID); pen.loop(ring(0, b, r!, e), INK, 1.6).poly([[-r!, b], ...front, [r!, b]], INK, 1.6).body(out);
+    pen.fill(out, p.fill).shade("side"); if (p.hidden) pen.poly(ell(0, -b, r!, e, 0, Math.PI, 40), ...HID); pen.loop(ring(0, b, r!, e), INK, 1.6).poly([[-r!, b], ...front, [r!, b]], INK, 1.6).body(out);
     if (p.texts.r) pen.dot(0, b, INK, 2).line([0, b], [r!, b], C.ray, 1.2).text(r! / 2, b + e, p.texts.r, { ...T12, dy: 11 }); if (p.texts.h) pen.text(r!, 0, p.texts.h, { ...T12, anchor: "start", dx: 6 });
     pen.anchor("center", 0, 0).anchor("baseCenter", 0, -b).anchor("topCenter", 0, b).anchor("side", r!, 0); pen.refs.volume = vol3(Math.PI * r! ** 2 * h!, ctx); pen.refs.surface = area2(2 * Math.PI * r! * (r! + h!), ctx);
   },
@@ -296,7 +296,7 @@ solid({
     const e = r! * EL; if (h! <= e * 1.05) bad({ id: "cone" }, "The cone is too flat to draw", "Increase h or reduce r.");
     // Tangent from the apex (0, h) to the ellipse: sin t = e/h.
     const t = Math.asin(e / h!), R: Pt = [r! * Math.cos(t), e * Math.sin(t)], front = ell(0, 0, r!, e, Math.PI - t, 2 * Math.PI + t, 50), out: Pt[] = [...front, [0, h!]];
-    pen.fill(out, p.fill); if (p.hidden) pen.poly(ell(0, 0, r!, e, t, Math.PI - t, 30), ...HID); pen.poly([[0, h!], [-R[0], R[1]], ...front, R, [0, h!]], INK, 1.6).body(out);
+    pen.fill(out, p.fill).shade("side"); if (p.hidden) pen.poly(ell(0, 0, r!, e, t, Math.PI - t, 30), ...HID); pen.poly([[0, h!], [-R[0], R[1]], ...front, R, [0, h!]], INK, 1.6).body(out);
     if (p.texts.h || p.texts.r) { pen.dot(0, 0, INK, 2); if (p.texts.h) pen.line([0, 0], [0, h!], C.ray, 1.2, true).text(0, h! * 0.36, p.texts.h, { ...T12, anchor: "end", dx: -5 }); if (p.texts.r) pen.line([0, 0], [r!, 0], C.ray, 1.2).place(p.texts.r, [{ x: r! * 0.45, y: 0, dy: 10 }, { x: r! * 0.35, y: 0, dy: 10 }, { x: r! * 0.5, y: -e, dy: -11 }], T12); }
     pen.anchor("center", 0, h! / 3).anchor("apex", 0, h!).anchor("baseCenter", 0, 0).anchor("top", 0, h!); const s = Math.hypot(r!, h!); pen.refs.slant = lengthQ(s, ctx); pen.refs.volume = vol3(Math.PI * r! ** 2 * h! / 3, ctx); pen.refs.surface = area2(Math.PI * r! * (r! + s), ctx);
     pen.setLabel(0, h!, ["above", "above-right", "above-left"]);
@@ -306,7 +306,7 @@ solid({
   type: "sphereSolid", aliases: ["solidSphere", "sphere"], description: "Sphere centred on the origin with its equator as an ellipse. Anchors north and south.",
   dims: { r: [1, "radius"] }, anchors: ["north", "south"], sample: r => ({ r: between(r, 0.95, 1.15), texts: { r: "r" } }),
   draw: (pen, { r }, p, ctx) => {
-    const c = ring(0, 0, r!, r!, 90); pen.fill(c, p.fill); if (p.hidden) pen.poly(ell(0, 0, r!, r! * EL, 0, Math.PI, 40), ...HID); pen.poly(ell(0, 0, r!, r! * EL, Math.PI, 2 * Math.PI, 40), INK, 1.2).loop(c, INK, 1.6).body(c);
+    const c = ring(0, 0, r!, r!, 90); pen.fill(c, p.fill).shade("ball"); if (p.hidden) pen.poly(ell(0, 0, r!, r! * EL, 0, Math.PI, 40), ...HID); pen.poly(ell(0, 0, r!, r! * EL, Math.PI, 2 * Math.PI, 40), INK, 1.2).loop(c, INK, 1.6).body(c);
     pen.dot(0, 0, INK, 2); if (p.texts.r) { const a = 50 * DEG; pen.line([0, 0], [r! * Math.cos(a), r! * Math.sin(a)], C.ray, 1.2).place(p.texts.r, [0.62, 0.7, 0.55].map(f => ({ x: r! * f * Math.cos(a), y: r! * f * Math.sin(a), dx: -9, dy: 7 })), T12); }
     pen.anchor("center", 0, 0).anchor("north", 0, r!).anchor("south", 0, -r!); pen.refs.volume = vol3(4 / 3 * Math.PI * r! ** 3, ctx); pen.refs.surface = area2(4 * Math.PI * r! ** 2, ctx); pen.setLabel(0, r!, ["above", "above-right", "right", "below"]);
   },

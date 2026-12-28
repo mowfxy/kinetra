@@ -37,8 +37,8 @@ engine
 <text x="296.3934426229508" y="336.1759016393442" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">Q</tspan><tspan font-size="10" dy="3.9">C</tspan><tspan dy="-3.9"> = 650 J</tspan>
 </text>
-<rect x="391.54967213114753" y="218.04999999999998" width="60.889999999999986" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="392.54967213114753" y="229.6" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="398.3746721311475" y="218.04999999999998" width="60.889999999999986" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="399.3746721311475" y="229.6" fill="#117a3a" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">W</tspan> = 350 J
 </text>
 <text x="317" y="466" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

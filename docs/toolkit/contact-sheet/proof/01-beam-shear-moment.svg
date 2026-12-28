@@ -165,8 +165,8 @@ Simply supported beam: shear and bending moment
 <text x="108.79999999999998" y="265.1296" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9"> = 8 kN</tspan>
 </text>
-<rect x="480.93000000000006" y="242.23759999999996" width="58.499559999999974" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="481.93000000000006" y="253.78759999999997" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="488.9502200000002" y="242.23759999999996" width="58.499559999999974" height="15.95" fill="#ffffff" stroke="none"/>
+<text x="489.9502200000002" y="253.78759999999997" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9"> = 4 kN</tspan>
 </text>
 <rect x="246.39999999999998" y="492.88599999999997" width="94.95688999999999" height="15.95" fill="#ffffff" stroke="none"/>

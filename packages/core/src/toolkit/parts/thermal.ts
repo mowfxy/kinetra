@@ -26,7 +26,7 @@ for (const [type, aliases, big, what] of [["turbine", ["steamTurbine", "gasTurbi
     draw: (pen, p) => {
       const a = p.w / 2, H = p.h / 2, l = big > 0 ? H * 0.46 : H, r = big > 0 ? H : H * 0.46, b: Pt[] = [[-a, -l], [a, -r], [a, r], [-a, l]], st = p.shaft ? p.w * 0.22 : 0;
       if (p.shaft) pen.line([-a - st, 0], [-a, 0], EDGE, 2.5).line([a, 0], [a + st, 0], EDGE, 2.5);
-      pen.fill(b, METAL, EDGE, 1.6).body(b);
+      pen.fill(b, METAL, EDGE, 1.6).shade("across").body(b);
       if (p.text) pen.fit(0, 0, p.text, b, p.size);
       pen.anchor("center", 0, 0).anchor("inlet", -a, 0).anchor("outlet", a, 0).anchor("inletTop", -a, l).anchor("inletBottom", -a, -l).anchor("outletTop", a, r).anchor("outletBottom", a, -r).anchor("shaftIn", -a - st, 0).anchor("shaftOut", a + st, 0);
       pen.setLabel(0, (l + r) / 2, ["above", "below", "above-left", "above-right"], 4);
