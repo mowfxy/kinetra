@@ -205,7 +205,7 @@ const opamp = (U: number, o: ShapeOptions): Shape => {
   return { pins, bodies, prims: [{ k: "poly", pts: [[-w, -h], [-w, h], [w, 0]], close: true, fill: "#fff" }, { k: "mark", p: [-w + 11, -y], plus: up === "+", s: 4.4 }, { k: "mark", p: [-w + 11, y], plus: up === "-", s: 4.4 }], inside: { p: [-w * 0.2, 0], w: w * 1.1, h: h * 0.7 } };
 };
 const transformer = (U: number, o: ShapeOptions): Shape => {
-  const H = 0.5 * U, n = 5, r = H / n, x = 18, coil = (side: number): Prim => ({ k: "poly", pts: Array.from({ length: n }, (_, i) => i).flatMap((i) => arc(0, 0, 1, -Math.PI / 2, Math.PI / 2, 10).map(([a, b]): P2 => [side * (x - a * 9), -H + r + 2 * r * i + b * r])) });
+  const H = 0.5 * U, n = o.terminals.includes("sct") || o.terminals.includes("pct") ? 6 : 5, r = H / n, x = 18, coil = (side: number): Prim => ({ k: "poly", pts: Array.from({ length: n }, (_, i) => i).flatMap((i) => arc(0, 0, 1, -Math.PI / 2, Math.PI / 2, 10).map(([a, b]): P2 => [side * (x - a * 9), -H + r + 2 * r * i + b * r])) });
   const prims: Prim[] = [coil(-1), coil(1)];
   if (o.variant !== "air") prims.push(line([-2.5, -H + 2], [-2.5, H - 2]), line([2.5, -H + 2], [2.5, H - 2]));
   const pins: Shape["pins"] = { p1: pin(-x, -H, L), p2: pin(-x, H, L), s1: pin(x, -H, R), s2: pin(x, H, R) };

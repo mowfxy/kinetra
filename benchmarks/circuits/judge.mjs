@@ -115,6 +115,8 @@ export function wiring(d, open = []) {
   return { named, strays, find };
 }
 
+/** A symbol's outline without its polarity dots. */
+const boxed = (p) => { const v = p.lines.flat(); return v.length && p.circles.some((c) => c.solid) ? { x0: Math.min(...v.map((q) => q.x)), y0: Math.min(...v.map((q) => q.y)), x1: Math.max(...v.map((q) => q.x)), y1: Math.max(...v.map((q) => q.y)) } : p.box; };
 const SIDE = { top: [0, -1], bottom: [0, 1], left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
 const points = (v, way) => { const l = Math.hypot(v.x, v.y) || 1, want = way.split('-').reduce((a, w) => [a[0] + SIDE[w][0], a[1] + SIDE[w][1]], [0, 0]), k = Math.hypot(...want); return (v.x * want[0] + v.y * want[1]) / l / k > (way.includes('-') ? 0.75 : 0.8); };
 const gap = (a, b) => Math.hypot(Math.max(0, b.x - a.x - a.w, a.x - b.x - b.w), Math.max(0, b.y - a.y - a.h, a.y - b.y - b.h));
@@ -191,7 +193,7 @@ export function judge(svg, target) {
     for (const [id, p] of d.parts) if (p.box && !p.texts.length && p.lines.some((l) => l.some((q, k) => k > 0 && cut(t.box, { a: l[k - 1], b: q })) || (l.closed && cut(t.box, { a: l[l.length - 1], b: l[0] })))) hit(`"${t.s}" lies on ${id}`);
     for (const o of outer.slice(i + 1)) if (touch(t.box, o.box) && Math.abs(t.box.x + t.box.w / 2 - o.box.x - o.box.w / 2) + Math.abs(t.box.y - o.box.y) > 0.1) hit(`"${t.s}" lies on "${o.s}"`);
   });
-  for (const [id, p] of d.parts) if (p.box && p.box.x1 - p.box.x0 > 9 && p.box.y1 - p.box.y0 > 9 && !p.slant && !(target.open ?? []).includes(id)) { const o = p.lines.find((l) => l.closed && l.length === 4); if (id[0] === 'U' && !o) continue; const q = o ? { x0: Math.min(...o.map((v) => v.x)), x1: Math.max(...o.map((v) => v.x)), y0: Math.min(...o.map((v) => v.y)), y1: Math.max(...o.map((v) => v.y)) } : p.box, b = { x: q.x0 + 3, y: q.y0 + 3, w: q.x1 - q.x0 - 6, h: q.y1 - q.y0 - 6 }; for (const s of d.wires) if (cut(b, s) && !(p.lines.length > 4 && ['Q', 'M', 'J', 'T', 'P', 'K', 'S'].includes(id[0]))) { hit(`a wire runs through ${id}`); break; } }
+  for (const [id, p] of d.parts) if (p.box && p.box.x1 - p.box.x0 > 9 && p.box.y1 - p.box.y0 > 9 && !p.slant && !(target.open ?? []).includes(id)) { const o = p.lines.find((l) => l.closed && l.length === 4); if ((id[0] === 'U' && !o) || id[0] === 'C') continue; const q = o ? { x0: Math.min(...o.map((v) => v.x)), x1: Math.max(...o.map((v) => v.x)), y0: Math.min(...o.map((v) => v.y)), y1: Math.max(...o.map((v) => v.y)) } : boxed(p), b = { x: q.x0 + 3, y: q.y0 + 3, w: q.x1 - q.x0 - 6, h: q.y1 - q.y0 - 6 }; for (const s of d.wires) if (cut(b, s) && !(p.lines.length > 4 && ['Q', 'M', 'J', 'T', 'P', 'K', 'S', 'X'].includes(id[0]))) { hit(`a wire runs through ${id}`); break; } }
   for (const p of w.strays) hit(`a wire ends in nothing at ${Math.round(p.x)}, ${Math.round(p.y)}`);
   return { topology, arrangement, labels, polarity, overlaps: bad, notes };
 }

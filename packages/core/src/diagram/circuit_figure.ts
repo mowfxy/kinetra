@@ -448,6 +448,22 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   const comps = new Map<string, Piece[]>();
   const touches = (a: Piece, b: Piece) => a.segs.some((s) => b.segs.some((t) => offLine(s.a, t) < 0.8 || offLine(s.b, t) < 0.8 || offLine(t.a, s) < 0.8 || offLine(t.b, s) < 0.8) || b.points.some((p) => offLine(p, s) < 0.8)) || b.segs.some((t) => a.points.some((p) => offLine(p, t) < 0.8)) || a.points.some((p) => b.points.some((q) => same(p, q)));
   const stubs: Seg[] = [];
+  const aheadOf = (t: Term): number | null => {
+    const o = t.out!, hits: number[] = [];
+    for (const w of wires.get(t.node) ?? []) for (let i = 0; i < w.length; i++) {
+      const v = { x: w[i].x - t.at.x, y: w[i].y - t.at.y }, d = v.x * o.x + v.y * o.y;
+      if (d > 2 && Math.abs(v.x * o.y - v.y * o.x) < 0.8) hits.push(d);
+      const q = w[i + 1];
+      if (q && level(w[i], q)) { const s = { a: w[i], b: q }, p = o.x ? { x: s.a.x, y: t.at.y } : { x: t.at.x, y: s.a.y }, e = (p.x - t.at.x) * o.x + (p.y - t.at.y) * o.y; if ((Math.abs(s.a.x - s.b.x) < 0.6) === !!o.x && e > 2 && offLine(p, s) < 0.8) hits.push(e); }
+    }
+    if (!hits.length || isSlanted(o)) return null;
+    const d = Math.min(...hits), seg = { a: add(t.at, o, Math.min(3, d / 2)), b: add(t.at, o, d) };
+    if (list.some((p) => p !== t.part && p.bodies.some((b) => cutsBox(seg, b, p.el.spec.family === "one" ? -2 : 4)))) return null;
+    if ([...wires].some(([n, l]) => n !== t.node && l.some((w) => w.some((p) => offLine(p, seg) < 6)))) return null;
+    if (list.some((p) => p.terms.some((q) => q.node !== t.node && offLine(q.at, seg) < 6))) return null;
+    if (list.some((p) => p.leads.some((l) => l.node !== t.node && (offLine(l.seg.a, seg) < 6 || offLine(l.seg.b, seg) < 6 || (offLine(seg.a, l.seg) < 6 || offLine(seg.b, l.seg) < 6))))) return null;
+    return d;
+  };
   for (const n of nodes) {
     const pieces: (Piece & { tie?: string })[] = [];
     for (const w of wires.get(n) ?? []) pieces.push(w.length === 1 ? { segs: [], points: w } : { segs: w.slice(1).map((b, i) => ({ a: w[i], b })), points: [] });
@@ -456,6 +472,9 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     for (const t of terms) {
       const laid = pieces.some((q) => q.segs.some((s) => offLine(t.at, s) < 0.8));
       if (laid || t.free || !t.out) { pieces.push({ segs: [], points: [t.at], tie: tieKey(t.part) ?? undefined }); continue; }
+      // A wire of the author's straight ahead of the pin: the pin runs to it.
+      const hit = aheadOf(t);
+      if (hit !== null) { pieces.push({ segs: [{ a: t.at, b: add(t.at, t.out, hit) }], points: [] }); continue; }
       // A short straight piece out of the pin, less when what it runs to is closer.
       let l = 14;
       while (l < 40 && t.part.bodies.some((b) => { const q = add(t.at, t.out!, l); return q.x > b.x - 7 && q.x < b.x + b.w + 7 && q.y > b.y - 7 && q.y < b.y + b.h + 7; })) l += 4;
