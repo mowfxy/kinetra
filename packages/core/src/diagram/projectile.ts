@@ -128,16 +128,18 @@ export function buildSceneFromProjectile(m: ProjectileModel): Scene2DModel {
   }
   // Axes along the ground and up the side the motion starts from, with room for their numbers.
   const axisX = minX < 0 || minX > 0.25 * (maxX - Math.min(0, minX)) ? minX : 0;
-  const world = m.world ?? { xMin: Math.min(axisX, minX), xMax: maxX > minX ? maxX : minX + 1, yMin: Math.min(0, minY), yMax: maxY > 0 ? maxY : 1 };
-  const s = newScene2D({ width: m.width, height: m.height, world, trim: true, padding: { left: 58, right: 46, top: 40, bottom: 44 } });
-  const px = 1 / sceneTransform(s).sx, left = m.world ? world.xMin : axisX, floor = 0, right = world.xMax + (m.world ? 0 : 26 * px), top = world.yMax + (m.world ? 0 : 26 * px);
+  const world = m.world ?? { xMin: minX - 1, xMax: maxX + 1, yMin: Math.min(0, minY) - 1, yMax: maxY + 1 };
+  // The numbered part of each axis.
+  const end = m.world ? { x: world.xMax, y: world.yMax } : { x: maxX > minX ? maxX : minX + 1, y: maxY > 0 ? maxY : 1 };
+  const s = newScene2D({ width: m.width, height: m.height, world, trim: true });
+  const px = 1 / sceneTransform(s).sx, left = m.world ? world.xMin : axisX, floor = 0, right = end.x + (m.world ? 0 : 26 * px), top = end.y + (m.world ? 0 : 26 * px);
   const axis = (to: Vec2, label: string) => addShape(s, { kind: "vector", at: { x: left, y: floor }, v: { x: to.x - left, y: to.y - floor }, color: "#444", width: LINE.secondary, label });
   const tick = (at: Vec2, d: Vec2, text: string, anchor: "middle" | "end", offset: { dx: number; dy: number }) => {
     addShape(s, { kind: "segment", from: at, to: { x: at.x + d.x * px, y: at.y + d.y * px }, color: "#444", width: LINE.dimension });
     addShape(s, { kind: "label", at, text, anchor, offset, size: TYPE.tick, color: "#444" });
   };
-  for (const x of niceTicks(left, world.xMax, Math.max(2, (world.xMax - left) / px / 90))) if (x > left + 8 * px) tick({ x, y: floor }, { x: 0, y: -5 }, tickText(x), "middle", { dx: 0, dy: 20 });
-  for (const y of niceTicks(floor, world.yMax, Math.max(1, (world.yMax - floor) / px / 55))) if (y > floor + 8 * px) tick({ x: left, y }, { x: -5, y: 0 }, tickText(y), "end", { dx: -9, dy: 4 });
+  for (const x of niceTicks(left, end.x, Math.max(2, (end.x - left) / px / 90))) if (x > left + 8 * px) tick({ x, y: floor }, { x: 0, y: -5 }, tickText(x), "middle", { dx: 0, dy: 20 });
+  for (const y of niceTicks(floor, end.y, Math.max(1, (end.y - floor) / px / 55))) if (y > floor + 8 * px) tick({ x: left, y }, { x: -5, y: 0 }, tickText(y), "end", { dx: -9, dy: 4 });
   // Trajectory
   const d = positions.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
   addShape(s, { kind: "path", d, fill: "none", stroke: "#1f4f8b", width: 2 });

@@ -94,7 +94,7 @@ definePart<MagnetProps>({
     if (p.kind === "bar") {
       const W = p.w / 2, H = p.h / 2;
       const nq = [f(0, -H), f(W, -H), f(W, H), f(0, H)], sq = [f(-W, -H), f(0, -H), f(0, H), f(-W, H)];
-      const prims: Prim[] = [lit(shape(nq, p.northColor, "#222"), "down"), lit(shape(sq, p.southColor, "#222"), "down"), upright(fittedText(fits, f(W / 2, 0), "N", 13, "#fff", nq)), upright(fittedText(fits, f(-W / 2, 0), "S", 13, "#fff", sq))];
+      const prims: Prim[] = [shape(nq, p.northColor, "#222"), shape(sq, p.southColor, "#222"), upright(fittedText(fits, f(W / 2, 0), "N", 13, "#fff", nq)), upright(fittedText(fits, f(-W / 2, 0), "S", 13, "#fff", sq))];
       return { prims, fits, outline: [f(-W, -H), f(W, -H), f(W, H), f(-W, H)], anchors: { center: c, north: f(W / 2, 0), south: f(-W / 2, 0), northFace: f(W, 0), southFace: f(-W, 0), top: f(0, H), bottom: f(0, -H) }, label: { at: c, candidates: ["above", "below", "right", "left"] } };
     }
     // Horseshoe: a U of thickness h opening toward +x; arm ends are the poles.
@@ -105,7 +105,7 @@ definePart<MagnetProps>({
     const body = [v(armLen, R), ...outer, v(armLen, -R), v(armLen, -ri), ...inner, v(armLen, ri)].map(q => f(q.x, q.y));
     const northTip = [v(armLen, ri), v(armLen + t * 1.1, ri), v(armLen + t * 1.1, R), v(armLen, R)].map(q => f(q.x, q.y));
     const southTip = [v(armLen, -R), v(armLen + t * 1.1, -R), v(armLen + t * 1.1, -ri), v(armLen, -ri)].map(q => f(q.x, q.y));
-    const prims: Prim[] = [lit(shape(body, "#d6e1e6", "#222"), "down"), lit(shape(northTip, p.northColor, "#222"), "down"), lit(shape(southTip, p.southColor, "#222"), "down")];
+    const prims: Prim[] = [lit(shape(body, "#d6e1e6", "#222"), "down"), shape(northTip, p.northColor, "#222"), shape(southTip, p.southColor, "#222")];
     const nC = f(armLen + t * 0.55, (R + ri) / 2), sC = f(armLen + t * 0.55, -(R + ri) / 2);
     prims.push(upright(fittedText(fits, nC, "N", 11, "#fff", northTip)), upright(fittedText(fits, sC, "S", 11, "#fff", southTip)));
     return { prims, fits, outline: [...body], anchors: { center: c, north: nC, south: sC, northFace: f(armLen + t * 1.1, (R + ri) / 2), southFace: f(armLen + t * 1.1, -(R + ri) / 2), top: f(0, R), bottom: f(0, -R) }, label: { at: f(-R, 0), candidates: ["left", "above-left", "below-left"] } };

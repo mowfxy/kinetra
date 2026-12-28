@@ -276,18 +276,18 @@ export function placeLabels(s: Pick<Scene2DModel, "width" | "height" | "title" |
   const solids = ctx.solids.map(pts => ({ pts, x0: Math.min(...pts.map(p => p.x)), x1: Math.max(...pts.map(p => p.x)), y0: Math.min(...pts.map(p => p.y)), y1: Math.max(...pts.map(p => p.y)) }));
   const apart = (b: Extent, o: Extent, g: number) => b.x1 + g <= o.x0 || o.x1 + g <= b.x0 || b.y1 + g <= o.y0 || o.y1 + g <= b.y0;
   // Hard faults cost thousands, so they are only ever accepted when nothing clear exists.
-  const faults = (b: Extent, self: number): number => {
+  const faults = (b: Extent, self: number, meant = false): number => {
     let c = 0;
     for (const q of near) if (!apart(b, q, CLEAR)) { const d = boxSeg(b, q.a, q.b) - q.hw; if (d < CLEAR) c += 2000 + (CLEAR - d) * 100; }
     for (const q of solids) if (!apart(b, q, CLEAR)) { if (inside({ x: b.x0, y: b.y0 }, q.pts) || inside(q.pts[0]!, [{ x: b.x0, y: b.y0 }, { x: b.x1, y: b.y0 }, { x: b.x1, y: b.y1 }, { x: b.x0, y: b.y1 }]) || q.pts.some((p, i) => boxSeg(b, p, q.pts[(i + 1) % q.pts.length]!) < CLEAR)) c += 3000; }
     placed.forEach((o, i) => { if (!o || i === self) return; if (!apart(b, o.box, CLEAR + 1)) c += 4000; if (o.leader && boxSeg(b, ...o.leader) < CLEAR) c += 2500; });
-    if (b.x0 < 2 || b.x1 > W - 2 || b.y0 < top || b.y1 > H - foot) c += s.trim ? 6 : 5000;
+    if (b.x0 < 2 || b.x1 > W - 2 || b.y0 < top || b.y1 > H - foot) c += !s.trim ? 5000 : meant ? 0 : 6;
     return c;
   };
   const spots = (l: LabelRequest): Spot[] => {
     const list: Spot[] = [], { w, above, below } = textSpan(l.text, l.size), h = isStructured(l.text) ? above + below : l.size * 1.15, off = l.anchor === "middle" ? w / 2 : l.anchor === "end" ? w : 0;
     const add = (cx: number, cy: number, cost: number) => { const x = cx - w / 2 + off, y = cy - h / 2 + above; list.push({ x, y, box: boxAt(l, x, y), cost }); };
-    const first = clampText(s, l.x, l.y, l.text, l.size, l.anchor, { dx: 0, dy: 0 });
+    const first = s.trim ? { x: l.x, y: l.y } : clampText(s, l.x, l.y, l.text, l.size, l.anchor, { dx: 0, dy: 0 });
     list.push({ ...first, box: boxAt(l, first.x, first.y), cost: 0 });
     const pc = { x: first.x - off + w / 2, y: first.y - above + h / 2 };
     [l.at, ...(l.also ?? [])].forEach((at, n) => {
@@ -311,7 +311,7 @@ export function placeLabels(s: Pick<Scene2DModel, "width" | "height" | "title" |
     let best: Spot | undefined, score = Infinity;
     for (const o of all[i]!) {
       if (o.cost >= score) continue;
-      let c = o.cost + faults(o.box, i);
+      let c = o.cost + faults(o.box, i, o.cost === 0);
       if (c >= score) continue;
       // The preferred spot is where the figure's author expects the label, so it needs no leader.
       const leader = o.cost === 0 ? undefined : leaderOf(l, o.box);

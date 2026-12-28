@@ -70,8 +70,8 @@ function buildBase(m: {
   width: number;
   height: number;
   title?: string;
-}, right = 30): Scene2DModel {
-  return newScene2D({ width: m.width, height: m.height, world: m.world, title: m.title, padding: { left: 54, right, top: 42, bottom: 66 }, trim: true });
+}): Scene2DModel {
+  return newScene2D({ width: m.width, height: m.height, world: m.world, title: m.title, padding: { left: 30, right: 30, top: 42, bottom: 34 }, trim: true });
 }
 /** A frame around the plotted region with numbered ticks outside it, so no axis runs through the field. */
 function frame(s: Scene2DModel): void {
@@ -85,7 +85,7 @@ function frame(s: Scene2DModel): void {
     addShape(s, { kind: "segment", from: { x: w.xMin, y }, to: { x: w.xMin - 5 * px, y }, color: "#444", width: LINE.dimension });
     addShape(s, { kind: "label", at: { x: w.xMin, y }, offset: { dx: -10, dy: 4 }, anchor: "end", text: tickText(y), size: TYPE.tick, color: "#444" });
   }
-  addShape(s, { kind: "label", at: { x: (w.xMin + w.xMax) / 2, y: w.yMin }, offset: { dx: 0, dy: 41 }, anchor: "middle", text: "x" });
+  addShape(s, { kind: "label", at: { x: (w.xMin + w.xMax) / 2, y: w.yMin }, offset: { dx: 0, dy: 43 }, anchor: "middle", text: "x" });
   addShape(s, { kind: "label", at: { x: w.xMin, y: (w.yMin + w.yMax) / 2 }, offset: { dx: -44, dy: 4 }, anchor: "middle", text: "y" });
 }
 export function renderVectorField(m: VectorFieldModel): string {
@@ -175,7 +175,7 @@ catch {
 } }
 export function renderScalarField(m: ScalarFieldModel): string {
   validateGrid(m);
-  const s = buildBase(m, 92), dx = (m.world.xMax - m.world.xMin) / m.cols, dy = (m.world.yMax - m.world.yMin) / m.rows;
+  const s = buildBase(m), dx = (m.world.xMax - m.world.xMin) / m.cols, dy = (m.world.yMax - m.world.yMin) / m.rows;
   const cells = [];
   for (let r = 0; r < m.rows; r++)
     for (let c = 0; c < m.cols; c++) {

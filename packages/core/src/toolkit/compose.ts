@@ -218,7 +218,7 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
     if (!def.label) fail("E_SCHEMA", [id], `${inst.type} "${id}" does not take a label`, { path: `elements[${id}].label`, suggestion: "Use a separate text element." });
     const size = spec.size ?? TOOLKIT_TEXT.defaultLabelSize;
     if (!(TOOLKIT_TEXT.labelSizes as readonly number[]).includes(size)) fail("E_STYLE", [id], `Label size ${size} on "${id}" is not in the style contract`, { path: `elements[${id}].label.size`, suggestion: "Use 11, 12 or 13." });
-    const color = spec.color === undefined ? (inst.spec.color !== undefined ? colorProp(inst.spec, "color", "#222") : "#222") : colorProp({ ...inst.spec, labelColor: spec.color }, "labelColor", "#222");
+    const color = spec.color === undefined ? (inst.spec.color !== undefined ? legible(colorProp(inst.spec, "color", "#222")) : "#222") : colorProp({ ...inst.spec, labelColor: spec.color }, "labelColor", "#222");
     const base = def.label(inst, ctx);
     const anchorWorld = spec.anchor ? def.anchor(inst, spec.anchor, undefined, ctx) : base.anchor;
     if (!anchorWorld) fail("E_UNKNOWN_ANCHOR", [id], `label anchor "${spec.anchor}" is not an anchor of ${inst.type} "${id}"`, { path: `elements[${id}].label.anchor`, suggestion: `Anchors: ${def.anchorNames.join(", ")}.` });
@@ -278,6 +278,9 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
   report.stage = "done";
   return { ok: true, svg, report };
 }
+
+/** A label takes its owner's colour; the axis grey is a shade too pale for text (4.5:1), so its text is one step darker. */
+const legible = (c: string) => (c === "#777" ? "#666" : c);
 
 /**
  * Label extent for an open part: the anchor inflated by 3 px, grown to the
