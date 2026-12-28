@@ -1,0 +1,253 @@
+{
+ "about": "What the eye found in each frozen drawing: the number of real faults of each kind. Every drawing was looked at as a picture, enlarged, with the judge's marks beside it and with an eye for faults it had not marked. Matters of definition rather than eyesight (contrast ratios, share of canvas, pixel offsets) were confirmed by recomputing the number. An entry above the judge's own count is a fault it overlooks.",
+ "notes": {
+  "template/plot/0": "the curve clips the corner of the legend; too small for the line-through-symbol check"
+ },
+ "drawings": {
+  "template/optics/0": {
+   "off-centre": 1
+  },
+  "template/optics/1": {
+   "off-centre": 1
+  },
+  "template/optics/2": {},
+  "template/projectile/0": {
+   "text-on-line": 3,
+   "low-contrast": 1
+  },
+  "template/projectile/1": {
+   "text-on-line": 4,
+   "low-contrast": 1
+  },
+  "template/projectile/2": {
+   "text-on-line": 3,
+   "low-contrast": 1
+  },
+  "template/freebody/0": {
+   "poor-fill": 1
+  },
+  "template/freebody/1": {
+   "poor-fill": 1
+  },
+  "template/freebody/2": {
+   "poor-fill": 1
+  },
+  "template/pulley/0": {},
+  "template/pulley/1": {},
+  "template/pulley/2": {},
+  "template/netlist/0": {},
+  "template/netlist/1": {},
+  "template/netlist/2": {},
+  "template/netlist-crowded/0": {},
+  "template/netlist-crowded/1": {},
+  "template/netlist-crowded/2": {},
+  "template/schematic/0": {
+   "wire-loop": 1
+  },
+  "template/schematic/1": {
+   "wire-loop": 1
+  },
+  "template/schematic/2": {},
+  "template/logic/0": {
+   "line-through-symbol": 4,
+   "off-centre": 1,
+   "poor-fill": 1,
+   "connectivity": 1
+  },
+  "template/logic/1": {
+   "line-through-symbol": 5,
+   "off-centre": 1,
+   "poor-fill": 1
+  },
+  "template/logic/2": {
+   "line-through-symbol": 6,
+   "connectivity": 2
+  },
+  "template/timing/0": {},
+  "template/timing/1": {},
+  "template/timing/2": {},
+  "template/plot/0": {
+   "line-through-symbol": 1
+  },
+  "template/plot/1": {
+   "line-through-symbol": 1,
+   "backdrop-hides": 2
+  },
+  "template/plot/2": {
+   "line-through-symbol": 1
+  },
+  "template/scene3d/0": {
+   "text-on-line": 2,
+   "off-centre": 1,
+   "poor-fill": 1,
+   "placement": 1,
+   "arrow-length": 1
+  },
+  "template/scene3d/1": {
+   "text-on-line": 2,
+   "poor-fill": 1,
+   "placement": 1
+  },
+  "template/scene3d/2": {
+   "text-on-line": 1,
+   "off-centre": 1,
+   "poor-fill": 1,
+   "placement": 1,
+   "arrow-length": 1
+  },
+  "part/dimension/0": {},
+  "part/fieldGrid/0": {},
+  "part/flipFlop/0": {},
+  "part/legend/0": {},
+  "part/magnet/0": {
+   "low-contrast": 2
+  },
+  "part/table/0": {},
+  "example/toolkit/kcl-node": {
+   "off-centre": 1
+  },
+  "example/toolkit/parts/beam-reactions": {
+   "off-centre": 1
+  },
+  "example/toolkit/parts/feedback-loop": {},
+  "example/toolkit/parts/fsm-sequence-detector": {},
+  "example/toolkit/parts/half-adder": {},
+  "example/toolkit/parts/rc-circuit": {},
+  "example/toolkit/proof/01-beam-shear-moment": {},
+  "example/toolkit/proof/02-truss-method-of-joints": {},
+  "example/toolkit/proof/04-incline-friction": {},
+  "example/toolkit/proof/06-mass-spring-damper-response": {},
+  "example/toolkit/proof/07-mohr-circle": {},
+  "example/toolkit/proof/08-stress-strain": {},
+  "example/toolkit/proof/11-pump-tank-system": {
+   "leaning-line": 1
+  },
+  "example/toolkit/proof/12-venturi-bernoulli": {
+   "low-contrast": 1
+  },
+  "example/toolkit/proof/13-refraction-tir": {},
+  "example/toolkit/proof/17-wheatstone-bridge": {},
+  "example/toolkit/proof/20-three-phase-phasors": {},
+  "example/toolkit/proof/22-step-response": {},
+  "example/toolkit/proof/24-feedback-block-diagram": {},
+  "example/toolkit/proof/25-moore-fsm": {},
+  "example/toolkit/proof/26-karnaugh-map": {},
+  "example/toolkit/proof/27-cpu-datapath": {
+   "leaning-line": 4,
+   "placement": 4
+  },
+  "example/toolkit/proof/28-flowchart": {},
+  "example/toolkit/proof/30-minkowski-diagram": {
+   "low-contrast": 1
+  },
+  "gallery/atwood": {},
+  "gallery/charged-rods": {
+   "low-contrast": 3
+  },
+  "gallery/concave-mirror": {
+   "backdrop-hides": 1
+  },
+  "gallery/converging-lens": {
+   "off-centre": 1
+  },
+  "gallery/convex-mirror": {},
+  "gallery/incline-freebody": {
+   "poor-fill": 1
+  },
+  "gallery/lens-at-focus": {
+   "off-centre": 1
+  },
+  "gallery/plane-mirror": {},
+  "gallery/projectile": {
+   "text-on-line": 2,
+   "low-contrast": 1
+  },
+  "gallery/radial-field": {
+   "text-on-line": 1,
+   "low-contrast": 1
+  },
+  "gallery/rc-circuit": {
+   "dangling-end": 1
+  },
+  "gallery/virtual-lens-image": {},
+  "random/flow/1": {},
+  "random/flow-crowded/1": {},
+  "random/forces/1": {},
+  "random/points-crowded/1": {},
+  "random/assorted/1": {},
+  "random/plots/1": {},
+  "random/tangle/1": {}
+ },
+ "heldOut": {
+  "summary": "After the checks were frozen, 58 marked faults from an unseen seed were enlarged and looked at: 56 were real. The other two were lines crossing circles that the random model had allowed to cross. Of 45 unmarked drawings from the same seed, two had a small fault the judge overlooked.",
+  "seed": 3,
+  "looked": "up to 7 marked faults per check, spread over families, and 45 unmarked drawings taken at even intervals",
+  "checks": {
+   "text-on-text": {
+    "flagged": 1,
+    "confirmed": 1
+   },
+   "text-on-line": {
+    "flagged": 7,
+    "confirmed": 7
+   },
+   "backdrop-hides": {
+    "flagged": 5,
+    "confirmed": 5
+   },
+   "line-through-symbol": {
+    "flagged": 7,
+    "confirmed": 5
+   },
+   "leaning-line": {
+    "flagged": 3,
+    "confirmed": 3
+   },
+   "dangling-end": {
+    "flagged": 4,
+    "confirmed": 4
+   },
+   "wire-loop": {
+    "flagged": 2,
+    "confirmed": 2
+   },
+   "placement": {
+    "flagged": 4,
+    "confirmed": 4
+   },
+   "curve": {
+    "flagged": 2,
+    "confirmed": 2
+   },
+   "arrow-length": {
+    "flagged": 2,
+    "confirmed": 2
+   },
+   "connectivity": {
+    "flagged": 3,
+    "confirmed": 3
+   },
+   "low-contrast": {
+    "flagged": 6,
+    "confirmed": 6
+   },
+   "off-centre": {
+    "flagged": 6,
+    "confirmed": 6
+   },
+   "poor-fill": {
+    "flagged": 6,
+    "confirmed": 6
+   }
+  },
+  "unmarked": {
+   "looked": 45,
+   "withFault": 2,
+   "what": [
+    "template/netlist-crowded/11: a polarity + touches the subscript of R3 without entering it by 0.75 px",
+    "part/hinge/1: the beams are painted over part of the hinge circle"
+   ]
+  },
+  "earlier": "A first review on seed 2 found 5 false alarms in 62 (line caps at the canvas edge, sloping force arrows). Both causes were corrected before the review above."
+ }
+}
