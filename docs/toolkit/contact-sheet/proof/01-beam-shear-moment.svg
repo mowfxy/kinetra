@@ -322,8 +322,8 @@ P = 12 kN
 <text x="108.79999999999998" y="264.9296" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 R<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6"> = 8 kN</tspan>
 </text>
-<rect x="483.72" y="242.16759999999996" width="54.153440000000046" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="484.72" y="252.86759999999995" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="491.12328" y="242.16759999999996" width="54.153440000000046" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="492.12328" y="252.86759999999995" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 R<tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> = 4 kN</tspan>
 </text>
 <rect x="246.39999999999998" y="494.256" width="87.80635999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
