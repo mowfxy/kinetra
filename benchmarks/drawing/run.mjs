@@ -47,7 +47,7 @@ export async function run(o, log = console.log) {
     await Promise.all(drawn.map(async ({ row, svg, expect }) => {
       let r; try { r = await pool.judge(svg, expect); } catch (e) { throw new Error(`The judge failed on ${row.id}: ${e.message}`); }
       const wired = !!(expect.circuit || expect.contacts?.length);
-      Object.assign(row, { status: "drawn", width: r.width, height: r.height, faults: r.faults, measures: r.measures, has: r.has, shape: { layout: !!expect.layout, wired, circuit: !!expect.circuit }, ...(expect.skipped ? { unchecked: expect.skipped } : {}), ...(r.notes.length ? { notes: r.notes } : {}) });
+      Object.assign(row, { status: "drawn", width: r.width, height: r.height, faults: r.faults, measures: r.measures, has: r.has, shape: { layout: !!expect.layout, wired, circuit: !!expect.circuit, labels: !!expect.labels, visible: !!expect.visible?.length }, ...(expect.skipped ? { unchecked: expect.skipped } : {}), ...(r.notes.length ? { notes: r.notes } : {}) });
     }));
     log(`judged in ${((performance.now() - t0) / 1000).toFixed(0)} s`);
     const validation = await validate(pool, { perKind: size.perKind }); log(`judge validated in ${((performance.now() - t0) / 1000).toFixed(0)} s: ${validation.caught} of ${validation.planted} planted faults caught`);
@@ -60,8 +60,9 @@ export async function run(o, log = console.log) {
 export const resultJson = (r) => { const { cases, ...rest } = r; return JSON.stringify(rest, null, 1).replace(/\n\}$/, ",\n") + ` "cases": [\n${cases.map((c) => JSON.stringify(c)).join(",\n")}\n ]\n}\n`; };
 
 function printSummary(r) {
+  const n = r.summary.named; if (n.length) console.log(`\nreported faults: ${n.filter((x) => x.state === "fixed").length} fixed, ${n.filter((x) => x.state !== "fixed").length} not (${n.filter((x) => x.state !== "fixed").map((x) => x.state === "present" ? x.name : `${x.name}: ${x.state}`).join(", ")})`);
   const d = r.summary.drawings.all; console.log(`\n${d.drawn} of ${d.asked} drawn, ${d.clean} without a fault; ${d.refusedNeedlessly} refused needlessly, ${d.crashed} crashed`);
-  for (const cat of ["overlap", "tidiness", "placement", "physics"]) { console.log(`\n${cat}`); for (const [k, c] of Object.entries(r.summary.checks)) if (c.category === cat) console.log(`  ${k.padEnd(20)} ${c.withheld ? "withheld (check not validated)" : `${String(c.faulty).padStart(4)} of ${String(c.drawings).padEnd(5)} drawings, ${c.faults} faults`}`); }
+  for (const cat of ["overlap", "tidiness", "text", "placement", "physics"]) { console.log(`\n${cat}`); for (const [k, c] of Object.entries(r.summary.checks)) if (c.category === cat) console.log(`  ${k.padEnd(20)} ${c.withheld ? "withheld (check not validated)" : `${String(c.faulty).padStart(4)} of ${String(c.drawings).padEnd(5)} drawings, ${c.faults} faults`}`); }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -69,7 +70,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const o = options(process.argv.slice(2)), out = o.out ?? join(REPO, "out/benchmark-drawing"); mkdirSync(out, { recursive: true });
     if (o.compare) {
       const d = compare(...o.compare.map((f) => JSON.parse(readFileSync(f, "utf8")))); writeFileSync(join(out, "comparison.html"), compareHtml(d)); writeFileSync(join(out, "comparison.json"), JSON.stringify(d, null, 1) + "\n");
-      for (const r of d.rows) if (!r.withheld && (r.before.faulty || r.after.faulty)) console.log(`${r.check.padEnd(20)} ${r.before.faulty}/${r.before.drawings} -> ${r.after.faulty}/${r.after.drawings}${d.paired ? `   fixed ${r.fixed.length}, newly broken ${r.broken.length}` : ""}`); console.log(`\n${join(out, "comparison.html")}`);
+      for (const n of d.named) console.log(`${n.name.padEnd(24)} ${n.before} -> ${n.state}`); for (const r of d.rows) if (!r.withheld && (r.before.faulty || r.after.faulty)) console.log(`${r.check.padEnd(20)} ${r.before.faulty}/${r.before.drawings} -> ${r.after.faulty}/${r.after.drawings}${d.paired ? `   fixed ${r.fixed.length}, newly broken ${r.broken.length}` : ""}`); console.log(`\n${join(out, "comparison.html")}`);
     } else { const { result, svgs } = await run(o); writeFileSync(join(out, "result.json"), resultJson(result)); writeFileSync(join(out, "report.html"), reportHtml(result, svgs)); printSummary(result); console.log(`\n${result.meta.seconds} s\n${join(out, "result.json")}\n${join(out, "report.html")}`); }
   } catch (e) { console.error(e.message); process.exitCode = 1; }
 }

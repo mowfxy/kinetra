@@ -6,7 +6,7 @@ import { modelExpectations } from "./model.mjs";
 export function compositionCase(E, id, group, family, model, extra = {}) {
   const { layout = false, crossingAllowed = false, ...rest } = extra, c = { id, group, family, model, ...rest };
   c.render = () => { const r = E.toolkit.compose(structuredClone(model)); c.report = r.report; if (!r.ok) throw Object.assign(new Error(r.errors.map((e) => `${e.code}: ${e.message}`).join(" | ")), { refusal: r.errors.map((e) => e.code) }); return r.svg; };
-  Object.defineProperty(c, "expect", { get: () => ({ ...modelExpectations(model, c.report), layout, crossingAllowed }) });
+  Object.defineProperty(c, "expect", { configurable: true, get: () => ({ ...modelExpectations(model, c.report), layout, crossingAllowed }) });
   return c;
 }
 export function partCases(E, seed, per) {

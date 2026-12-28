@@ -77,29 +77,29 @@ C<tspan font-size="9" dy="3.6">8</tspan>
 <text x="218.0035499305419" y="370.00310370274235" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 P<tspan font-size="9" dy="3.6">9</tspan>
 </text>
-<rect x="189.09000000000003" y="153.78000000000003" width="21.813440000000014" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<rect x="189.09000000000003" y="153.78000000000003" width="20.278879999999987" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="190.09000000000003" y="164.48000000000002" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-S<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6">0</tspan>
+S<tspan font-size="9" dy="3.6">10</tspan>
 </text>
-<rect x="566.75" y="264.67" width="22.473439999999982" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<rect x="566.75" y="264.67" width="20.93888000000004" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="567.75" y="275.37" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-C<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6">1</tspan>
+C<tspan font-size="9" dy="3.6">11</tspan>
 </text>
-<rect x="616.6400000000001" y="160.87999999999994" width="21.813440000000014" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<rect x="616.6400000000001" y="160.87999999999994" width="20.27887999999996" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="617.6400000000001" y="171.57999999999993" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-A<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6">2</tspan>
+A<tspan font-size="9" dy="3.6">12</tspan>
 </text>
-<rect x="692.15" y="112.42" width="21.813440000000014" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<rect x="692.15" y="112.42" width="20.27887999999996" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="693.15" y="123.12" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-S<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6">3</tspan>
+S<tspan font-size="9" dy="3.6">13</tspan>
 </text>
-<rect x="146.7" y="114.13000000000004" width="21.813440000000014" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<rect x="146.7" y="114.13000000000004" width="20.278879999999987" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="147.7" y="124.83000000000004" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-A<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6">4</tspan>
+A<tspan font-size="9" dy="3.6">14</tspan>
 </text>
-<rect x="493.44" y="151.57999999999998" width="21.813439999999957" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<rect x="493.44" y="151.57999999999998" width="20.278880000000015" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="494.44" y="162.27999999999997" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-A<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6">5</tspan>
+A<tspan font-size="9" dy="3.6">15</tspan>
 </text>
 </g>
 </svg>

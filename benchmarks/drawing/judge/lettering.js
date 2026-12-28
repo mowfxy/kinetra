@@ -1,0 +1,48 @@
+/* Text quality: is what the picture says what was asked for, set as a reader expects, in the right place? */
+(() => {
+  const J = (globalThis.KJ ??= {}), L = J.LIMITS;
+  Object.assign(L, {
+    offCentre: [3, 5],  // px a lone label may sit off the middle of its box, across and up (glyph shapes alone account for about 2)
+    stray: 45,          // px from a label to the point it names: about three line heights, beyond which it reads as something else's
+  });
+  // A command, a dollar sign, a brace, or an underscore or caret joining two characters: never meant to be read.
+  const MARKUP = /\\[A-Za-z]|\$|[{}]|[^\s_^][_^][^\s_^]/;
+  const SCRIPT = /[\u00B2\u00B3\u00B9\u2070-\u209F\u1D2C-\u1D6A\u2C7C]/;
+  const short = (s) => (s.length > 40 ? s.slice(0, 39) + "…" : s);
+  /** Letters and signs only: script characters to plain ones, no spaces, dots, brackets or accents. */
+  const plain = (s) => s.normalize("NFKD").replace(/\p{M}|[\s·⋅∙×*()\u2061-\u2064]/gu, "").replace(/[−–]/g, "-").replace(/\u2044/g, "/").replace(/∑/g, "Σ").replace(/∆/g, "Δ").replace(/µ/g, "μ").replace(/ϴ|ϑ/g, "θ");
+  const missing = new Map(), c = document.createElement("canvas"); c.width = c.height = 48; const g = c.getContext("2d", { willReadFrequently: true });
+  const shot = (ch, font) => { g.clearRect(0, 0, 48, 48); g.font = font.replace(/[\d.]+px/, "28px"); g.fillText(ch, 8, 34); return g.getImageData(0, 0, 48, 48).data.join(); };
+  /** A character no installed font has is drawn as the same empty box as an unassigned code point. */
+  const noGlyph = (ch, font) => { const k = ch + font; if (!missing.has(k)) missing.set(k, /[\uE000-\uF8FF\uFFFD]/.test(ch) || (!/[\p{M}\s]/u.test(ch) && shot(ch, font) === shot("\u{E0FFF}", font)) || shot(ch, font) === shot("\u0378", font) && !/[\p{M}\s]/u.test(ch)); return missing.get(k); };
+
+  J.lettering = (pic, out, measures, expect) => {
+    for (const t of pic.texts) {
+      if (MARKUP.test(t.text)) J.fault(out, "markup-visible", `"${short(t.text)}" shows its markup`, t.box, 1);
+      const lost = t.runs.flatMap((r) => [...r.text].filter((ch) => noGlyph(ch, r.font))); if (lost.length) J.fault(out, "glyph-missing", `no glyph for ${lost.map((ch) => "U+" + ch.codePointAt(0).toString(16).toUpperCase()).join(", ")} in "${short(t.text)}"`, t.box, lost.length);
+    }
+    // A box or circle holding one piece of text is a label for the whole box, so it belongs in the middle.
+    for (const s of J.symbols(pic)) {
+      if (s.tag === "component" || s.texts.length !== 1) continue; const t = s.texts[0]; if (t.rotated) continue;
+      const dx = Math.abs((t.box.x0 + t.box.x1 - s.box.x0 - s.box.x1) / 2), dy = Math.abs((t.box.y0 + t.box.y1 - s.box.y0 - s.box.y1) / 2); measures.push({ check: "label-off-centre", value: dx, unit: "px" });
+      if (dx > L.offCentre[0] || dy > L.offCentre[1]) J.fault(out, "label-off-centre", `"${short(t.text)}" sits ${dx.toFixed(1)} px across and ${dy.toFixed(1)} px up or down from the middle of its box`, t.box, Math.max(dx, dy));
+    }
+    const all = pic.texts.map((t) => plain(t.text)).join("");
+    for (const e of expect.labels ?? []) {
+      const mine = pic.texts.find((t) => e.reads.some((r) => plain(t.text).includes(plain(r)))), whole = { x0: 0, y0: 0, x1: pic.W, y1: pic.H };
+      const bag = (s) => { const m = {}; for (const ch of s) m[ch] = (m[ch] ?? 0) + 1; return m; }, has = bag(all), ok = mine || e.reads.some((r) => all.includes(plain(r))) || (e.parts && Object.entries(bag(plain(e.parts))).every(([ch, n]) => (has[ch] ?? 0) >= n) && !pic.texts.some((t) => MARKUP.test(t.text)));
+      if (!ok) { J.fault(out, "text-wrong", `"${short(e.source)}" does not read as "${e.reads[0]}"`, whole, 1); continue; }
+      const set = mine ? [mine] : pic.texts, scripted = (t) => SCRIPT.test(t.text) || t.runs.some((r) => r.size < 0.9 * Math.max(...t.runs.map((q) => q.size))) || new Set(t.runs.map((r) => Math.round(r.at.y))).size > 1;
+      if (e.scripts && !set.some(scripted) && !(e.parts && pic.texts.length > 1 && new Set(pic.texts.map((t) => Math.round(t.size))).size > 1)) J.fault(out, "text-wrong", `"${short(e.source)}" is set without its raised or lowered characters`, mine?.box ?? whole, 1);
+      if (e.near && mine) { const b = mine.box, d = Math.hypot(Math.max(b.x0 - e.near.x, 0, e.near.x - b.x1), Math.max(b.y0 - e.near.y, 0, e.near.y - b.y1)); measures.push({ check: "label-stray", value: d, unit: "px" }); if (d > L.stray) J.fault(out, "label-stray", `"${short(mine.text)}" is ${d.toFixed(0)} px from what it names`, b, d); }
+    }
+  };
+
+  /** Shapes the model needs seen whole, such as a hinge pin, must not be painted over. */
+  J.visible = (pic, out, expect) => {
+    for (const e of expect.visible ?? []) {
+      const it = pic.items.find((i) => i.subs[0].closed && Math.hypot((i.box.x0 + i.box.x1) / 2 - e.x, (i.box.y0 + i.box.y1) / 2 - e.y) < 1.5 && Math.abs(i.box.x1 - i.box.x0 - 2 * e.r) < 2); if (!it) continue;
+      const rim = it.subs[0].pts, lost = rim.filter((p) => J.covered(pic, p, it.z, it)).length / rim.length; if (lost > 0.1) J.fault(out, "part-covered", `${e.what} is ${(lost * 100).toFixed(0)}% painted over`, it.box, lost);
+    }
+  };
+})();
