@@ -252,7 +252,7 @@ const relay = (U: number, o: ShapeOptions): Shape => {
   else prims.push(line([c, H * 0.4], [c + d - 12, tip + 3]));
   if (pins.no) prims.push(line([c + d, -H], [c + d, tip - 3]), circle([c + d, tip], 2.6));
   prims.push(circle([c, H * 0.4], 2.6), { k: "poly", pts: [[x + 13, 0], [c + (both ? to : 0.5) * d * 0.5, 0]], dash: true });
-  return { pins, prims, bodies: [[x - 13, -16, 26, 32], [c - d - 3, tip - 3, 2 * d + 6, H * 0.8 + 6], [x + 13, -1, U - d - 13, 2]] };
+  return { pins, prims, bodies: [[x - 13, -16, 26, 32], [x - 2, -H, 4, 2 * H], [c - d - 3, -H, 2 * d + 6, 2 * H], [x + 13, -1, U - d - 13, 2]] };
 };
 const wattmeter = (): Shape => ({ pins: { i1: pin(-17, 0, L), i2: pin(17, 0, R), v1: pin(0, -17, UP), v2: pin(0, 17, DN) }, prims: [circle([0, 0], 17), { k: "text", p: [0, 0], t: "W" }, { k: "mark", p: [-24, 8], plus: true, s: 3 }, { k: "mark", p: [9, -23], plus: true, s: 3 }], bodies: [[-17, -17, 34, 34]], marks: [[-27, 5, 6, 6], [6, -26, 6, 6]] });
 

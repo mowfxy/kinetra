@@ -7,7 +7,9 @@ import { raysAt, segBox } from "./schematic_kit.js";
 import type { Box, Pt, Seg } from "./schematic_kit.js";
 
 export type Obstacles = { boxes: Box[]; foreign: Seg[]; /** Foreign points no wire may touch. */ points: Pt[] };
-export type Component = { segs: Seg[]; points: Pt[]; /** For pins: wires leave from here, heading this way first. */ };
+/** A pin's short straight piece: other wires join it at its far end `b` only, so every wire leaves a symbol straight. */
+export type Stub = Seg & { stub?: boolean };
+export type Component = { segs: Stub[]; points: Pt[] };
 
 const EPS = 0.6, KEEP = 7;
 const uniq = (v: number[]) => { const s = v.slice().sort((a, b) => a - b), out: number[] = []; for (const x of s) if (!out.length || x - out[out.length - 1] > 0.75) out.push(x); return out; };
@@ -43,15 +45,17 @@ export function connect(from: Component, others: Component[], obs: Obstacles, la
     if (h) { fill(b.x - 11, b.x + b.w + 11, b.y - 11, b.y + 11, 8); fill(b.x, b.x + b.w, b.y - EPS, b.y + EPS, 2); }
     if (v) { fill(b.x - 11, b.x + 11, b.y - 11, b.y + b.h + 11, 8); fill(b.x - EPS, b.x + EPS, b.y, b.y + b.h, 4); }
   }
+  for (const c of own) for (const s of c.segs) if (s.stub) fill(s.a.x - 3, s.a.x + 3, s.a.y - 3, s.a.y + 3, 1);
   for (const p of obs.points) fill(p.x - 5, p.x + 5, p.y - 5, p.y + 5, 1);
   // The component's own vertices are open, except on foreign wires.
   const goal = new Int16Array(N).fill(-1);
   const vertices = (c: Component): number[] => {
     const out: number[] = [];
-    const at = (p: Pt) => { const i = xs.findIndex((x) => Math.abs(x - p.x) <= 0.8), j = ys.findIndex((y) => Math.abs(y - p.y) <= 0.8); if (i >= 0 && j >= 0) out.push(j * W + i); };
+    const at = (p: Pt): void => { const i = xs.findIndex((x) => Math.abs(x - p.x) <= 0.8), j = ys.findIndex((y) => Math.abs(y - p.y) <= 0.8); if (i >= 0 && j >= 0) out.push(j * W + i); };
     c.points.forEach(at);
     for (const s of c.segs) {
       const b = segBox(s);
+      if (s.stub) { at(s.b); continue; }
       if (b.w >= EPS && b.h >= EPS) continue;
       const [a, e] = range(xs, b.x - EPS, b.x + b.w + EPS), [f, g] = range(ys, b.y - EPS, b.y + b.h + EPS);
       for (let j = f; j <= g; j++) for (let i = a; i <= e; i++) out.push(j * W + i);
@@ -86,7 +90,8 @@ export function connect(from: Component, others: Component[], obs: Obstacles, la
     if (goal[v] >= 0) {
       const path: Pt[] = [];
       for (let q = k; q >= 0; q = prev[q]) { const w = q >> 2; path.push({ x: xs[w % W], y: ys[(w / W) | 0] }); }
-      return { path: path.reverse(), to: goal[v], cost: g };
+      const corners = path.reverse().filter((p, i, l) => i === 0 || i === l.length - 1 || !((l[i - 1].x === p.x && p.x === l[i + 1].x) || (l[i - 1].y === p.y && p.y === l[i + 1].y)));
+      return { path: corners, to: goal[v], cost: g };
     }
     const i = v % W, j = (v / W) | 0, onWire = mark[v] & 6;
     for (let e = 0; e < 4; e++) {

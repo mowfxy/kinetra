@@ -33,7 +33,7 @@ export function runs(label: string): Run[] {
   for (let i = 0; i < s.length; i++) {
     if (s[i] === "_" && i + 1 < s.length) {
       const close = s[i + 1] === "{" ? s.indexOf("}", i + 2) : -1;
-      const word = close > 0 ? s.slice(i + 2, close) : /^[A-Za-z0-9]+/.exec(s.slice(i + 1))?.[0];
+      const word = close > 0 ? s.slice(i + 2, close) : /^[\p{L}\p{N}]+/u.exec(s.slice(i + 1))?.[0];
       if (word) {
         if (buf) out.push({ t: buf, sub: false });
         buf = "";

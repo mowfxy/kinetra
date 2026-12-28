@@ -429,7 +429,20 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   }
 
   // --- Wiring ---------------------------------------------------------------------------
-  const list = [...parts.values()], boxes = list.flatMap((p) => p.bodies), solid = list.filter((p) => p.el.spec.kind !== "terminal").flatMap((p) => p.bodies);
+  const list = [...parts.values()], boxes = list.flatMap((p) => p.bodies), solid = list.filter((p) => p.el.spec.kind !== "terminal").flatMap((p) => (p.el.spec.kind === "bus" ? busSides(p) : p.el.spec.family !== "one" ? p.bodies : p.bodies.map((b): Box => {
+    // Wires reach the stem of a ground or rail symbol from beside it.
+    const d = p.e!, k = Math.min(9, (d.x ? b.w : b.h) - 2);
+    return { x: b.x + (d.x > 0.5 ? k : 0), y: b.y + (d.y > 0.5 ? k : 0), w: b.w - (d.x ? k : 0), h: b.h - (d.y ? k : 0) };
+  })));
+  /** A bus keeps wires off everywhere but at its taps. */
+  function busSides(p: Part): Box[] {
+    return p.bodies.flatMap((b) => {
+      const v = b.h > b.w, lo = v ? b.y : b.x, hi = lo + (v ? b.h : b.w), cuts = p.terms.filter((t) => t.at.x > b.x - 1 && t.at.x < b.x + b.w + 1 && t.at.y > b.y - 1 && t.at.y < b.y + b.h + 1).map((t) => (v ? t.at.y : t.at.x)).sort((x, y) => x - y), out: Box[] = [];
+      let from = lo;
+      for (const c of [...cuts, hi + 9]) { if (c - 9 > from) out.push(v ? { x: b.x, y: from, w: b.w, h: c - 9 - from } : { x: from, y: b.y, w: c - 9 - from, h: b.h }); from = c + 9; }
+      return out;
+    });
+  }
   const joined = (kind: string) => /ground$|supply|net-label/.test(kind);
   const tieKey = (p: Part) => (/ground$/.test(p.el.spec.kind) ? p.el.spec.kind : joined(p.el.spec.kind) ? `${p.el.spec.kind}:${p.el.label ?? p.el.terms[0].node}` : null);
   const comps = new Map<string, Piece[]>();
@@ -447,7 +460,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       let l = 14;
       while (l < 40 && t.part.bodies.some((b) => { const q = add(t.at, t.out!, l); return q.x > b.x - 7 && q.x < b.x + b.w + 7 && q.y > b.y - 7 && q.y < b.y + b.h + 7; })) l += 4;
       for (const q of [...explicit(n), ...terms.filter((o) => o !== t).map((o) => o.at)]) { const v = { x: q.x - t.at.x, y: q.y - t.at.y }, ahead = v.x * t.out.x + v.y * t.out.y; if (ahead > 0.5 && Math.abs(v.x * t.out.y - v.y * t.out.x) < 0.8) l = Math.min(l, terms.some((o) => o !== t && !o.free && same(o.at, q)) ? ahead / 2 : ahead); else if (ahead >= 8 && ahead < l) l = ahead; }
-      const seg = { a: t.at, b: add(t.at, t.out, l) };
+      const seg = { a: t.at, b: add(t.at, t.out, l), stub: true };
       stubs.push(seg);
       pieces.push({ segs: [seg], points: [] });
     }
@@ -690,6 +703,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     let best = out[0], score = Infinity;
     for (const o of out) { const v = o.cost + collision(mb(o.plus), scene) + collision(mb(o.minus), scene) + (label ? collision(o.text, scene) : 0); if (v < score - 1e-9) { score = v; best = o; } }
     if (score >= 1500 && best.cost < 2600) { cramped++; warnings.push({ code: "W_CROWDED", message: `the voltage ${label} has no clear place`, parts: of ? [of] : [] }); }
+    if (side && best.cost >= 2600) warnings.push({ code: "W_LABEL_SIDE", message: `the voltage ${label} does not fit on the side "${side}" of its symbol`, parts: of ? [of] : [] });
     extra += drawPrims([{ k: "mark", p: [best.plus.x, best.plus.y], plus: true }, { k: "mark", p: [best.minus.x, best.minus.y], plus: false }], ([x, y]) => ({ x, y })).replace(/data-mark="/g, 'data-mark="v');
     if (label) { labels.push({ box: best.text, lines: [label], anchor: "middle", of, role: "voltage" }); scene.labels.push(best.text); }
     scene.labels.push(mb(best.plus), mb(best.minus)); marks.push({ of, label, plus: best.plus, minus: best.minus });
