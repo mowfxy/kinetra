@@ -677,8 +677,8 @@ peak 1 + M<tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = 1.372</tspa
 </text>
 <line x1="190.9594994882645" y1="386.4935064935065" x2="190.9594994882645" y2="87.27272727272731" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
 <line x1="503.8961038961039" y1="386.4935064935065" x2="503.8961038961039" y2="87.27272727272731" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
-<rect x="102.31949948826448" y="92.41272727272728" width="56.841440000000006" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="103.31949948826448" y="103.11272727272728" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="195.7594994882645" y="365.41350649350653" width="56.841440000000006" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="196.7594994882645" y="376.1135064935065" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 t<tspan font-size="9" dy="3.6">p</tspan><tspan dy="-3.6"> = 0.82 s</tspan>
 </text>
 <rect x="509.8961038961039" y="79.30272727272732" width="56.323999999999955" height="14.799999999999999" fill="#ffffff" stroke="none"/>

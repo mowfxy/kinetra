@@ -15,9 +15,11 @@ import { containedIn } from "./geometry.js";
 import { elementScope, runChecks } from "./checks.js";
 import type { CheckResult } from "./checks.js";
 import { makeBody, overSoft, runGate } from "./gate.js";
-import type { Body, GateResult } from "./gate.js";
+import type { Allowances, Body, GateResult } from "./gate.js";
 import { placeLabels } from "./labels.js";
-import type { LabelRequest } from "./labels.js";
+import type { LabelRequest, PlacedLabel } from "./labels.js";
+import { buildPlacement } from "./placement.js";
+import type { Placement } from "./placement.js";
 import { colorProp, textBoxPolygon } from "./parts.js";
 import type { PartContext, ViewMap } from "./parts.js";
 import { resolveLayout } from "./resolver.js";
@@ -37,6 +39,8 @@ export interface ComposeReport {
   contacts: { a: string; b: string; reason: string }[];
   gate?: GateResult["stats"];
   caption?: string;
+  /** Where everything landed, free areas and tidiness warnings; present once the layout could be resolved. */
+  placement?: Placement;
   stage: "input" | "resolve" | "checks" | "labels" | "gate" | "render" | "done";
 }
 
@@ -47,17 +51,37 @@ export type ComposeResult =
 const LEADER_COLOR = "#777";
 const LEADER_WIDTH = 0.8;
 
+/** What a run learned about the layout, kept for the placement map even when it fails later. */
+interface Trace { ctx?: PartContext; res?: Partial<Resolved>; resolved?: boolean; bodies: Body[]; allow?: Allowances; placed: PlacedLabel[] }
+const emptyReport = (): ComposeReport => ({ canvas: { width: 0, height: 0, world: { xMin: 0, xMax: 0, yMin: 0, yMax: 0 }, pxPerWorldUnit: 0, worldUnit: "m" }, elements: [], labels: [], scales: [], checks: [], contacts: [], stage: "input" });
+
 export function compose(model: ComposeModel): ComposeResult {
-  const report: ComposeReport = { canvas: { width: 0, height: 0, world: { xMin: 0, xMax: 0, yMin: 0, yMax: 0 }, pxPerWorldUnit: 0, worldUnit: "m" }, elements: [], labels: [], scales: [], checks: [], contacts: [], stage: "input" };
+  const report = emptyReport();
+  const trace: Trace = { bodies: [], placed: [] };
+  let result: ComposeResult;
   try {
-    return composeInner(model, report);
+    result = composeInner(model, report, trace);
   } catch (e) {
-    if (e instanceof ToolkitFailure) return { ok: false, errors: [e.issue], report };
+    if (!(e instanceof ToolkitFailure)) throw e;
+    result = { ok: false, errors: [e.issue], report };
+  }
+  if (trace.ctx && trace.res?.instances) report.placement = buildPlacement({ model, canvas: report.canvas, ctx: trace.ctx, res: trace.res as Resolved, complete: !!trace.resolved, bodies: trace.bodies, allow: trace.allow, labels: trace.placed });
+  return result;
+}
+
+/** Resolve the geometry only (no checks, gate or rendering). */
+export function resolveComposition(model: ComposeModel): { ok: true; res: Resolved; ctx: PartContext } | { ok: false; error: ToolkitIssue } {
+  try {
+    const { ctx } = prepare(model, emptyReport());
+    return { ok: true, res: resolveLayout(model.elements, ctx), ctx };
+  } catch (e) {
+    if (e instanceof ToolkitFailure) return { ok: false, error: e.issue };
     throw e;
   }
 }
 
-function composeInner(model: ComposeModel, report: ComposeReport): ComposeResult {
+/** Validate the model's frame and set up the scene, scales and part context. */
+function prepare(model: ComposeModel, report: ComposeReport) {
   if (!model || typeof model !== "object") fail("E_SCHEMA", [], "The model must be an object", { path: "" });
   const known = new Set(["version", "canvas", "title", "caption", "vars", "scales", "elements", "checks", "$schema", "description"]);
   for (const k of Object.keys(model)) if (!known.has(k)) fail("E_SCHEMA", [], `Unknown top-level key "${k}"`, { path: k, suggestion: `Top-level keys: ${[...known].filter(x => x !== "$schema").join(", ")}.` });
@@ -100,14 +124,27 @@ function composeInner(model: ComposeModel, report: ComposeReport): ComposeResult
   }
   const tl = view.toWorld({ x: 0, y: 0 }), br = view.toWorld({ x: c.width, y: c.height });
   const ctx: PartContext = { ...vctx, view, scales, canvas: { x0: tl.x, y0: br.y, x1: br.x, y1: tl.y } };
+  // Strips the title and the caption (with its arrow scales) are drawn in.
+  const strip = (y0: number, y1: number) => ({ x0: tl.x, x1: br.x, y0: view.toWorld({ x: 0, y: y1 }).y, y1: view.toWorld({ x: 0, y: y0 }).y });
+  ctx.reserved = [...(model.title ? [strip(0, TOOLKIT_TEXT.title.y + 6)] : []), ...(model.caption || scales.size ? [strip(c.height - TOOLKIT_TEXT.caption.bottomOffset - 13, c.height)] : [])];
+  return { c, scope0, scene, view, scales, ctx };
+}
+
+function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace): ComposeResult {
+  const { c, scope0, scene, view, scales, ctx } = prepare(model, report);
 
   // 1. Resolve geometry.
   report.stage = "resolve";
-  const res = resolveLayout(model.elements, ctx);
+  trace.ctx = ctx;
+  trace.res = {};
+  const res = resolveLayout(model.elements, ctx, trace.res);
+  trace.resolved = true;
   for (const id of res.order) {
     const inst = res.instances.get(id)!;
     report.elements.push({ id, type: inst.type, origin: inst.origin, ...(Object.keys(inst.points).length ? { points: inst.points } : {}) });
   }
+  // The map also needs the drawn shapes when a check below fails.
+  for (const id of res.order) if (!res.defs.get(id)!.members) try { trace.bodies.push(makeBody(id, "element", id, res.defs.get(id)!.collide(res.instances.get(id)!, ctx))); } catch (e) { if (!(e instanceof ToolkitFailure)) throw e; }
   checkInside(model, res, ctx);
   for (const id of res.order) res.defs.get(id)!.gate?.(res.instances.get(id)!, ctx);
 
@@ -127,7 +164,8 @@ function composeInner(model: ComposeModel, report: ComposeReport): ComposeResult
   const caption = captionMarkup === undefined ? undefined : plainLabelText(captionMarkup);
   report.caption = caption;
   const bodies: Body[] = [];
-  for (const id of res.order) bodies.push(makeBody(id, "element", id, res.defs.get(id)!.collide(res.instances.get(id)!, ctx)));
+  for (const id of res.order) if (!res.defs.get(id)!.members) bodies.push(trace.bodies.find(b => b.key === id) ?? makeBody(id, "element", id, res.defs.get(id)!.collide(res.instances.get(id)!, ctx)));
+  trace.bodies = bodies;
   if (model.title) {
     const w = measureTitleWidth(model.title, TOOLKIT_TEXT.title.size), y = TOOLKIT_TEXT.title.y, s = TOOLKIT_TEXT.title.size;
     bodies.push(makeBody("title", "title", "title", [{ kind: "area", points: [{ x: c.width / 2 - w / 2, y: y - s * 0.95 }, { x: c.width / 2 + w / 2, y: y - s * 0.95 }, { x: c.width / 2 + w / 2, y: y + s * 0.25 }, { x: c.width / 2 - w / 2, y: y + s * 0.25 }] }]));
@@ -143,6 +181,7 @@ function composeInner(model: ComposeModel, report: ComposeReport): ComposeResult
     allow.mayTouch.get(a)!.add(b); allow.mayTouch.get(b)!.add(a);
     builtIn.set(`${a}|${b}`, why); builtIn.set(`${b}|${a}`, why);
   }
+  trace.allow = allow;
   const named = (cs: GateResult["contacts"]) => cs.map(x => x.reason === "mayTouch" && builtIn.has(`${x.a}|${x.b}`) ? { ...x, reason: builtIn.get(`${x.a}|${x.b}`)! } : x);
   // Geometry must be clean before labels are placed, so the root cause is reported.
   report.stage = "gate";
@@ -177,6 +216,7 @@ function composeInner(model: ComposeModel, report: ComposeReport): ComposeResult
     requests.push({ owner: id, text: formatLabelMarkup(spec.text, [id]), size, color, priority: spec.priority ?? 0, order, candidates, pinned: spec.position, leader: spec.leader !== false, anchor, extent, outline: atCenter ? outline : undefined });
   }
   const { placed, issues: labelIssues } = placeLabels(requests, bodies, c.width, c.height, allow);
+  trace.placed = placed;
   report.labels = placed.map(p => ({ owner: p.request.owner, text: plainLabelText(p.request.text), position: p.position, box: p.body.box, ...(p.leader ? { leader: { from: p.leader.from, to: p.leader.to } } : {}) }));
   if (labelIssues.length) return { ok: false, errors: labelIssues, report };
 

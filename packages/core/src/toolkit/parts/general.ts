@@ -5,8 +5,11 @@
  */
 import { fail } from "../errors.js";
 import { DIMLESS } from "../expr.js";
-import type { PartDefinition } from "../parts.js";
-import { wiresCrossCleanly } from "../geometry.js";
+import type { LinkLookup, PartDefinition } from "../parts.js";
+import { bodyBox } from "../body.js";
+import { segSegDist, wiresCrossCleanly } from "../geometry.js";
+import type { Box } from "../geometry.js";
+import { routeOrthogonal, squareUp } from "../router.js";
 import {
   ABOVE_FIRST, AROUND, CLOSED, DEG, P, add, addSample, alongPolyline, angleOf, angleProp, angleQ, arc, arcSamples, arrowPath, besideLine, between, boolProp,
   circle, colorProp, definePart, dist, dot, enumProp, fittedText, head, idProp, lengthProp, lengthQ, lerp, line, listOf, listProp, mul, numProp, perp,
@@ -208,10 +211,10 @@ interface ConnProps { route: "straight" | "orthogonal" | "curved"; start: EndKin
 const SIDES: Record<Side4, Vec2> = { left: v(-1, 0), right: v(1, 0), up: v(0, 1), down: v(0, -1) };
 const refId = (r: unknown): string | undefined => typeof r === "string" ? /^([A-Za-z_][A-Za-z0-9_-]*)/.exec(r)?.[1] : r && typeof r === "object" && typeof (r as { ref?: unknown }).ref === "string" ? refId((r as { ref: string }).ref) : undefined;
 
-definePart<ConnProps>({
+const connectorDef = definePart<ConnProps>({
   type: "connector", aliases: ["wireArrow", "link", "signal"], category: "general",
-  description: "Line between two anchors: straight, orthogonal (routed around the endpoint parts and any `avoid` parts with few bends and few crossings of other connectors in `avoid`) or curved. Ends: arrow, dot or none. It may touch the parts it connects, and it may cross another straight or orthogonal connector cleanly (at 30° or more, 10 px from corners and ends) without mayTouch.",
-  options: { from: "point", to: "point", route: "straight | orthogonal | curved", via: "explicit corner points (orthogonal; skips routing)", start: "none | arrow | dot", end: "arrow (default) | dot | none", fromSide: "exit direction left/right/up/down (default: inferred)", toSide: "entry side of the target", avoid: "element ids to route around", margin: "px clearance from bodies (default 12)", labelAt: "label slot t", color: "palette colour", width: "px (default 1.4)", dashed: "boolean" },
+  description: "Line between two anchors: straight, orthogonal (routed around every part, with the fewest bends and crossings) or curved. Ends: arrow, dot or none. It may touch the parts it connects, and it may cross another straight or orthogonal connector cleanly (at 30° or more, 10 px from corners and ends) without mayTouch.",
+  options: { from: "point", to: "point", route: "straight | orthogonal | curved", via: "explicit corner points (orthogonal; skips routing; corners up to 6 px off an axis are squared up)", start: "none | arrow | dot", end: "arrow (default) | dot | none", fromSide: "exit direction left/right/up/down (default: inferred)", toSide: "entry side of the target", avoid: "element ids that must be cleared at the full margin (all other parts are avoided anyway)", margin: "px clearance from bodies (default 12)", labelAt: "label slot t", color: "palette colour", width: "px (default 1.4)", dashed: "boolean" },
   positioning: "points", pointProps: [{ name: "from" }, { name: "to" }, { name: "via", list: true, optional: true, min: 1 }],
   propKeys: ["from", "to", "via", "route", "start", "end", "fromSide", "toSide", "avoid", "margin", "labelAt", "width", "dashed"],
   props: (s, ctx) => {
@@ -227,22 +230,25 @@ definePart<ConnProps>({
   elementRefs: s => Array.isArray(s.avoid) ? (s.avoid as unknown[]).filter((x): x is string => typeof x === "string") : [],
   link: (i, get, ctx) => {
     const a = ptsOf(i, "from"), b = ptsOf(i, "to");
-    const ends = [refId(i.spec.from), refId(i.spec.to)].filter((x): x is string => !!x);
+    const known = new Set(ctx.placed?.().map(o => o.inst.id));
+    // A reference to the drawing area ("canvas.left") joins no part.
+    const partOf = (r: unknown) => { const id = refId(r); return id === "canvas" && !known.has(id) ? undefined : id; };
+    const idA = partOf(i.spec.from), idB = partOf(i.spec.to);
+    const ends = [idA, idB].filter((x): x is string => !!x);
     i.touches = [...new Set(ends)];
     const p = i.props;
     if (p.route === "straight") { p.path = [a, b]; return; }
-    const boxOfId = (id: string) => { const o = get(id); return o.def.box(o.inst, ctx); };
+    const bodyOf = (id: string) => { const o = get(id); return bodyBox(o.def, o.inst, ctx); };
     const dirFor = (pt: Vec2, id: string | undefined, other: Vec2, explicit?: Side4): Vec2 => {
       if (explicit) return SIDES[explicit];
       if (id) {
-        const bx = boxOfId(id), c = v((bx.x0 + bx.x1) / 2, (bx.y0 + bx.y1) / 2), hx = Math.max((bx.x1 - bx.x0) / 2, 1e-9), hy = Math.max((bx.y1 - bx.y0) / 2, 1e-9);
+        const bx = bodyOf(id), c = v((bx.x0 + bx.x1) / 2, (bx.y0 + bx.y1) / 2), hx = Math.max((bx.x1 - bx.x0) / 2, 1e-9), hy = Math.max((bx.y1 - bx.y0) / 2, 1e-9);
         const rel = sub(pt, c);
         if (Math.hypot(rel.x / hx, rel.y / hy) > 1e-6) return Math.abs(rel.x) / hx >= Math.abs(rel.y) / hy ? v(Math.sign(rel.x) || 1, 0) : v(0, Math.sign(rel.y) || 1);
       }
       const d = sub(other, pt);
       return Math.abs(d.x) >= Math.abs(d.y) ? v(Math.sign(d.x) || 1, 0) : v(0, Math.sign(d.y) || 1);
     };
-    const idA = refId(i.spec.from), idB = refId(i.spec.to);
     const dA = dirFor(a, idA, b, p.fromSide);
     const dB = p.toSide ? mul(SIDES[p.toSide], -1) : dirFor(b, idB, a);
     if (p.route === "curved") {
@@ -250,17 +256,9 @@ definePart<ConnProps>({
       p.path = Array.from({ length: 41 }, (_, n) => { const t = n / 40, u = 1 - t; return v(u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x, u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y); });
       return;
     }
-    if (p.via) { p.path = [a, ...(i.points.via as Vec2[]), b]; return; }
-    const m = px(ctx, p.marginPx);
-    const obstacleIds = [...new Set([...ends, ...p.avoid])].filter(id => get(id).inst.type !== "connector");
-    const obstacles = obstacleIds.map(boxOfId);
-    const others = p.avoid.map(id => get(id)).filter(o => o.inst.type === "connector").map(o => (o.inst.props as ConnProps).path ?? []);
-    // Keep the route (and its stroke) inside the canvas.
-    const inset = px(ctx, p.width / 2 + 1), cv = ctx.canvas;
-    const bounds = cv ? { x0: cv.x0 + inset, y0: cv.y0 + inset, x1: cv.x1 - inset, y1: cv.y1 - inset } : undefined;
-    const route = routeOrthogonal(a, dA, b, dB, obstacles, others, m, { a: idA ? obstacleIds.indexOf(idA) : -1, b: idB ? obstacleIds.indexOf(idB) : -1 }, bounds);
-    if (!route) fail("E_CONTRADICTORY", [i.id, ...ends, ...p.avoid], `No orthogonal route for "${i.id}" clears the parts it must avoid inside the canvas`, { suggestion: "Move the parts apart, reduce \"margin\", give \"fromSide\"/\"toSide\", enlarge the world bounds, or give \"via\" corner points." });
-    p.path = route;
+    if (p.via) { p.path = squareUp([a, ...(i.points.via as Vec2[]), b], px(ctx, 6)); return; }
+    p.path = autoRoute(i, get, ctx, a, dA, b, dB, idA, idB);
+    if (!p.path) fail("E_CONTRADICTORY", [i.id, ...ends, ...p.avoid], `No orthogonal route for "${i.id}" clears the parts it must avoid inside the canvas`, { suggestion: "Move the parts apart, reduce \"margin\", give \"fromSide\"/\"toSide\", enlarge the world bounds, or give \"via\" corner points." });
   },
   contactWith: (i, o, ctx) => {
     // Two signal lines may cross without connecting, away from corners and arrowheads (10 px).
@@ -286,97 +284,80 @@ definePart<ConnProps>({
   },
 });
 
+// Routed connectors are resolved last, when every part they must avoid has its place.
+connectorDef.deferred = s => s.route === "orthogonal" && s.via === undefined;
+connectorDef.clashes = (i, o, ctx) => {
+  const a = i.props.path, q = o.props as ConnProps, b = q.path;
+  if (!a || !b || (i.spec.mayTouch ?? []).includes(o.id) || (o.spec.mayTouch ?? []).includes(i.id)) return false;
+  const V = (pts: Vec2[]) => pts.map(ctx.view.toView), near = (i.props.width + q.width) / 2 + 0.5;
+  return pathsNear(V(a), V(b), near) && !wiresCrossCleanly(V(a), V(b), near, 10);
+};
+
+/**
+ * Route an orthogonal connector around every part resolved so far. Parts it
+ * may touch (mayTouch), backgrounds and frames that enclose an end are not
+ * obstacles; strokes of open parts are lines it must not cross. When the
+ * parts stand closer than the margin allows, a smaller clearance is tried;
+ * as a last resort only the two ends and `avoid` are respected, and the gate
+ * reports what the route then runs into.
+ */
+function autoRoute(i: PartInstance<ConnProps>, get: LinkLookup, ctx: PartContext, a: Vec2, dA: Vec2, b: Vec2, dB: Vec2, idA?: string, idB?: string): Vec2[] | undefined {
+  const p = i.props, ends = [idA, idB].filter((x): x is string => !!x);
+  const free = new Set(i.spec.mayTouch ?? []);
+  const named = [...new Set([...ends, ...p.avoid])];
+  const all = [...named.map(id => get(id)), ...(ctx.placed?.() ?? []).filter(o => !named.includes(o.inst.id) && o.inst.id !== i.id && !free.has(o.inst.id) && !(o.inst.spec.mayTouch ?? []).includes(i.id))];
+  const W = (q: Vec2) => ctx.view.toWorld(q), k1 = 1 / ctx.view.scale;
+  const boxes: Box[] = [], index = new Map<string, number>(), extra: Box[] = [], soft: { inst: PartInstance; path: Vec2[] }[] = [], hard: Vec2[][] = [];
+  const holds = (o: Box, q: Vec2) => q.x > o.x0 + 1e-9 && q.x < o.x1 - 1e-9 && q.y > o.y0 + 1e-9 && q.y < o.y1 - 1e-9;
+  const addExtra = (o: Box) => { if (o.x1 >= o.x0 && !holds(o, a) && !holds(o, b)) extra.push(o); };
+  for (const o of all) {
+    if (o.def.members) continue;
+    if (o.def.type === "connector") {
+      const c = o.inst.props as ConnProps, path = c.path ?? [];
+      if (path.length > 1) (c.route === "curved" ? hard.push(path) : soft.push({ inst: o.inst, path }));
+      continue;
+    }
+    if (named.includes(o.inst.id)) { index.set(o.inst.id, boxes.length); boxes.push(ends.includes(o.inst.id) ? bodyBox(o.def, o.inst, ctx) : o.def.box(o.inst, ctx)); continue; }
+    if (o.def.positioning === "placed" || o.def.outline) {
+      const shapes = o.def.collide(o.inst, ctx);
+      if (shapes.length && shapes.every(s => s.kind !== "disc" && s.soft)) continue; // a background medium
+      addExtra(o.def.box(o.inst, ctx));
+      continue;
+    }
+    for (const s of o.def.collide(o.inst, ctx)) {
+      if (s.kind === "disc") addExtra({ x0: W(s.c).x - s.r * k1, y0: W(s.c).y - s.r * k1, x1: W(s.c).x + s.r * k1, y1: W(s.c).y + s.r * k1 });
+      else if (s.soft) continue;
+      else if (s.kind === "stroke") hard.push((s.closed ? [...s.points, s.points[0]!] : s.points).map(W));
+      else { const q = s.points.map(W); addExtra({ x0: Math.min(...q.map(e => e.x)), y0: Math.min(...q.map(e => e.y)), x1: Math.max(...q.map(e => e.x)), y1: Math.max(...q.map(e => e.y)) }); }
+    }
+  }
+  for (const r of ctx.reserved ?? []) addExtra(r);
+  // Keep the route (and its stroke) inside the canvas.
+  const inset = px(ctx, p.width / 2 + 1), cv = ctx.canvas;
+  const bounds = cv ? { x0: cv.x0 + inset, y0: cv.y0 + inset, x1: cv.x1 - inset, y1: cv.y1 - inset } : undefined;
+  const own = { a: idA ? index.get(idA) ?? -1 : -1, b: idB ? index.get(idB) ?? -1 : -1 };
+  const lane = px(ctx, Math.max(p.marginPx, 10)), labelled = px(ctx, 28); // room for one line of text between two lines
+  const run = (marginPx: number, withAll: boolean): Vec2[] | undefined => {
+    const go = (cross: typeof soft, blocked: Vec2[][]) => routeOrthogonal(a, dA, b, dB, withAll ? [...boxes, ...extra] : boxes, cross.map(s => s.path), px(ctx, marginPx), own, bounds, { hard: blocked, lane, lanes: cross.map(s => i.spec.label !== undefined || s.inst.spec.label !== undefined ? labelled : undefined) });
+    const route = go(soft, withAll ? hard : []);
+    if (!route) return undefined;
+    // A crossing the gate would not accept (too close to a corner) is worth a detour.
+    const V = (q: Vec2[]) => q.map(ctx.view.toView);
+    const bad = soft.filter(s => { const near = (p.width + (s.inst.props as ConnProps).width) / 2 + 0.5; return pathsNear(V(route), V(s.path), near) && !wiresCrossCleanly(V(route), V(s.path), near, 10); });
+    return bad.length ? go(soft.filter(s => !bad.includes(s)), [...(withAll ? hard : []), ...bad.map(s => s.path)]) ?? route : route;
+  };
+  for (const f of [1, 0.7, 0.45, 0.3]) { const mpx = p.marginPx * f; if (f < 1 && mpx < 3) break; const r = run(mpx, true); if (r) return r; }
+  return run(p.marginPx, false);
+}
+const pathsNear = (p: Vec2[], q: Vec2[], near: number) => p.slice(1).some((e, i) => q.slice(1).some((f, k) => segSegDist(p[i]!, e, q[k]!, f) < near));
+
 /** Shaft with optional heads at either end. */
 function arrowPathEnds(pts: Vec2[], ctx: PartContext, color: string, w: number, dashed: boolean, startHead: boolean, endHead: boolean): Prim[] {
   if (endHead) return arrowPath(pts, ctx, color, w, dashed, startHead);
   return arrowPath([...pts].reverse(), ctx, color, w, dashed, false);
 }
 
-/**
- * Orthogonal router on the grid of obstacle edges: Dijkstra over (node,
- * heading) with cost = length + bend penalty + crossing penalty, never
- * entering an obstacle box grown by the clearance `m`. Starts with a stub out
- * of `a` along `dA` and ends with a stub into `b` against `dB`; `others` are
- * polylines whose crossings are penalised.
- */
-export function routeOrthogonal(a: Vec2, dA: Vec2, b: Vec2, dB: Vec2, boxes: { x0: number; y0: number; x1: number; y1: number }[], others: Vec2[][], m: number, own: { a?: number; b?: number } = {}, bounds?: { x0: number; y0: number; x1: number; y1: number }): Vec2[] | undefined {
-  const obstacles = boxes.map(o => ({ x0: o.x0 - m, y0: o.y0 - m, x1: o.x1 + m, y1: o.y1 + m }));
-  // Each stub leaves the grown box of its own part (the box index in `own`, else any box
-  // whose edge the point lies on); a point strictly inside another part cannot be routed.
-  const stub = (p: Vec2, d: Vec2, ownIdx: number | undefined) => {
-    let t = m * 1.05;
-    obstacles.forEach((o, k) => {
-      if (!(p.x >= o.x0 && p.x <= o.x1 && p.y >= o.y0 && p.y <= o.y1)) return;
-      const raw = boxes[k]!, strictlyInside = p.x > raw.x0 + 1e-9 && p.x < raw.x1 - 1e-9 && p.y > raw.y0 + 1e-9 && p.y < raw.y1 - 1e-9;
-      if (strictlyInside && k !== ownIdx) return;
-      t = Math.max(t, (d.x > 0 ? o.x1 - p.x : d.x < 0 ? p.x - o.x0 : d.y > 0 ? o.y1 - p.y : p.y - o.y0) + m * 0.05);
-    });
-    return add(p, mul(d, t));
-  };
-  const sA = stub(a, dA, own.a), sB = stub(b, dB, own.b);
-  const xs = new Set([sA.x, sB.x]), ys = new Set([sA.y, sB.y]);
-  for (const o of obstacles) { xs.add(o.x0); xs.add(o.x1); ys.add(o.y0); ys.add(o.y1); }
-  // Canvas bounds (optional): grid lines at the edges, and no node outside them.
-  const outside = (p: Vec2) => !!bounds && (p.x < bounds.x0 - 1e-9 || p.x > bounds.x1 + 1e-9 || p.y < bounds.y0 - 1e-9 || p.y > bounds.y1 + 1e-9);
-  if (bounds) { xs.add(bounds.x0); xs.add(bounds.x1); ys.add(bounds.y0); ys.add(bounds.y1); }
-  if (outside(sA) || outside(sB)) return undefined;
-  const sortU = (s: Set<number>) => { const arr = [...s].sort((p, q) => p - q); const out: number[] = []; for (const x of arr) { if (out.length && Math.abs(x - out[out.length - 1]!) < 1e-9) continue; out.push(x); } const mids = out.slice(1).map((x, k) => (x + out[k]!) / 2); return [...out, ...mids].sort((p, q) => p - q); };
-  const X = sortU(xs), Y = sortU(ys);
-  const inside = (p: Vec2) => obstacles.some(o => p.x > o.x0 + 1e-9 && p.x < o.x1 - 1e-9 && p.y > o.y0 + 1e-9 && p.y < o.y1 - 1e-9);
-  const segBlocked = (p: Vec2, q: Vec2) => inside(lerp(p, q, 0.5)) || obstacles.some(o => (p.x === q.x ? p.x > o.x0 + 1e-9 && p.x < o.x1 - 1e-9 && Math.min(p.y, q.y) < o.y0 && Math.max(p.y, q.y) > o.y1 : p.y > o.y0 + 1e-9 && p.y < o.y1 - 1e-9 && Math.min(p.x, q.x) < o.x0 && Math.max(p.x, q.x) > o.x1));
-  const crossCount = (p: Vec2, q: Vec2) => { let n = 0; for (const path of others) for (let k = 1; k < path.length; k++) if (segCross(p, q, path[k - 1]!, path[k]!)) n++; return n; };
-  if (inside(sA) || inside(sB)) return undefined;
-  const xi = (x: number) => X.findIndex(t => Math.abs(t - x) < 1e-9), yi = (y: number) => Y.findIndex(t => Math.abs(t - y) < 1e-9);
-  const dirs = [v(1, 0), v(-1, 0), v(0, 1), v(0, -1)];
-  const dIndex = (d: Vec2) => dirs.findIndex(e => e.x === Math.sign(d.x) && e.y === Math.sign(d.y));
-  const key = (i: number, j: number, d: number) => (i * Y.length + j) * 4 + d;
-  const N = X.length * Y.length * 4;
-  const cost = new Float64Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1);
-  const bendPenalty = m * 3, crossPenalty = m * 12;
-  const start = key(xi(sA.x), yi(sA.y), dIndex(dA));
-  cost[start] = 0;
-  // Simple binary-heap Dijkstra.
-  const heap: [number, number][] = [[0, start]];
-  const push = (c: number, k: number) => { heap.push([c, k]); let n = heap.length - 1; while (n > 0) { const pa = (n - 1) >> 1; if (heap[pa]![0] <= heap[n]![0]) break; [heap[pa], heap[n]] = [heap[n]!, heap[pa]!]; n = pa; } };
-  const pop = () => { const top = heap[0]!; const last = heap.pop()!; if (heap.length) { heap[0] = last; let n = 0; for (;;) { const l = 2 * n + 1, r2 = l + 1; let s = n; if (l < heap.length && heap[l]![0] < heap[s]![0]) s = l; if (r2 < heap.length && heap[r2]![0] < heap[s]![0]) s = r2; if (s === n) break; [heap[s], heap[n]] = [heap[n]!, heap[s]!]; n = s; } } return top; };
-  const goalI = xi(sB.x), goalJ = yi(sB.y), goalD = dIndex(mul(dB, -1));
-  let best = -1;
-  while (heap.length) {
-    const [c, k] = pop();
-    if (c > cost[k]!) continue;
-    const d = k % 4, node = (k - d) / 4, j = node % Y.length, i = (node - j) / Y.length;
-    if (i === goalI && j === goalJ && d === goalD) { best = k; break; }
-    for (let nd = 0; nd < 4; nd++) {
-      if (dirs[nd]!.x === -dirs[d]!.x && dirs[nd]!.y === -dirs[d]!.y) continue;
-      if (nd !== d) { const nk = key(i, j, nd), nc = c + bendPenalty; if (nc < cost[nk]!) { cost[nk] = nc; prev[nk] = k; push(nc, nk); } continue; }
-      const ni = i + dirs[nd]!.x, nj = j + dirs[nd]!.y;
-      if (ni < 0 || nj < 0 || ni >= X.length || nj >= Y.length) continue;
-      const p = v(X[i]!, Y[j]!), q = v(X[ni]!, Y[nj]!);
-      if (inside(q) || outside(q) || segBlocked(p, q)) continue;
-      const nk = key(ni, nj, nd), nc = c + dist(p, q) + crossPenalty * crossCount(p, q);
-      if (nc < cost[nk]!) { cost[nk] = nc; prev[nk] = k; push(nc, nk); }
-    }
-  }
-  if (best < 0) return undefined;
-  const nodes: Vec2[] = [];
-  for (let k = best; k >= 0; k = prev[k]!) { const d = k % 4, node = (k - d) / 4, j = node % Y.length, i = (node - j) / Y.length; const p = v(X[i]!, Y[j]!); if (!nodes.length || dist(nodes[nodes.length - 1]!, p) > 1e-12) nodes.push(p); }
-  nodes.reverse();
-  const pts = [a, ...nodes, b];
-  // Drop collinear interior points.
-  const out: Vec2[] = [pts[0]!];
-  for (let k = 1; k < pts.length - 1; k++) { const p0 = out[out.length - 1]!, p1 = pts[k]!, p2 = pts[k + 1]!; const cr = (p1.x - p0.x) * (p2.y - p1.y) - (p1.y - p0.y) * (p2.x - p1.x); if (Math.abs(cr) > 1e-12) out.push(p1); }
-  out.push(pts[pts.length - 1]!);
-  return out;
-}
-/** Do the closed segments p-q and r-s meet? Touching counts, so a crossing at a grid node is still penalised. */
-function segCross(p: Vec2, q: Vec2, r: Vec2, s: Vec2): boolean {
-  const c = (a: Vec2, b: Vec2, d: Vec2) => (b.x - a.x) * (d.y - a.y) - (b.y - a.y) * (d.x - a.x);
-  const on = (a: Vec2, b: Vec2, d: Vec2) => Math.min(a.x, b.x) - 1e-12 <= d.x && d.x <= Math.max(a.x, b.x) + 1e-12 && Math.min(a.y, b.y) - 1e-12 <= d.y && d.y <= Math.max(a.y, b.y) + 1e-12;
-  const d1 = c(p, q, r), d2 = c(p, q, s), d3 = c(r, s, p), d4 = c(r, s, q);
-  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
-  const z = 1e-12;
-  return (Math.abs(d1) < z && on(p, q, r)) || (Math.abs(d2) < z && on(p, q, s)) || (Math.abs(d3) < z && on(r, s, p)) || (Math.abs(d4) < z && on(r, s, q));
-}
+export { routeOrthogonal };
 addSample("connector", (id, c, r) => {
   const route = pickOf(r, ["straight", "orthogonal", "curved"] as const);
   return [
