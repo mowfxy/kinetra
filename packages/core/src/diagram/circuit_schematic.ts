@@ -173,7 +173,7 @@ function finish(frame: Box, title: string | undefined, parts: { segments: Seg[];
     const tw = textWidth(title, 15);
     x0 = Math.min(x0, (x0 + x1) / 2 - tw / 2 - 12); x1 = Math.max(x1, (x0 + x1) / 2 + tw / 2 + 12);
     if (fit) y0 -= 30;
-    head = richText((x0 + x1) / 2, y0 + 22, title, "middle", 15).replace("<text ", '<text font-weight="600" ');
+    head = richText((x0 + x1) / 2, y0 + 22, title, "middle", 15).replace('font-size="15"', 'font-size="15" font-weight="600"');
   }
   const w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0);
   const body = head + wirePath(parts.segments) + parts.symbols + parts.extra + parts.dots.map(dotSvg).join("") + openEnds(parts.segments, parts.bodies).map(terminalSvg).join("") + parts.labels.map((l) => textBlock(l.box, l.lines, l.anchor)).join("");

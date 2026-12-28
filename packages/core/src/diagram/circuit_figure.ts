@@ -797,7 +797,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   const y1 = g.y + g.h + 18;
   if (spec.title) {
     const tw = textWidth(spec.title, 15), m = (x0 + x1) / 2; x0 = Math.min(x0, m - tw / 2 - 12); x1 = Math.max(x1, m + tw / 2 + 12); y0 -= 30;
-    head = richText(m, y0 + 22, spec.title, "middle", 15).replace("<text ", '<text font-weight="600" ');
+    head = richText(m, y0 + 22, spec.title, "middle", 15).replace('font-size="15"', 'font-size="15" font-weight="600"');
   }
   const crossings = read.crossings.map((c) => c.at).filter((p, i, l) => l.findIndex((q) => same(p, q)) === i);
   const w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0);
