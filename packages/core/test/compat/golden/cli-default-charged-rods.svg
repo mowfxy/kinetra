@@ -1,96 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="103 78 650 630" width="650" height="630">
 <defs><linearGradient id="rod-rubber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c9396"/><stop offset="0.24" stop-color="#e9edee"/><stop offset="0.46" stop-color="#f9faf9"/><stop offset="0.8" stop-color="#a4abad"/><stop offset="1" stop-color="#707b80"/></linearGradient>
 <linearGradient id="rod-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87c2d1"/><stop offset="0.22" stop-color="#eafaff"/><stop offset="0.48" stop-color="#f9ffff"/><stop offset="0.8" stop-color="#c6e9ef"/><stop offset="1" stop-color="#8abecb"/></linearGradient>
 <linearGradient id="rod-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8490"/><stop offset="0.4" stop-color="#f2f6f7"/><stop offset="1" stop-color="#82949d"/></linearGradient>
-<linearGradient id="support" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1eb"/><stop offset="1" stop-color="#a9a398"/></linearGradient></defs>
-<rect x="0" y="0" width="900" height="760" fill="#fff"/>
+<linearGradient id="support" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f3"/><stop offset="1" stop-color="#b9c4c9"/></linearGradient></defs>
+<rect x="103" y="78" width="650" height="630" fill="#fff"/>
 <g>
-<rect x="293.5" y="88" width="423" height="22" rx="1.5" fill="url(#support)"/>
-<line x1="293.5" y1="110" x2="716.5" y2="110" stroke="#8d8b81" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="505" y1="110" x2="505" y2="280" stroke="#737773" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="505" y1="280" x2="431.5368476847169" y2="399.89975946996276" stroke="#6c706e" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="505" y1="280" x2="571.5368476847169" y2="369.44975946996277" stroke="#6c706e" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="361" y="94" width="288" height="16" fill="url(#support)"/>
+<line x1="361" y1="110" x2="649" y2="110" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<line x1="505" y1="110" x2="505" y2="280" stroke="#50616b" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="505" y1="280" x2="431.5368476847169" y2="399.89975946996276" stroke="#50616b" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="505" y1="280" x2="571.5368476847169" y2="369.44975946996277" stroke="#50616b" stroke-width="1.4" stroke-linecap="round"/>
 <g data-rod="suspended" transform="translate(300 450) rotate(-12.270720357815323)">
-<path d="M 0 -21 L 409.35192683069175 -21 A 8.4 21 0 0 1 409.35192683069175 21 L 0 21 A 8.4 21 0 0 1 0 -21 Z" fill="url(#rod-rubber)" stroke="#737c80" stroke-width="1.4"/>
-<ellipse cx="0" cy="0" rx="8.4" ry="21" fill="#c7cdce" stroke="#879194" stroke-width="1"/>
-<line x1="12.600000000000001" y1="-14.280000000000001" x2="400.9519268306918" y2="-14.280000000000001" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
-<text x="16.37407707322767" y="5" fill="#39454a" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-−
-</text>
-<text x="41.958572500145905" y="5" fill="#39454a" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-−
-</text>
-<text x="67.54306792706413" y="5" fill="#39454a" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-−
-</text>
-<text x="93.12756335398237" y="5" fill="#39454a" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-−
-</text>
-<text x="118.7120587809006" y="5" fill="#39454a" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-−
-</text>
-<path d="M 139.1796551224352 -21 C 150.72965512243522 -9.450000000000001 150.72965512243522 9.450000000000001 139.1796551224352 21" stroke="#666c6a" fill="none" stroke-width="1.6"/>
-<path d="M 282.4528295131773 -21 C 294.0028295131773 -9.450000000000001 294.0028295131773 9.450000000000001 282.4528295131773 21" stroke="#666c6a" fill="none" stroke-width="1.6"/>
+<path d="M 0 -21 L 409.35192683069175 -21 A 8.4 21 0 0 1 409.35192683069175 21 L 0 21 A 8.4 21 0 0 1 0 -21 Z" fill="url(#rod-rubber)" stroke="#50616b" stroke-width="1.6"/>
+<ellipse cx="0" cy="0" rx="8.4" ry="21" fill="#c7cdce" stroke="#50616b" stroke-width="1.2"/>
+<path d="M 13.399999999999999 0 L 23.4 0" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 38.47801469522515 0 L 48.47801469522515 0" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 63.556029390450306 0 L 73.5560293904503 0" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 88.63404408567544 0 L 98.63404408567544 0" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 113.7120587809006 0 L 123.7120587809006 0" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 139.1796551224352 -21 C 150.72965512243522 -9.450000000000001 150.72965512243522 9.450000000000001 139.1796551224352 21" stroke="#50616b" fill="none" stroke-width="1.4"/>
+<path d="M 282.4528295131773 -21 C 294.0028295131773 -9.450000000000001 294.0028295131773 9.450000000000001 282.4528295131773 21" stroke="#50616b" fill="none" stroke-width="1.4"/>
 </g>
-<text x="606.8611643068012" y="339.25236462897135" fill="#272d30" font-size="26" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
+<g data-rod="nearby" transform="translate(155 610) rotate(-12.290257393897559)">
+<path d="M 0 -19 L 286.56761854752534 -19 A 7.6000000000000005 19 0 0 1 286.56761854752534 19 L 0 19 A 7.6000000000000005 19 0 0 1 0 -19 Z" fill="url(#rod-glass)" stroke="#237f9b" stroke-width="1.6"/>
+<ellipse cx="0" cy="0" rx="7.6000000000000005" ry="19" fill="#daeff1" stroke="#237f9b" stroke-width="1.2"/>
+<path d="M 15.059733298326776 0 L 25.059733298326776 0 M 20.059733298326776 -5 L 20.059733298326776 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 45.86575229218575 0 L 55.86575229218575 0 M 50.86575229218575 -5 L 50.86575229218575 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 76.67177128604473 0 L 86.67177128604473 0 M 81.67177128604473 -5 L 81.67177128604473 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 107.47779027990372 0 L 117.47779027990372 0 M 112.47779027990372 -5 L 112.47779027990372 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 138.2838092737627 0 L 148.2838092737627 0 M 143.2838092737627 -5 L 143.2838092737627 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 169.08982826762167 0 L 179.08982826762167 0 M 174.08982826762167 -5 L 174.08982826762167 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 199.89584726148064 0 L 209.89584726148064 0 M 204.89584726148064 -5 L 204.89584726148064 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 230.7018662553396 0 L 240.7018662553396 0 M 235.7018662553396 -5 L 235.7018662553396 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 261.5078852491986 0 L 271.5078852491986 0 M 266.5078852491986 -5 L 266.5078852491986 5" fill="none" stroke="#1f4f8b" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<line data-force="on-suspended" x1="352.4631523152831" y1="460.08024053003726" x2="369.630577500057" y2="486.07501042444176" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="22.352023198146334 32.15202319814634"/>
+<path d="M 369.630577500057 486.07501042444176 L 360.2642206519497 479.07837127454167 L 366.87305553417127 474.7137749015042 Z" fill="#c0392b"/>
+<line data-force="on-nearby" x1="402.955579329324" y1="536.5354461018152" x2="385.7881541445501" y2="510.5406762074107" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="22.352023198146334 32.15202319814634"/>
+<path d="M 385.7881541445501 510.5406762074107 L 395.1545109926574 517.5373153573107 L 388.5456761104358 521.9019117303483 Z" fill="#c0392b"/>
+<path d="M 532.8511695058257 189.26423563648953 L 534.2846293599019 189.9192465475347 L 535.5403927838167 190.60508700195356 L 536.6108399209274 191.31759538312076 L 537.4894753967288 192.05244825589097 L 538.1709677321863 192.8051866008045 L 538.6511816946597 193.5712428710062 L 538.9272033901125 194.34596870769857 L 538.9973579443531 195.12466314595414 L 538.8612196660165 195.90260113973721 L 538.51961462962 196.67506223304736 L 537.9746156630199 197.43735920321112 L 537.2295297696825 198.18486650251685 L 536.2888780620925 198.91304832561175 L 535.1583683280595 199.61748613235034 L 533.8448603963875 200.29390545908856 L 532.3563245120667 200.93820185573503 L 530.701792973562 201.5464657911755 L 528.8913053256588 202.1150063759473 L 526.935847440431 202.64037375821607 L 524.8472848559828 203.11938005715857 L 522.6382907774578 203.54911870672947 L 520.3222691771981 203.9269820924361 L 517.9132734606778 204.25067737410274 L 515.4259211917333 204.51824039861322 L 512.8753053945351 204.728047618211 L 510.27690297050793 204.87882594203714 L 507.6464807859217 204.96966046112834 L 505 205 L 502.3535192140783 204.96966046112834 L 499.72309702949207 204.87882594203714 L 497.124694605465 204.728047618211 L 494.5740788082666 204.51824039861322 L 492.08672653932217 204.25067737410274 L 489.6777308228019 203.9269820924361 L 487.3617092225423 203.54911870672947 L 485.1527151440172 203.11938005715857 L 483.06415255956904 202.64037375821607 L 481.1086946743413 202.1150063759473 L 479.298207026438 201.5464657911755 L 477.64367548793325 200.938201855735 L 476.1551396036125 200.29390545908856 L 474.8416316719405 199.61748613235034 L 473.7111219379074 198.91304832561175 L 472.7704702303175 198.18486650251685 L 472.02538433698015 197.43735920321112 L 471.48038537037996 196.67506223304736 L 471.1387803339835 195.90260113973721 L 471.00264205564685 195.12466314595414 L 471.07279660988746 194.34596870769857 L 471.34881830534033 193.5712428710062 L 471.82903226781366 192.8051866008045 L 472.5105246032712 192.05244825589097 L 473.38916007907255 191.31759538312076 L 474.4596072161833 190.60508700195356 L 475.71537064009806 189.9192465475347 L 477.14883049417426 189.26423563648953" fill="none" stroke="#66717a" stroke-width="1.6"/>
+<path d="M 527.8564505342664 185.93966312334658 L 538.3973638289606 188.15080466421196 L 533.9646004781032 194.81042995962437 Z" fill="#66717a"/>
+<path d="M 482.14354946573354 185.93966312334658 L 476.0353995218967 194.81042995962437 L 471.6026361710394 188.15080466421196 Z" fill="#66717a"/>
+<text x="609.8527301344795" y="344.5709417961475" fill="#222" font-size="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Rubber
 </text>
-<g data-rod="nearby" transform="translate(155 610) rotate(-12.290257393897559)">
-<path d="M 0 -19 L 286.56761854752534 -19 A 7.6000000000000005 19 0 0 1 286.56761854752534 19 L 0 19 A 7.6000000000000005 19 0 0 1 0 -19 Z" fill="url(#rod-glass)" stroke="#84b8c6" stroke-width="1.4"/>
-<ellipse cx="0" cy="0" rx="7.6000000000000005" ry="19" fill="#daeff1" stroke="#95c2cc" stroke-width="1"/>
-<line x1="11.4" y1="-12.920000000000002" x2="278.9676185475253" y2="-12.920000000000002" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
-<text x="20.059733298326776" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-<text x="50.86575229218575" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-<text x="81.67177128604473" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-<text x="112.4777902799037" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-<text x="143.28380927376267" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-<text x="174.0898282676217" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-<text x="204.89584726148064" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-<text x="235.7018662553396" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-<text x="266.50788524919864" y="5" fill="#538492" font-size="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
-+
-</text>
-</g>
-<text x="469" y="549" fill="#272d30" font-size="26" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
+<text x="482.775821559274" y="553.3322317317296" fill="#222" font-size="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Glass
 </text>
-<line data-force="on-suspended" x1="352.4631523152831" y1="460.08024053003726" x2="369.630577500057" y2="486.07501042444176" stroke="#19aac8" stroke-width="3"/>
-<path d="M 369.630577500057 486.07501042444176 L 359.0203605613532 478.1492116932874 L 366.50685429094165 473.20499324007255 Z" fill="#19aac8"/>
-<text x="342.6889902348325" y="485.20150429123254" fill="#2f444b" font-size="24" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold">
+<text x="347.86257309717763" y="487.73477480728906" fill="#c0392b" font-size="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 F
 </text>
-<line data-force="on-nearby" x1="402.955579329324" y1="536.5354461018152" x2="385.7881541445501" y2="510.5406762074107" stroke="#19aac8" stroke-width="3"/>
-<path d="M 385.7881541445501 510.5406762074107 L 396.3983710832539 518.466474938565 L 388.91187735366543 523.41069339178 Z" fill="#19aac8"/>
-<text x="412.7297414097746" y="511.4141823406199" fill="#2f444b" font-size="24" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold">
+<text x="407.55615854742945" y="520.7809118245634" fill="#c0392b" font-size="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 F
 </text>
-<path d="M 466 173.75 A 52 17 0 1 0 544 173.75" fill="none" stroke="#a9aeab" stroke-width="7"/>
-<path d="M 466 165.75 L 455 181.75 L 476 178.75 Z" fill="#a9aeab"/>
-<path d="M 544 165.75 L 555 181.75 L 534 178.75 Z" fill="#a9aeab"/>
-<text x="581" y="189.8" fill="#737b79" font-size="15" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
+<text x="555" y="200" fill="#555" font-size="14" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 free to rotate
 </text>
-<text x="450" y="698" fill="#354c56" font-size="23" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="normal">
+<text x="428" y="669.1823221664553" fill="#222" font-size="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Opposite charges attract
 </text>
-<text x="450" y="728" fill="#727c80" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="428" y="696" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Equal and opposite electric forces · qualitative diagram; suspension forces omitted
 </text>
 </g>

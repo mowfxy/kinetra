@@ -2,7 +2,7 @@
 
 These are the rules an agent follows to build an accurate, non-overlapping
 diagram with the composition toolkit. The engine is described in
-[engine.md](engine.md), every part in [parts.md](parts.md), and 30 worked
+[engine.md](engine.md), every part in [parts.md](parts.md), and 74 worked
 diagrams live in `examples/toolkit/proof/` (rendered in
 [contact-sheet/proof.html](contact-sheet/proof.html)).
 

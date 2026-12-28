@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+<rect x="0" y="0" width="800" height="500" fill="#fff"/>
+<g>
+<circle cx="400" cy="250" r="3" fill="#222"/>
+<rect x="404.79999999999995" y="228.92000000000002" width="25.45436000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="405.79999999999995" y="239.62" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+x<tspan font-size="9" dy="3.6">max</tspan>
+</text>
+</g>
+</svg>

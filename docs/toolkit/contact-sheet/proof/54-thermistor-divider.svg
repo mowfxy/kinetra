@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 26 650 458" width="650" height="458">
+
+<rect x="0" y="26" width="650" height="458" fill="#fff"/>
+<g>
+<text x="325" y="47" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Temperature sensing with an NTC thermistor
+</text>
+<line x1="109.99999999999994" y1="180" x2="109.99999999999994" y2="219" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="109.99999999999994" y1="261" x2="109.99999999999994" y2="300" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="79.99999999999994" y1="219" x2="139.99999999999994" y2="219" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<line x1="94.99999999999997" y1="233" x2="124.99999999999994" y2="233" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="109.99999999999994" y1="233" x2="109.99999999999994" y2="247" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="79.99999999999994" y1="247" x2="139.99999999999994" y2="247" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<line x1="94.99999999999997" y1="261" x2="124.99999999999994" y2="261" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="135.99999999999994" y1="199" x2="135.99999999999994" y2="209" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="130.99999999999994" y1="204" x2="140.99999999999994" y2="204" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="359.9999999999999" y1="85.00000000000003" x2="359.9999999999999" y2="105" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="359.9999999999999" y1="185" x2="359.9999999999999" y2="205" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 343.99999999999994 105 L 343.99999999999994 185 L 375.9999999999999 185 L 375.9999999999999 105 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 343.99999999999994 105 L 343.99999999999994 185 L 375.9999999999999 185 L 375.9999999999999 105 L 343.99999999999994 105" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 325.9999999999999 99.00000000000003 L 325.9999999999999 117.00000000000001 L 393.9999999999999 175" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="307.1179999999999" y="92.73000000000002" width="15.882000000000005" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="321.9999999999999" y="102.85000000000002" fill="#222" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+−<tspan font-style="italic">t</tspan>°
+</text>
+<line x1="359.9999999999999" y1="275" x2="359.9999999999999" y2="295" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="359.9999999999999" y1="375" x2="359.9999999999999" y2="395" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 343.99999999999994 295 L 343.99999999999994 375 L 375.9999999999999 375 L 375.9999999999999 295 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 343.99999999999994 295 L 343.99999999999994 375 L 375.9999999999999 375 L 375.9999999999999 295 L 343.99999999999994 295" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="529.9999999999999" cy="240" r="3" fill="#222"/>
+<line x1="359.9999999999999" y1="415" x2="359.9999999999999" y2="435" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="344.99999999999994" y1="435" x2="374.9999999999999" y2="435" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<line x1="349.9999999999999" y1="442" x2="369.99999999999994" y2="442" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="354.9999999999999" y1="448.99999999999994" x2="364.99999999999994" y2="448.99999999999994" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 109.99999999999994 180 L 109.99999999999994 65.00000000000003 L 359.9999999999999 65.00000000000003 L 359.9999999999999 85.00000000000003" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 359.9999999999999 205 L 359.9999999999999 275" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 109.99999999999994 300 L 109.99999999999994 415 L 359.9999999999999 415" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 359.9999999999999 395 L 359.9999999999999 415" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 359.9999999999999 240 L 529.9999999999999 240" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="359.9999999999999" cy="240" rx="3" ry="3" fill="#222" stroke="#222" stroke-width="1"/>
+<rect x="146.99999999999994" y="232.59" width="21.513000000000005" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="147.99999999999994" y="244.55" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+5 V
+</text>
+<rect x="399.9999999999999" y="135.97" width="17.502110000000016" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="400.9999999999999" y="147.93" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">T</tspan>
+</text>
+<rect x="381.9999999999999" y="327.59" width="60.48700000000002" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="382.9999999999999" y="339.54999999999995" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan> = 10 kΩ
+</text>
+<rect x="534.7999999999998" y="217.14" width="24.584899999999948" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="535.7999999999998" y="229.1" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">V</tspan><tspan font-size="10" dy="3.9">out</tspan>
+</text>
+<text x="325" y="472" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">25</tspan><tspan dy="-3.6"> = 10 kΩ, </tspan><tspan font-style="italic">B</tspan> = 3950 K: at 50 °<tspan font-style="italic">C</tspan> <tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">T</tspan><tspan dy="-3.6"> = 3.59 kΩ and </tspan><tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6">out</tspan><tspan dy="-3.6"> = 5 V · </tspan><tspan font-style="italic">R</tspan>/(<tspan font-style="italic">R</tspan> + <tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">T</tspan><tspan dy="-3.6">) = 3.68 V</tspan>
+</text>
+</g>
+</svg>

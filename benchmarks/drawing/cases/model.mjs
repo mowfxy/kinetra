@@ -55,7 +55,7 @@ const WIRES = new Set(["connector", "wireArrow", "link", "signal", "wire", "cond
  * the model joins wires to parts, so that the picture can be searched for a line end there.
  */
 export function modelExpectations(m, report) {
-  const env = new Map(), skipped = [], out = { places: [], arrows: [], curves: [], contacts: [], directions: [], skipped: 0, layout: true };
+  const env = new Map(), skipped = [], out = { places: [], arrows: [], curves: [], contacts: [], directions: [], visible: [], skipped: 0, layout: true };
   const attempt = (what, f) => { try { return f(); } catch (e) { if (!(e instanceof Unknown)) throw e; skipped.push(what); return null; } };
   let left = Object.entries(m.vars ?? {}); // variables may be given in any order
   for (let pass = 0; left.length && pass < 20; pass++) left = left.filter(([k, v]) => { try { env.set(k, typeof v === "number" ? { v, d: NONE } : formula(v)(env)); return false; } catch { return true; } });
@@ -96,6 +96,7 @@ export function modelExpectations(m, report) {
     const lit = (p) => p && typeof p === "object" && p.x !== undefined, list = e.points ?? e.joints ?? [e.from, e.to];
     if (Array.isArray(list)) for (let i = 1; i < list.length + (e.type === "polygon" ? 1 : 0); i++) { const a = list[i - 1], b = list[i % list.length]; if (lit(a) && lit(b)) attempt("slope", () => { const p = point(a), q = point(b); if (Math.hypot(p.x - q.x, p.y - q.y) > 1e-9) out.directions.push(Math.atan2(q.y - p.y, q.x - p.x) / RAD, Math.atan2(q.y - p.y, q.x - p.x) / RAD + 90); }); }
     if ((BOX.has(e.type) || ROUND.has(e.type)) && !e.background) attempt("place", () => { const c = centre(e.id), s = size(e), t = rot(e) * RAD, w = Math.abs(s.w * Math.cos(t)) + Math.abs(s.h * Math.sin(t)), h = Math.abs(s.w * Math.sin(t)) + Math.abs(s.h * Math.cos(t)); out.places.push({ kind: "centre", what: e.id, ...V(c), w: (ROUND.has(e.type) ? s.w : w) * V.k, h: (ROUND.has(e.type) ? s.h : h) * V.k }); });
+    if (["hinge", "pin", "joint"].includes(e.type)) attempt("hinge", () => { out.visible.push({ what: `hinge ${e.id}`, ...V(point(e.at ?? e.place?.at)), r: (e.r === undefined ? 0.07 : len(e.r)) * V.k }); });
     if (e.type === "segment" || e.type === "line") attempt("segment", () => { for (const k of ["from", "to"]) out.places.push({ kind: "end", what: `${e.id} ${k}`, ...V(point(e[k])) }); });
     if (ARROW.has(e.type) || e.type === "pointLoad") attempt("arrow", () => {
       const load = e.type === "pointLoad", given = solved(e.id)?.points?.[load ? "tip" : "from"]; let base; try { base = point(load ? e.tip : e.from); } catch (x) { if (!(x instanceof Unknown) || !given) throw x; base = given; } // only finds the arrow; its length and angle are ours

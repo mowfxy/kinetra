@@ -15,7 +15,7 @@ import { compose, TOOLKIT_PART_CATALOG, TOOLKIT_PART_SAMPLES } from '../packages
 const outDir = resolve('docs/toolkit/contact-sheet');
 mkdirSync(outDir, { recursive: true });
 const COLS = 6, CW = 4, CH = 3.4, PX = 50;
-const categories = ['general', 'mechanics', 'fields', 'fluids', 'circuits', 'logic', 'plots'];
+const categories = ['general', 'mechanics', 'fields', 'fluids', 'circuits', 'logic', 'plots', 'optics', 'chemistry', 'computing', 'mathematics', 'biology'];
 
 /** Deterministic sample variation. */
 function rng(seed) {
