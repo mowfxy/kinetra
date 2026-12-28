@@ -52,7 +52,9 @@ export function compare(a, b) {
     const x = a.summary.checks[k], y = b.summary.checks[k]; if (!x || !y) continue;
     if (x.withheld || y.withheld) { rows.push({ check: k, title: y.title, withheld: true }); continue; }
     const has = (c) => c.faults.some((f) => f.check === k), row = { check: k, title: y.title, before: x, after: y };
-    if (paired) { const live = both.filter((c) => c.status === "drawn" && A.get(c.id).status === "drawn"); row.fixed = live.filter((c) => has(A.get(c.id)) && !has(c)).map((c) => c.id); row.broken = live.filter((c) => !has(A.get(c.id)) && has(c)).map((c) => c.id); }
+    if (paired) { const live = both.filter((c) => c.group !== "named" && (CHECKS[k][0] === "text" || c.group !== "text") && c.status === "drawn" && A.get(c.id).status === "drawn"); row.fixed = live.filter((c) => has(A.get(c.id)) && !has(c)).map((c) => c.id); row.broken = live.filter((c) => !has(A.get(c.id)) && has(c)).map((c) => c.id); }
+    if (paired && k === "text-refused") { const turned = (x, y) => both.filter((c) => c.group === "text" && (A.get(c.id).status === "drawn") === x && (c.status === "drawn") === y).map((c) => c.id); row.fixed = turned(false, true); row.broken = turned(true, false); }
+    if (k === "label-collides") delete row.fixed, delete row.broken; // worked out per place, not per drawing
     rows.push(row);
   }
   if (paired) for (const c of both) if (A.get(c.id).status !== c.status) moved.push({ id: c.id, before: A.get(c.id).status, after: c.status });

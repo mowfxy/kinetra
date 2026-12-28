@@ -70,7 +70,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const o = options(process.argv.slice(2)), out = o.out ?? join(REPO, "out/benchmark-drawing"); mkdirSync(out, { recursive: true });
     if (o.compare) {
       const d = compare(...o.compare.map((f) => JSON.parse(readFileSync(f, "utf8")))); writeFileSync(join(out, "comparison.html"), compareHtml(d)); writeFileSync(join(out, "comparison.json"), JSON.stringify(d, null, 1) + "\n");
-      for (const n of d.named) console.log(`${n.name.padEnd(24)} ${n.before} -> ${n.state}`); for (const r of d.rows) if (!r.withheld && (r.before.faulty || r.after.faulty)) console.log(`${r.check.padEnd(20)} ${r.before.faulty}/${r.before.drawings} -> ${r.after.faulty}/${r.after.drawings}${d.paired ? `   fixed ${r.fixed.length}, newly broken ${r.broken.length}` : ""}`); console.log(`\n${join(out, "comparison.html")}`);
+      for (const n of d.named) console.log(`${n.name.padEnd(24)} ${n.before} -> ${n.state}`); for (const r of d.rows) if (!r.withheld && (r.before.faulty || r.after.faulty)) console.log(`${r.check.padEnd(20)} ${r.before.faulty}/${r.before.drawings} -> ${r.after.faulty}/${r.after.drawings}${r.fixed ? `   fixed ${r.fixed.length}, newly broken ${r.broken.length}` : ""}`); console.log(`\n${join(out, "comparison.html")}`);
     } else { const { result, svgs } = await run(o); writeFileSync(join(out, "result.json"), resultJson(result)); writeFileSync(join(out, "report.html"), reportHtml(result, svgs)); printSummary(result); console.log(`\n${result.meta.seconds} s\n${join(out, "result.json")}\n${join(out, "report.html")}`); }
   } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
