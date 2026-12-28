@@ -363,9 +363,15 @@ export function acrossUp(e: Pt, side: 1 | -1): Pt {
 /** Added to a place where a label would read as another part's: as bad as lying on a wire. */
 export const ASTRAY = 1600;
 /** Marks the candidates that stand nearer to another part than to their own, or beyond it. */
-export function keepNear(cands: Candidate[], own: Box[], others: Box[]): Candidate[] {
+export function keepNear(cands: Candidate[], own: Box[], others: Box[], wires: Seg[] = []): Candidate[] {
   const gap = (a: Box, b: Box) => Math.hypot(Math.max(0, b.x - a.x - a.w, a.x - b.x - b.w), Math.max(0, b.y - a.y - a.h, a.y - b.y - b.h));
-  return cands.map((c) => { const mine = Math.min(...own.map((b) => gap(c.box, b))); return mine > 9 && others.some((o) => gap(c.box, o) < mine - 1) ? { ...c, cost: c.cost + ASTRAY } : c; });
+  // Nor may a wire or another part stand between the label and its part.
+  const cut = (c: Box) => {
+    const p = { x: c.x + c.w / 2, y: c.y + c.h / 2 }, b = own.reduce((a, q) => (gap(c, q) < gap(c, a) ? q : a)), q = { x: Math.max(b.x + 1, Math.min(b.x + b.w - 1, p.x)), y: Math.max(b.y + 1, Math.min(b.y + b.h - 1, p.y)) };
+    const side = (u: Pt, v: Pt, w: Pt) => (v.x - u.x) * (w.y - u.y) - (v.y - u.y) * (w.x - u.x), meets = (s: Seg) => side(p, q, s.a) * side(p, q, s.b) < 0 && side(s.a, s.b, p) * side(s.a, s.b, q) < 0;
+    return wires.some(meets) || others.some((o) => meets({ a: { x: o.x, y: o.y }, b: { x: o.x + o.w, y: o.y + o.h } }) || meets({ a: { x: o.x + o.w, y: o.y }, b: { x: o.x, y: o.y + o.h } }));
+  };
+  return cands.map((c) => { const mine = Math.min(...own.map((b) => gap(c.box, b))); return cut(c.box) || mine > 9 && others.some((o) => gap(c.box, o) < mine - 1) ? { ...c, cost: c.cost + ASTRAY } : c; });
 }
 /** The boxes a symbol covers: one, or a chain of small ones along a slanted symbol so labels can sit beside it. */
 export function bodyBoxes(kind: SymbolKind, c: Pt, e: Pt, scale = 1, iec = false): Box[] {

@@ -258,14 +258,16 @@ function decorate(drawn: Drawn[], scene: Scene, labels: { box: Box; lines: strin
     name: out => { for (const d of drawn) if (d.lines.length) {
       const { thick, half } = SIZE[d.kind];
       const own = bodyBoxes(d.kind, d.c, d.e, d.scale), others = drawn.filter((o) => o !== d && o.kind !== "wire").flatMap((o) => bodyBoxes(o.kind, o.c, o.e, o.scale));
-      const best = settle(keepNear(aroundSymbol(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, blockSize(d.lines), d.prefer), own, others), out);
+      const best = settle(keepNear(aroundSymbol(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, blockSize(d.lines), d.prefer), own, others, scene.segments), out);
       if (best.cost >= ASTRAY) { out.clash += ASTRAY; out.astray++; }
       out.found.labelOf[labels.length + out.labels.length] = d.id;
       out.labels.push({ box: best.box, lines: d.lines, anchor: best.anchor });
     } },
     voltage: out => { for (const d of drawn) if (d.voltage) {
       const { thick, half } = SIZE[d.kind];
-      const best = settle(voltageCandidates(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, d.voltage, (-d.prefer) as 1 | -1), out) as ReturnType<typeof voltageCandidates>[number];
+      const own = bodyBoxes(d.kind, d.c, d.e, d.scale), others = drawn.filter((o) => o !== d && o.kind !== "wire").flatMap((o) => bodyBoxes(o.kind, o.c, o.e, o.scale));
+      const best = settle(keepNear(voltageCandidates(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, d.voltage, (-d.prefer) as 1 | -1), own, others, scene.segments), out) as ReturnType<typeof voltageCandidates>[number];
+      if (best.cost >= ASTRAY) { out.clash += ASTRAY; out.astray++; }
       out.found.voltages.push({ of: d.id, label: d.voltage, plus: best.plus, minus: best.minus });
       out.marks += markSvg(best.plus, true) + markSvg(best.minus, false);
       out.labels.push({ box: best.text, lines: [d.voltage], anchor: "middle" });
@@ -290,6 +292,7 @@ function decorate(drawn: Drawn[], scene: Scene, labels: { box: Box; lines: strin
     if (best.clash === 0) break;
   }
   scene.labels = taken;
+  if (marks) { marks.voltages.push(...best!.found.voltages); best!.found.labelOf.forEach((id, i) => { marks.labelOf[i] = id; }); }
   labels.push(...best!.labels);
   extra += best!.marks;
   if (marks) marks.astray = best!.astray;
