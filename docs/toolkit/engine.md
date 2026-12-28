@@ -49,8 +49,8 @@ Output is deterministic: the same model always gives the same bytes.
 {
   "version": 1,
   "canvas": { "width": 800, "height": 520, "world": { "xMin": -1, "xMax": 9, "yMin": -0.8, "yMax": 5.6 }, "worldUnit": "m" },
-  "title": "optional (Inter 14/600, y = 16)",
-  "caption": "optional (11 px #555, y = H - 8); label markup (T_H, x^2) allowed; arrow scales are appended",
+  "title": "optional (Inter 15/600, just above the drawing)",
+  "caption": "optional (12 px #555, just below the drawing); label markup (T_H, x^2) allowed; arrow scales are appended",
   "vars": { "theta": "30 deg", "m": "4 kg", "g": "9.81 m/s^2" },
   "scales": { "force": { "per": "20 N" } },          // 1 world unit of arrow = 20 N
   "elements": [ { "id": "block", "type": "block", "w": 1.4, "h": 0.9, "place": { "attach": "bottom", "to": "wedge.edge(1)" } } ],
@@ -60,7 +60,10 @@ Output is deterministic: the same model always gives the same bytes.
 
 World coordinates have +y up. Both axes use the same scale, and the world box
 is letterboxed into the canvas exactly as `Scene2D` does it.
-`report.canvas.pxPerWorldUnit` gives the resulting scale.
+`report.canvas.pxPerWorldUnit` gives the resulting scale. The finished SVG is
+trimmed to the drawing plus an even margin (see the
+[style contract](style-contract.md#document)), so it can be smaller than the
+canvas; its coordinates are still canvas pixels.
 
 Every element has `id` (`[A-Za-z_][A-Za-z0-9_-]*`, no dots) and `type`. It
 also accepts these common keys: `place`/`at`, `prefer`, `label`, `mayTouch`
@@ -386,7 +389,7 @@ Additive; no export, signature or error code changed. Tests:
 | Left-aligned legends | `parts/general.ts` | Legend entries share one left edge; the frame is sized for it. |
 | `under` anchor | `parts/mechanics.ts` (supports) | 10 px beyond the ground line, clear of the 7 px hatching. Reaction arrows should end there. |
 | `label.clearPx` | `PartDefinition.label`, `parts/kit.ts` (`Geo.label`), `compose.ts` | Extra gap between an open part's anchor and its label, for parts wider than a line there. `heatFlow` sets 3 px for its wave. |
-| Arrow tip clearance | `parts.ts` (`arrow` label hook) | An arrow's label sets `clearPx` 1.5, so the candidates beside the tip sit 3 + 1.5 + 1.8 px off it, clear of the 3.5 px arrowhead plus 2 px text clearance. Before, those candidates always hit the arrow's own head, and an arrow ending near the canvas edge fell back to a leader line. |
+| Arrow tip clearance | `parts.ts` (`arrow` label hook) | An arrow's label sets `clearPx` 1.5, so the candidates beside the tip sit 3 + 1.5 + 1.8 px off it, clear of the arrowhead's half width (up to 4 px) plus 2 px text clearance. Before, those candidates always hit the arrow's own head, and an arrow ending near the canvas edge fell back to a leader line. |
 | logicGate sample | `parts/logic.ts` | The IEC and ANSI gates sit side by side on one row with a clear gap inside the 4 x 3.4 sample cell. |
 | Script markup in examples | `examples/toolkit/**/*.json`, part samples | Labels, part text, axis units and table cells use markup (`n_1`, `m^3`, `\theta_p` written as `θ_p`) instead of Unicode sub/superscripts, which render smaller and unevenly. Titles stay Unicode. A test rejects Unicode scripts outside titles. |
 

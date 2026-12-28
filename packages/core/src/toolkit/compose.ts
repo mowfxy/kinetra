@@ -6,6 +6,7 @@
  */
 import { addShape, newScene2D, renderScene2D, sceneTransform, viewToWorld, worldToView } from "../diagram/scene2d.js";
 import type { Scene2DModel } from "../diagram/scene2d.js";
+import { TYPE_SMALL, italiciseVariables } from "../diagram/visual.js";
 import type { Vec2 } from "../diagram/primitives.js";
 import { ToolkitFailure, fail } from "./errors.js";
 import type { ToolkitIssue } from "./errors.js";
@@ -27,7 +28,7 @@ import { resolveLayout } from "./resolver.js";
 import type { Resolved } from "./resolver.js";
 import { tidyLabelBackdrops } from "./backdrops.js";
 import type { Box } from "./geometry.js";
-import { TOOLKIT_TEXT, checkToolkitStyle } from "./style.js";
+import { TOOLKIT_TEXT, checkToolkitStyle, withLabelSize } from "./style.js";
 import { formatLabelMarkup, measureTitleWidth, plainLabelText, renderScriptTspans } from "./text_metrics.js";
 import type { ComposeModel, LabelPosition, LabelSpec } from "./types.js";
 
@@ -57,6 +58,12 @@ interface Trace { ctx?: PartContext; res?: Partial<Resolved>; resolved?: boolean
 const emptyReport = (): ComposeReport => ({ canvas: { width: 0, height: 0, world: { xMin: 0, xMax: 0, yMin: 0, yMax: 0 }, pxPerWorldUnit: 0, worldUnit: "m" }, elements: [], labels: [], scales: [], checks: [], contacts: [], stage: "input" });
 
 export function compose(model: ComposeModel): ComposeResult {
+  // Labels are set at 13 px; a figure too tight for that is set at 12 px before it is refused.
+  const full = composeAt(model);
+  return full.ok ? full : withLabelSize(TYPE_SMALL.label, () => composeAt(model));
+}
+
+function composeAt(model: ComposeModel): ComposeResult {
   const report = emptyReport();
   const trace: Trace = { bodies: [], placed: [] };
   let result: ComposeResult;
@@ -110,6 +117,7 @@ function prepare(model: ComposeModel, report: ComposeReport) {
   const scene: Scene2DModel = newScene2D({ width: c.width, height: c.height, world, title: model.title, caption: undefined });
   // Clem: the toolkit places its own labels, so the scene must not move them.
   scene.fixedLabels = true;
+  scene.trim = true;
   const t = sceneTransform(scene);
   const view: ViewMap = { toView: p => worldToView(scene, p), toWorld: p => viewToWorld(scene, p), scale: t.sx };
   report.canvas = { width: c.width, height: c.height, world, pxPerWorldUnit: t.sx, worldUnit };
@@ -164,14 +172,18 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
   const captionMarkup = [model.caption, scaleText].filter((x): x is string => !!x).map(captionText).join(" · ") || undefined;
   const caption = captionMarkup === undefined ? undefined : plainLabelText(captionMarkup);
   report.caption = caption;
+  // A title or caption that is too wide at full size steps down one size.
+  const T = TOOLKIT_TEXT, wide = (w: number) => w > c.width - 2 * T.edgeInset, capBox = caption ? textBoxPolygon(0, 0, captionMarkup!, T.caption.size, "start") : [];
+  const sizes = { title: model.title && wide(measureTitleWidth(model.title, T.title.size)) ? T.title.small : T.title.size, caption: caption && wide(capBox[1]!.x - capBox[0]!.x) ? T.caption.small : T.caption.size };
+  scene.textSizes = sizes;
   const bodies: Body[] = [];
   for (const id of res.order) if (!res.defs.get(id)!.members) bodies.push(trace.bodies.find(b => b.key === id) ?? makeBody(id, "element", id, res.defs.get(id)!.collide(res.instances.get(id)!, ctx)));
   trace.bodies = bodies;
   if (model.title) {
-    const w = measureTitleWidth(model.title, TOOLKIT_TEXT.title.size), y = TOOLKIT_TEXT.title.y, s = TOOLKIT_TEXT.title.size;
+    const w = measureTitleWidth(model.title, sizes.title), y = TOOLKIT_TEXT.title.y, s = sizes.title;
     bodies.push(makeBody("title", "title", "title", [{ kind: "area", points: [{ x: c.width / 2 - w / 2, y: y - s * 0.95 }, { x: c.width / 2 + w / 2, y: y - s * 0.95 }, { x: c.width / 2 + w / 2, y: y + s * 0.25 }, { x: c.width / 2 - w / 2, y: y + s * 0.25 }] }]));
   }
-  if (caption) bodies.push(makeBody("caption", "caption", "caption", [{ kind: "area", points: textBoxPolygon(c.width / 2, c.height - TOOLKIT_TEXT.caption.bottomOffset, captionMarkup!, TOOLKIT_TEXT.caption.size, "middle") }]));
+  if (caption) bodies.push(makeBody("caption", "caption", "caption", [{ kind: "area", points: textBoxPolygon(c.width / 2, c.height - TOOLKIT_TEXT.caption.bottomOffset, captionMarkup!, sizes.caption, "middle") }]));
   const allow = { mayTouch: new Map(res.order.map(id => [id, new Set([...(res.instances.get(id)!.spec.mayTouch ?? []), ...(res.instances.get(id)!.touches ?? [])])])) };
   // Built-in contact rules of the parts themselves (no model mayTouch needed).
   const builtIn = new Map<string, string>();
@@ -245,7 +257,7 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
     }
     addShape(scene, { kind: "label", at: view.toWorld(p.baseline), text: p.request.text, color: p.request.color, size: p.request.size, anchor: "start" });
   }
-  const svg = renderScriptTspans(tidyLabelBackdrops(renderScene2D(scene), halos));
+  const svg = italiciseVariables(renderScriptTspans(tidyLabelBackdrops(renderScene2D(scene), halos)));
   const style = checkToolkitStyle(svg, { title: model.title, caption });
   if (style.length) fail("E_STYLE", [], `Rendered SVG violates the style contract: ${style.map(v => v.detail).join("; ")}`, { measured: { violations: style } });
   report.stage = "done";

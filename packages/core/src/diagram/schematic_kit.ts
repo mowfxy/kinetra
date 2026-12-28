@@ -24,7 +24,9 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 type Run = { t: string; sub: boolean };
 /** "i_o", "V_{th}" and "R_1" become a normal run and a subscript run; "$…$" math markers are dropped. */
 export function runs(label: string): Run[] {
-  const s = label.replace(/\$/g, "");
+  // "R1" is a symbol and its index, like "R_1".
+  const s = label.replace(/\$/g, "").replace(/^([A-Za-z])(\d{1,2})(?=\s*=|$)/, "$1_$2")
+    .replace(/[₀-₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ]+/g, (m) => `_{${[...m].map((c) => "0123456789aeoxhklmnpstijruv"["₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ".indexOf(c)]).join("")}}`);
   const out: Run[] = [];
   let buf = "";
   for (let i = 0; i < s.length; i++) {
@@ -261,6 +263,19 @@ export const wirePath = (segments: Seg[]) =>
   segments.length ? `<path d="${segments.map((s) => `M${num(s.a.x)} ${num(s.a.y)} L${num(s.b.x)} ${num(s.b.y)}`).join(" ")}" fill="none" stroke="${INK}" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round"/>` : "";
 export const dotSvg = (p: Pt) => `<circle cx="${num(p.x)}" cy="${num(p.y)}" r="3.4" fill="${INK}"/>`;
 
+/** An open terminal: a wire that ends without a part. */
+export const terminalSvg = (p: Pt) => `<circle cx="${num(p.x)}" cy="${num(p.y)}" r="3.2" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`;
+/** Wire ends that meet neither another wire, a symbol nor an earth stem. */
+export function openEnds(segments: Seg[], bodies: Box[]): Pt[] {
+  const out: Pt[] = [];
+  segments.forEach((s, i) => { for (const p of [s.a, s.b]) {
+    if (segments.some((o, j) => j !== i && boxSegDistance({ x: p.x, y: p.y, w: 0, h: 0 }, o) < 0.6)) continue;
+    if (bodies.some(b => near({ x: p.x, y: p.y, w: 0, h: 0 }, b, 3))) continue;
+    if (!out.some(q => same(p, q))) out.push(p);
+  } });
+  return out;
+}
+
 // --- Label placement ---------------------------------------------------------
 
 export type Candidate = { box: Box; anchor: "start" | "middle" | "end"; cost: number };
@@ -315,7 +330,7 @@ export function aroundSymbol(c: Pt, e: Pt, t: number, half: number, size: { w: n
   const out: Candidate[] = [];
   if (isSlanted(e)) {
     // Beside a slanted symbol: pushed out along its normal until the label's nearest corner clears it.
-    for (const side of [prefer, -prefer as 1 | -1]) for (const [k, step] of [0, 8, 18, 32].entries()) for (const [j, slide] of [0, 0.5, -0.5, 1, -1, 1.8, -1.8].entries()) {
+    for (const side of [prefer, -prefer as 1 | -1]) for (const [k, step] of [0, 8, 18, 32, 50, 72, 100].entries()) for (const [j, slide] of [0, 0.5, -0.5, 1, -1, 1.8, -1.8].entries()) {
       const n = acrossUp(e, side), d = t + CLEAR + step + (Math.abs(n.x) * size.w + Math.abs(n.y) * size.h) / 2, along = slide * Math.max(half, 12);
       out.push({ box: { x: c.x + n.x * d + e.x * along - size.w / 2, y: c.y + n.y * d + e.y * along - size.h / 2, w: size.w, h: size.h }, anchor: "middle", cost: (side === prefer ? 0 : 6) + k * 4 + j * 2 });
     }
@@ -323,7 +338,7 @@ export function aroundSymbol(c: Pt, e: Pt, t: number, half: number, size: { w: n
   }
   const horizontal = Math.abs(e.x) >= Math.abs(e.y);
   for (const side of [prefer, -prefer as 1 | -1]) {
-    for (const [k, step] of [0, 8, 18, 32].entries()) {
+    for (const [k, step] of [0, 8, 18, 32, 50, 72, 100].entries()) {
       for (const [j, slide] of [0, 0.5, -0.5, 1, -1].entries()) {
         const along = slide * Math.max(half, 12);
         if (horizontal) {

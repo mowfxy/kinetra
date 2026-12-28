@@ -10,7 +10,8 @@ import { fail } from "./errors.js";
 import { ANGLE, DIMLESS, LENGTH, dimLabel, evalAngle, evalLength, evalNumber, evalQuantity, qdimEqual, mapScope } from "./expr.js";
 import type { QDim, TkQuantity, ValueContext } from "./expr.js";
 import type { CollisionShape } from "./geometry.js";
-import { TOOLKIT_STROKE_WIDTHS, TOOLKIT_TEXT, resolvePaletteColor } from "./style.js";
+import { arrowHead } from "../diagram/visual.js";
+import { TOOLKIT_LINE, TOOLKIT_MARKER, TOOLKIT_STROKE_WIDTHS, TOOLKIT_TEXT, resolvePaletteColor } from "./style.js";
 import { formatLabelMarkup, labelVerticalExtent, labelVerticalExtentFor, measureLabelWidth } from "./text_metrics.js";
 import type { ElementSpec, LabelPosition, NumLike } from "./types.js";
 
@@ -201,8 +202,10 @@ const boxOf = (pts: Vec2[]) => ({ x0: Math.min(...pts.map(p => p.x)), y0: Math.m
 const lengthQ = (worldLen: number, ctx: PartContext): TkQuantity => ({ value: worldLen * ctx.worldUnitSI, dim: LENGTH });
 const posRefs = (prefix: string, p: Vec2, ctx: PartContext): Record<string, TkQuantity> => ({ [`${prefix}x`]: lengthQ(p.x, ctx), [`${prefix}y`]: lengthQ(p.y, ctx) });
 
-/** Outline of a stroked closed polygon (stroke-width 1 in Scene2D). */
-function closedShapes(world: Vec2[], filled: boolean, ctx: PartContext, strokeR = 0.5): CollisionShape[] {
+/** Half the outline width Scene2D gives closed shapes. */
+const BODY_R = TOOLKIT_LINE.body / 2;
+/** Outline of a stroked closed polygon. */
+function closedShapes(world: Vec2[], filled: boolean, ctx: PartContext, strokeR = BODY_R): CollisionShape[] {
   const pts = world.map(p => ctx.view.toView(p));
   return filled ? [{ kind: "area", points: pts }, { kind: "stroke", points: pts, r: strokeR, closed: true }] : [{ kind: "stroke", points: pts, r: strokeR, closed: true }];
 }
@@ -278,7 +281,7 @@ registerPart({
   draw: (i: PartInstance<CircleProps>) => [{ kind: "circle", center: i.origin, r: i.props.r, fill: i.props.fill, stroke: i.props.stroke }],
   collide: (i: PartInstance<CircleProps>, ctx) => {
     const c = ctx.view.toView(i.origin), r = i.props.r * ctx.view.scale;
-    return i.props.fill !== "none" ? [{ kind: "disc", c, r: r + 0.5 }] : [{ kind: "stroke", points: circlePoly(c, r, 96), r: 0.5 + r * (1 - Math.cos(Math.PI / 96)), closed: true }];
+    return i.props.fill !== "none" ? [{ kind: "disc", c, r: r + BODY_R }] : [{ kind: "stroke", points: circlePoly(c, r, 96), r: BODY_R + r * (1 - Math.cos(Math.PI / 96)), closed: true }];
   },
   label: (i: PartInstance<CircleProps>) => ({ anchor: i.origin, candidates: CLOSED }),
 });
@@ -346,7 +349,7 @@ registerPart({
   box: i => boxOf(i.points.points as Vec2[]),
   curve: i => i.points.points as Vec2[],
   refs: (i, ctx) => { const p = i.points.points as Vec2[]; return { length: lengthQ(p.slice(1).reduce((s, q, k) => s + Math.hypot(q.x - p[k]!.x, q.y - p[k]!.y), 0), ctx) }; },
-  draw: (i: PartInstance<StrokeProps>) => { const p = i.points.points as Vec2[]; return p.slice(1).map((q, k) => ({ kind: "segment" as const, from: p[k]!, to: q, color: i.props.color, width: i.props.width, dashed: i.props.dashed })); },
+  draw: (i: PartInstance<StrokeProps>) => { return [{ kind: "polyline", points: i.points.points as Vec2[], color: i.props.color, width: i.props.width, dashed: i.props.dashed }]; },
   collide: (i: PartInstance<StrokeProps>, ctx) => strokeCollide(i.points.points as Vec2[], i.props.width, ctx),
   label: i => { const p = i.points.points as Vec2[]; return { anchor: along(p, 0.5), candidates: AROUND }; },
 });
@@ -439,7 +442,8 @@ const QUANTITY_DIMS: [string, QDim][] = [
   ["displacement", LENGTH],
 ];
 
-export const ARROW_HEAD = { back: 6, forward: 1, halfWidth: 3.5, minLength: 12 } as const;
+/** The full-size head; shorter arrows get a smaller one (arrowHead). */
+export const ARROW_HEAD = { back: TOOLKIT_MARKER.maxSize, forward: 0, halfWidth: TOOLKIT_MARKER.maxHalfWidth, minLength: 12 } as const;
 /**
  * Extra label gap at an arrow tip. A diagonal candidate sits 3 + clearPx + 1.8 px
  * (0.6 x LABEL_GAP) off the tip, which must exceed halfWidth + 2 px text clearance.
@@ -505,12 +509,12 @@ registerPart({
   collide: (i: PartInstance<ArrowProps>, ctx) => {
     const a = ctx.view.toView(i.points.from as Vec2), b = ctx.view.toView(arrowTip(i));
     const len = Math.hypot(b.x - a.x, b.y - a.y);
-    if (len === 0) return [{ kind: "disc", c: a, r: 0.8 }];
-    const u = { x: (b.x - a.x) / len, y: (b.y - a.y) / len }, nrm = { x: -u.y, y: u.x };
-    const base = { x: b.x - u.x * ARROW_HEAD.back, y: b.y - u.y * ARROW_HEAD.back };
+    if (len === 0) return [{ kind: "disc", c: a, r: TOOLKIT_LINE.vector / 2 }];
+    const head = arrowHead(len), u = { x: (b.x - a.x) / len, y: (b.y - a.y) / len }, nrm = { x: -u.y, y: u.x };
+    const base = { x: b.x - u.x * head.length, y: b.y - u.y * head.length };
     return [
-      { kind: "stroke", points: [a, b], r: 0.8 },
-      { kind: "area", points: [{ x: b.x + u.x * ARROW_HEAD.forward, y: b.y + u.y * ARROW_HEAD.forward }, { x: base.x + nrm.x * ARROW_HEAD.halfWidth, y: base.y + nrm.y * ARROW_HEAD.halfWidth }, { x: base.x - nrm.x * ARROW_HEAD.halfWidth, y: base.y - nrm.y * ARROW_HEAD.halfWidth }] },
+      { kind: "stroke", points: [a, b], r: TOOLKIT_LINE.vector / 2 },
+      { kind: "area", points: [b, { x: base.x + nrm.x * head.halfWidth, y: base.y + nrm.y * head.halfWidth }, { x: base.x - nrm.x * head.halfWidth, y: base.y - nrm.y * head.halfWidth }] },
     ];
   },
   label: (i: PartInstance<ArrowProps>, ctx) => {
@@ -585,7 +589,7 @@ registerPart({
     if (p.x < pts[0]!.x - 1e-12 || p.x > pts[pts.length - 1]!.x + 1e-12) return Infinity;
     return Math.abs(p.y - i.props.fnAt(p.x));
   },
-  draw: (i: PartInstance<CurveProps>) => i.props.pts.slice(1).map((q, k) => ({ kind: "segment" as const, from: i.props.pts[k]!, to: q, color: i.props.color, width: i.props.width, dashed: i.props.dashed })),
+  draw: (i: PartInstance<CurveProps>) => [{ kind: "polyline", points: i.props.pts, color: i.props.color, width: i.props.width, dashed: i.props.dashed }],
   collide: (i: PartInstance<CurveProps>, ctx) => strokeCollide(i.props.pts, i.props.width, ctx),
   label: (i: PartInstance<CurveProps>) => ({ anchor: i.props.pts[i.props.pts.length - 1]!, candidates: AROUND }),
 });
