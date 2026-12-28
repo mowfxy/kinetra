@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -4 733 508" width="733" height="508">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -4 733 505" width="733" height="505">
 
-<rect x="4" y="-4" width="733" height="508" fill="#fff"/>
+<rect x="4" y="-4" width="733" height="505" fill="#fff"/>
 <g>
 <text x="370.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Bending stress in a T-section
@@ -176,7 +176,7 @@ Bending stress in a T-section
 <text x="672" y="172.55" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 neutral axis
 </text>
-<text x="370.5" y="492" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="370.5" y="489" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">A</tspan> = 80 cm<tspan font-size="9" dy="-4.8">2</tspan><tspan dy="4.8">, centroid 15.5 cm above the base, </tspan><tspan font-style="italic">I</tspan> = 3767 cm<tspan font-size="9" dy="-4.8">4</tspan><tspan dy="4.8">; </tspan><tspan font-style="italic">M</tspan> = 10 kN·m puts 41.1 MPa tension at the bottom
 </text>
 </g>
