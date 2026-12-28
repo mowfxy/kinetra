@@ -26,10 +26,12 @@ import type { Component as RoutePiece } from "./circuit_route.js";
 import { CircuitError } from "./circuit_spec.js";
 import type { CircuitElement as AnyElement, CircuitSpec, CircuitWarning } from "./circuit_spec.js";
 import {
-  CLEAR, INK, FONT, LINE_H, SIZE, acrossUp, aroundSymbol, blockSize, bodyBoxes, bodyEnds, boxSegDistance, dotSvg, drawSymbol, groundSymbol, isSlanted, joints, labelLines,
-  leadArrow, near, num, place, segBox, symbolKind, textBlock, textWidth, wirePath,
+  CLEAR, INK, FONT, LINE_H, SIZE, acrossUp, aroundSymbol, blockSize, bodyBoxes, bodyEnds, boxSegDistance, dotSvg, drawSymbol, groundSymbol, isSlanted, joints, keepNear, labelLines, ASTRAY,
+  leadArrow, near, num, openEnds, place, richText, collision, segBox, symbolKind, terminalSvg, textBlock, textWidth, wirePath,
 } from "./schematic_kit.js";
 import { autoGrid, routeGrid } from "./circuit_grid.js";
+import { routeWires } from "./wire_router.js";
+import { finishText } from "../toolkit/formula.js";
 import type { Grid, GridElement, GridLayout, XY } from "./circuit_grid.js";
 import { EXTRA_KINDS, EXTRA_SIZE } from "./circuit_symbols.js";
 import type { ExtraKind } from "./circuit_symbols.js";
@@ -124,6 +126,8 @@ export type CircuitLayout = {
   pins: { id: string; at: [Pt, Pt] }[];
   /** What was drawn where, for the checker and the readback. Absent for placed schematics. */
   figure?: Figure;
+  /** Labels that stand nearer to another part than to their own. */
+  astray?: number;
   /** What the author should know, such as a label without a clear place. */
   warnings?: CircuitWarning[];
 };
@@ -145,7 +149,8 @@ function tidy(segments: Seg[]) {
   return out;
 }
 
-function labelsClear({ labels, bodies, segments }: CircuitLayout) {
+function labelsClear({ labels, bodies, segments, astray }: CircuitLayout) {
+  if (astray) return false;
   const gap = CLEAR - 0.01;
   return labels.every(({ box }, i) =>
     segments.every(s => boxSegDistance(box, s) >= gap) &&
@@ -168,12 +173,12 @@ function finish(frame: Box, title: string | undefined, parts: { segments: Seg[];
     const tw = textWidth(title, 15);
     x0 = Math.min(x0, (x0 + x1) / 2 - tw / 2 - 12); x1 = Math.max(x1, (x0 + x1) / 2 + tw / 2 + 12);
     if (fit) y0 -= 30;
-    head = `<text x="${num((x0 + x1) / 2)}" y="${num(y0 + 22)}" font-family="${FONT}" font-size="15" font-weight="600" fill="${INK}" text-anchor="middle">${title.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)}</text>`;
+    head = richText((x0 + x1) / 2, y0 + 22, title, "middle", 15).replace("<text ", '<text font-weight="600" ');
   }
   const w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0);
-  const body = head + wirePath(parts.segments) + parts.symbols + parts.extra + parts.dots.map(dotSvg).join("") + parts.labels.map((l) => textBlock(l.box, l.lines, l.anchor)).join("");
+  const body = head + wirePath(parts.segments) + parts.symbols + parts.extra + parts.dots.map(dotSvg).join("") + openEnds(parts.segments, parts.bodies).map(terminalSvg).join("") + parts.labels.map((l) => textBlock(l.box, l.lines, l.anchor)).join("");
   const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${num(x0)} ${num(y0)} ${w} ${h}" width="${w}" height="${h}">\n<rect x="${num(x0)}" y="${num(y0)}" width="${w}" height="${h}" fill="#fff"/>\n${body}\n</svg>`;
-  return { svg, width: w, height: h, segments: parts.segments, bodies: parts.bodies, labels: parts.labels.map(({ box, lines }) => ({ box, lines })), dots: parts.dots, pins: parts.pins };
+  return { svg: finishText(svg), width: w, height: h, segments: parts.segments, bodies: parts.bodies, labels: parts.labels.map(({ box, lines }) => ({ box, lines })), dots: parts.dots, pins: parts.pins };
 }
 
 /** "+ v −" beside a symbol (+ at the pin-0 end), on the side the placer finds clear. */
@@ -231,7 +236,7 @@ function besideLead(lead: Seg, d: Pt, size: { w: number; h: number }): Candidate
 }
 
 type Drawn = { id: string; kind: SymbolKind; c: Pt; e: Pt; scale: number; lines: string[]; prefer: 1 | -1; current?: string; voltage?: string; lead?: Seg; closed?: boolean };
-type Marks = { voltages: Mark[]; currents: ArrowMark[]; labelOf: (string | undefined)[] };
+type Marks = { voltages: Mark[]; currents: ArrowMark[]; labelOf: (string | undefined)[]; /** Labels that stand nearer to another part. */ astray?: number };
 
 /** Symbols, then labels: main labels first, then voltage marks, then current arrows and their labels. */
 function decorate(drawn: Drawn[], scene: Scene, labels: { box: Box; lines: string[]; anchor: "start" | "middle" | "end" }[], marks?: Marks) {
@@ -246,25 +251,48 @@ function decorate(drawn: Drawn[], scene: Scene, labels: { box: Box; lines: strin
     const a = leadArrow(mid, d.e);
     extra += a.svg; scene.boxes.push(a.box); arrows.push({ d, box: a.box }); marks?.currents.push({ of: d.id, label: d.current, at: mid, d: d.e });
   }
-  for (const d of drawn) {
-    if (!d.lines.length) continue;
-    const { thick, half } = SIZE[d.kind];
-    const size = blockSize(d.lines);
-    const best = place(aroundSymbol(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, size, d.prefer), scene);
-    labels.push({ box: best.box, lines: d.lines, anchor: best.anchor }); if (marks) marks.labelOf[labels.length - 1] = d.id;
+  // Each step places one kind of label. A later kind can find its only room taken, so when the usual order leaves a
+  // clash the other orders are tried and the one with the least collision wins.
+  type Placed = { labels: typeof labels; marks: string; clash: number; astray: number; found: Marks };
+  const steps: Record<"name" | "voltage" | "current", (out: Placed) => void> = {
+    name: out => { for (const d of drawn) if (d.lines.length) {
+      const { thick, half } = SIZE[d.kind];
+      const own = bodyBoxes(d.kind, d.c, d.e, d.scale), others = drawn.filter((o) => o !== d && o.kind !== "wire").flatMap((o) => bodyBoxes(o.kind, o.c, o.e, o.scale));
+      const best = settle(keepNear(aroundSymbol(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, blockSize(d.lines), d.prefer), own, others), out);
+      if (best.cost >= ASTRAY) { out.clash += ASTRAY; out.astray++; }
+      out.found.labelOf[labels.length + out.labels.length] = d.id;
+      out.labels.push({ box: best.box, lines: d.lines, anchor: best.anchor });
+    } },
+    voltage: out => { for (const d of drawn) if (d.voltage) {
+      const { thick, half } = SIZE[d.kind];
+      const best = settle(voltageCandidates(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, d.voltage, (-d.prefer) as 1 | -1), out) as ReturnType<typeof voltageCandidates>[number];
+      out.found.voltages.push({ of: d.id, label: d.voltage, plus: best.plus, minus: best.minus });
+      out.marks += markSvg(best.plus, true) + markSvg(best.minus, false);
+      out.labels.push({ box: best.text, lines: [d.voltage], anchor: "middle" });
+    } },
+    current: out => { for (const { d } of arrows) {
+      const best = settle(besideLead(d.lead!, d.e, blockSize([d.current!])), out);
+      out.labels.push({ box: best.box, lines: [d.current!], anchor: best.anchor });
+    } },
+  };
+  const settle = (cands: Candidate[], out: Placed) => {
+    const before = [...scene.labels], best = place(cands, scene);
+    out.clash += collision(best.box, { ...scene, labels: before });
+    return best;
+  };
+  const start = [...scene.labels];
+  let best: Placed | undefined, taken = start;
+  for (const order of [["name", "voltage", "current"], ["name", "current", "voltage"], ["current", "name", "voltage"]] as const) {
+    scene.labels = [...start];
+    const out: Placed = { labels: [], marks: "", clash: 0, astray: 0, found: { voltages: [], currents: [], labelOf: [] } };
+    for (const k of order) steps[k](out);
+    if (!best || out.clash < best.clash) { best = out; taken = scene.labels; }
+    if (best.clash === 0) break;
   }
-  for (const d of drawn) {
-    if (!d.voltage) continue;
-    const { thick, half } = SIZE[d.kind];
-    const best = place(voltageCandidates(d.c, d.e, Math.max(thick * d.scale, 3), half * d.scale, d.voltage, (-d.prefer) as 1 | -1), scene) as ReturnType<typeof voltageCandidates>[number];
-    extra += markSvg(best.plus, true) + markSvg(best.minus, false);
-    labels.push({ box: best.text, lines: [d.voltage], anchor: "middle" }); marks?.voltages.push({ of: d.id, label: d.voltage, plus: best.plus, minus: best.minus });
-  }
-  for (const { d } of arrows) {
-    const size = blockSize([d.current!]);
-    const best = place(besideLead(d.lead!, d.e, size), scene);
-    labels.push({ box: best.box, lines: [d.current!], anchor: best.anchor });
-  }
+  scene.labels = taken;
+  labels.push(...best!.labels);
+  extra += best!.marks;
+  if (marks) marks.astray = best!.astray;
   return { symbols, extra };
 }
 
@@ -415,6 +443,7 @@ function describe(l: CircuitLayout, els: (CircuitElement & { kind: SymbolKind; i
   const vb = l.svg.match(/viewBox="([^"]+)"/)![1].split(" ").map(Number);
   l.figure = { ...l, labels: l.labels.map((q, i) => ({ ...q, of: marks.labelOf[i], role: marks.labelOf[i] ? "label" : undefined })), unit, origin: { x: 0, y: 0 }, parts, nodesAt: nodes, voltages: marks.voltages, currents: marks.currents, meshes: [], crossings: read.crossings.map((c) => c.at), drawn: figure, warnings: [], view: { x: vb[0], y: vb[1], w: vb[2], h: vb[3] } };
   l.warnings = l.figure.warnings;
+  l.astray = marks.astray;
   if (!labelsClear(l)) l.warnings.push({ code: "W_CROWDED", message: "a label has no clear place", parts: [] });
   return l;
 }
@@ -706,26 +735,6 @@ function rotate(v: Pt, deg: number): Pt {
   const r = (deg * Math.PI) / 180, cs = Math.cos(r), sn = Math.sin(r);
   return { x: v.x * cs - v.y * sn, y: v.x * sn + v.y * cs };
 }
-function crosses(s: Seg, b: Box) {
-  // Whether an orthogonal segment passes through the inside of a box.
-  const i = { x: b.x + 1.5, y: b.y + 1.5, w: b.w - 3, h: b.h - 3 };
-  if (i.w <= 0 || i.h <= 0) return false;
-  const sb = segBox(s);
-  return sb.x < i.x + i.w && sb.x + sb.w > i.x && sb.y < i.y + i.h && sb.y + sb.h > i.y;
-}
-function collinearOverlap(s: Seg, t: Seg) {
-  if (s.a.x === s.b.x && t.a.x === t.b.x && Math.abs(s.a.x - t.a.x) < 0.5)
-    return Math.max(0, Math.min(Math.max(s.a.y, s.b.y), Math.max(t.a.y, t.b.y)) - Math.max(Math.min(s.a.y, s.b.y), Math.min(t.a.y, t.b.y)));
-  if (s.a.y === s.b.y && t.a.y === t.b.y && Math.abs(s.a.y - t.a.y) < 0.5)
-    return Math.max(0, Math.min(Math.max(s.a.x, s.b.x), Math.max(t.a.x, t.b.x)) - Math.max(Math.min(s.a.x, s.b.x), Math.min(t.a.x, t.b.x)));
-  return 0;
-}
-function crossing(s: Seg, t: Seg) {
-  const sv = s.a.x === s.b.x, tv = t.a.x === t.b.x;
-  if (sv === tv) return false;
-  const [v, h] = sv ? [s, t] : [t, s];
-  return v.a.x > Math.min(h.a.x, h.b.x) + 0.5 && v.a.x < Math.max(h.a.x, h.b.x) - 0.5 && h.a.y > Math.min(v.a.y, v.b.y) + 0.5 && h.a.y < Math.max(v.a.y, v.b.y) - 0.5;
-}
 
 type SchematicTerminal = { part: string; terminal: string; at: Pt; pin: Pt; out: Pt | null };
 /** The node of every pin of a placed schematic: wires join pins, and so do pins and wire ends on one spot. */
@@ -744,13 +753,12 @@ function schematicNodes(s: Schematic, terminals: SchematicTerminal[], view: (p: 
   s.wires.forEach((w, i) => { if ("point" in w.to) { const p = view(w.to.point); s.wires.forEach((o, j) => { if (i !== j && (o.via ?? []).some((v) => { const q = view(v); return Math.hypot(p.x - q.x, p.y - q.y) < 1; })) join(wireKey(i), wireKey(j)); }); } });
   return { nodeOf: (part: string, pin: string) => find(`${part}.${pin}`), ofWire: (i: number) => find(wireKey(i)), points: s.wires.some((w) => "point" in w.to) };
 }
-function schematicFaults(s: Schematic, wires: Seg[], dots: Pt[], bodies: Box[], terminals: SchematicTerminal[], view: (p: Pt) => Pt) {
+function schematicFaults(s: Schematic, wires: Seg[], dots: Pt[], terminals: SchematicTerminal[], view: (p: Pt) => Pt) {
   const nodes = schematicNodes(s, terminals, view), grounds = s.components.filter((c) => kindOf(c.kind) === "ground");
   const f: DrawnFigure = { segments: wires, dots, bodies: [], terminals: terminals.map((t) => ({ part: t.part, terminal: t.terminal, at: t.at, node: nodes.nodeOf(t.part, t.terminal) })), tied: grounds.map((g) => ({ key: "ground", part: g.id, terminal: "0" })) };
   const faults = compareWithNetlist(f);
   // A wire that ends on the run of another one joins it by its place, which only the drawing knows.
   if (nodes.points) return faults.filter((m) => m.code !== "E_SHORT");
-  void bodies;
   return faults;
 }
 /** Wires every node of a placed schematic with the router that never touches foreign wires; `via` corners are kept. */
@@ -826,71 +834,33 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
     comps.set(c.id, { c, kind, pins, out: [{ x: -e.x, y: -e.y }, e], box: sk === "wire" ? null : sym.box });
     drawn.push({ id: c.id, kind: sk, c: center, e, scale, lines: labelLines(c.label, c.value, c.unit), prefer: 1, closed: c.closed });
   }
-  const routed: Seg[] = [], ends: Pt[] = [];
-  const cost = (route: Pt[], from?: Pt | null, to?: Pt | null) => {
-    let c = route.length * 1.5;
-    for (let i = 1; i < route.length; i++) {
-      const sg = { a: route[i - 1], b: route[i] };
-      c += Math.hypot(sg.a.x - sg.b.x, sg.a.y - sg.b.y) * 0.004;
-      for (const b of bodies) if (crosses(sg, b)) c += 200;
-      for (const o of routed) { const ov = collinearOverlap(sg, o); if (ov > 2) c += 40 + ov * 0.2; if (crossing(sg, o)) c += 3; }
-    }
-    // Leave and reach a pin along the symbol's axis, not across it.
-    const along = (a: Pt, b: Pt, d?: Pt | null) => { if (!d) return 0; const u = unit(a, b); return u.x * d.x + u.y * d.y > 0.7 ? 0 : 6; };
-    if (route.length > 1) c += along(route[0], route[1], from) + along(route[route.length - 1], route[route.length - 2], to);
-    return c;
-  };
-  for (const w of s.wires) {
-    const fc = comps.get(w.from.componentId)!;
-    const start = fc.pins[w.from.pin], startOut = fc.kind === "ground" ? { x: 0, y: -1 } : fc.out[w.from.pin];
-    let end: Pt, endOut: Pt | null = null;
-    if ("point" in w.to) end = view(w.to.point);
-    else { const tc = comps.get(w.to.componentId)!; end = tc.pins[w.to.pin]; endOut = tc.kind === "ground" ? { x: 0, y: -1 } : tc.out[w.to.pin]; }
-    ends.push(end);
-    const pts = [start, ...(w.via ?? []).map(view), end];
-    const route: Pt[] = [pts[0]];
-    for (let i = 1; i < pts.length; i++) {
-      const a = route[route.length - 1], b = pts[i];
-      const first = i === 1 ? startOut : null, last = i === pts.length - 1 ? endOut : null;
-      const options: Pt[][] = [];
-      if (Math.abs(a.x - b.x) < 0.75 || Math.abs(a.y - b.y) < 0.75) {
-        const bb = Math.abs(a.x - b.x) < 0.75 ? { x: a.x, y: b.y } : { x: b.x, y: a.y };
-        options.push([bb]);
-        // A straight run blocked by a symbol steps around it.
-        const n = Math.abs(a.x - b.x) < 0.75 ? { x: 1, y: 0 } : { x: 0, y: 1 };
-        for (const dist of [28, -28, 52, -52]) options.push([{ x: a.x + n.x * dist, y: a.y + n.y * dist }, { x: bb.x + n.x * dist, y: bb.y + n.y * dist }, bb]);
-      } else {
-        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-        options.push([{ x: b.x, y: a.y }, b], [{ x: a.x, y: b.y }, b], [{ x: mx, y: a.y }, { x: mx, y: b.y }, b], [{ x: a.x, y: my }, { x: b.x, y: my }, b]);
-        for (const d of [first, last ? { x: -last.x, y: -last.y } : null]) {
-          if (!d) continue;
-          // Out of a pin along its axis first, then across.
-          const o = d === first ? { x: a.x + d.x * 18, y: a.y + d.y * 18 } : null;
-          if (o) options.push([o, { x: b.x, y: o.y }, b], [o, { x: o.x, y: b.y }, b]);
-          if (last && d !== first) { const p = { x: b.x + last.x * 18, y: b.y + last.y * 18 }; options.push([{ x: p.x, y: a.y }, p, b], [{ x: a.x, y: p.y }, p, b]); }
-        }
-      }
-      let best = options[0], score = Infinity;
-      for (const o of options) {
-        const r = [a, ...o].filter((p, k, arr) => k === 0 || Math.hypot(p.x - arr[k - 1].x, p.y - arr[k - 1].y) > 0.5);
-        if (r.some((p, k) => k > 0 && Math.abs(p.x - r[k - 1].x) > 0.75 && Math.abs(p.y - r[k - 1].y) > 0.75)) continue;
-        const sc = cost(r, first, last);
-        if (sc < score - 1e-9) { score = sc; best = o; }
-      }
-      route.push(...best);
-    }
-    const segs: Seg[] = [];
-    for (let i = 1; i < route.length; i++) segs.push({ a: route[i - 1], b: route[i] });
-    routed.push(...segs);
-  }
-  // Snap near-orthogonal pieces exactly so the drawing has no hairline slants.
-  for (const sg of routed) { if (Math.abs(sg.a.x - sg.b.x) < 0.75) sg.b = { x: sg.a.x, y: sg.b.y }; else if (Math.abs(sg.a.y - sg.b.y) < 0.75) sg.b = { x: sg.b.x, y: sg.a.y }; }
-  let wires = tidy([...segments, ...routed]), dots = joints(wires, [...[...comps.values()].flatMap((p) => p.pins), ...ends]);
-  if (schematicFaults(s, wires, dots, bodies, terminals, view).length) {
+  // Pins a hair apart are meant to line up: snap them so that no wire carries a hairline jog.
+  const list = [...comps.values()];
+  const ends = s.wires.map(w => "point" in w.to ? view(w.to.point) : null), vias = s.wires.map(w => (w.via ?? []).map(view));
+  const snap = (axis: "x" | "y") => { const seen: number[] = []; return (p: Pt) => { const near = seen.find(v => Math.abs(v - p[axis]) < 0.75); if (near === undefined) seen.push(p[axis]); else p[axis] = near; }; };
+  const sx = snap("x"), sy = snap("y");
+  for (const p of [...list.flatMap(c => c.pins), ...vias.flat(), ...ends.filter((e): e is Pt => !!e)]) { sx(p); sy(p); }
+  const pinIndex = new Map(list.map((c, i) => [c.c.id, 2 * i])), pinList = list.flatMap(c => c.pins);
+  const joined: [number, number][] = list.flatMap((c, i) => (c.kind === "wire" || c.kind === "ground" ? [[2 * i, 2 * i + 1] as [number, number]] : []));
+  const routeInput = s.wires.map((w, k) => {
+    const from = pinIndex.get(w.from.componentId)! + w.from.pin;
+    if ("componentId" in w.to) return { from, to: pinIndex.get(w.to.componentId)! + w.to.pin, via: vias[k]! };
+    pinList.push(ends[k]!);
+    return { from, to: pinList.length - 1, via: vias[k]! };
+  });
+  const leads = segments.flatMap((seg, k) => {
+    // Leads were pushed two per symbol, each running from its pin to the body.
+    const i = list.filter(c => c.kind !== "ground")[Math.floor(k / 2)]!, pin = pinIndex.get(i.c.id)! + (k % 2);
+    return [{ pin, seg: k % 2 ? { a: pinList[pin]!, b: seg.a } : { a: pinList[pin]!, b: seg.b } }];
+  });
+  const routed = routeWires({ pins: pinList, outs: pinList.map((_, i) => { const c = list[i >> 1]; return c && i < 2 * list.length && c.kind !== "ground" && c.kind !== "wire" ? c.out[i % 2]! : null; }), joined, wires: routeInput, bodies: [...bodies], leads, stems: list.flatMap((c, i) => (c.kind === "ground" ? [2 * i] : [])), area: { x: 12, y: s.title ? 44 : 12, w: s.width - 24, h: s.height - 24 - (s.title ? 32 : 0) } });
+  let wires = routed.segments, dots = routed.dots;
+  if (schematicFaults(s, wires, dots, terminals, view).length) {
     // A route ran over another wire, pin or symbol: wire every node again, keeping clear of the others.
+    const points = ends.filter((e): e is Pt => !!e);
     wires = rewire(s, segments, bodies, terminals, view);
-    dots = joints(wires, [...terminals.map((t) => t.at), ...[...comps.values()].flatMap((p) => p.pins), ...ends]);
-    const faults = schematicFaults(s, wires, dots, bodies, terminals, view);
+    dots = joints(wires, [...terminals.map((t) => t.at), ...pinList, ...points]);
+    const faults = schematicFaults(s, wires, dots, terminals, view);
     if (faults.length) throw new CircuitError(faults[0].code, `the schematic would not show its wiring: ${faults.slice(0, 3).map((f) => f.message).join("; ")}. Move the components or give the wires "via" points`, [...new Set(faults.flatMap((f) => f.parts))]);
   }
   const frame = { x: 0, y: 0, w: s.width, h: s.height };
@@ -898,7 +868,8 @@ export function layoutSchematic(s: Schematic): CircuitLayout {
   if (s.title) scene.labels.push({ x: s.width / 2 - textWidth(s.title, 15) / 2, y: 0, w: textWidth(s.title, 15), h: 30 });
   const labels: { box: Box; lines: string[]; anchor: "start" | "middle" | "end" }[] = [];
   const { symbols, extra } = decorate(drawn, scene, labels);
-  return finish(frame, s.title, { segments: wires, symbols, bodies, labels, extra: extraSvg + extra, dots, pins: [...comps.values()].map((p) => ({ id: p.c.id, at: p.pins })) }, false);
+  // Trimmed to the drawing, like every other figure, with the same margin all round.
+  return finish(frame, s.title, { segments: wires, symbols, bodies, labels, extra: extraSvg + extra, dots, pins: [...comps.values()].map((p) => ({ id: p.c.id, at: p.pins })) }, true);
 }
 
 export function renderSchematic(s: Schematic): string {

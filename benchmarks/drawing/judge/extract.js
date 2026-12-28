@@ -114,6 +114,9 @@
     return root;
   };
 
+  // One dash as long as the ink, then nothing, is a solid line that stops short of its end (under an arrowhead).
+  const dashedLine = (el, d) => { const n = (d ?? "").split(/[ ,]+/).map(parseFloat).filter(Number.isFinite); return n.length > 0 && !(n.length === 2 && n[1] >= (el.getTotalLength?.() ?? 0)); };
+
   J.extract = (root) => {
     const vb = root.viewBox.baseVal, W = root.width.baseVal.value, H = root.height.baseVal.value;
     const items = [], texts = [], broken = [];
@@ -145,7 +148,7 @@
       const box = J.bbox(subs.flatMap((s) => s.pts));
       // The page background: a full-canvas rectangle painted before anything else.
       if (!items.length && !texts.length && el.tagName === "rect" && fill && box.x0 <= 0.5 && box.y0 <= 0.5 && box.x1 >= W - 0.5 && box.y1 >= H - 0.5) { bg = J.blend(fill, bg); return; }
-      const it = { z, el, tag: el.tagName, subs, box, stroke, fill, sw, group, heads: [], dashed: !!st.strokeDasharray && st.strokeDasharray !== "none" && st.strokeDasharray !== "", data: { ...el.dataset } };
+      const it = { z, el, tag: el.tagName, subs, box, stroke, fill, sw, group, heads: [], dashed: dashedLine(el, st.strokeDasharray), data: { ...el.dataset } };
       for (const [prop, where] of [["markerStart", 0], ["markerEnd", 1]]) {
         const id = /#([^"')]+)/.exec(st[prop] ?? "")?.[1]; if (!id) continue;
         const mk = root.querySelector(`marker[id="${CSS.escape(id)}"]`), line = subs[where ? subs.length - 1 : 0];

@@ -6,12 +6,13 @@
 
 import { netlistGround } from "../circuit/circuit.js";
 import {
-  CLEAR, INK, LINE_H, acrossUp, aroundSymbol, blockSize, bodyBoxes, bodyEnds, boxSegDistance, collision, drawSymbol, formatValue, isSlanted, labelLines, leadArrow, near, num, place, raysAt,
-  richText, segBox, sizeOf, symbolKind, textWidth,
+  ASTRAY, CLEAR, INK, LINE_H, acrossUp, aroundSymbol, blockSize, bodyBoxes, bodyEnds, boxSegDistance, collision, drawSymbol, formatValue, isSlanted, keepNear, labelLines, leadArrow, near, num, place, raysAt,
+  richText, segBox, sizeOf, symbolKind, textBlock, textWidth,
 } from "./schematic_kit.js";
 import type { Box, Candidate, Pt, Scene, Seg, SymbolKind } from "./schematic_kit.js";
 import { MULTI, MULTI_ALIASES, ONE_ALIASES, ONE_KINDS, boxPinNames, drawPrims, onePrims } from "./circuit_symbols.js";
 import type { OneKind, Shape } from "./circuit_symbols.js";
+import { finishText } from "../toolkit/formula.js";
 import { connect, lanes, straighten, trimLoose } from "./circuit_route.js";
 import type { Component as Piece } from "./circuit_route.js";
 import { compareWithNetlist, covered, readNets } from "./circuit_check.js";
@@ -248,7 +249,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     for (const n of shape.names ?? []) {
       const p = T(n.p), w = textWidth(n.t, n.size), o = O([1, 0]), s = n.anchor === "middle" || Math.abs(o.x) < 0.5 ? "middle" : (n.anchor === "start") === o.x > 0 ? "start" : "end";
       part.fixed.push({ box: { x: s === "start" ? p.x : s === "end" ? p.x - w : p.x - w / 2, y: p.y - n.size * 0.55, w, h: n.size * 1.1 }, lines: [n.t], anchor: s, of: el.id });
-      part.svg += richText(p.x, p.y + n.size * 0.36, n.t, s, n.size);
+      part.svg += pinText(p.x, p.y + n.size * 0.36, n.t, s, n.size);
     }
     for (const m of shape.marks ?? []) part.fixed.push({ box: turnBox(m, T), lines: [], anchor: "middle", of: el.id });
     if (shape.inside) { const p = T(shape.inside.p), q = Math.abs(O([1, 0]).x) > 0.5; part.inside = { c: p, w: q ? shape.inside.w : shape.inside.h, h: q ? shape.inside.h : shape.inside.w }; }
@@ -724,7 +725,8 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       if (p.inside && size.w <= p.inside.w && size.h <= p.inside.h) { /* handled above */ }
       cands = out;
     }
-    const best = putLabel(sideOf(cands, p.c, p.el.labelSide), lines, p.id, "label", what);
+    const own = p.bodies.length ? p.bodies : [partBox(p)], best = putLabel(sideOf(keepNear(cands, own, list.filter((o) => o !== p && o.bodies.length).flatMap((o) => o.bodies)), p.c, p.el.labelSide), lines, p.id, "label", what);
+    if (best.cost % 2600 >= ASTRAY) { cramped++; warnings.push({ code: "W_CROWDED", message: `${what} stands nearer to another part than to its own`, parts: [p.id] }); }
     if (p.el.labelSide && best.cost >= 2600) warnings.push({ code: "W_LABEL_SIDE", message: `${what} does not fit ${p.el.labelSide === "above" || p.el.labelSide === "below" ? "" : "on the "}${p.el.labelSide} of its symbol`, parts: [p.id] });
   }
   function wireFree(p: Part): Side[] {
@@ -800,14 +802,19 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   const crossings = read.crossings.map((c) => c.at).filter((p, i, l) => l.findIndex((q) => same(p, q)) === i);
   const w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0);
   const wireSvg = segments.length ? `<path data-mark="wires" d="${segments.map((s) => wire(s, spec.crossings === "hop" && Math.abs(s.a.y - s.b.y) < 0.6 ? crossings.filter((c) => offLine(c, s) < 0.8 && !dots.some((d) => same(d, c))) : [])).join(" ")}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` : "";
-  const body = head + wireSvg + list.map((p) => `<g data-component="${p.id.replace(/[&<>"']/g, "")}">${p.svg}</g>`).join("") + extra + dots.map((p) => `<circle data-mark="joint" cx="${num(p.x)}" cy="${num(p.y)}" r="3.4" fill="${INK}"/>`).join("") + labels.map((l) => { const x = l.anchor === "start" ? l.box.x : l.anchor === "end" ? l.box.x + l.box.w : l.box.x + l.box.w / 2; return l.lines.map((t, i) => richText(x, l.box.y + i * LINE_H + 12.35, t, l.anchor)).join(""); }).join("");
-  const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${num(x0)} ${num(y0)} ${w} ${h}" width="${w}" height="${h}">\n<rect x="${num(x0)}" y="${num(y0)}" width="${w}" height="${h}" fill="#fff"/>\n${body}\n</svg>`;
+  const body = head + wireSvg + list.map((p) => `<g data-component="${p.id.replace(/[&<>"']/g, "")}">${p.svg}</g>`).join("") + extra + dots.map((p) => `<circle data-mark="joint" cx="${num(p.x)}" cy="${num(p.y)}" r="3.4" fill="${INK}"/>`).join("") + labels.map((l) => textBlock(l.box, l.lines, l.anchor)).join("");
+  const svg = finishText(`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${num(x0)} ${num(y0)} ${w} ${h}" width="${w}" height="${h}">\n<rect x="${num(x0)}" y="${num(y0)}" width="${w}" height="${h}" fill="#fff"/>\n${body}\n</svg>`);
   if (/NaN|Infinity/.test(svg)) problems.push(PROBLEM("E_POSITION", "a position is not a finite number"));
   const nodesAt = new Map(nodes.map((n) => [n, explicit(n)]));
   return {
     figure: { svg, width: w, height: h, segments, bodies, labels: labels.map(({ box, lines, of, role }) => ({ box, lines, of, role })), dots, pins: list.filter((p) => p.terms.length === 2).map((p) => ({ id: p.id, at: [p.terms[0].at, p.terms[1].at] })), unit: U, origin: { x: 0, y: 0 }, parts: placed, nodesAt, voltages: marks, currents, meshes, crossings, drawn, warnings, view: { x: x0, y: y0, w, h } },
     problems, cramped,
   };
+}
+/** A pin's printed name: "D0" and "OUT" stay as they are, "V_CC" gets its subscript, nothing turns italic. */
+function pinText(x: number, y: number, t: string, anchor: "start" | "middle" | "end", size: number): string {
+  const svg = richText(x, y, /[_\\$]/.test(t) ? t : "x", anchor, size).replace("<text ", '<text class="glyph" ');
+  return /[_\\$]/.test(t) ? svg : svg.replace(/>[^<]*<\/text>/, () => `>${t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!)}</text>`);
 }
 function wire(s: Seg, hops: Pt[]): string {
   if (!hops.length) return `M${num(s.a.x)} ${num(s.a.y)} L${num(s.b.x)} ${num(s.b.y)}`;
@@ -834,6 +841,8 @@ function naturalUnit(spec: CircuitSpec, els: ReadElement[]): number {
     let run = 0; for (const p of pts(e.terms[0].node)) for (const q of pts(e.terms[1].node)) run = Math.max(run, level(p, q) ? dist(p, q) : dist(p, q) * 0.8);
     if (run > 1e-6) need = Math.max(need, (2 * sizeOf(e.spec.kind as SymbolKind).half + 32 + (e.current ? 14 : 0)) / run);
   }
+  // A symbol needs a little wire between itself and the positions of its own nodes.
+  for (const e of els) if (e.spec.family === "two" && isPoint(e.at)) { const c = readPoint(e.at, `"at" of ${e.name}`), h = headingOf(e); if (h) for (const t of e.terms) for (const w of layout.get(t.node) ?? []) for (const p of w) if (typeof p !== "string") { const d = Math.abs((p.x - c.x) * h.x + (p.y - c.y) * h.y); if (d > 0.15) need = Math.max(need, (sizeOf(e.spec.kind as SymbolKind).half + 10) / d / 1.25); } }
   const at = els.filter((e) => isPoint(e.at)).map((e) => ({ e, p: readPoint(e.at, `"at" of ${e.name}`), h: half(e) }));
   for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) {
     const dx = Math.abs(at[i].p.x - at[j].p.x), dy = Math.abs(at[i].p.y - at[j].p.y), a = at[i].h, b = at[j].h;

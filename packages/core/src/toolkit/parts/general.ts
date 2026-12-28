@@ -12,7 +12,7 @@ import type { Box } from "../geometry.js";
 import { routeOrthogonal, squareUp } from "../router.js";
 import {
   ABOVE_FIRST, AROUND, CLOSED, DEG, P, add, addSample, alongPolyline, angleOf, angleProp, angleQ, arc, arcSamples, arrowPath, besideLine, between, boolProp,
-  circle, colorProp, definePart, dist, dot, enumProp, fittedText, head, idProp, lengthProp, lengthQ, lerp, line, listOf, listProp, mul, numProp, perp,
+  circle, colorProp, definePart, dist, dot, enumProp, fittedText, head, headFor, idProp, lengthProp, lengthQ, lerp, line, listOf, listProp, mul, numProp, perp,
   pickOf, polar, poly, polylineLen, propPath, ptsOf, px, rot, roundedRectPoints, shape, sizeProp, strokeWidthProp, sub, text, textProp, textPx, unit, v, vector,
 } from "./kit.js";
 import type { ElementSpec, Geo, PartContext, PartInstance, Prim, Vec2 } from "./kit.js";
@@ -91,7 +91,7 @@ interface TextBlockProps { lines: string[]; size: number; color: string; align: 
 definePart<TextBlockProps>({
   type: "textBlock", aliases: ["paragraph"], category: "general",
   description: "Multi-line text, optionally framed; origin at the block centre. Lines are given as a list or split on \\n.",
-  options: { text: "string with \\n, or", lines: "list of strings", size: "11-13", align: "left | center | right", frame: "draw a box", padding: "px inside the frame (default 4)", fill: "frame fill", color: "text colour" },
+  options: { text: "string with \\n, or", lines: "list of strings", size: "11-13", align: "left | center | right", frame: "draw a box", padding: "px inside the frame (default 9 framed, 4 not)", fill: "frame fill", color: "text colour" },
   positioning: "placed",
   propKeys: ["text", "lines", "size", "align", "frame", "padding", "fill"],
   props: (s, ctx) => {
@@ -100,7 +100,7 @@ definePart<TextBlockProps>({
     else if (typeof s.text === "string" && s.text !== "") raw = s.text.split("\n");
     else return fail("E_SCHEMA", [s.id], `textBlock "${s.id}" needs "text" or "lines"`, { path: propPath(s, "text") });
     if (raw.some(l => typeof l !== "string" || l === "")) fail("E_SCHEMA", [s.id], `Every line of "${s.id}" must be a non-empty string`, { path: propPath(s, "lines") });
-    return { lines: (raw as string[]).map(l => formatLabelMarkup(l, [s.id])), size: sizeProp(s, "size"), color: colorProp(s, "color", "#333"), align: enumProp(s, "align", ["left", "center", "right"] as const, "center"), frame: boolProp(s, "frame"), padding: numProp(s, "padding", ctx, { default: 4, min: 0, max: 40 }), fill: colorProp(s, "fill", "#fff"), lineGap: 3 };
+    return { lines: (raw as string[]).map(l => formatLabelMarkup(l, [s.id])), size: sizeProp(s, "size"), color: colorProp(s, "color", "#333"), align: enumProp(s, "align", ["left", "center", "right"] as const, "center"), frame: boolProp(s, "frame"), padding: numProp(s, "padding", ctx, { default: s.frame === true ? 9 : 4, min: 0, max: 40 }), fill: colorProp(s, "fill", "#fff"), lineGap: 3 };
   },
   anchors: ["center", "top", "bottom", "left", "right", "topLeft", "topRight", "bottomLeft", "bottomRight", "line(i)"],
   anchorArgs: { line: "number" },
@@ -112,7 +112,7 @@ definePart<TextBlockProps>({
     const W = px(ctx, wpx + 2 * padding), H = px(ctx, lh * lines.length - i.props.lineGap + 2 * padding);
     const c = i.origin, top = c.y + H / 2 - px(ctx, padding);
     const prims: Prim[] = [];
-    if (i.props.frame) prims.push({ k: "rect", c, w: W, h: H, rxPx: 0, fill: i.props.fill, stroke: "#444" });
+    if (i.props.frame) prims.push({ k: "rect", c, w: W, h: H, rxPx: 0, fill: i.props.fill, stroke: "#444", line: 1.2 });
     const centers: Vec2[] = [];
     lines.forEach((l, k) => {
       const cy = top - px(ctx, lh * k + (lh - i.props.lineGap) / 2);
@@ -165,13 +165,14 @@ definePart<CurvedProps>({
     return { prims, curve: pts, anchors: { start: a, end: b, mid: at(0.5), apex: g.apex, center: g.c }, argAnchors: { at: t => t >= 0 && t <= 1 ? at(t) : undefined, slot: t => t >= 0 && t <= 1 ? at(t) : undefined }, label: { at: slot, candidates: outwardCandidates(sub(slot, g.c)) }, refs: { radius: lengthQ(g.R, ctx), sweep: angleQ(Math.abs(g.a1 - g.a0)) } };
   },
 });
-/** Arc shaft with heads; the shaft is trimmed 3 px under each head. */
+/** Arc shaft with heads; the shaft's ink stops inside each head, and a head points along the chord it covers. */
 export function arcArrowPrims(c: Vec2, R: number, a0: number, a1: number, ctx: PartContext, color: string, w: number, double: boolean, startOnly = false): Prim[] {
-  const s = Math.sign(a1 - a0), trim = px(ctx, 3) / R;
+  const size = Math.min(headFor(w), Math.max(6, Math.abs(a1 - a0) * R * ctx.view.scale * 0.3));
+  const s = Math.sign(a1 - a0), turn = Math.min(px(ctx, size) / R, Math.abs(a1 - a0) * 0.45), trim = turn * 0.8;
   const b0 = double || startOnly ? a0 + s * trim : a0, b1 = startOnly ? a1 : a1 - s * trim;
   const out: Prim[] = [arc(c, R, b0, b1, color, w)];
-  if (!startOnly) out.push(head(polar(c, R, a1), a1 + s * Math.PI / 2, color));
-  if (double || startOnly) out.push(head(polar(c, R, a0), a0 - s * Math.PI / 2, color));
+  if (!startOnly) out.push(head(polar(c, R, a1), a1 + s * (Math.PI / 2 - turn / 2), color, size));
+  if (double || startOnly) out.push(head(polar(c, R, a0), a0 - s * (Math.PI / 2 - turn / 2), color, size));
   return out;
 }
 /** Label candidates pointing away from a centre along `d`. */
@@ -215,14 +216,14 @@ const refId = (r: unknown): string | undefined => typeof r === "string" ? /^([A-
 const connectorDef = definePart<ConnProps>({
   type: "connector", aliases: ["wireArrow", "link", "signal"], category: "general",
   description: "Line between two anchors: straight, orthogonal (routed around every part, with the fewest bends and crossings) or curved. Ends: arrow, dot or none. It may touch the parts it connects, and it may cross another straight or orthogonal connector cleanly (at 30° or more, 10 px from corners and ends) without mayTouch.",
-  options: { from: "point", to: "point", route: "straight | orthogonal | curved", via: "explicit corner points (orthogonal; skips routing; corners up to 6 px off an axis are squared up)", start: "none | arrow | dot", end: "arrow (default) | dot | none", fromSide: "exit direction left/right/up/down (default: inferred)", toSide: "entry side of the target", avoid: "element ids that must be cleared at the full margin (all other parts are avoided anyway)", margin: "px clearance from bodies (default 12)", labelAt: "label slot t", color: "palette colour", width: "px (default 1.4)", dashed: "boolean" },
+  options: { from: "point", to: "point", route: "straight | orthogonal | curved", via: "explicit corner points (orthogonal; skips routing; corners up to 6 px off an axis are squared up)", start: "none | arrow | dot", end: "arrow (default) | dot | none", fromSide: "exit direction left/right/up/down (default: inferred)", toSide: "entry side of the target", avoid: "element ids that must be cleared at the full margin (all other parts are avoided anyway)", margin: "px clearance from bodies (default 12)", labelAt: "label slot t", color: "palette colour", width: "px (default 1.6)", dashed: "boolean" },
   positioning: "points", pointProps: [{ name: "from" }, { name: "to" }, { name: "via", list: true, optional: true, min: 1 }],
   propKeys: ["from", "to", "via", "route", "start", "end", "fromSide", "toSide", "avoid", "margin", "labelAt", "width", "dashed"],
   props: (s, ctx) => {
     const sides = ["left", "right", "up", "down"] as const;
     return {
       route: enumProp(s, "route", ["straight", "orthogonal", "curved"] as const, "straight"), start: enumProp(s, "start", ["none", "arrow", "dot"] as const, "none"), end: enumProp(s, "end", ["none", "arrow", "dot"] as const, "arrow"),
-      color: colorProp(s, "color", "#222"), width: strokeWidthProp(s, "width", 1.4), dashed: boolProp(s, "dashed"), labelAt: numProp(s, "labelAt", ctx, { default: 0.5, min: 0, max: 1 }),
+      color: colorProp(s, "color", "#222"), width: strokeWidthProp(s, "width", 1.6), dashed: boolProp(s, "dashed"), labelAt: numProp(s, "labelAt", ctx, { default: 0.5, min: 0, max: 1 }),
       avoid: listProp<string>(s, "avoid", { optional: true }).map((_, k) => idProp({ ...s, [`avoid[${k}]`]: (s.avoid as string[])[k] }, `avoid[${k}]`)),
       fromSide: s.fromSide === undefined ? undefined : enumProp(s, "fromSide", sides, "right"), toSide: s.toSide === undefined ? undefined : enumProp(s, "toSide", sides, "left"),
       marginPx: numProp(s, "margin", ctx, { default: 12, min: 2, max: 60 }), via: s.via !== undefined,
@@ -379,10 +380,10 @@ interface BraceProps { depth?: number; color: string; width: number; side: "left
 definePart<BraceProps>({
   type: "brace", aliases: ["curlyBrace"], category: "general",
   description: "Curly brace spanning `from` to `to`; its tip points to the left of the direction of travel (side: right flips it).",
-  options: { from: "point", to: "point", side: "left (default) | right of from->to", depth: "tip depth (world, default 12% of the span, at most 0.4)", color: "palette colour", width: "px (default 1.2)" },
+  options: { from: "point", to: "point", side: "left (default) | right of from->to", depth: "tip depth (world, default 12% of the span, at most 0.4)", color: "palette colour", width: "px (default 1.4)" },
   positioning: "points", pointProps: [{ name: "from" }, { name: "to" }],
   propKeys: ["from", "to", "side", "depth", "width"],
-  props: (s, ctx) => ({ depth: s.depth === undefined ? undefined : lengthProp(s, "depth", ctx, { positive: true }), color: colorProp(s, "color", "#444"), width: strokeWidthProp(s, "width", 1.2), side: enumProp(s, "side", ["left", "right"] as const, "left") }),
+  props: (s, ctx) => ({ depth: s.depth === undefined ? undefined : lengthProp(s, "depth", ctx, { positive: true }), color: colorProp(s, "color", "#444"), width: strokeWidthProp(s, "width", 1.4), side: enumProp(s, "side", ["left", "right"] as const, "left") }),
   anchors: ["start", "end", "mid", "tip"],
   geometry: (i, ctx) => {
     const a = ptsOf(i, "from"), b = ptsOf(i, "to"), L = dist(a, b);
@@ -554,7 +555,7 @@ definePart<LegendProps>({
   anchorArgs: { entry: "number" },
   hooks: ["outline"],
   geometry: (i, ctx) => {
-    const p = i.props, pad = 6, sw = 22, gap = 6;
+    const p = i.props, pad = 8, sw = 24, gap = 6;
     const ms = p.entries.map(e => textPx(e.text, p.size));
     const rowH = Math.max(14, ...ms.map(m => m.h)) + 3;
     // Entry text is left-aligned: every entry's glyphs start at the same x. `slack` is the widest
@@ -565,17 +566,17 @@ definePart<LegendProps>({
     const W = px(ctx, Wpx), H = px(ctx, Hpx), c = i.origin;
     const L = c.x - W / 2, T = c.y + H / 2;
     const prims: Prim[] = [];
-    if (p.frame) prims.push({ k: "rect", c, w: W, h: H, rxPx: 0, fill: "#fff", stroke: "#aaa" });
+    if (p.frame) prims.push({ k: "rect", c, w: W, h: H, rxPx: 0, fill: "#fff", stroke: "#888", line: 1 });
     const rows: Vec2[] = [];
     p.entries.forEach((e, k) => {
       const cy = T - px(ctx, pad + rowH * k + (rowH - 3) / 2);
       const s0 = v(L + px(ctx, pad), cy), s1 = v(L + px(ctx, pad + sw), cy), sm = lerp(s0, s1, 0.5);
       rows.push(sm);
-      if (e.kind === "line" || e.kind === "dashed") prims.push(line(s0, s1, e.color, 1.6, e.kind === "dashed"));
+      if (e.kind === "line" || e.kind === "dashed") prims.push(line(s0, s1, e.color, 2, e.kind === "dashed"));
       else if (e.kind === "arrow") prims.push(vector(s0, s1, e.color));
-      else if (e.kind === "box") prims.push({ k: "rect", c: sm, w: px(ctx, 14), h: px(ctx, 10), rxPx: 0, fill: e.fill, stroke: e.color });
+      else if (e.kind === "box") prims.push({ k: "rect", c: sm, w: px(ctx, 14), h: px(ctx, 10), rxPx: 0, fill: e.fill, stroke: e.color, line: 1.2 });
       else if (e.kind === "dot") prims.push(dot(sm, e.color));
-      else prims.push(circle(sm, px(ctx, 4.5), "none", e.color));
+      else prims.push(circle(sm, px(ctx, 4), "none", e.color, 1.4));
       prims.push(text(v(L + px(ctx, pad + sw + gap + slack + gws[k]! / 2), cy), e.text, p.size, "#333"));
     });
     const outline = [v(L, T - H), v(L + W, T - H), v(L + W, T), v(L, T)];
@@ -590,14 +591,14 @@ interface TableProps { rows: string[][]; size: number; header: boolean; padding:
 definePart<TableProps>({
   type: "table", aliases: ["grid"], category: "general",
   description: "Table of text cells with ruled lines; a header row is separated by a heavier rule. Cell sizes follow the text. Origin at its centre.",
-  options: { rows: "list of rows, each a list of strings or numbers", header: "first row is a header (default true)", size: "11-13 (default 11)", padding: "px (default 5)", align: "left | center" },
+  options: { rows: "list of rows, each a list of strings or numbers", header: "first row is a header (default true)", size: "11-13 (default 11)", padding: "px (default 6)", align: "left | center" },
   positioning: "placed",
   propKeys: ["rows", "header", "size", "padding", "align"],
   labels: false,
   props: (s, ctx) => {
     const rows = listProp<unknown[]>(s, "rows", { min: 1, max: 40 });
     if (!rows.every(r => Array.isArray(r) && r.length === (rows[0] as unknown[]).length && r.length > 0)) fail("E_SCHEMA", [s.id], `Every row of "${s.id}" must be a list with the same number of cells`, { path: propPath(s, "rows") });
-    return { rows: rows.map(r => r.map(cell => formatLabelMarkup(typeof cell === "number" ? String(cell) : typeof cell === "string" ? (cell === "" ? " " : cell) : fail("E_SCHEMA", [s.id], `Cells of "${s.id}" must be strings or numbers`, { path: propPath(s, "rows") }), [s.id]))), size: sizeProp(s, "size", 11), header: boolProp(s, "header", true), padding: numProp(s, "padding", ctx, { default: 5, min: 1, max: 30 }), align: enumProp(s, "align", ["left", "center"] as const, "center") };
+    return { rows: rows.map(r => r.map(cell => formatLabelMarkup(typeof cell === "number" ? String(cell) : typeof cell === "string" ? (cell === "" ? " " : cell) : fail("E_SCHEMA", [s.id], `Cells of "${s.id}" must be strings or numbers`, { path: propPath(s, "rows") }), [s.id]))), size: sizeProp(s, "size", 11), header: boolProp(s, "header", true), padding: numProp(s, "padding", ctx, { default: 6, min: 1, max: 30 }), align: enumProp(s, "align", ["left", "center"] as const, "center") };
   },
   anchors: ["center", "top", "bottom", "left", "right", "topLeft", "topRight", "bottomLeft", "bottomRight", "row(i)", "col(j)", "cell(k)"],
   anchorArgs: { row: "number", col: "number", cell: "number" },
@@ -610,7 +611,7 @@ definePart<TableProps>({
     const Wpx = colW.reduce((a, b) => a + b, 0), Hpx = rowH * nr;
     const c = i.origin, L = c.x - px(ctx, Wpx / 2), T = c.y + px(ctx, Hpx / 2);
     const X = (xp: number) => L + px(ctx, xp), Y = (yp: number) => T - px(ctx, yp);
-    const prims: Prim[] = [{ k: "rect", c, w: px(ctx, Wpx), h: px(ctx, Hpx), rxPx: 0, fill: "none", stroke: "#444" }];
+    const prims: Prim[] = [{ k: "rect", c, w: px(ctx, Wpx), h: px(ctx, Hpx), rxPx: 0, fill: "none", stroke: "#444", line: 1.4 }];
     for (let r = 1; r < nr; r++) prims.push(line(v(X(0), Y(r * rowH)), v(X(Wpx), Y(r * rowH)), "#444", r === 1 && p.header ? 1.6 : 0.8));
     let acc = 0;
     const colX: number[] = [];

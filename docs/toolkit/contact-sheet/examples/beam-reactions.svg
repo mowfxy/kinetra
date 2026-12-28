@@ -1,191 +1,198 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 98 760 336" width="760" height="336">
 
-<rect x="0" y="0" width="820" height="440" fill="#fff"/>
+<rect x="30" y="98" width="760" height="336" fill="#fff"/>
 <g>
-<text x="410" y="16" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="410" y="119" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Simply supported beam: reactions
 </text>
-<path d="M 79.35483870967742 256.3709677419355 L 740.6451612903227 256.3709677419355 L 740.6451612903227 236.53225806451616 L 79.35483870967742 236.53225806451616 Z" fill="#d6e1e6" stroke="#586d78" stroke-width="1"/>
-<path d="M 79.35483870967742 256.3709677419355 L 100.51612903225808 283.8806451612903 L 58.19354838709677 283.8806451612903 Z" fill="#d6e1e6" stroke="#526873" stroke-width="1"/>
-<ellipse cx="79.35483870967742" cy="256.3709677419355" rx="4.7612903225806456" ry="4.7612903225806456" fill="#fff" stroke="#526873" stroke-width="1"/>
-<line x1="47.61290322580645" y1="284.9387096774194" x2="111.0967741935484" y2="284.9387096774194" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="106.56221198156683" y1="285.9387096774194" x2="111.46221198156684" y2="291.9387096774194" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="97.4930875576037" y1="285.9387096774194" x2="102.39308755760369" y2="291.9387096774194" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="88.42396313364056" y1="285.9387096774194" x2="93.32396313364056" y2="291.9387096774194" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="79.35483870967742" y1="285.9387096774194" x2="84.25483870967743" y2="291.9387096774194" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="70.28571428571428" y1="285.9387096774194" x2="75.18571428571428" y2="291.9387096774194" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="61.21658986175116" y1="285.9387096774194" x2="66.11658986175115" y2="291.9387096774194" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="52.147465437788014" y1="285.9387096774194" x2="57.04746543778801" y2="291.9387096774194" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<path d="M 740.6451612903227 256.3709677419355 L 761.8064516129034 283.8806451612903 L 719.4838709677421 283.8806451612903 Z" fill="#d6e1e6" stroke="#526873" stroke-width="1"/>
-<ellipse cx="740.6451612903227" cy="256.3709677419355" rx="4.7612903225806456" ry="4.7612903225806456" fill="#fff" stroke="#526873" stroke-width="1"/>
-<ellipse cx="729.0064516129033" cy="289.1709677419355" rx="5.290322580645163" ry="5.290322580645163" fill="#fff" stroke="#526873" stroke-width="1"/>
-<ellipse cx="752.283870967742" cy="289.1709677419355" rx="5.290322580645163" ry="5.290322580645163" fill="#fff" stroke="#526873" stroke-width="1"/>
-<line x1="708.9032258064517" y1="295.5193548387097" x2="772.3870967741937" y2="295.5193548387097" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="767.8525345622121" y1="296.5193548387097" x2="772.7525345622121" y2="302.5193548387097" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="758.783410138249" y1="296.5193548387097" x2="763.683410138249" y2="302.5193548387097" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="749.7142857142858" y1="296.5193548387097" x2="754.6142857142858" y2="302.5193548387097" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="740.6451612903227" y1="296.5193548387097" x2="745.5451612903227" y2="302.5193548387097" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="731.5760368663596" y1="296.5193548387097" x2="736.4760368663596" y2="302.5193548387097" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="722.5069124423965" y1="296.5193548387097" x2="727.4069124423964" y2="302.5193548387097" stroke="#666" stroke-width="1" stroke-linecap="round"/>
-<line x1="713.4377880184334" y1="296.5193548387097" x2="718.3377880184332" y2="302.5193548387097" stroke="#666" stroke-width="1" stroke-linecap="round"/>
 <defs>
-<marker id="arr-23633033393262-24" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<linearGradient id="sh-down-d6e1e6" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ebf0f3"/>
+<stop offset="0.6" stop-color="#d6e1e6"/>
+<stop offset="1" stop-color="#c7d1d6"/>
+</linearGradient>
+</defs>
+<path d="M 79.35483870967742 256.3709677419355 L 740.6451612903227 256.3709677419355 L 740.6451612903227 236.53225806451616 L 79.35483870967742 236.53225806451616 Z" fill="url(#sh-down-d6e1e6)" stroke="#586d78" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 79.35483870967742 256.3709677419355 L 100.51612903225808 283.8806451612903 L 58.19354838709677 283.8806451612903 Z" fill="url(#sh-down-d6e1e6)" stroke="#526873" stroke-width="1.6" stroke-linejoin="round"/>
+<ellipse cx="79.35483870967742" cy="256.3709677419355" rx="4.7612903225806456" ry="4.7612903225806456" fill="#fff" stroke="#526873" stroke-width="1.4"/>
+<line x1="47.61290322580645" y1="284.9387096774194" x2="111.0967741935484" y2="284.9387096774194" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<line x1="106.56221198156683" y1="285.9387096774194" x2="111.46221198156684" y2="291.9387096774194" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="97.4930875576037" y1="285.9387096774194" x2="102.39308755760369" y2="291.9387096774194" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="88.42396313364056" y1="285.9387096774194" x2="93.32396313364056" y2="291.9387096774194" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="79.35483870967742" y1="285.9387096774194" x2="84.25483870967743" y2="291.9387096774194" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="70.28571428571428" y1="285.9387096774194" x2="75.18571428571428" y2="291.9387096774194" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="61.21658986175116" y1="285.9387096774194" x2="66.11658986175115" y2="291.9387096774194" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="52.147465437788014" y1="285.9387096774194" x2="57.04746543778801" y2="291.9387096774194" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M 740.6451612903227 256.3709677419355 L 761.8064516129034 283.8806451612903 L 719.4838709677421 283.8806451612903 Z" fill="url(#sh-down-d6e1e6)" stroke="#526873" stroke-width="1.6" stroke-linejoin="round"/>
+<ellipse cx="740.6451612903227" cy="256.3709677419355" rx="4.7612903225806456" ry="4.7612903225806456" fill="#fff" stroke="#526873" stroke-width="1.4"/>
+<ellipse cx="729.0064516129033" cy="289.1709677419355" rx="5.290322580645163" ry="5.290322580645163" fill="#fff" stroke="#526873" stroke-width="1.4"/>
+<ellipse cx="752.283870967742" cy="289.1709677419355" rx="5.290322580645163" ry="5.290322580645163" fill="#fff" stroke="#526873" stroke-width="1.4"/>
+<line x1="708.9032258064517" y1="295.5193548387097" x2="772.3870967741937" y2="295.5193548387097" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<line x1="767.8525345622121" y1="296.5193548387097" x2="772.7525345622121" y2="302.5193548387097" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="758.783410138249" y1="296.5193548387097" x2="763.683410138249" y2="302.5193548387097" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="749.7142857142858" y1="296.5193548387097" x2="754.6142857142858" y2="302.5193548387097" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="740.6451612903227" y1="296.5193548387097" x2="745.5451612903227" y2="302.5193548387097" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="731.5760368663596" y1="296.5193548387097" x2="736.4760368663596" y2="302.5193548387097" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="722.5069124423965" y1="296.5193548387097" x2="727.4069124423964" y2="302.5193548387097" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="713.4377880184334" y1="296.5193548387097" x2="718.3377880184332" y2="302.5193548387097" stroke="#666" stroke-width="0.8" stroke-linecap="round"/>
+<defs>
+<marker id="arr-23633033393262-24-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="79.35483870967742" y1="163.79032258064518" x2="79.35483870967742" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-24)" stroke-dasharray=""/>
+<line x1="79.35483870967742" y1="163.79032258064518" x2="79.35483870967742" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-24-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-26" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-26-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="101.3978494623656" y1="163.79032258064518" x2="101.3978494623656" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-26)" stroke-dasharray=""/>
+<line x1="101.3978494623656" y1="163.79032258064518" x2="101.3978494623656" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-26-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-28" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-28-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="123.44086021505377" y1="163.79032258064518" x2="123.44086021505377" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-28)" stroke-dasharray=""/>
+<line x1="123.44086021505377" y1="163.79032258064518" x2="123.44086021505377" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-28-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-30" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-30-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="145.48387096774195" y1="163.79032258064518" x2="145.48387096774195" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-30)" stroke-dasharray=""/>
+<line x1="145.48387096774195" y1="163.79032258064518" x2="145.48387096774195" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-30-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-32" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-32-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="167.52688172043014" y1="163.79032258064518" x2="167.52688172043014" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-32)" stroke-dasharray=""/>
+<line x1="167.52688172043014" y1="163.79032258064518" x2="167.52688172043014" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-32-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-34" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-34-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="189.56989247311827" y1="163.79032258064518" x2="189.56989247311827" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-34)" stroke-dasharray=""/>
+<line x1="189.56989247311827" y1="163.79032258064518" x2="189.56989247311827" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-34-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-36" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-36-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="211.61290322580646" y1="163.79032258064518" x2="211.61290322580646" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-36)" stroke-dasharray=""/>
+<line x1="211.61290322580646" y1="163.79032258064518" x2="211.61290322580646" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-36-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-38" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-38-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="233.65591397849465" y1="163.79032258064518" x2="233.65591397849465" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-38)" stroke-dasharray=""/>
+<line x1="233.65591397849465" y1="163.79032258064518" x2="233.65591397849465" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-38-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-40" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-40-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="255.69892473118284" y1="163.79032258064518" x2="255.69892473118284" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-40)" stroke-dasharray=""/>
+<line x1="255.69892473118284" y1="163.79032258064518" x2="255.69892473118284" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-40-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-42" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-42-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="277.74193548387103" y1="163.79032258064518" x2="277.74193548387103" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-42)" stroke-dasharray=""/>
+<line x1="277.74193548387103" y1="163.79032258064518" x2="277.74193548387103" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-42-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-44" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-44-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="299.78494623655916" y1="163.79032258064518" x2="299.78494623655916" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-44)" stroke-dasharray=""/>
+<line x1="299.78494623655916" y1="163.79032258064518" x2="299.78494623655916" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-44-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-46" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-46-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="321.82795698924735" y1="163.79032258064518" x2="321.82795698924735" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-46)" stroke-dasharray=""/>
+<line x1="321.82795698924735" y1="163.79032258064518" x2="321.82795698924735" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-46-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-48" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-48-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="343.87096774193554" y1="163.79032258064518" x2="343.87096774193554" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-48)" stroke-dasharray=""/>
+<line x1="343.87096774193554" y1="163.79032258064518" x2="343.87096774193554" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-48-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-50" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-50-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="365.91397849462373" y1="163.79032258064518" x2="365.91397849462373" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-50)" stroke-dasharray=""/>
+<line x1="365.91397849462373" y1="163.79032258064518" x2="365.91397849462373" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-50-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-52" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-52-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="387.9569892473119" y1="163.79032258064518" x2="387.9569892473119" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-52)" stroke-dasharray=""/>
+<line x1="387.9569892473119" y1="163.79032258064518" x2="387.9569892473119" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-52-1100)" stroke-dasharray="62.44 72.24"/>
 <defs>
-<marker id="arr-23633033393262-54" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-54-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="410.00000000000006" y1="163.79032258064518" x2="410.00000000000006" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-54)" stroke-dasharray=""/>
-<line x1="79.35483870967742" y1="163.79032258064518" x2="410.00000000000006" y2="163.79032258064518" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="410.00000000000006" y1="163.79032258064518" x2="410.00000000000006" y2="235.03225806451616" stroke="#c0392b" stroke-width="1.4" marker-end="url(#arr-23633033393262-54-1100)" stroke-dasharray="62.44 72.24"/>
+<line x1="79.35483870967742" y1="163.79032258064518" x2="410.00000000000006" y2="163.79032258064518" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
 <defs>
-<marker id="arr-23633033393262-57" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#c0392b"/>
+<marker id="arr-23633033393262-57-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#c0392b"/>
 </marker>
 </defs>
-<line x1="575.3225806451613" y1="157.17741935483872" x2="575.3225806451613" y2="236.53225806451616" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr-23633033393262-57)" stroke-dasharray=""/>
+<line x1="575.3225806451613" y1="157.17741935483872" x2="575.3225806451613" y2="236.53225806451616" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-23633033393262-57-1100)" stroke-dasharray="70.55 80.35"/>
 <defs>
-<marker id="arr-23333737663563-59" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#377f5c"/>
+<marker id="arr-23333737663563-59-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#377f5c"/>
 </marker>
 </defs>
-<line x1="79.35483870967742" y1="364.37419354838715" x2="79.35483870967742" y2="294.93870967741935" stroke="#377f5c" stroke-width="1.6" marker-end="url(#arr-23333737663563-59)" stroke-dasharray=""/>
+<line x1="79.35483870967742" y1="364.37419354838715" x2="79.35483870967742" y2="294.93870967741935" stroke="#377f5c" stroke-width="2" marker-end="url(#arr-23333737663563-59-1100)" stroke-dasharray="60.64 70.44"/>
 <defs>
-<marker id="arr-23333737663563-61" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#377f5c"/>
+<marker id="arr-23333737663563-61-1100" markerWidth="11" markerHeight="7.92" refX="11" refY="3.96" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L11,3.96 L0,7.92 Z" fill="#377f5c"/>
 </marker>
 </defs>
-<line x1="740.6451612903227" y1="381.5677419354839" x2="740.6451612903227" y2="305.5193548387097" stroke="#377f5c" stroke-width="1.6" marker-end="url(#arr-23333737663563-61)" stroke-dasharray=""/>
-<line x1="244.67741935483872" y1="395.241935483871" x2="407.0000000000001" y2="395.241935483871" stroke="#444" stroke-width="1" stroke-linecap="round"/>
-<path d="M 411.00000000000006 395.241935483871 L 404.00000000000006 398.741935483871 L 404.00000000000006 391.741935483871 Z" fill="#444" stroke="none" stroke-width="1"/>
-<line x1="244.67741935483872" y1="395.241935483871" x2="82.35483870967742" y2="395.241935483871" stroke="#444" stroke-width="1" stroke-linecap="round"/>
-<path d="M 78.35483870967742 395.241935483871 L 85.35483870967742 391.741935483871 L 85.35483870967742 398.741935483871 Z" fill="#444" stroke="none" stroke-width="1"/>
-<rect x="234.50891935483872" y="379.281935483871" width="20.33699999999999" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="244.67741935483872" y="389.131935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<line x1="740.6451612903227" y1="381.5677419354839" x2="740.6451612903227" y2="305.5193548387097" stroke="#377f5c" stroke-width="2" marker-end="url(#arr-23333737663563-61-1100)" stroke-dasharray="67.25 77.05"/>
+<path d="M 244.67741935483872 395.241935483871 L 404.4000000000001 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 410.00000000000006 395.241935483871 L 403.00000000000006 397.76193548387096 L 403.00000000000006 392.721935483871 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 244.67741935483872 395.241935483871 L 84.95483870967742 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 79.35483870967742 395.241935483871 L 86.35483870967742 392.721935483871 L 86.35483870967742 397.76193548387096 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<rect x="234.50891935483872" y="379.701935483871" width="20.33699999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="244.67741935483872" y="389.821935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 5 m
 </text>
-<line x1="492.6612903225807" y1="395.241935483871" x2="572.3225806451613" y2="395.241935483871" stroke="#444" stroke-width="1" stroke-linecap="round"/>
-<path d="M 576.3225806451613 395.241935483871 L 569.3225806451613 398.741935483871 L 569.3225806451613 391.741935483871 Z" fill="#444" stroke="none" stroke-width="1"/>
-<line x1="492.6612903225807" y1="395.241935483871" x2="413.00000000000006" y2="395.241935483871" stroke="#444" stroke-width="1" stroke-linecap="round"/>
-<path d="M 409.00000000000006 395.241935483871 L 416.00000000000006 391.741935483871 L 416.00000000000006 398.741935483871 Z" fill="#444" stroke="none" stroke-width="1"/>
-<rect x="477.90579032258074" y="379.281935483871" width="29.511000000000024" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="492.6612903225807" y="389.131935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<path d="M 492.6612903225807 395.241935483871 L 569.7225806451613 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 575.3225806451613 395.241935483871 L 568.3225806451613 397.76193548387096 L 568.3225806451613 392.721935483871 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 492.6612903225807 395.241935483871 L 415.6000000000001 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 410.00000000000006 395.241935483871 L 417.00000000000006 392.721935483871 L 417.00000000000006 397.76193548387096 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<rect x="477.90579032258074" y="379.701935483871" width="29.511000000000024" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="492.6612903225807" y="389.821935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2.5 m
 </text>
-<line x1="657.9838709677421" y1="395.241935483871" x2="737.6451612903227" y2="395.241935483871" stroke="#444" stroke-width="1" stroke-linecap="round"/>
-<path d="M 741.6451612903226 395.241935483871 L 734.6451612903227 398.741935483871 L 734.6451612903227 391.741935483871 Z" fill="#444" stroke="none" stroke-width="1"/>
-<line x1="657.9838709677421" y1="395.241935483871" x2="578.3225806451613" y2="395.241935483871" stroke="#444" stroke-width="1" stroke-linecap="round"/>
-<path d="M 574.3225806451613 395.241935483871 L 581.3225806451613 391.741935483871 L 581.3225806451613 398.741935483871 Z" fill="#444" stroke="none" stroke-width="1"/>
-<rect x="643.2283709677421" y="379.281935483871" width="29.510999999999967" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="657.9838709677421" y="389.131935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<path d="M 657.9838709677421 395.241935483871 L 735.0451612903227 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 740.6451612903227 395.241935483871 L 733.6451612903227 397.76193548387096 L 733.6451612903227 392.721935483871 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 657.9838709677421 395.241935483871 L 580.9225806451614 395.241935483871" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 575.3225806451613 395.241935483871 L 582.3225806451613 392.721935483871 L 582.3225806451613 397.76193548387096 Z" fill="#444" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<rect x="643.2283709677421" y="379.701935483871" width="29.510999999999967" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="657.9838709677421" y="389.821935483871" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2.5 m
 </text>
-<rect x="206.47741935483873" y="142.9903225806452" width="62.34800000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="207.47741935483873" y="153.6903225806452" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-w = 2 kN/m
+<rect x="210.98891935483874" y="142.9703225806452" width="67.37700000000001" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="211.98891935483874" y="154.9303225806452" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">w</tspan> = 2 kN/m
 </text>
-<rect x="540.8425806451613" y="136.37741935483874" width="55.02800000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="541.8425806451613" y="147.07741935483872" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-P = 12 kN
+<rect x="545.5990806451614" y="136.35741935483873" width="59.447" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="546.5990806451614" y="148.31741935483873" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">P</tspan> = 12 kN
 </text>
-<rect x="56.47483870967743" y="356.4041935483872" width="15.80144" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="57.47483870967743" y="367.1041935483872" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-R<tspan font-size="9" dy="3.6">1</tspan>
+<rect x="56.40327870967742" y="355.3441935483871" width="16.95156" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="57.40327870967742" y="367.3041935483871" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">1</tspan>
 </text>
-<rect x="746.6451612903227" y="373.59774193548395" width="15.801439999999957" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="747.6451612903227" y="384.29774193548394" fill="#377f5c" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-R<tspan font-size="9" dy="3.6">2</tspan>
+<rect x="746.6451612903227" y="372.53774193548395" width="16.951559999999972" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="747.6451612903227" y="384.49774193548393" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">2</tspan>
 </text>
-<text x="410" y="432" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-w = 2 kN/m over the left half, P = 12 kN at 7.5 m · Arrow scale: 1 unit = 10 kN (force)
+<text x="410" y="422" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">w</tspan> = 2 kN/m over the left half, <tspan font-style="italic">P</tspan> = 12 kN at 7.5 m · Arrow scale: 1 unit = 10 kN (force)
 </text>
 </g>
 </svg>

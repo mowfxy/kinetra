@@ -2,7 +2,7 @@
 // Kinetra and never sees the netlist, so an error shared by the layout and its own checker still shows here.
 const near = (a, b, d = 1) => Math.hypot(a.x - b.x, a.y - b.y) <= d;
 const num = (s) => Number(s);
-export const plain = (s) => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/[\s_{}$]/g, '').replace(/μ/g, 'µ');
+export const plain = (s) => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/[\s_{}$]/g, '').replace(/μ/g, 'µ').replace(/[′’]/g, "'");
 
 function attrs(tag) { const o = {}; for (const m of tag.matchAll(/([\w-]+)="([^"]*)"/g)) o[m[1]] = m[2]; return o; }
 function polylines(d) {

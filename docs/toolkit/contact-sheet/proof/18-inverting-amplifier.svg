@@ -1,79 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="52 8 668 384" width="668" height="384">
 
-<rect x="0" y="0" width="720" height="420" fill="#fff"/>
+<rect x="52" y="8" width="668" height="384" fill="#fff"/>
 <g>
-<text x="360" y="16" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="386" y="29" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Inverting amplifier with an ideal op-amp
 </text>
-<path d="M 358.3636363636364 171.54545454545456 L 358.3636363636364 289.3636363636364 L 476.18181818181813 230.45454545454547 Z" fill="#fff" stroke="#222" stroke-width="1"/>
-<line x1="328.9090909090909" y1="201.00000000000003" x2="358.3636363636364" y2="201.00000000000003" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="328.9090909090909" y1="259.90909090909093" x2="358.3636363636364" y2="259.90909090909093" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="476.18181818181813" y1="230.45454545454547" x2="505.6363636363636" y2="230.45454545454547" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="368.1818181818182" y1="201.00000000000003" x2="383.8909090909091" y2="201.00000000000003" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="368.1818181818182" y1="259.90909090909093" x2="383.8909090909091" y2="259.90909090909093" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="376.0363636363636" y1="267.76363636363635" x2="376.0363636363636" y2="252.05454545454546" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="184.90909090909088" y1="201.00000000000003" x2="193.74545454545455" y2="227.50909090909093" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="193.74545454545455" y1="227.50909090909093" x2="211.41818181818184" y2="174.4909090909091" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="211.41818181818184" y1="174.4909090909091" x2="229.09090909090907" y2="227.50909090909093" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="229.09090909090907" y1="227.50909090909093" x2="246.76363636363635" y2="174.4909090909091" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="246.76363636363635" y1="174.4909090909091" x2="264.43636363636364" y2="227.50909090909093" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="264.43636363636364" y1="227.50909090909093" x2="273.27272727272725" y2="201.00000000000003" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="184.90909090909088" y1="201.00000000000003" x2="163.63636363636363" y2="201.00000000000003" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="273.27272727272725" y1="201.00000000000003" x2="294.54545454545456" y2="201.00000000000003" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="373.09090909090907" y1="83.18181818181822" x2="381.92727272727274" y2="109.69090909090912" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="381.92727272727274" y1="109.69090909090912" x2="399.59999999999997" y2="56.672727272727315" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="399.59999999999997" y1="56.672727272727315" x2="417.27272727272725" y2="109.69090909090912" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="417.27272727272725" y1="109.69090909090912" x2="434.94545454545454" y2="56.672727272727315" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="434.94545454545454" y1="56.672727272727315" x2="452.6181818181818" y2="109.69090909090912" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="452.6181818181818" y1="109.69090909090912" x2="461.45454545454544" y2="83.18181818181822" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="373.09090909090907" y1="83.18181818181822" x2="351.8181818181818" y2="83.18181818181822" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="461.45454545454544" y1="83.18181818181822" x2="482.7272727272727" y2="83.18181818181822" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="294.54545454545456" y1="304.0909090909091" x2="294.54545454545456" y2="333.54545454545456" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="272.45454545454544" y1="333.54545454545456" x2="316.6363636363636" y2="333.54545454545456" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
-<line x1="279.8181818181818" y1="343.8545454545455" x2="309.2727272727273" y2="343.8545454545455" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="287.1818181818182" y1="354.1636363636364" x2="301.9090909090909" y2="354.1636363636364" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 358.3636363636364 171.54545454545456 L 358.3636363636364 289.3636363636364 L 476.18181818181813 230.45454545454547 Z" fill="#fff" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="328.9090909090909" y1="201.00000000000003" x2="358.3636363636364" y2="201.00000000000003" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="328.9090909090909" y1="259.90909090909093" x2="358.3636363636364" y2="259.90909090909093" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="476.18181818181813" y1="230.45454545454547" x2="505.6363636363636" y2="230.45454545454547" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="368.1818181818182" y1="201.00000000000003" x2="383.8909090909091" y2="201.00000000000003" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="368.1818181818182" y1="259.90909090909093" x2="383.8909090909091" y2="259.90909090909093" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="376.0363636363636" y1="267.76363636363635" x2="376.0363636363636" y2="252.05454545454546" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 184.90909090909088 201.00000000000003 L 192.27272727272725 188.11363636363637 L 207 213.88636363636365 L 221.7272727272727 188.11363636363637 L 236.45454545454544 213.88636363636365 L 251.1818181818182 188.11363636363637 L 265.90909090909093 213.88636363636365 L 273.27272727272725 201.00000000000003" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="184.90909090909088" y1="201.00000000000003" x2="163.63636363636363" y2="201.00000000000003" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="273.27272727272725" y1="201.00000000000003" x2="294.54545454545456" y2="201.00000000000003" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 373.09090909090907 83.18181818181822 L 380.45454545454544 70.29545454545456 L 395.1818181818182 96.06818181818187 L 409.9090909090909 70.29545454545456 L 424.6363636363636 96.06818181818187 L 439.3636363636364 70.29545454545456 L 454.09090909090907 96.06818181818187 L 461.45454545454544 83.18181818181822" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="373.09090909090907" y1="83.18181818181822" x2="351.8181818181818" y2="83.18181818181822" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="461.45454545454544" y1="83.18181818181822" x2="482.7272727272727" y2="83.18181818181822" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="294.54545454545456" y1="304.0909090909091" x2="294.54545454545456" y2="333.54545454545456" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="272.45454545454544" y1="333.54545454545456" x2="316.6363636363636" y2="333.54545454545456" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<line x1="279.8181818181818" y1="343.8545454545455" x2="309.2727272727273" y2="343.8545454545455" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="287.1818181818182" y1="354.1636363636364" x2="301.9090909090909" y2="354.1636363636364" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <circle cx="98.18181818181819" cy="201.00000000000003" r="3" fill="#222"/>
 <circle cx="638.1818181818181" cy="230.45454545454547" r="3" fill="#222"/>
-<line x1="98.18181818181819" y1="201.00000000000003" x2="163.63636363636363" y2="201.00000000000003" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="294.54545454545456" y1="201.00000000000003" x2="328.9090909090909" y2="201.00000000000003" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="315" y1="201.00000000000003" x2="315" y2="83.18181818181822" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="315" y1="83.18181818181822" x2="351.8181818181818" y2="83.18181818181822" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="482.7272727272727" y1="83.18181818181822" x2="548.1818181818181" y2="83.18181818181822" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="548.1818181818181" y1="83.18181818181822" x2="548.1818181818181" y2="230.45454545454547" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="505.6363636363636" y1="230.45454545454547" x2="638.1818181818181" y2="230.45454545454547" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="328.9090909090909" y1="259.90909090909093" x2="294.54545454545456" y2="259.90909090909093" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="294.54545454545456" y1="259.90909090909093" x2="294.54545454545456" y2="304.0909090909091" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 98.18181818181819 201.00000000000003 L 163.63636363636363 201.00000000000003" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 294.54545454545456 201.00000000000003 L 328.9090909090909 201.00000000000003" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 315 201.00000000000003 L 315 83.18181818181822 L 351.8181818181818 83.18181818181822" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 482.7272727272727 83.18181818181822 L 548.1818181818181 83.18181818181822 L 548.1818181818181 230.45454545454547" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 505.6363636363636 230.45454545454547 L 638.1818181818181 230.45454545454547" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 328.9090909090909 259.90909090909093 L 294.54545454545456 259.90909090909093 L 294.54545454545456 304.0909090909091" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="315" cy="201.00000000000003" rx="3" ry="3" fill="#222" stroke="#222" stroke-width="1"/>
 <ellipse cx="548.1818181818181" cy="230.45454545454547" rx="3" ry="3" fill="#222" stroke="#222" stroke-width="1"/>
-<path d="M 135.4090909090909 201.00000000000003 L 128.4090909090909 204.50000000000003 L 128.4090909090909 197.50000000000003 Z" fill="#c0392b" stroke="none" stroke-width="1"/>
-<path d="M 516.6818181818181 83.18181818181822 L 509.68181818181813 86.68181818181822 L 509.68181818181813 79.68181818181822 Z" fill="#c0392b" stroke="none" stroke-width="1"/>
-<rect x="197.50254909090913" y="152.21090909090907" width="63.17672000000002" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="198.50254909090913" y="162.91090909090906" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-R<tspan font-size="9" dy="3.6">in</tspan><tspan dy="-3.6"> = 10 kΩ</tspan>
+<path d="M 135.4090909090909 201.00000000000003 L 126.4090909090909 204.24000000000004 L 126.4090909090909 197.76000000000002 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 516.6818181818181 83.18181818181822 L 507.68181818181813 86.4218181818182 L 507.68181818181813 79.94181818181823 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<rect x="194.95351909090914" y="164.05363636363637" width="68.27477999999996" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="195.95351909090914" y="176.01363636363638" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">in</tspan><tspan dy="-3.9"> = 10 kΩ</tspan>
 </text>
-<rect x="387.99436727272723" y="34.3927272727273" width="58.556719999999984" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="388.99436727272723" y="45.0927272727273" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-R<tspan font-size="9" dy="3.6">f</tspan><tspan dy="-3.6"> = 47 kΩ</tspan>
+<rect x="385.63783727272727" y="46.235454545454566" width="63.26977999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="386.63783727272727" y="58.19545454545457" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">f</tspan><tspan dy="-3.9"> = 47 kΩ</tspan>
 </text>
-<rect x="69.7374581818182" y="178.72000000000003" width="56.88871999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="70.7374581818182" y="189.42000000000002" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-v<tspan font-size="9" dy="3.6">in</tspan><tspan dy="-3.6"> = 0.5 V</tspan>
+<rect x="67.45042818181818" y="176.94000000000003" width="61.46277999999998" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="68.45042818181818" y="188.90000000000003" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9">in</tspan><tspan dy="-3.9"> = 0.5 V</tspan>
 </text>
-<rect x="600.0700181818181" y="236.79454545454547" width="76.22360000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="601.0700181818181" y="247.49454545454546" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-v<tspan font-size="9" dy="3.6">out</tspan><tspan dy="-3.6"> = −2.35 V</tspan>
+<rect x="596.9773681818182" y="236.45454545454547" width="82.40890000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="597.9773681818182" y="248.41454545454548" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9">out</tspan><tspan dy="-3.9"> = −2.35 V</tspan>
 </text>
-<rect x="101.7890909090909" y="206.64000000000004" width="11.852720000000005" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="102.7890909090909" y="217.34000000000003" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-i<tspan font-size="9" dy="3.6">in</tspan>
+<rect x="137.20909090909092" y="177.9" width="12.673779999999994" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="138.20909090909092" y="189.86" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">i</tspan><tspan font-size="10" dy="3.9">in</tspan>
 </text>
-<rect x="508.56545818181826" y="60.4018181818182" width="7.232719999999972" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="509.56545818181826" y="71.1018181818182" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-i<tspan font-size="9" dy="3.6">f</tspan>
+<rect x="508.34742818181826" y="58.88181818181821" width="7.66877999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="509.34742818181826" y="70.84181818181821" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">i</tspan><tspan font-size="10" dy="3.9">f</tspan>
 </text>
-<text x="360" y="412" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-Virtual ground at the inverting input: i<tspan font-size="8" dy="3.3">in</tspan><tspan dy="-3.3"> = i</tspan><tspan font-size="8" dy="3.3">f</tspan><tspan dy="-3.3">, so v</tspan><tspan font-size="8" dy="3.3">out</tspan><tspan dy="-3.3"> = −(R</tspan><tspan font-size="8" dy="3.3">f</tspan><tspan dy="-3.3">/R</tspan><tspan font-size="8" dy="3.3">in</tspan><tspan dy="-3.3">) v</tspan><tspan font-size="8" dy="3.3">in</tspan>
+<text x="386" y="380" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Virtual ground at the inverting input: <tspan font-style="italic">i</tspan><tspan font-size="9" dy="3.6">in</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">i</tspan><tspan font-size="9" dy="3.6">f</tspan><tspan dy="-3.6">, so </tspan><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6">out</tspan><tspan dy="-3.6"> = −(</tspan><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">f</tspan><tspan dy="-3.6">/</tspan><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">in</tspan><tspan dy="-3.6">) </tspan><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6">in</tspan>
 </text>
 </g>
 </svg>

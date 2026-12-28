@@ -61,6 +61,8 @@
 
   /** Gate diagrams: each named wire must run from its driver's box to the input it feeds, and stay apart from other nets. */
   function logic(ctx, pic, e) {
+    // A signal that enters or leaves the circuit may be a name at the end of its wire instead of a box.
+    const named = (p) => pic.texts.find((t) => Math.hypot(Math.max(t.box.x0 - p.x, 0, p.x - t.box.x1), Math.max(t.box.y0 - p.y, 0, p.y - t.box.y1)) < 12);
     const wires = pic.items.filter((i) => i.data.net), boxes = pic.items.filter((i) => i.tag === "rect" && i.stroke);
     const lines = pic.items.filter((i) => i.stroke && !i.data.net && i.tag !== "rect");
     // The box a pin belongs to: follow the short stub (and the inversion bubble) from the wire's end.
@@ -69,7 +71,10 @@
     const driver = new Map(), gateBox = new Map();
     for (const w of e.wires) {
       const it = wires.find((i) => i.data.net === w.net && i.data.input === w.input); if (!it) { bad(`net ${w.net} to ${w.input} is not drawn`, { x0: 0, y0: 0, x1: 30, y1: 30 }); continue; }
-      const p = it.subs[0].pts, from = owner(p[0]), to = owner(p[p.length - 1]), g = w.input.split(":")[0];
+      const p = it.subs[0].pts, start = (q) => owner(q) ?? named(q);
+      // A second input on a net may branch off the wire already drawn from its driver.
+      const source = (w1, seen) => start(w1.subs[0].pts[0]) ?? wires.filter((o) => !seen.includes(o) && o.data.net === w.net && J.pointPolyline(w1.subs[0].pts[0], o.subs[0].pts, false) < 1).map((o) => source(o, [...seen, o])).find(Boolean);
+      const from = source(it, [it]), to = owner(p[p.length - 1]) ?? named(p[p.length - 1]), g = w.input.split(":")[0];
       if (!from || !to) { bad(`net ${w.net} to ${w.input} does not reach a gate at both ends`, it.box); continue; }
       if ((driver.get(w.net) ?? from) !== from) bad(`net ${w.net} starts at two different gates`, it.box); driver.set(w.net, from);
       if ((gateBox.get(g) ?? to) !== to) bad(`inputs of ${g} reach different boxes`, it.box); gateBox.set(g, to);

@@ -6,6 +6,8 @@
 
 import { EXTRA_ALIASES, EXTRA_KINDS, EXTRA_SIZE, MULTI, ONE_KINDS, drawPrims, twoTerminalPrims } from "./circuit_symbols.js";
 import type { ExtraKind } from "./circuit_symbols.js";
+import { labelMarkup, textExtent, textSpan } from "./visual.js";
+import { isStructured } from "../toolkit/formula.js";
 
 export type Pt = { x: number; y: number };
 export type Box = { x: number; y: number; w: number; h: number };
@@ -27,7 +29,9 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 type Run = { t: string; sub: boolean };
 /** "i_o", "V_{th}" and "R_1" become a normal run and a subscript run; "$…$" math markers are dropped. */
 export function runs(label: string): Run[] {
-  const s = label.replace(/\$/g, "");
+  // "R1" is a symbol and its index, like "R_1".
+  const s = label.replace(/\$/g, "").replace(/^([A-Za-z])(\d{1,2})(?=\s*=|$)/, "$1_$2")
+    .replace(/[₀-₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ]+/g, (m) => `_{${[...m].map((c) => "0123456789aeoxhklmnpstijruv"["₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ".indexOf(c)]).join("")}}`);
   const out: Run[] = [];
   let buf = "";
   for (let i = 0; i < s.length; i++) {
@@ -49,29 +53,39 @@ export function runs(label: string): Run[] {
 }
 const glyph = (c: string) =>
   /[ilj.,:;'|!()[\]]/.test(c) ? 0.3 : /[frtI ]/.test(c) ? 0.38 : /[mwMWΩ@]/.test(c) ? 0.9 : /[A-Z0-9µ+−=]/.test(c) ? 0.66 : 0.56;
+/** Label source as the shared text module sets it: LaTeX or plain, "V_oc" with the whole word as its subscript. */
+const formatted = new Map<string, string>();
+export function setLabel(label: string): string {
+  let t = formatted.get(label);
+  if (t === undefined) { t = labelMarkup(label.replace(/_([\p{L}\p{N}]{2,})/gu, "_{$1}")); if (formatted.size > 4000) formatted.clear(); formatted.set(label, t); }
+  return t;
+}
 /** A generous width estimate (the widest common UI and book faces), so measured clearances hold in any of them. */
 export function textWidth(label: string, size = LABEL_SIZE) {
+  if (/[\\^]/.test(label) || isStructured(setLabel(label))) return textExtent(setLabel(label), size) * 1.04;
   const parts = runs(label);
   const glyphs = parts.reduce((w, r) => w + [...r.t].reduce((a, c) => a + glyph(c), 0) * (r.sub ? size * 0.72 : size), 0) * 1.08;
   // Never narrower than a plain 0.62 em per character, so wide book faces keep their clearance too.
   return Math.max(glyphs, parts.reduce((w, r) => w + [...r.t].length * (r.sub ? size * 0.72 : size) * 0.62, 0));
 }
-/** One line of label text with its baseline at y. */
+/** The room one label line takes above and below its baseline; fractions and roots take more than a plain line. */
+function lineRoom(label: string): { above: number; below: number } {
+  const plain = { above: LABEL_SIZE * 0.95, below: LINE_H - LABEL_SIZE * 0.95 }, t = setLabel(label);
+  if (!isStructured(t)) return plain;
+  const m = textSpan(t, LABEL_SIZE);
+  return { above: Math.max(plain.above, m.above + 1), below: Math.max(plain.below, m.below + 1) };
+}
+/** One line of label text with its baseline at y. The finished SVG goes through finishText(), which lays out scripts, fractions and italics. */
 export function richText(x: number, y: number, label: string, anchor: "start" | "middle" | "end" = "middle", size = LABEL_SIZE) {
-  let dy = 0, body = "";
-  for (const r of runs(label)) {
-    const shift = r.sub ? size * 0.28 : 0;
-    body += `<tspan${r.sub ? ` font-size="${num(size * 0.72)}"` : ""}${shift !== dy ? ` dy="${num(shift - dy)}"` : ""}>${esc(r.t)}</tspan>`;
-    dy = shift;
-  }
-  return `<text x="${num(x)}" y="${num(y)}" font-family="${FONT}" font-size="${size}" fill="${INK}" text-anchor="${anchor}">${body}</text>`;
+  return `<text x="${num(x)}" y="${num(y)}" font-family="${FONT}" font-size="${size}" fill="${INK}" text-anchor="${anchor}">${esc(setLabel(label)).replace(/&#39;/g, "'")}</text>`;
 }
 /** A block of label lines laid out in box b; the anchor follows the side of the drawing it sits on. */
 export function textBlock(b: Box, lines: string[], anchor: "start" | "middle" | "end") {
   const x = anchor === "start" ? b.x : anchor === "end" ? b.x + b.w : b.x + b.w / 2;
-  return lines.map((l, i) => richText(x, b.y + i * LINE_H + LABEL_SIZE * 0.95, l, anchor)).join("");
+  let y = b.y;
+  return lines.map((l) => { const r = lineRoom(l), out = richText(x, y + r.above, l, anchor); y += r.above + r.below; return out; }).join("");
 }
-export const blockSize = (lines: string[]) => ({ w: Math.max(0, ...lines.map((l) => textWidth(l))), h: lines.length * LINE_H });
+export const blockSize = (lines: string[]) => ({ w: Math.max(0, ...lines.map((l) => textWidth(l))), h: lines.reduce((h, l) => { const r = lineRoom(l); return h + r.above + r.below; }, 0) });
 
 // --- Values ------------------------------------------------------------------
 
@@ -296,6 +310,19 @@ export const wirePath = (segments: Seg[]) =>
   segments.length ? `<path d="${segments.map((s) => `M${num(s.a.x)} ${num(s.a.y)} L${num(s.b.x)} ${num(s.b.y)}`).join(" ")}" fill="none" stroke="${INK}" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round"/>` : "";
 export const dotSvg = (p: Pt) => `<circle cx="${num(p.x)}" cy="${num(p.y)}" r="3.4" fill="${INK}"/>`;
 
+/** An open terminal: a wire that ends without a part. */
+export const terminalSvg = (p: Pt) => `<circle cx="${num(p.x)}" cy="${num(p.y)}" r="3.2" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`;
+/** Wire ends that meet neither another wire, a symbol nor an earth stem. */
+export function openEnds(segments: Seg[], bodies: Box[]): Pt[] {
+  const out: Pt[] = [];
+  segments.forEach((s, i) => { for (const p of [s.a, s.b]) {
+    if (segments.some((o, j) => j !== i && boxSegDistance({ x: p.x, y: p.y, w: 0, h: 0 }, o) < 0.6)) continue;
+    if (bodies.some(b => near({ x: p.x, y: p.y, w: 0, h: 0 }, b, 3))) continue;
+    if (!out.some(q => same(p, q))) out.push(p);
+  } });
+  return out;
+}
+
 // --- Label placement ---------------------------------------------------------
 
 export type Candidate = { box: Box; anchor: "start" | "middle" | "end"; cost: number };
@@ -333,6 +360,13 @@ export function acrossUp(e: Pt, side: 1 | -1): Pt {
   const n = { x: e.y, y: -e.x }, s = (n.y <= 0 ? 1 : -1) * side;
   return { x: n.x * s, y: n.y * s };
 }
+/** Added to a place where a label would read as another part's: as bad as lying on a wire. */
+export const ASTRAY = 1600;
+/** Marks the candidates that stand nearer to another part than to their own, or beyond it. */
+export function keepNear(cands: Candidate[], own: Box[], others: Box[]): Candidate[] {
+  const gap = (a: Box, b: Box) => Math.hypot(Math.max(0, b.x - a.x - a.w, a.x - b.x - b.w), Math.max(0, b.y - a.y - a.h, a.y - b.y - b.h));
+  return cands.map((c) => { const mine = Math.min(...own.map((b) => gap(c.box, b))); return mine > 9 && others.some((o) => gap(c.box, o) < mine - 1) ? { ...c, cost: c.cost + ASTRAY } : c; });
+}
 /** The boxes a symbol covers: one, or a chain of small ones along a slanted symbol so labels can sit beside it. */
 export function bodyBoxes(kind: SymbolKind, c: Pt, e: Pt, scale = 1, iec = false): Box[] {
   if (!isSlanted(e)) return [drawSymbol(kind, c, e, scale, { iec }).box];
@@ -350,7 +384,7 @@ export function aroundSymbol(c: Pt, e: Pt, t: number, half: number, size: { w: n
   const out: Candidate[] = [];
   if (isSlanted(e)) {
     // Beside a slanted symbol: pushed out along its normal until the label's nearest corner clears it.
-    for (const side of [prefer, -prefer as 1 | -1]) for (const [k, step] of [0, 8, 18, 32].entries()) for (const [j, slide] of [0, 0.5, -0.5, 1, -1, 1.8, -1.8].entries()) {
+    for (const side of [prefer, -prefer as 1 | -1]) for (const [k, step] of [0, 8, 18, 32, 50, 72, 100].entries()) for (const [j, slide] of [0, 0.5, -0.5, 1, -1, 1.8, -1.8].entries()) {
       const n = acrossUp(e, side), d = t + CLEAR + step + (Math.abs(n.x) * size.w + Math.abs(n.y) * size.h) / 2, along = slide * Math.max(half, 12);
       out.push({ box: { x: c.x + n.x * d + e.x * along - size.w / 2, y: c.y + n.y * d + e.y * along - size.h / 2, w: size.w, h: size.h }, anchor: "middle", cost: (side === prefer ? 0 : 6) + k * 4 + j * 2 });
     }
@@ -358,7 +392,7 @@ export function aroundSymbol(c: Pt, e: Pt, t: number, half: number, size: { w: n
   }
   const horizontal = Math.abs(e.x) >= Math.abs(e.y);
   for (const side of [prefer, -prefer as 1 | -1]) {
-    for (const [k, step] of [0, 8, 18, 32].entries()) {
+    for (const [k, step] of [0, 8, 18, 32, 50, 72, 100].entries()) {
       for (const [j, slide] of [0, 0.5, -0.5, 1, -1].entries()) {
         const along = slide * Math.max(half, 12);
         if (horizontal) {
