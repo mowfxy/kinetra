@@ -6,7 +6,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderSchematic } from "../../src/diagram/circuit_schematic.js";
+import { layoutSchematic } from "../../src/diagram/circuit_schematic.js";
 import type { ComponentKind } from "../../src/diagram/circuit_schematic.js";
 import { logicTerminals } from "../../src/diagram/logic_schematic.js";
 import { toolkitRouteOrthogonal } from "../../src/toolkit/index.js";
@@ -27,8 +27,8 @@ const TEMPLATE: [ComponentKind, string][] = [["resistor", "resistor"], ["capacit
 for (const [kind, type] of TEMPLATE) for (const rot of [0, 90, 30]) {
   test(`circuits: toolkit ${type} has the template schematic's pin positions (rotation ${rot})`, () => {
     const canvas = { width: 400, height: 300, world: { xMin: -2, xMax: 2, yMin: -1.5, yMax: 1.5 } };
-    const svg = renderSchematic({ ...canvas, components: [{ id: "c", kind, position: { x: 0.2, y: -0.1 }, rotationDeg: rot }], wires: [{ from: { componentId: "c", pin: 0 }, to: { point: { x: -1.8, y: 1.3 } } }, { from: { componentId: "c", pin: 1 }, to: { point: { x: 1.8, y: -1.3 } } }] });
-    const lines = [...svg.matchAll(/<line x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/g)].map(m => ({ x: +m[1]!, y: +m[2]! }));
+    // Clem: the schematic routes its wires as one path, so read the pins from its layout.
+    const lines = layoutSchematic({ ...canvas, components: [{ id: "c", kind, position: { x: 0.2, y: -0.1 }, rotationDeg: rot }], wires: [{ from: { componentId: "c", pin: 0 }, to: { point: { x: -1.8, y: 1.3 } } }, { from: { componentId: "c", pin: 1 }, to: { point: { x: 1.8, y: -1.3 } } }] }).pins.find(p => p.id === "c")!.at;
     const m: ComposeModel = { canvas, elements: [{ id: "c", type, at: { x: 0.2, y: -0.1 }, rotation: rot }] };
     const { ctx } = resolveModel(m);
     for (const [k, pin] of ["pin0", "pin1"].entries()) {

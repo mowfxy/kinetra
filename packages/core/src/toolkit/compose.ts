@@ -83,6 +83,8 @@ function composeInner(model: ComposeModel, report: ComposeReport): ComposeResult
   if (!(world.xMax > world.xMin) || !(world.yMax > world.yMin)) fail("E_INVALID_VALUE", [], "canvas.world must have xMax > xMin and yMax > yMin", { path: "canvas.world", measured: world });
 
   const scene: Scene2DModel = newScene2D({ width: c.width, height: c.height, world, title: model.title, caption: undefined });
+  // Clem: the toolkit places its own labels, so the scene must not move them.
+  scene.fixedLabels = true;
   const t = sceneTransform(scene);
   const view: ViewMap = { toView: p => worldToView(scene, p), toWorld: p => viewToWorld(scene, p), scale: t.sx };
   report.canvas = { width: c.width, height: c.height, world, pxPerWorldUnit: t.sx, worldUnit };

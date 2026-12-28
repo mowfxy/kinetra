@@ -15,11 +15,11 @@
 </marker>
 </defs>
 <line x1="352.57142857142856" y1="65.12857142857149" x2="352.57142857142856" y2="51.98571428571432" stroke="#237f9b" stroke-width="1.6" marker-end="url(#arr-23323337663962-6)" stroke-dasharray=""/>
-<text x="357.57142857142856" y="46.98571428571432" fill="#237f9b" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-effort
-</text>
 <line x1="300" y1="258" x2="300" y2="369.71428571428567" stroke="#555" stroke-width="1.5" stroke-linecap="round"/>
 <rect x="278.64285714285717" y="369.71428571428567" width="42.714285714285666" height="52.57142857142861" fill="#d6e1e6" stroke="#586d78" stroke-width="1" rx="0"/>
+<text x="330.25142857142856" y="34.38571428571433" fill="#237f9b" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+effort
+</text>
 <rect x="284.12" y="429.5857142857143" width="31.759999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="300" y="440.2857142857143" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2 kg

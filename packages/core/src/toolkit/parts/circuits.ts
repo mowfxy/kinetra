@@ -82,7 +82,9 @@ function symbol(type: string, aliases: string[], description: string, spec: Symb
 // --- the wrapped template symbols (geometry identical to circuit_schematic.ts) --------------------
 
 /** Pin offsets of the template symbols, as circuit_schematic.ts defines them. */
-export const TEMPLATE_PINS: Record<ComponentKind, [[number, number], [number, number]]> = {
+// Clem patch: Clem's ComponentKind has more kinds (batteries, dependent sources, meters…) than these wrapped symbols.
+type TemplateKind = Extract<ComponentKind, "resistor" | "capacitor" | "inductor" | "voltage-source" | "current-source" | "switch" | "ground">;
+export const TEMPLATE_PINS: Record<TemplateKind, [[number, number], [number, number]]> = {
   resistor: [[-0.3, 0], [0.3, 0]],
   capacitor: [[-0.15, 0], [0.15, 0]],
   inductor: [[-0.36, 0], [0.36, 0]],
@@ -91,7 +93,7 @@ export const TEMPLATE_PINS: Record<ComponentKind, [[number, number], [number, nu
   switch: [[-0.2, 0], [0.2, 0]],
   ground: [[0, 0], [0, 0]],
 };
-const pinsOf = (k: ComponentKind) => ({ pin0: TEMPLATE_PINS[k][0], pin1: TEMPLATE_PINS[k][1] });
+const pinsOf = (k: TemplateKind) => ({ pin0: TEMPLATE_PINS[k][0], pin1: TEMPLATE_PINS[k][1] });
 
 symbol("resistor", [], "Resistor (zig-zag), as in the template schematic: 0.6 wide, pins pin0/pin1 at ±0.3.", {
   pins: pinsOf("resistor"),

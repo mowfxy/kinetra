@@ -68,20 +68,18 @@ class Parser {
   }
 
   private parseMul(): Expr {
-    let left = this.parsePow();
+    let left = this.parseUnary();
     while (true) {
       this.skip();
       const c = this.src[this.pos];
-      const next = this.src[this.pos + 1] ?? " ";
-      if (c === "*" || c === "�" || c === "/") {
+      if (c === "*" || c === "×" || c === "·" || c === "/") {
         this.pos += 1;
-        const right = this.parsePow();
-        left = c === "*" ? { type: "mul", args: [left, right] } : { type: "div", left, right };
+        const right = this.parseUnary();
+        left = c === "/" ? { type: "div", left, right } : { type: "mul", args: [left, right] };
         continue;
       }
-      // Implicit multiplication
-      if ((/[A-Za-z0-9(]/.test(c ?? "") && /[A-Za-z0-9(]/.test(next) && left.type !== "num" && left.type !== "const") ||
-          (/[A-Za-z0-9)\]]|"/.test(c ?? "") && left.type === "num")) {
+      // Implicit multiplication: 2x, (x+1)x, x y, πr^2 (a digit only after a non-number)
+      if ((/[0-9]/.test(c ?? "") && left.type !== "num") || /[A-Za-z(π]/.test(c ?? "")) {
         const right = this.parsePow();
         left = { type: "mul", args: [left, right] };
         continue;
@@ -91,12 +89,13 @@ class Parser {
     return left;
   }
 
+  // Unary minus binds looser than ^, so -x^2 is -(x^2); the exponent may be signed (2^-x).
   private parsePow(): Expr {
-    const left = this.parseUnary();
+    const left = this.parsePrimary();
     this.skip();
     if (this.src[this.pos] === "^") {
       this.pos += 1;
-      const right = this.parsePow(); // right-associative
+      const right = this.parseUnary(); // right-associative
       return { type: "pow", left, right };
     }
     return left;
@@ -112,7 +111,7 @@ class Parser {
       this.pos += 1;
       return this.parseUnary();
     }
-    return this.parsePrimary();
+    return this.parsePow();
   }
 
   private parsePrimary(): Expr {
@@ -178,22 +177,19 @@ class Parser {
       this.pos += 1;
       return { type: "piecewise", cases, otherwise };
     }
-    if (c === "S" || c === "?") {
+    if (c === "Σ" || c === "∑") {
       this.pos += 1;
       return this.parseSigmaBody("sum");
     }
-    if (c === "?" || c === "?") {
+    if (c === "∏") {
       this.pos += 1;
       return this.parseSigmaBody("prod");
     }
-    if (c === "d" && this.src[this.pos + 1] === "/") {
-      this.pos += 2;
-      const id = this.readIdent();
-      // d/dx(...) differentiates with respect to x: drop the "d" of "dx".
-      const v = id.length > 1 && id[0] === "d" ? id.slice(1) : id;
-      this.skip();
-      if (this.src[this.pos] !== "(") throw new KinetraError("parse", "Expected ( after d/dx");
-      this.pos += 1;
+    const dd = c === "d" ? /^d\/d([A-Za-z_][A-Za-z0-9_]*)\s*\(/.exec(this.src.slice(this.pos)) : null;
+    if (dd) {
+      // d/dx(body): differentiate with respect to x; d/t without "d<var>(" is a plain division
+      this.pos += dd[0].length;
+      const v = dd[1];
       const body = this.parseAdd();
       this.skip();
       if (this.src[this.pos] !== ")") throw new KinetraError("parse", "Expected )");
@@ -207,8 +203,9 @@ class Parser {
       while (j < this.src.length) {
         const x = this.src[j];
         if (/[0-9]/.test(x)) { j += 1; continue; }
-        if (x === "." && !seenDot) { seenDot = true; j += 1; continue; }
-        if ((x === "e" || x === "E") && !seenE) {
+        if (x === "." && !seenDot && this.src[j + 1] !== ".") { seenDot = true; j += 1; continue; }
+        // an exponent needs digits (1e-3); a bare e is Euler's number (2e, 2exp(x))
+        if ((x === "e" || x === "E") && !seenE && /^[+-]?[0-9]/.test(this.src.slice(j + 1, j + 3))) {
           seenE = true;
           j += 1;
           if (this.src[j] === "+" || this.src[j] === "-") j += 1;
@@ -220,12 +217,13 @@ class Parser {
       this.pos = j;
       return num(Number(text));
     }
-    if (c === "p" || c === "p") { this.pos += 1; return pi(); }
+    if (c === "π") { this.pos += 1; return pi(); }
     if (c === "e" && !/[A-Za-z0-9_]/.test(this.src[this.pos + 1] ?? " ")) { this.pos += 1; return e(); }
     if (/[A-Za-z]/.test(c ?? "")) {
       const name = this.readIdent();
       this.skip();
-      if (this.src[this.pos] === "(") {
+      // A single letter before ( is a variable times the bracket (x(x+1), a(b+c)); longer names are calls.
+      if (this.src[this.pos] === "(" && name.length > 1) {
         this.pos += 1;
         const args: Expr[] = [];
         this.skip();
@@ -241,6 +239,7 @@ class Parser {
         this.pos += 1;
         return { type: "fn", name: name as FnName, args };
       }
+      if (name === "pi") return pi();
       return vr(name);
     }
     throw new KinetraError("parse", `Unexpected "${c}" at ${this.pos}`);
@@ -252,18 +251,16 @@ class Parser {
     this.skip();
     if (this.src[this.pos] !== "=") throw new KinetraError("parse", "Expected = in sum");
     this.pos += 1;
-    const from = this.parseAdd();
+    // Bounds are single factors (1, n, -2, (2n)) so implicit multiplication cannot swallow "to" or the "(" body.
+    const from = this.parseUnary();
     this.skip();
-    if (this.src[this.pos] !== "to" && this.src[this.pos + 1] !== " ") {
-      // accept "to" or "..."
-    }
     let to: Expr;
     if (this.src[this.pos] === "." && this.src[this.pos + 1] === "." && this.src[this.pos + 2] === ".") {
       this.pos += 3;
-      to = this.parseAdd();
+      to = this.parseUnary();
     } else if (this.src.startsWith("to", this.pos)) {
       this.pos += 2;
-      to = this.parseAdd();
+      to = this.parseUnary();
     } else {
       throw new KinetraError("parse", "Expected `to` or `...` in sum");
     }

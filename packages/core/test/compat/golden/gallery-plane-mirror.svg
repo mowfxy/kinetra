@@ -56,16 +56,16 @@ plane mirror
 </marker>
 </defs>
 <line x1="232.85714285714286" y1="227" x2="232.85714285714286" y2="171.28571428571428" stroke="#333" stroke-width="1.6" marker-end="url(#arr-23333333-29)" stroke-dasharray=""/>
+<defs>
+<marker id="arr-23333837373563-31" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#38775c"/>
+</marker>
+</defs>
+<line x1="567.1428571428571" y1="227" x2="567.1428571428571" y2="171.28571428571428" stroke="#38775c" stroke-width="1.6" marker-end="url(#arr-23333837373563-31)" stroke-dasharray="4 4"/>
 <rect x="179.21714285714285" y="148.5857142857143" width="46.64" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="224.85714285714283" y="159.28571428571428" fill="#222" font-size="12" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 object
 </text>
-<defs>
-<marker id="arr-23333837373563-33" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-<path d="M0,0 L7,3.5 L0,7 Z" fill="#38775c"/>
-</marker>
-</defs>
-<line x1="567.1428571428571" y1="227" x2="567.1428571428571" y2="171.28571428571428" stroke="#38775c" stroke-width="1.6" marker-end="url(#arr-23333837373563-33)" stroke-dasharray="4 4"/>
 <rect x="574.1428571428571" y="148.5857142857143" width="98.72" height="14.799999999999999" fill="#ffffff" stroke="none"/>
 <text x="575.1428571428571" y="159.28571428571428" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 virtual image

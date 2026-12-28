@@ -135,7 +135,7 @@ test("expr: the toolkit evaluates -3^2 as -9 and reads a number right before ')'
   close(q("sqrt(16)"), 4);
   close(q("max(1, 2)"), 2);
   close(q("(a + 50 cm)"), 2.5);
-  // The workaround is needed: Kinetra's own parser (unchanged) reads these differently.
+  // Clem patches the core parser so unary minus binds looser than ^; the toolkit agrees with it.
   const raw = (s: string) => evaluate(parseExpr(s), { vars: {} });
-  assert.notEqual(raw("-3^2"), -9, "the core parser binds unary minus tighter than ^ (documented quirk)");
+  close(raw("-3^2"), -9);
 });
