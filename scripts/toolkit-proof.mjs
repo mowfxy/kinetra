@@ -19,11 +19,11 @@ fs.mkdirSync(reportDir, { recursive: true });
 const only = process.argv[2];
 
 function findChrome() {
-  const c = [process.env.KINETRA_CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
+  const c = [process.env.KINETRA_CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
   return c.find(p => p && fs.existsSync(p));
 }
 const chrome = findChrome();
-const shot = (file, w, h, png) => chrome && spawnSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--window-size=${w},${h}`, `--screenshot=${png}`, pathToFileURL(file).href]);
+const shot = (file, w, h, png) => chrome && spawnSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), `--window-size=${w},${h}`, `--screenshot=${png}`, pathToFileURL(file).href]);
 
 let failed = 0;
 const done = [];
@@ -41,18 +41,22 @@ for (const name of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) 
   const svgPath = resolve(outDir, `${base}.svg`);
   fs.writeFileSync(svgPath, r.svg);
   fs.writeFileSync(resolve(reportDir, `${base}.report.json`), JSON.stringify(r.report, null, 2) + '\n');
-  if (only || process.env.PROOF_PNG) shot(svgPath, m.canvas.width, m.canvas.height, resolve(outDir, `${base}.png`));
-  done.push({ base, w: m.canvas.width, h: m.canvas.height });
+  // compose() trims the figure to its drawing.
+  const [, w, h] = r.svg.match(/ width="(\d+)" height="(\d+)">/).map(Number);
+  if (only || process.env.PROOF_PNG) shot(svgPath, w, h, resolve(outDir, `${base}.png`));
+  done.push({ base, w, h });
   console.log(`ok   ${base}: ${r.report.checks.length} checks (${r.report.checks.map(c => c.id ?? c.type).join(', ')}), ${r.report.labels.length} labels, ${r.report.gate.pairsTested} pairs, ${r.report.gate.collisions} collisions`);
 }
 if (!only && done.length) {
   // Contact sheet: every proof diagram at half size in a 3-column grid.
-  const cells = done.map(d => `<figure><img src="proof/${d.base}.svg" width="${d.w / 2}" height="${d.h / 2}"><figcaption>${d.base}</figcaption></figure>`).join('\n');
-  const html = `<!doctype html><meta charset="utf-8"><title>Toolkit proof set</title><style>body{margin:12px;font:12px Arial,sans-serif;background:#fff;display:grid;grid-template-columns:repeat(3,440px);gap:10px}figure{margin:0;border:1px solid #ddd;padding:4px}img{display:block;max-width:430px;height:auto}figcaption{color:#555;margin-top:2px}</style>\n${cells}\n`;
+  const shown = d => { const k = Math.min(0.5, 430 / d.w); return { w: Math.round(d.w * k), h: Math.round(d.h * k) }; };
+  const cells = done.map(d => `<figure><img src="proof/${d.base}.svg" width="${shown(d).w}" height="${shown(d).h}"><figcaption>${d.base}</figcaption></figure>`).join('\n');
+  const html = `<!doctype html><meta charset="utf-8"><title>Toolkit proof set</title><style>body{margin:12px;font:12px Arial,sans-serif;background:#fff;display:grid;grid-template-columns:repeat(3,440px);gap:10px}figure{margin:0;border:1px solid #ddd;padding:4px}img{display:block;margin:0 auto;max-width:430px;height:auto}figcaption{color:#555;margin-top:2px}</style>\n${cells}\n`;
   const page = resolve(outDir, '..', 'proof.html');
   fs.writeFileSync(page, html);
-  const rows = Math.ceil(done.length / 3);
-  shot(page, 1380, rows * 330 + 40, resolve(outDir, '..', 'proof.png'));
+  // Row heights follow the tallest figure of each row, plus its frame and name.
+  const height = done.reduce((sum, _, i) => (i % 3 ? sum : sum + Math.max(...done.slice(i, i + 3).map(d => shown(d).h)) + 38), 24);
+  shot(page, 1380, height, resolve(outDir, '..', 'proof.png'));
   console.log(`contact sheet: ${done.length} diagrams -> docs/toolkit/contact-sheet/proof.html${chrome ? ' + proof.png' : ''}`);
 }
 process.exitCode = failed ? 1 : 0;

@@ -22,7 +22,11 @@ test("style contract: checker rejects off-contract SVG", () => {
   assert.ok(rules(svg.replace('stroke="#1f4f8b"', 'stroke="#ff00ff"')).has("palette"));
   assert.ok(rules(svg.replace('font-family="Arial, Helvetica, sans-serif"', 'font-family="Comic Sans"')).has("font"));
   assert.ok(rules(svg.replace('stroke-width="1.6"', 'stroke-width="4.2"')).has("stroke-width"));
-  assert.ok(rules(svg.replace('refX="6"', 'refX="5"')).has("marker"));
+  assert.ok(rules(svg.replace(/refX="[^"]*"/, 'refX="5"')).has("marker"));
+  assert.ok(rules(svg.replace(/(<marker id="arr-[0-9a-f]+-\d+-)\d+/, "$11")).has("marker"));
+  assert.ok(rules(svg.replace(/(marker-end="[^"]*"[^>]*) stroke-dasharray="[^"]*"/, "$1").replace(/ stroke-dasharray="[^"]*"([^>]*marker-end=)/, "$1")).has("dash"));
+  assert.ok(rules(svg.replace(/viewBox="(-?\d+)/, (_, n) => `viewBox="${Number(n) + 1}`)).has("background"));
+  assert.ok(rules(svg.replace('font-style="italic"', 'font-style="oblique"')).size > 0);
   assert.ok(rules(svg.replace('<?xml version="1.0" encoding="UTF-8"?>', "")).has("root"));
   assert.ok(rules(svg.replace("</svg>", "<circle cx=\"NaN\"/></svg>")).has("finite"));
 });

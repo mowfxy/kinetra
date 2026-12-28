@@ -1,49 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
-
-<rect x="0" y="0" width="800" height="400" fill="#fff"/>
-<g>
-<text x="400" y="18" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
-RLC low-pass
-</text>
-<line x1="59" y1="300" x2="650" y2="100" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="41" y1="300" x2="235" y2="300" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="265" y1="300" x2="432" y2="300" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="468" y1="300" x2="642.5" y2="200" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="657.5" y1="200" x2="650" y2="100" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
-<g data-component="V1" transform="matrix(50 0 0 -50 50 300)">
-<circle cx="0" cy="0" r="0.18" fill="#fff" stroke="#222" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-<line x1="-0.126" y1="0" x2="-0.036" y2="0" stroke="#222" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-<line x1="-0.081" y1="-0.045" x2="-0.081" y2="0.045" stroke="#222" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-<line x1="0.036" y1="0" x2="0.126" y2="0" stroke="#222" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-</g>
-<text x="50" y="275" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-V (5V)
-</text>
-<g data-component="R1" transform="matrix(50 0 0 -50 250 300)">
-<path d="M -0.3 0 l 0.06 -0.18 l 0.12 0.36 l 0.12 -0.36 l 0.12 0.36 l 0.12 -0.36 l 0.06 0.18" fill="none" stroke="#222" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-</g>
-<text x="250" y="275" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-R (100Ohm)
-</text>
-<g data-component="L1" transform="matrix(50 0 0 -50 450 300)">
-<path d="M -0.36 0 a 0.09 0.09 0 0 1 0.18 0 a 0.09 0.09 0 0 1 0.18 0 a 0.09 0.09 0 0 1 0.18 0 a 0.09 0.09 0 0 1 0.18 0" fill="none" stroke="#222" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-</g>
-<text x="450" y="275" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-L (0.01H)
-</text>
-<g data-component="C1" transform="matrix(50 0 0 -50 650 200)">
-<line x1="-0.15" y1="-0.15" x2="-0.15" y2="0.15" stroke="#222" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
-<line x1="0.15" y1="-0.15" x2="0.15" y2="0.15" stroke="#222" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
-</g>
-<text x="650" y="175" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-C (0.000001F)
-</text>
-<g data-component="G1" transform="matrix(50 0 0 -50 650 100)">
-<line x1="0" y1="0" x2="0" y2="-0.2" stroke="#222" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-<line x1="-0.15" y1="-0.2" x2="0.15" y2="-0.2" stroke="#222" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
-<line x1="-0.1" y1="-0.27" x2="0.1" y2="-0.27" stroke="#222" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-<line x1="-0.05" y1="-0.34" x2="0.05" y2="-0.34" stroke="#222" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-</g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.91 52 684 293" width="684" height="293">
+<rect x="7.91" y="52" width="684" height="293" fill="#fff"/>
+<text x="349.46" y="74" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#1b1d21" text-anchor="middle">RLC low-pass</text><path d="M673 200 L655 200 M673 200 L673 100 M673 100 L59 100 M59 300 L59 100 M41 300 L41 327 M41 327 L77 327 M77 327 L77 300 M77 300 L235 300 M265 300 L432 300 M468 300 L627 300 M627 300 L627 200 M627 200 L645 200" fill="none" stroke="#1b1d21" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g data-component="V1"><circle cx="50" cy="300" r="9" fill="#fff" stroke="#1b1d21" stroke-width="1.6"/><path d="M52.12 300 H56.35 M54.24 297.88 V302.12" stroke="#1b1d21" stroke-width="1.4" stroke-linecap="round"/><path d="M43.65 300 H47.88" stroke="#1b1d21" stroke-width="1.4" stroke-linecap="round"/></g><g data-component="R1"><path d="M235 300 L237.5 295.63 L242.5 304.38 L247.5 295.63 L252.5 304.38 L257.5 295.63 L262.5 304.38 L265 300" fill="none" stroke="#1b1d21" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g><g data-component="L1"><path d="M432 300 L432.22 298.61 L432.86 297.35 L433.85 296.36 L435.11 295.72 L436.5 295.5 L437.89 295.72 L439.15 296.36 L440.14 297.35 L440.78 298.61 L441 300 L441 300 L441.22 298.61 L441.86 297.35 L442.85 296.36 L444.11 295.72 L445.5 295.5 L446.89 295.72 L448.15 296.36 L449.14 297.35 L449.78 298.61 L450 300 L450 300 L450.22 298.61 L450.86 297.35 L451.85 296.36 L453.11 295.72 L454.5 295.5 L455.89 295.72 L457.15 296.36 L458.14 297.35 L458.78 298.61 L459 300 L459 300 L459.22 298.61 L459.86 297.35 L460.85 296.36 L462.11 295.72 L463.5 295.5 L464.89 295.72 L466.15 296.36 L467.14 297.35 L467.78 298.61 L468 300" fill="none" stroke="#1b1d21" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g><g data-component="C1"><path d="M645 186 L645 214" fill="none" stroke="#1b1d21" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M655 186 L655 214" fill="none" stroke="#1b1d21" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g><g data-component="G1"><path d="M650 100 V114" stroke="#1b1d21" stroke-width="1.6"/><path d="M637 114 H663" stroke="#1b1d21" stroke-width="1.6" stroke-linecap="round"/><path d="M642 119 H658" stroke="#1b1d21" stroke-width="1.6" stroke-linecap="round"/><path d="M646.5 124 H653.5" stroke="#1b1d21" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="650" cy="100" r="3.4" fill="#1b1d21"/><text x="38" y="264.35" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="13" fill="#1b1d21" text-anchor="middle" font-style="italic">V</text><text x="38" y="280.35" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="13" fill="#1b1d21" text-anchor="middle">5 V</text><text x="250" y="268.35" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="13" fill="#1b1d21" text-anchor="middle" font-style="italic">R</text><text x="250" y="284.35" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="13" fill="#1b1d21" text-anchor="middle">100 Ω</text><text x="450" y="267.35" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="13" fill="#1b1d21" text-anchor="middle" font-style="italic">L</text><text x="450" y="283.35" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="13" fill="#1b1d21" text-anchor="middle">10 mH</text><text x="644" y="158.35" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="13" fill="#1b1d21" text-anchor="middle" font-style="italic">C</text><text x="644" y="174.35" font-family="'Mowafy Sans','Segoe UI',Arial,Helvetica,sans-serif" font-size="13" fill="#1b1d21" text-anchor="middle">1 µF</text>
 </svg>

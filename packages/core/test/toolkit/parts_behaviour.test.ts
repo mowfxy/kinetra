@@ -6,7 +6,8 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderSchematic } from "../../src/diagram/circuit_schematic.js";
+import { layoutSchematic } from "../../src/diagram/circuit_schematic.js";
+import { drawSymbol } from "../../src/diagram/schematic_kit.js";
 import type { ComponentKind } from "../../src/diagram/circuit_schematic.js";
 import { logicTerminals } from "../../src/diagram/logic_schematic.js";
 import { toolkitRouteOrthogonal } from "../../src/toolkit/index.js";
@@ -27,8 +28,8 @@ const TEMPLATE: [ComponentKind, string][] = [["resistor", "resistor"], ["capacit
 for (const [kind, type] of TEMPLATE) for (const rot of [0, 90, 30]) {
   test(`circuits: toolkit ${type} has the template schematic's pin positions (rotation ${rot})`, () => {
     const canvas = { width: 400, height: 300, world: { xMin: -2, xMax: 2, yMin: -1.5, yMax: 1.5 } };
-    const svg = renderSchematic({ ...canvas, components: [{ id: "c", kind, position: { x: 0.2, y: -0.1 }, rotationDeg: rot }], wires: [{ from: { componentId: "c", pin: 0 }, to: { point: { x: -1.8, y: 1.3 } } }, { from: { componentId: "c", pin: 1 }, to: { point: { x: 1.8, y: -1.3 } } }] });
-    const lines = [...svg.matchAll(/<line x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/g)].map(m => ({ x: +m[1]!, y: +m[2]! }));
+    // Clem: the schematic routes its wires as one path, so read the pins from its layout.
+    const lines = layoutSchematic({ ...canvas, components: [{ id: "c", kind, position: { x: 0.2, y: -0.1 }, rotationDeg: rot }], wires: [{ from: { componentId: "c", pin: 0 }, to: { point: { x: -1.8, y: 1.3 } } }, { from: { componentId: "c", pin: 1 }, to: { point: { x: 1.8, y: -1.3 } } }] }).pins.find(p => p.id === "c")!.at;
     const m: ComposeModel = { canvas, elements: [{ id: "c", type, at: { x: 0.2, y: -0.1 }, rotation: rot }] };
     const { ctx } = resolveModel(m);
     for (const [k, pin] of ["pin0", "pin1"].entries()) {
@@ -41,11 +42,15 @@ for (const [kind, type] of TEMPLATE) for (const rot of [0, 90, 30]) {
 test("circuits: the toolkit resistor zig-zag has the template path's vertices and stroke width", () => {
   const m: ComposeModel = { canvas: { width: 400, height: 300, world: { xMin: -2, xMax: 2, yMin: -1.5, yMax: 1.5 } }, elements: [{ id: "R", type: "resistor", at: { x: 0, y: 0 } }] };
   const { ctx, res } = resolveModel(m);
-  const shapes = res.defs.get("R")!.draw(res.instances.get("R")!, ctx).filter(s => s.kind === "segment") as { from: { x: number; y: number }; to: { x: number; y: number }; width?: number }[];
-  // Template: M -0.3 0 l 0.06 -0.18 l 0.12 0.36 l 0.12 -0.36 l 0.12 0.36 l 0.12 -0.36 l 0.06 0.18 (circuit_schematic.ts).
-  const exp = [[-0.3, 0], [-0.24, -0.18], [-0.12, 0.18], [0, -0.18], [0.12, 0.18], [0.24, -0.18], [0.3, 0]];
-  shapes.forEach((s, k) => { close(s.from.x, exp[k]![0]!); close(s.from.y, exp[k]![1]!); close(s.to.x, exp[k + 1]![0]!); close(s.to.y, exp[k + 1]![1]!); assert.equal(s.width, 1.4); });
-  assert.equal(shapes.length, 6);
+  const shapes = res.defs.get("R")!.draw(res.instances.get("R")!, ctx);
+  const zig = shapes.filter(s => s.kind === "polyline") as { points: { x: number; y: number }[]; width?: number }[];
+  // One joined path, with the vertices drawSymbol paints for the schematic template (48 px there is 0.6 units here).
+  const template = drawSymbol("resistor", { x: 0, y: 0 }, { x: 1, y: 0 }).svg.match(/d="([^"]*)"/)![1]!;
+  const exp = [...template.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(m => [Number(m[1]) / 80, -Number(m[2]) / 80]);
+  assert.equal(zig.length, 1); assert.equal(exp.length, 8); assert.equal(zig[0]!.points.length, 8);
+  zig[0]!.points.forEach((p, k) => { close(p.x, exp[k]![0]!, 1e-9); close(p.y, exp[k]![1]!, 1e-9); });
+  assert.equal(zig[0]!.width, 1.6);
+  assert.equal(shapes.filter(s => s.kind === "segment").length, 0, "nothing of the zig-zag is drawn as loose segments");
 });
 
 test("circuits: span extends the leads symmetrically and keeps the pins on the axis", () => {

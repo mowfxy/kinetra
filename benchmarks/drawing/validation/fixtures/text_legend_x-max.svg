@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+<rect x="0" y="0" width="800" height="500" fill="#fff"/>
+<g>
+<rect x="361.95" y="227.32" width="76.09999999999997" height="45.35999999999996" fill="#fff" stroke="#aaa" stroke-width="1" rx="0"/>
+<line x1="367.95" y1="240.91000000000003" x2="389.95" y2="240.91000000000003" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="400.4655" y="234.91" width="23.499829999999974" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="412.215415" y="244.76" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+x<tspan font-size="8" dy="3.3">max</tspan>
+</text>
+<line x1="367.95" y1="259.09000000000003" x2="389.95" y2="259.09000000000003" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="400.46549999999996" y="253.09000000000006" width="27.069000000000017" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="413.99999999999994" y="262.94000000000005" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+other
+</text>
+</g>
+</svg>

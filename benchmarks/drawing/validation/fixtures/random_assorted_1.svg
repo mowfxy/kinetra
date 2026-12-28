@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+<rect x="0" y="0" width="800" height="500" fill="#fff"/>
+<g>
+<text x="400" y="16" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Assorted parts
+</text>
+<rect x="51.574999999999996" y="387.175" width="96.85" height="50.64999999999998" fill="none" stroke="#222" stroke-width="1" rx="0"/>
+<ellipse cx="100" cy="257.5" rx="28.9" ry="28.9" fill="none" stroke="#222" stroke-width="1"/>
+<rect x="77.5" y="84.99999999999994" width="45.000000000000014" height="35.00000000000006" fill="#d6e1e6" stroke="#586d78" stroke-width="1" rx="0"/>
+<rect x="95.002" y="95.99999999999999" width="9.995999999999995" height="14.799999999999999" fill="#d6e1e6" stroke="none"/>
+<text x="100" y="106.69999999999999" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+m
+</text>
+<rect x="255.25000000000003" y="382.79999999999995" width="89.49999999999997" height="59.400000000000034" fill="none" stroke="#222" stroke-width="1" rx="0"/>
+<ellipse cx="300" cy="257.5" rx="38.95" ry="38.95" fill="none" stroke="#222" stroke-width="1"/>
+<ellipse cx="300" cy="102.5" rx="36.9" ry="36.9" fill="none" stroke="#222" stroke-width="1"/>
+<ellipse cx="500" cy="412.5" rx="36.35" ry="36.35" fill="none" stroke="#222" stroke-width="1"/>
+<rect x="468.65" y="229.075" width="62.69999999999993" height="56.85000000000008" fill="none" stroke="#222" stroke-width="1" rx="0"/>
+<rect x="474.65000000000003" y="81.375" width="50.69999999999999" height="42.25" fill="none" stroke="#222" stroke-width="1" rx="0"/>
+<ellipse cx="700" cy="412.5" rx="26.6" ry="26.6" fill="none" stroke="#222" stroke-width="1"/>
+<ellipse cx="700" cy="257.5" rx="15" ry="15" fill="#fff" stroke="#2679a0" stroke-width="1"/>
+<line x1="692.5" y1="257.5" x2="707.5" y2="257.5" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round"/>
+<defs>
+<marker id="arr-23323232-15" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#222"/>
+</marker>
+</defs>
+<line x1="670" y1="122.5" x2="717.5748845223748" y2="86.18673985053516" stroke="#222" stroke-width="1.6" marker-end="url(#arr-23323232-15)" stroke-dasharray=""/>
+<rect x="91.56" y="404.53000000000003" width="15.141440000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="92.56" y="415.23" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+A<tspan font-size="9" dy="3.6">2</tspan>
+</text>
+<rect x="87.84" y="249.53000000000003" width="20.938879999999997" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="88.84" y="260.23" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+R<tspan font-size="9" dy="3.6">11</tspan>
+</text>
+<rect x="291.56" y="404.53000000000003" width="15.801440000000014" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="292.56" y="415.23" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+C<tspan font-size="9" dy="3.6">3</tspan>
+</text>
+<rect x="291.56" y="249.53000000000003" width="15.141439999999989" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="292.56" y="260.23" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+B<tspan font-size="9" dy="3.6">9</tspan>
+</text>
+<rect x="291.56" y="94.53000000000002" width="15.141439999999989" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="292.56" y="105.23000000000002" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+A<tspan font-size="9" dy="3.6">9</tspan>
+</text>
+<rect x="487.84" y="404.53000000000003" width="20.938879999999983" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="488.84" y="415.23" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+R<tspan font-size="9" dy="3.6">12</tspan>
+</text>
+<rect x="491.56" y="249.53000000000003" width="15.801440000000014" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="492.56" y="260.23" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+D<tspan font-size="9" dy="3.6">5</tspan>
+</text>
+<rect x="487.84" y="94.53000000000002" width="21.61088000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="488.84" y="105.23000000000002" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Q<tspan font-size="9" dy="3.6">11</tspan>
+</text>
+<rect x="691.56" y="404.53000000000003" width="15.801439999999957" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="692.56" y="415.23" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+D<tspan font-size="9" dy="3.6">4</tspan>
+</text>
+<rect x="716.8" y="224.42000000000002" width="16.473439999999982" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="717.8" y="235.12" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Q<tspan font-size="9" dy="3.6">6</tspan>
+</text>
+<rect x="723.8748845223747" y="63.60673985053511" width="15.801439999999957" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="724.8748845223747" y="74.30673985053511" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+D<tspan font-size="9" dy="3.6">7</tspan>
+</text>
+</g>
+</svg>

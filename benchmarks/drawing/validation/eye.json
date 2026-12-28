@@ -1,0 +1,456 @@
+{
+ "about": "What the eye found in each frozen drawing: the number of real faults of each kind. Every drawing was looked at as a picture, enlarged, with the judge's marks beside it and with an eye for faults it had not marked. Matters of definition rather than eyesight (contrast ratios, share of canvas, pixel offsets) were confirmed by recomputing the number. An entry above the judge's own count is a fault it overlooks.",
+ "notes": {
+  "template/plot/0": "the curve clips the corner of the legend; too small for the line-through-symbol check"
+ },
+ "drawings": {
+  "template/optics/0": {
+   "off-centre": 1
+  },
+  "template/optics/1": {
+   "off-centre": 1
+  },
+  "template/optics/2": {},
+  "template/projectile/0": {
+   "text-on-line": 3,
+   "low-contrast": 1
+  },
+  "template/projectile/1": {
+   "text-on-line": 4,
+   "low-contrast": 1
+  },
+  "template/projectile/2": {
+   "text-on-line": 3,
+   "low-contrast": 1
+  },
+  "template/freebody/0": {
+   "poor-fill": 1
+  },
+  "template/freebody/1": {
+   "poor-fill": 1
+  },
+  "template/freebody/2": {
+   "poor-fill": 1
+  },
+  "template/pulley/0": {},
+  "template/pulley/1": {},
+  "template/pulley/2": {},
+  "template/netlist/0": {},
+  "template/netlist/1": {},
+  "template/netlist/2": {},
+  "template/netlist-crowded/0": {},
+  "template/netlist-crowded/1": {},
+  "template/netlist-crowded/2": {},
+  "template/schematic/0": {
+   "wire-loop": 1
+  },
+  "template/schematic/1": {
+   "wire-loop": 1
+  },
+  "template/schematic/2": {},
+  "template/logic/0": {
+   "line-through-symbol": 4,
+   "off-centre": 1,
+   "poor-fill": 1,
+   "connectivity": 1
+  },
+  "template/logic/1": {
+   "line-through-symbol": 5,
+   "off-centre": 1,
+   "poor-fill": 1
+  },
+  "template/logic/2": {
+   "line-through-symbol": 6,
+   "connectivity": 2
+  },
+  "template/timing/0": {},
+  "template/timing/1": {},
+  "template/timing/2": {},
+  "template/plot/0": {
+   "markup-visible": 2,
+   "line-through-symbol": 1
+  },
+  "template/plot/1": {
+   "line-through-symbol": 1,
+   "backdrop-hides": 2
+  },
+  "template/plot/2": {
+   "line-through-symbol": 1
+  },
+  "template/scene3d/0": {
+   "text-on-line": 2,
+   "off-centre": 1,
+   "poor-fill": 1,
+   "placement": 1,
+   "arrow-length": 1
+  },
+  "template/scene3d/1": {
+   "text-on-line": 2,
+   "poor-fill": 1,
+   "placement": 1
+  },
+  "template/scene3d/2": {
+   "text-on-line": 1,
+   "off-centre": 1,
+   "poor-fill": 1,
+   "placement": 1,
+   "arrow-length": 1
+  },
+  "part/dimension/0": {},
+  "part/fieldGrid/0": {},
+  "part/flipFlop/0": {},
+  "part/hinge/0": {
+   "part-covered": 1
+  },
+  "part/hinge/1": {
+   "part-covered": 1
+  },
+  "part/hinge/2": {
+   "part-covered": 1
+  },
+  "part/hinge/3": {
+   "part-covered": 1
+  },
+  "part/legend/0": {},
+  "part/magnet/0": {
+   "low-contrast": 2
+  },
+  "part/table/0": {},
+  "example/toolkit/kcl-node": {
+   "off-centre": 1
+  },
+  "example/toolkit/parts/beam-reactions": {
+   "off-centre": 1
+  },
+  "example/toolkit/parts/feedback-loop": {},
+  "example/toolkit/parts/fsm-sequence-detector": {},
+  "example/toolkit/parts/half-adder": {},
+  "example/toolkit/parts/rc-circuit": {},
+  "example/toolkit/proof/01-beam-shear-moment": {},
+  "example/toolkit/proof/02-truss-method-of-joints": {},
+  "example/toolkit/proof/04-incline-friction": {},
+  "example/toolkit/proof/06-mass-spring-damper-response": {},
+  "example/toolkit/proof/07-mohr-circle": {},
+  "example/toolkit/proof/08-stress-strain": {},
+  "example/toolkit/proof/11-pump-tank-system": {
+   "leaning-line": 1
+  },
+  "example/toolkit/proof/12-venturi-bernoulli": {
+   "low-contrast": 1
+  },
+  "example/toolkit/proof/13-refraction-tir": {},
+  "example/toolkit/proof/17-wheatstone-bridge": {},
+  "example/toolkit/proof/20-three-phase-phasors": {},
+  "example/toolkit/proof/22-step-response": {},
+  "example/toolkit/proof/24-feedback-block-diagram": {},
+  "example/toolkit/proof/25-moore-fsm": {},
+  "example/toolkit/proof/26-karnaugh-map": {},
+  "example/toolkit/proof/27-cpu-datapath": {
+   "leaning-line": 4,
+   "placement": 4
+  },
+  "example/toolkit/proof/28-flowchart": {
+   "label-off-centre": 1
+  },
+  "example/toolkit/proof/30-minkowski-diagram": {
+   "low-contrast": 1
+  },
+  "gallery/atwood": {},
+  "gallery/charged-rods": {
+   "low-contrast": 3
+  },
+  "gallery/concave-mirror": {
+   "backdrop-hides": 1
+  },
+  "gallery/converging-lens": {
+   "off-centre": 1
+  },
+  "gallery/convex-mirror": {},
+  "gallery/incline-freebody": {
+   "poor-fill": 1
+  },
+  "gallery/lens-at-focus": {
+   "off-centre": 1
+  },
+  "gallery/plane-mirror": {},
+  "gallery/projectile": {
+   "text-on-line": 2,
+   "low-contrast": 1
+  },
+  "gallery/radial-field": {
+   "text-on-line": 1,
+   "low-contrast": 1
+  },
+  "gallery/rc-circuit": {
+   "dangling-end": 1
+  },
+  "gallery/virtual-lens-image": {},
+  "random/flow/1": {},
+  "random/flow-crowded/1": {},
+  "random/forces/1": {},
+  "random/points-crowded/1": {},
+  "random/assorted/1": {},
+  "random/plots/1": {},
+  "random/tangle/1": {},
+  "text/title/x-max": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/title/ohms": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/title/friction": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/title/plain": {},
+  "text/caption/x-max": {},
+  "text/caption/ohms": {},
+  "text/caption/friction": {},
+  "text/caption/plain": {},
+  "text/arrow-label/x-max": {},
+  "text/arrow-label/ohms": {},
+  "text/arrow-label/friction": {},
+  "text/arrow-label/plain": {},
+  "text/point-label/x-max": {},
+  "text/point-label/ohms": {},
+  "text/point-label/friction": {},
+  "text/point-label/plain": {},
+  "text/box-text/x-max": {},
+  "text/box-text/ohms": {},
+  "text/box-text/friction": {},
+  "text/box-text/plain": {},
+  "text/connector-label/x-max": {},
+  "text/connector-label/ohms": {},
+  "text/connector-label/friction": {},
+  "text/connector-label/plain": {},
+  "text/legend/x-max": {},
+  "text/legend/ohms": {},
+  "text/legend/friction": {},
+  "text/legend/plain": {},
+  "text/table/x-max": {},
+  "text/table/ohms": {},
+  "text/table/friction": {},
+  "text/table/plain": {},
+  "text/axis-label/x-max": {},
+  "text/axis-label/ohms": {},
+  "text/axis-label/friction": {},
+  "text/axis-label/plain": {},
+  "text/free-body-force/x-max": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/free-body-force/sum": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/free-body-force/degrees": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/free-body-force/plain": {},
+  "text/free-body-name/x-max": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/free-body-name/sum": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/free-body-name/degrees": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/free-body-name/plain": {},
+  "text/rod-name/x-max": {
+   "low-contrast": 3,
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/rod-name/sum": {
+   "low-contrast": 3,
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/rod-name/degrees": {
+   "low-contrast": 3,
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/rod-name/plain": {
+   "low-contrast": 3
+  },
+  "text/circuit-part/x-max": {},
+  "text/circuit-part/sum": {},
+  "text/circuit-part/degrees": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/circuit-part/plain": {},
+  "text/circuit-current/x-max": {},
+  "text/circuit-current/sum": {},
+  "text/circuit-current/degrees": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/circuit-current/plain": {},
+  "text/timing-note/x-max": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/timing-note/sum": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/timing-note/degrees": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/timing-note/plain": {},
+  "text/plot-title/x-max": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/plot-title/sum": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/plot-title/degrees": {
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/plot-title/plain": {},
+  "text/3D-object/x-max": {
+   "text-on-line": 1,
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/3D-object/sum": {
+   "text-on-line": 1,
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/3D-object/degrees": {
+   "text-on-line": 1,
+   "markup-visible": 1,
+   "text-wrong": 1
+  },
+  "text/3D-object/plain": {
+   "text-on-line": 1
+  }
+ },
+ "heldOut": {
+  "summary": "In drawings not used while the checks were written, 143 marked faults were enlarged and looked at; 136 were real. The seven others had three causes, all since corrected: crossings and near-alignments in pages strewn at random by the benchmark, and two forces 11 degrees apart matched to each other. The last review (seed 5, after the first corrections) had 1 false alarm in 26 marks of the general checks and none in 40 on text samples. Of 73 unmarked drawings, two had a small fault the judge overlooked.",
+  "seed": 3,
+  "looked": "up to 7 marked faults per check, spread over families, and 45 unmarked drawings taken at even intervals",
+  "checks": {
+   "text-on-text": {
+    "flagged": 7,
+    "confirmed": 7
+   },
+   "text-on-line": {
+    "flagged": 24,
+    "confirmed": 24
+   },
+   "backdrop-hides": {
+    "flagged": 6,
+    "confirmed": 6
+   },
+   "line-through-symbol": {
+    "flagged": 9,
+    "confirmed": 9
+   },
+   "leaning-line": {
+    "flagged": 5,
+    "confirmed": 5
+   },
+   "dangling-end": {
+    "flagged": 7,
+    "confirmed": 7
+   },
+   "wire-loop": {
+    "flagged": 4,
+    "confirmed": 4
+   },
+   "placement": {
+    "flagged": 4,
+    "confirmed": 4
+   },
+   "curve": {
+    "flagged": 3,
+    "confirmed": 3
+   },
+   "arrow-length": {
+    "flagged": 6,
+    "confirmed": 6
+   },
+   "connectivity": {
+    "flagged": 5,
+    "confirmed": 5
+   },
+   "low-contrast": {
+    "flagged": 6,
+    "confirmed": 6
+   },
+   "off-centre": {
+    "flagged": 6,
+    "confirmed": 6
+   },
+   "poor-fill": {
+    "flagged": 6,
+    "confirmed": 6
+   },
+   "text-on-edge": {
+    "flagged": 10,
+    "confirmed": 10
+   },
+   "text-hidden": {
+    "flagged": 1,
+    "confirmed": 1
+   },
+   "cut-off": {
+    "flagged": 2,
+    "confirmed": 2
+   },
+   "markup-visible": {
+    "flagged": 12,
+    "confirmed": 12
+   },
+   "text-wrong": {
+    "flagged": 12,
+    "confirmed": 12
+   },
+   "label-off-centre": {
+    "flagged": 1,
+    "confirmed": 1
+   }
+  },
+  "unmarked": {
+   "looked": 45,
+   "withFault": 2,
+   "what": [
+    "template/netlist-crowded/11: a polarity + touches the subscript of R3 without entering it by 0.75 px",
+    "part/hinge/1: the beams are painted over part of the hinge circle"
+   ]
+  },
+  "earlier": "A first review on seed 2 found 5 false alarms in 62 (line caps at the canvas edge, sloping force arrows). Both causes were corrected before the review above.",
+  "full": "19 further marks from the full run on seed 1, of kinds the seed 3 sample had few or none of.",
+  "note": "The counts per check describe the judge as it now stands. The seven false alarms are left out of them because their causes are gone; they are kept in the summary.",
+  "last": {
+   "seed": 5,
+   "general": {
+    "looked": 26,
+    "real": 25
+   },
+   "text": {
+    "looked": 40,
+    "real": 40
+   },
+   "unmarkedText": {
+    "looked": 28,
+    "withFault": 0
+   }
+  }
+ }
+}

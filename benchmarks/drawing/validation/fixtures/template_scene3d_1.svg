@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+<defs><marker id="arr3d-15970" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#117a3a"/></marker><marker id="arr3d-19158" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#c0392b"/></marker><marker id="arr3d-17062" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1f4f8b"/></marker><marker id="arr3d-18117" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1f4f8b"/></marker></defs>
+<rect x="0" y="0" width="640" height="480" fill="#fff"/>
+<g>
+<text x="320" y="18" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Position vector
+</text>
+<circle cx="309.36154360214465" cy="193.71924174897194" r="2.8039475185166793" fill="#cfe4ff" stroke="#1f4f8b" stroke-width="1"/>
+<text x="315.36154360214465" y="187.71924174897194" fill="#222" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+ball
+</text>
+<line x1="319.99999999999994" y1="240" x2="319.99999999999994" y2="125.30161500869528" stroke="#117a3a" stroke-width="1.6" marker-end="url(#arr3d-15970)"/>
+<text x="323.99999999999994" y="121.30161500869528" fill="#117a3a" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+y
+</text>
+<line x1="319.99999999999994" y1="240" x2="424.96734484518953" y2="269.62776520332136" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr3d-19158)"/>
+<text x="428.96734484518953" y="265.62776520332136" fill="#c0392b" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+x
+</text>
+<line x1="319.99999999999994" y1="240" x2="376.57671242386976" y2="166.25396578629656" stroke="#1f4f8b" stroke-width="1.6" marker-end="url(#arr3d-17062)"/>
+<text x="380.57671242386976" y="162.25396578629656" fill="#1f4f8b" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+r
+</text>
+<line x1="319.99999999999994" y1="240" x2="241.73279507571706" y2="283.8669544059201" stroke="#1f4f8b" stroke-width="1.6" marker-end="url(#arr3d-18117)"/>
+<text x="245.73279507571706" y="279.8669544059201" fill="#1f4f8b" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+z
+</text>
+</g>
+</svg>

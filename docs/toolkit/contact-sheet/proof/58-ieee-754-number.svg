@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 37 870 182" width="870" height="182">
+
+<rect x="15" y="37" width="870" height="182" fill="#fff"/>
+<g>
+<text x="450" y="58" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+−6.25 as a single-precision number
+</text>
+<path d="M 32.14285714285711 136.78571428571433 L 58.258928571428555 136.78571428571433 L 58.258928571428555 91.78571428571432 L 32.14285714285711 91.78571428571432 Z" fill="#e8edef" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 32.14285714285711 136.78571428571433 L 58.258928571428555 136.78571428571433 L 58.258928571428555 91.78571428571432 L 32.14285714285711 91.78571428571432 L 32.14285714285711 136.78571428571433" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40.53239285714283" y="108.01571428571431" width="9.336999999999996" height="12.540000000000001" fill="#e8edef" stroke="none"/>
+<text x="45.20089285714283" y="118.13571428571431" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+S
+</text>
+<path d="M 32.14285714285711 181.78571428571433 L 58.258928571428555 181.78571428571433 L 58.258928571428555 136.7857142857143 L 32.14285714285711 136.7857142857143 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 32.14285714285711 181.78571428571433 L 58.258928571428555 181.78571428571433 L 58.258928571428555 136.7857142857143 L 32.14285714285711 136.7857142857143 L 32.14285714285711 181.78571428571433" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="41.14289285714283" y="153.0157142857143" width="8.116" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="45.20089285714283" y="163.1357142857143" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+1
+</text>
+<rect x="38.08489285714283" y="75.01571428571431" width="14.232" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="45.20089285714283" y="85.13571428571431" fill="#666" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+31
+</text>
+<path d="M 58.258928571428555 136.78571428571433 L 267.1875 136.78571428571433 L 267.1875 91.78571428571432 L 58.258928571428555 91.78571428571432 Z" fill="#e8edef" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 58.258928571428555 136.78571428571433 L 267.1875 136.78571428571433 L 267.1875 91.78571428571432 L 58.258928571428555 91.78571428571432 L 58.258928571428555 136.78571428571433" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="139.09621428571427" y="108.01571428571431" width="47.25399999999999" height="12.540000000000001" fill="#e8edef" stroke="none"/>
+<text x="162.72321428571428" y="118.13571428571431" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+exponent
+</text>
+<path d="M 58.258928571428555 181.78571428571433 L 267.1875 181.78571428571433 L 267.1875 136.7857142857143 L 58.258928571428555 136.7857142857143 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 58.258928571428555 181.78571428571433 L 267.1875 181.78571428571433 L 267.1875 136.7857142857143 L 58.258928571428555 136.7857142857143 L 58.258928571428555 181.78571428571433" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="137.25921428571428" y="153.0157142857143" width="50.928" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="162.72321428571428" y="163.1357142857143" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+10000001
+</text>
+<rect x="59.258928571428555" y="75.01571428571431" width="14.232" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="60.258928571428555" y="85.13571428571431" fill="#666" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+30
+</text>
+<rect x="251.9555" y="75.01571428571431" width="14.232" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="265.1875" y="85.13571428571431" fill="#666" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+23
+</text>
+<path d="M 267.1875 136.78571428571433 L 867.8571428571429 136.78571428571433 L 867.8571428571429 91.78571428571432 L 267.1875 91.78571428571432 Z" fill="#e8edef" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 267.1875 136.78571428571433 L 867.8571428571429 136.78571428571433 L 867.8571428571429 91.78571428571432 L 267.1875 91.78571428571432 L 267.1875 136.78571428571433" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="548.4878214285715" y="108.01571428571431" width="38.06899999999996" height="12.540000000000001" fill="#e8edef" stroke="none"/>
+<text x="567.5223214285714" y="118.13571428571431" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+fraction
+</text>
+<path d="M 267.1875 181.78571428571433 L 867.8571428571429 181.78571428571433 L 867.8571428571429 136.7857142857143 L 267.1875 136.7857142857143 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 267.1875 181.78571428571433 L 867.8571428571429 181.78571428571433 L 867.8571428571429 136.7857142857143 L 267.1875 136.7857142857143 L 267.1875 181.78571428571433" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="488.54332142857146" y="153.0157142857143" width="157.95800000000003" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="567.5223214285714" y="163.1357142857143" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+100 1000 0000 0000 0000 0000
+</text>
+<rect x="268.1875" y="75.01571428571431" width="14.231999999999971" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="269.1875" y="85.13571428571431" fill="#666" font-size="11" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+22
+</text>
+<rect x="858.7411428571429" y="75.01571428571431" width="8.115999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="865.8571428571429" y="85.13571428571431" fill="#666" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+0
+</text>
+<text x="450" y="207" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+−6.25 = −1.5625 × 2<tspan font-size="9" dy="-4.8">2</tspan><tspan dy="4.8">: sign 1, biased exponent 2 + 127 = 129, fraction 0.5625 = 0.1001</tspan><tspan font-size="9" dy="3.6">2</tspan>
+</text>
+</g>
+</svg>

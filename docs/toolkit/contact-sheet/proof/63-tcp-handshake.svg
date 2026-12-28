@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="79 10 484 397" width="484" height="397">
+
+<rect x="79" y="10" width="484" height="397" fill="#fff"/>
+<g>
+<text x="321" y="31" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+TCP three-way handshake
+</text>
+<path d="M 96.66400000000002 73.99999999999997 L 143.336 73.99999999999997 L 143.336 49.99999999999997 L 96.66400000000002 49.99999999999997 Z" fill="#e8edef" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 96.66400000000002 73.99999999999997 L 143.336 73.99999999999997 L 143.336 49.99999999999997 L 96.66400000000002 49.99999999999997 L 96.66400000000002 73.99999999999997" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="103.664" y="55.15999999999996" width="32.67200000000001" height="13.680000000000001" fill="#e8edef" stroke="none"/>
+<text x="120" y="66.19999999999996" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Client
+</text>
+<line x1="120" y1="73.99999999999997" x2="120" y2="370" stroke="#888" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M 494.33000000000004 73.99999999999997 L 545.67 73.99999999999997 L 545.67 49.99999999999997 L 494.33000000000004 49.99999999999997 Z" fill="#e8edef" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 494.33000000000004 73.99999999999997 L 545.67 73.99999999999997 L 545.67 49.99999999999997 L 494.33000000000004 49.99999999999997 L 494.33000000000004 73.99999999999997" fill="none" stroke="#50616b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="501.33" y="55.15999999999996" width="37.339999999999975" height="13.680000000000001" fill="#e8edef" stroke="none"/>
+<text x="520" y="66.19999999999996" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+Server
+</text>
+<line x1="520" y1="73.99999999999997" x2="520" y2="370" stroke="#888" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M 120 153.99999999999997 L 511.79999999999995 153.99999999999997" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 519 153.99999999999997 L 510 157.23999999999998 L 510 150.75999999999996 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<rect x="280.324" y="137.22999999999996" width="79.35200000000003" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="320" y="147.34999999999997" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+SYN, seq = 100
+</text>
+<path d="M 520 233.99999999999997 L 128.20000000000002 233.99999999999997" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 121 233.99999999999997 L 130 230.75999999999996 L 130 237.23999999999998 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<rect x="235.686" y="217.22999999999996" width="168.62799999999996" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="320" y="227.34999999999997" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+SYN + ACK, seq = 300, ack = 101
+</text>
+<path d="M 120 314 L 511.79999999999995 314" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 519 314 L 510 317.24 L 510 310.76 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<rect x="253.264" y="297.23" width="133.47199999999998" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="320" y="307.35" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
+ACK, seq = 101, ack = 301
+</text>
+<text x="321" y="395" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Each side acknowledges the other’<tspan font-style="italic">s</tspan> initial sequence number plus one
+</text>
+</g>
+</svg>

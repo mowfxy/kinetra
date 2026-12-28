@@ -5,8 +5,8 @@ import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { TOOLKIT_PART_CATALOG, TOOLKIT_PART_SAMPLES } from '../packages/core/src/toolkit/index.ts';
 
-const ORDER = ['general', 'mechanics', 'fields', 'fluids', 'circuits', 'logic', 'plots'];
-const TITLES = { general: 'General', mechanics: 'Mechanics and structures', fields: 'Fields and electromagnetism', fluids: 'Fluids and thermodynamics', circuits: 'Circuits', logic: 'Logic and controls', plots: 'Plots' };
+const ORDER = ['general', 'mechanics', 'fields', 'fluids', 'circuits', 'logic', 'plots', 'optics', 'chemistry', 'computing', 'mathematics', 'biology'];
+const TITLES = { general: 'General', mechanics: 'Mechanics and structures', fields: 'Fields and electromagnetism', fluids: 'Fluids and thermodynamics', circuits: 'Circuits', logic: 'Logic and controls', plots: 'Plots', optics: 'Optics', chemistry: 'Chemistry', computing: 'Computing', mathematics: 'Mathematics', biology: 'Biology and earth science' };
 
 function rng(seed) {
   let a = seed >>> 0;
