@@ -677,7 +677,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     const lead = p.leads.find((l) => l.node === t.node && (same(l.seg.a, t.at) || same(l.seg.b, t.at))), out = t.out ?? (lead ? towards(t.at, same(lead.seg.a, t.at) ? lead.seg.b : lead.seg.a) : null);
     if (!out) return;
     const l = run(t.node, t.at, out);
-    if (l < 15) { cramped++; warnings.push({ code: "W_CROWDED", message: `the current arrow "${label}" of ${p.el.name} has only ${Math.round(l)} px of wire`, parts: [p.id] }); }
+    if (l < 13) { cramped++; warnings.push({ code: "W_CROWDED", message: `the current arrow "${label}" of ${p.el.name} has only ${Math.round(l)} px of wire`, parts: [p.id] }); }
     arrow(add(t.at, out, Math.max(l / 2, 5)), { x: out.x * way, y: out.y * way }, label, p.id, l, t.name);
   };
   for (const p of list) {

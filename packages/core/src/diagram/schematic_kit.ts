@@ -293,12 +293,12 @@ export const bodyEnds = (kind: SymbolKind, c: Pt, e: Pt, scale = 1): [Pt, Pt] =>
   const h = SIZE[kind].half * scale;
   return [{ x: c.x - e.x * h, y: c.y - e.y * h }, { x: c.x + e.x * h, y: c.y + e.y * h }];
 };
-/** Earth symbol hanging below p. */
-export function groundSymbol(p: Pt): { svg: string; box: Box; stem: Seg } {
+/** Earth symbol hanging below p; `half` is half the width of its top bar. */
+export function groundSymbol(p: Pt, half = 13): { svg: string; box: Box; stem: Seg } {
   const y = p.y + 14;
   const l = (x1: number, x2: number, yy: number) => `<path d="M${num(p.x + x1)} ${num(yy)} H${num(p.x + x2)}" stroke="${INK}" stroke-width="${STROKE}" stroke-linecap="round"/>`;
-  return { svg: `<path d="M${num(p.x)} ${num(p.y)} V${num(y)}" stroke="${INK}" stroke-width="${STROKE}"/>` + l(-13, 13, y) + l(-8, 8, y + 5) + l(-3.5, 3.5, y + 10),
-    box: { x: p.x - 13, y: p.y, w: 26, h: 24 }, stem: { a: p, b: { x: p.x, y } } };
+  return { svg: `<path d="M${num(p.x)} ${num(p.y)} V${num(y)}" stroke="${INK}" stroke-width="${STROKE}"/>` + l(-half, half, y) + l((-8 * half) / 13, (8 * half) / 13, y + 5) + l((-3.5 * half) / 13, (3.5 * half) / 13, y + 10),
+    box: { x: p.x - half, y: p.y, w: 2 * half, h: 24 }, stem: { a: p, b: { x: p.x, y } } };
 }
 /** A small filled arrowhead at the middle of a straight lead, pointing along d. */
 export function leadArrow(mid: Pt, d: Pt) {

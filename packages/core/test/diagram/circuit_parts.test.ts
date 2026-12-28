@@ -136,3 +136,16 @@ test("placed schematics: random wiring is drawn as given, without loose ends", (
     assert.deepEqual(compareWithNetlist(f).map((m) => m.message), [], `schematic ${n}`);
   }
 });
+
+test("placed schematics: an earth symbol beside a wire keeps clear of it", () => {
+  const l = layoutSchematic({ width: 600, height: 400, world: { xMin: 0, xMax: 6, yMin: 0, yMax: 4 }, components: [{ id: "R", kind: "resistor", position: { x: 2, y: 3 } }, { id: "G", kind: "ground", position: { x: 2.3, y: 2 } }, { id: "V", kind: "battery", position: { x: 2.48, y: 1 }, rotationDeg: 90 }, { id: "C", kind: "capacitor", position: { x: 4, y: 3 } }],
+    wires: [{ from: { componentId: "R", pin: 1 }, to: { componentId: "G", pin: 0 } }, { from: { componentId: "C", pin: 0 }, to: { componentId: "V", pin: 1 }, via: [{ x: 2.48, y: 3.4 }] }] });
+  const bar = Math.max(...[.../<g data-component="G">(.*?)<\/g>/.exec(l.svg)![1]!.matchAll(/ H([\d.]+)/g)].map((m) => Number(m[1])));
+  for (const s of l.segments) if (Math.abs(s.a.x - s.b.x) < 0.5 && s.a.x > bar - 0.1 && s.a.x < bar + 60) assert.ok(s.a.x - bar >= 5, `${s.a.x - bar} px from the bar to the wire`);
+});
+
+test("automatic layout: a crowded netlist is drawn larger rather than with labels beside the wrong part", () => {
+  const E = (id: string, kind: string, from: string, to: string, more: object = {}) => ({ id, kind, from, to, label: id, value: 1, unit: ({ resistor: "Ω", capacitor: "µF", inductor: "mH", "voltage-source": "V" } as Record<string, string>)[kind], ...more });
+  const l = layoutCircuit({ elements: [E("V_1", "voltage-source", "0", "a"), E("R_1", "resistor", "a", "b", { current: "i_1" }), E("L_1", "inductor", "b", "c"), E("C_1", "capacitor", "c", "d"), E("R_2", "resistor", "d", "0", { voltage: "v_2" }), E("C_2", "capacitor", "b", "0"), E("L_2", "inductor", "b", "0", { voltage: "v_3" }), E("R_3", "resistor", "a", "d"), E("R_4", "resistor", "b", "0"), E("C_3", "capacitor", "c", "a")] });
+  assert.ok(!l.warnings!.some((w) => w.code === "W_CROWDED"), JSON.stringify(l.warnings));
+});
