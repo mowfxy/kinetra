@@ -9,7 +9,7 @@ Kinetra toolkit parts: circuits
 <path d="M 64 115 L 70 104.5 L 82 125.5 L 94 104.5 L 106 125.5 L 118 104.5 L 130 125.5 L 136 115" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 25 115 L 64 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 136 115 L 175 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="80.971" y="195.00000000000003" width="38.05799999999999" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="80.971" y="194.73000000000002" width="38.05799999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="100" y="204.85000000000002" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 resistor
 </text>
@@ -19,7 +19,7 @@ resistor
 <line x1="306" y1="133" x2="306" y2="97" stroke="#222" stroke-width="2" stroke-linecap="round"/>
 <path d="M 225 115 L 282 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 318 115 L 375 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="276.6865" y="195.00000000000003" width="46.62700000000001" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="276.6865" y="194.73000000000002" width="46.62700000000001" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="300" y="204.85000000000002" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 capacitor
 </text>
@@ -29,7 +29,7 @@ capacitor
 <path d="M 521.6 115 L 521.6148010246507 115.56522832742382 L 521.6591635300227 116.12890740329067 L 521.7329659215725 116.68949222243441 L 521.8360059120749 117.24544626083173 L 521.968001076078 117.79524568710724 L 522.1285896240124 118.33738353924934 L 522.3173313938302 118.87037385508927 L 522.5337090574599 119.39275574521866 L 522.7771295387656 119.90309739718714 L 523.0469256391281 120.39999999999998 L 523.3423578661894 120.88210157816229 L 523.6626164607505 121.34808072475869 L 524.0068236162648 121.79666022333822 L 524.3740358848441 122.2266105486757 L 524.7632467631853 122.63675323681468 L 525.1733894513244 123.02596411515583 L 525.6033397766618 123.3931763837353 L 526.0519192752413 123.73738353924944 L 526.5178984218377 124.05764213381065 L 527 124.35307436087191 L 527.4969026028128 124.62287046123436 L 528.0072442547814 124.8662909425401 L 528.5296261449107 125.08266860616982 L 529.0626164607506 125.27141037598767 L 529.6047543128929 125.43199892392192 L 530.1545537391683 125.56399408792515 L 530.7105077775656 125.66703407842749 L 531.2710925967093 125.74083646997735 L 531.8347716725763 125.78519897534932 L 532.4 125.79999999999995 L 532.9652283274238 125.78519897534932 L 533.5289074032906 125.74083646997735 L 534.0894922224345 125.66703407842749 L 534.6454462608318 125.56399408792515 L 535.1952456871072 125.43199892392192 L 535.7373835392494 125.27141037598767 L 536.2703738550892 125.08266860616982 L 536.7927557452186 124.8662909425401 L 537.3030973971871 124.62287046123436 L 537.8 124.35307436087191 L 538.2821015781623 124.05764213381065 L 538.7480807247587 123.73738353924944 L 539.1966602233382 123.3931763837353 L 539.6266105486757 123.02596411515583 L 540.0367532368147 122.63675323681468 L 540.4259641151558 122.2266105486757 L 540.7931763837353 121.79666022333822 L 541.1373835392494 121.34808072475869 L 541.4576421338106 120.88210157816229 L 541.753074360872 120.39999999999998 L 542.0228704612343 119.90309739718714 L 542.2662909425401 119.39275574521866 L 542.4826686061698 118.87037385508927 L 542.6714103759876 118.33738353924934 L 542.8319989239219 117.79524568710724 L 542.9639940879251 117.24544626083173 L 543.0670340784275 116.68949222243441 L 543.1408364699773 116.12890740329067 L 543.1851989753494 115.56522832742382 L 543.2 115" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 425 115 L 456.79999999999995 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 543.2 115 L 575 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="479.4365" y="195.00000000000003" width="41.12699999999995" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="479.4365" y="194.73000000000002" width="41.12699999999995" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="500" y="204.85000000000002" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 inductor
 </text>
@@ -39,7 +39,7 @@ inductor
 <line x1="704.3199999999999" y1="115" x2="715.12" y2="115" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M 625 115 L 678.4 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 721.6 115 L 775 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="663.844" y="195.00000000000003" width="72.31200000000001" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="663.844" y="194.73000000000002" width="72.31200000000001" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="700" y="204.85000000000002" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 voltageSource
 </text>
@@ -48,7 +48,7 @@ voltageSource
 <path d="M 914.688 115 L 902.5919999999999 109.81599999999992 L 902.5919999999999 120.18400000000008 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 825 115 L 878.4000000000001 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 921.5999999999999 115 L 975 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="864.46" y="195.00000000000003" width="71.08000000000004" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="864.46" y="194.73000000000002" width="71.08000000000004" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="900" y="204.85000000000002" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 currentSource
 </text>
@@ -59,7 +59,7 @@ currentSource
 <ellipse cx="1116.8" cy="115" rx="2.4" ry="2.4" fill="#fff" stroke="#222" stroke-width="1.4"/>
 <path d="M 1025 115 L 1076 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 1124 115 L 1175 115" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1083.721" y="195.00000000000003" width="32.55799999999999" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="1083.721" y="194.73000000000002" width="32.55799999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="1100" y="204.85000000000002" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 switch
 </text>
@@ -68,7 +68,7 @@ switch
 <line x1="88" y1="297.4" x2="112.00000000000001" y2="297.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="94" y1="305.80000000000007" x2="106" y2="305.80000000000007" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M 40 245 L 100 245 L 100 265" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="66.297" y="365" width="67.406" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="66.297" y="364.73" width="67.406" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="100" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 circuitGround
 </text>
@@ -83,7 +83,7 @@ circuitGround
 <line x1="278.4" y1="272.4" x2="278.4" y2="266.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M 225 285 L 264 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 336 285 L 375 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="282.1865" y="365" width="35.62700000000001" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="282.1865" y="364.73" width="35.62700000000001" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="300" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 battery
 </text>
@@ -95,7 +95,7 @@ battery
 <line x1="486.8" y1="272.4" x2="486.8" y2="266.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M 425 285 L 463.99999999999994 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 536 285 L 575 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="490.75" y="365" width="18.5" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="490.75" y="364.73" width="18.5" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="500" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 cell
 </text>
@@ -106,59 +106,59 @@ cell
 <line x1="686.4235498012182" y1="271.4235498012183" x2="713.5764501987818" y2="298.5764501987818" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M 625 285 L 664 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 736 285 L 775 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="688.605" y="365" width="22.789999999999964" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="688.605" y="364.73" width="22.789999999999964" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="700" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 bulb
 </text>
 <line x1="864" y1="285" x2="876" y2="285" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="924" y1="285" x2="936" y2="285" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <ellipse cx="900" cy="285" rx="24.00000000000002" ry="24.00000000000002" fill="#fff" stroke="#222" stroke-width="1.6"/>
-<rect x="895.59" y="279" width="8.82000000000005" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="895.3315" y="278.73" width="9.336999999999989" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="900" y="288.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
 A
 </text>
 <path d="M 825 285 L 864 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 936 285 L 975 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="877.3025" y="365" width="45.39499999999998" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="877.3025" y="364.73" width="45.39499999999998" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="900" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 ammeter
 </text>
 <line x1="1064" y1="285" x2="1076" y2="285" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="1124" y1="285" x2="1136" y2="285" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <ellipse cx="1100" cy="285" rx="24.00000000000002" ry="24.00000000000002" fill="#fff" stroke="#222" stroke-width="1.6"/>
-<rect x="1095.59" y="279" width="8.819999999999936" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="1095.3315" y="278.73" width="9.336999999999989" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="1100" y="288.85" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
 V
 </text>
 <path d="M 1025 285 L 1064 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 1136 285 L 1175 285" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1076.384" y="365" width="47.23199999999997" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="1076.384" y="364.73" width="47.23199999999997" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="1100" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 voltmeter
 </text>
 <line x1="64" y1="455.00000000000006" x2="76" y2="455.00000000000006" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="124" y1="455.00000000000006" x2="136" y2="455.00000000000006" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <ellipse cx="100" cy="455.00000000000006" rx="24" ry="24" fill="#fff" stroke="#222" stroke-width="1.6"/>
-<rect x="95.59" y="449.0000000000001" width="8.819999999999993" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="94.8915" y="448.73000000000013" width="10.216999999999999" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="100" y="458.85000000000014" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
 Ω
 </text>
 <path d="M 25 455.00000000000006 L 64 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 136 455.00000000000006 L 175 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="74.2445" y="535" width="51.51100000000001" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="74.2445" y="534.73" width="51.51100000000001" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="100" y="544.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 ohmmeter
 </text>
 <line x1="264" y1="455.00000000000006" x2="276" y2="455.00000000000006" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="324" y1="455.00000000000006" x2="336" y2="455.00000000000006" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <ellipse cx="300" cy="455.00000000000006" rx="24.00000000000002" ry="24.00000000000002" fill="#fff" stroke="#222" stroke-width="1.6"/>
-<rect x="295.59" y="449.0000000000001" width="8.819999999999993" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="294.721" y="448.73000000000013" width="10.557999999999993" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="300" y="458.85000000000014" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
 G
 </text>
 <path d="M 225 455.00000000000006 L 264 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 336 455.00000000000006 L 375 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="265.681" y="535" width="68.63799999999998" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="265.681" y="534.73" width="68.63799999999998" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="300" y="544.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 galvanometer
 </text>
@@ -168,7 +168,7 @@ galvanometer
 <line x1="512" y1="468.2" x2="512" y2="441.80000000000007" stroke="#222" stroke-width="2" stroke-linecap="round"/>
 <path d="M 425 455.00000000000006 L 463.99999999999994 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 536 455.00000000000006 L 575 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="485.547" y="535" width="28.90599999999995" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="485.547" y="534.73" width="28.90599999999995" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="500" y="544.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 diode
 </text>
@@ -178,7 +178,7 @@ diode
 <path d="M 707.2 471.80000000000007 L 712 468.2 L 712 441.80000000000007 L 716.8000000000001 438.20000000000005" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 625 455.00000000000006 L 664 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 736 455.00000000000006 L 775 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="685.2445" y="535" width="29.510999999999967" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="685.2445" y="534.73" width="29.510999999999967" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="700" y="544.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 zener
 </text>
@@ -192,7 +192,7 @@ zener
 <path d="M 919.2 425.00000000000006 L 916.6546268269341 431.9908136443361 L 912.7827915777633 428.7642842700272 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 825 455.00000000000006 L 864 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 936 455.00000000000006 L 975 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="891.663" y="535" width="16.673999999999978" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="891.663" y="534.73" width="16.673999999999978" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="900" y="544.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 led
 </text>
@@ -200,7 +200,7 @@ led
 <path d="M 1086.8 455.00000000000006 L 1087.8999999999999 456.8634971247382 L 1089 458.6 L 1090.1 460.09116882454316 L 1091.2 461.23538290724804 L 1092.3 461.9546659492813 L 1093.3999999999999 462.20000000000005 L 1094.5 461.9546659492813 L 1095.6 461.23538290724804 L 1096.7 460.09116882454316 L 1097.8 458.6 L 1098.9 456.8634971247382 L 1100 455.00000000000006 L 1101.1 453.13650287526184 L 1102.2 451.4000000000001 L 1103.3 449.9088311754569 L 1104.4 448.764617092752 L 1105.5 448.04533405071874 L 1106.6000000000001 447.8 L 1107.7 448.04533405071874 L 1108.8 448.764617092752 L 1109.9 449.9088311754569 L 1111 451.4000000000001 L 1112.1000000000001 453.13650287526184 L 1113.2 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 1025 455.00000000000006 L 1078.4 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 1121.6 455.00000000000006 L 1175 455.00000000000006" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1075.768" y="535" width="48.46399999999994" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="1075.768" y="534.73" width="48.46399999999994" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="1100" y="544.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 acSource
 </text>
@@ -209,7 +209,7 @@ acSource
 <path d="M 100 613 L 96.76 604 L 103.24 604 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 25 625 L 64 625" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 136 625 L 175 625" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="65.37299999999999" y="705" width="69.25400000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="65.37299999999999" y="704.73" width="69.25400000000002" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="100" y="714.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 potentiometer
 </text>
@@ -219,7 +219,7 @@ potentiometer
 <line x1="278.4" y1="625" x2="321.6" y2="625" stroke="#222" stroke-width="1" stroke-linecap="round"/>
 <path d="M 225 625 L 264 625" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 336 625 L 375 625" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="288.605" y="705" width="22.79000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="288.605" y="704.73" width="22.79000000000002" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="300" y="714.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 fuse
 </text>
@@ -233,7 +233,7 @@ fuse
 <path d="M 425 625 L 463.99999999999994 625" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 536 610.6 L 575 610.5" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 536 639.4000000000001 L 575 639.5" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="472.4075" y="705" width="55.184999999999945" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="472.4075" y="704.73" width="55.184999999999945" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="500" y="714.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 spdtSwitch
 </text>
@@ -246,7 +246,7 @@ spdtSwitch
 <line x1="692.8" y1="596.2" x2="707.2" y2="596.2" stroke="#222" stroke-width="2" stroke-linecap="round"/>
 <path d="M 625 625 L 664 625" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 736 625 L 775 625" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="671.1755" y="705" width="57.649" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="671.1755" y="704.73" width="57.649" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="700" y="714.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 pushButton
 </text>
@@ -258,7 +258,7 @@ pushButton
 <line x1="913.1999999999999" y1="644.8" x2="913.1999999999999" y2="660.2" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="897.0724787771376" y1="635.1234872662826" x2="913.1999999999999" y2="644.8" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M 894.5 633.5799999999999 L 903.8844025789979 635.432184719539 L 900.5504700838277 640.9887388781563 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="893.192" y="705" width="13.615999999999985" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="893.192" y="704.73" width="13.615999999999985" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="900" y="714.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 bjt
 </text>
@@ -272,7 +272,7 @@ bjt
 <line x1="1113.2" y1="625" x2="1113.2" y2="640.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="1096.3999999999999" y1="625" x2="1113.2" y2="625" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M 1110.23 625 L 1101.23 628.24 L 1101.23 621.76 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="1082.4945" y="705" width="35.01099999999997" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="1082.4945" y="704.73" width="35.01099999999997" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="1100" y="714.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 mosfet
 </text>
@@ -285,20 +285,20 @@ mosfet
 <line x1="76.9" y1="815.9" x2="76.9" y2="807.1" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="100" y1="778.5" x2="100" y2="759.8" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="100" y1="811.5" x2="100" y2="830.2" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-<rect x="82.1865" y="874.85" width="35.62700000000001" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="100" y="884.7" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="82.1865" y="874.73" width="35.62700000000001" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="100" y="884.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 opamp
 </text>
 <path d="M 229.99999999999997 825 L 370 825 L 370 765" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="288.9185" y="874.85" width="22.16300000000001" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="300" y="884.7" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="288.9185" y="874.73" width="22.16300000000001" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="300" y="884.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 wire
 </text>
 <path d="M 430 795 L 570 795" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 500 795 L 500 840" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="500" cy="795" rx="3" ry="3" fill="#222" stroke="#222" stroke-width="1"/>
-<rect x="480.047" y="874.85" width="39.90599999999995" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="500" y="884.7" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="480.047" y="874.73" width="39.90599999999995" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="500" y="884.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 junction
 </text>
 </g>

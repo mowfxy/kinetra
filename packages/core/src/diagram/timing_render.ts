@@ -72,7 +72,7 @@ export function renderTimingDiagram(spec: TimingSpec, opts: TimingRenderOptions)
   // Time axis: round values, light guides behind the waveforms.
   for (const t of niceTicks(tMin, tMax, Math.min(8, innerW/56))) {
     const x = px(t);
-    out.push(line(x, 40, x, opts.height - 30, "#eee", 1));
+    out.push(line(x, 42, x, opts.height - 30, "#eee", 1));
     out.push(line(x, opts.height - 30, x, opts.height - 25, "#444", LINE.dimension));
     out.push(text(x, opts.height - 11, labelMarkup(tickText(t)), "#444", TYPE.tick, "middle"));
   }

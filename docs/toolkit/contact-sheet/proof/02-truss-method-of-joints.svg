@@ -49,51 +49,51 @@ Truss: method of joints
 </marker>
 </defs>
 <line x1="278.57142857142856" y1="182.85714285714286" x2="278.57142857142856" y2="290" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-23633033393262-31-1100)" stroke-dasharray="98.34 108.14"/>
-<rect x="35.148571428571415" y="266.92857142857144" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="34.84307142857142" y="266.5185714285715" width="10.671" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="40.178571428571416" y="278.47857142857146" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 A
 </text>
-<rect x="249.4342857142857" y="301.75" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="249.1287857142857" y="301.34000000000003" width="10.670999999999992" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="254.4642857142857" y="313.3" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 B
 </text>
-<rect x="511.9342857142857" y="266.92857142857144" width="10.059999999999945" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="511.2712857142857" y="266.5185714285715" width="11.385999999999967" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="516.9642857142857" y="278.47857142857146" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 C
 </text>
-<rect x="144.97" y="81.35169918904889" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="144.307" y="80.94169918904888" width="11.385999999999996" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="150" y="92.90169918904888" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 D
 </text>
-<rect x="402.1128571428572" y="81.35169918904889" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="401.80735714285714" y="80.94169918904888" width="10.670999999999992" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="407.14285714285717" y="92.90169918904888" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 E
 </text>
-<rect x="142.9230714285714" y="266.85714285714283" width="57.010999999999996" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="142.9230714285714" y="266.58714285714285" width="57.010999999999996" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="171.42857142857142" y="276.70714285714286" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 5.77 kN (T)
 </text>
-<rect x="357.20878571428574" y="266.85714285714283" width="57.011000000000024" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="357.20878571428574" y="266.58714285714285" width="57.011000000000024" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="385.7142857142857" y="276.70714285714286" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 5.77 kN (T)
 </text>
-<rect x="32.49114285714285" y="185.85442102309588" width="58.232" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="32.49114285714285" y="185.58442102309587" width="58.232" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="61.60714285714285" y="195.70442102309588" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 11.5 kN (C)
 </text>
-<rect x="148.28021428571427" y="196.5687067373816" width="57.010999999999996" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="148.28021428571427" y="196.2987067373816" width="57.010999999999996" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="176.78571428571428" y="206.4187067373816" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 11.5 kN (T)
 </text>
-<rect x="351.85164285714285" y="196.5687067373816" width="57.011000000000024" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="351.85164285714285" y="196.2987067373816" width="57.011000000000024" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="380.35714285714283" y="206.4187067373816" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 11.5 kN (T)
 </text>
-<rect x="466.4197142857143" y="185.85442102309588" width="58.23200000000003" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="466.4197142857143" y="185.58442102309587" width="58.23200000000003" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="495.5357142857143" y="195.70442102309588" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 11.5 kN (C)
 </text>
-<rect x="249.45542857142857" y="82.3516991890489" width="58.23199999999997" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="249.45542857142857" y="82.08169918904889" width="58.23199999999997" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="278.57142857142856" y="92.2016991890489" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 11.5 kN (C)
 </text>
@@ -110,7 +110,7 @@ E
 </defs>
 <line x1="492.85714285714283" y1="379.3392857142857" x2="492.85714285714283" y2="325.7678571428571" stroke="#377f5c" stroke-width="2" marker-end="url(#arr-23333737663563-59-1100)" stroke-dasharray="44.77 54.57"/>
 <circle cx="739.2857142857142" cy="182.85714285714286" r="3" fill="#222"/>
-<rect x="681.9242142857142" y="47.28571428571429" width="114.72299999999996" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="681.9242142857142" y="46.87571428571429" width="114.72299999999996" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="739.2857142857142" y="58.83571428571429" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Free body of joint <tspan font-style="italic">B</tspan>
 </text>
@@ -144,36 +144,36 @@ Free body of joint <tspan font-style="italic">B</tspan>
 </marker>
 </defs>
 <line x1="739.2857142857142" y1="182.85714285714286" x2="739.2857142857142" y2="290" stroke="#c0392b" stroke-width="2" marker-end="url(#arr-23633033393262-72-1100)" stroke-dasharray="98.34 108.14"/>
-<rect x="241.30142857142854" y="160.90714285714287" width="59.44700000000003" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="242.30142857142854" y="172.45714285714288" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="248.84792857142855" y="162.03714285714287" width="59.447" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="249.84792857142855" y="173.99714285714288" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">P</tspan> = 20 kN
 </text>
-<rect x="55.225714285714275" y="378.78499999999997" width="18.062669999999997" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="56.225714285714275" y="390.335" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="55.25437928571428" y="378.375" width="18.062669999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="56.25437928571428" y="390.335" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">A</tspan>
 </text>
-<rect x="483.79714285714283" y="385.7492857142857" width="18.120000000000005" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="484.79714285714283" y="397.2992857142857" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="483.55053285714285" y="385.3392857142857" width="18.613220000000013" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="484.55053285714285" y="397.2992857142857" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">C</tspan>
 </text>
-<rect x="674.676235579127" y="174.23714285714286" width="23.296339999999987" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="675.676235579127" y="185.78714285714287" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="677.559895579127" y="173.82714285714286" width="23.296339999999987" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="678.559895579127" y="185.78714285714287" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">AB</tspan>
 </text>
-<rect x="675.8762355791271" y="105.33571428571427" width="23.84689000000003" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="676.8762355791271" y="116.88571428571427" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="678.2093455791271" y="104.92571428571426" width="23.84689000000003" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="679.2093455791271" y="116.88571428571427" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">BD</tspan>
 </text>
-<rect x="776.5151929923013" y="105.33571428571427" width="23.296339999999987" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="776.5151929923013" y="104.92571428571426" width="23.296339999999987" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="777.5151929923013" y="116.88571428571427" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">BE</tspan>
 </text>
-<rect x="777.7151929923014" y="174.23714285714286" width="23.84689000000003" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="777.7151929923014" y="173.82714285714286" width="23.84689000000003" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="778.7151929923014" y="185.78714285714287" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">F</tspan><tspan font-size="10" dy="3.9">BC</tspan>
 </text>
-<rect x="734.2557142857142" y="297.90999999999997" width="10.059999999999945" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="735.2557142857142" y="309.46" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="733.9502142857141" y="297.5" width="10.67100000000005" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="734.9502142857141" y="309.46" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 P
 </text>
 <text x="422" y="422" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 42 607 294" width="607" height="294">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 42 608 294" width="608" height="294">
 
-<rect x="33" y="42" width="607" height="294" fill="#fff"/>
+<rect x="32" y="42" width="608" height="294" fill="#fff"/>
 <g>
-<text x="336.5" y="63" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="336" y="63" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Half adder
 </text>
 <path d="M 323.2 158.4 L 412.80000000000007 158.4 L 412.80000000000007 81.60000000000002 L 323.2 81.60000000000002 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 323.2 158.4 L 412.80000000000007 158.4 L 412.80000000000007 81.60000000000002 L 323.2 81.60000000000002 L 323.2 158.4" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="359.59" y="113.00000000000001" width="16.819999999999993" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="359.59" y="112.59" width="16.819999999999993" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="368" y="124.55000000000001" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 =1
 </text>
@@ -17,7 +17,7 @@ Half adder
 <line x1="412.80000000000007" y1="120" x2="432" y2="120" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M 323.2 318.4 L 412.80000000000007 318.4 L 412.80000000000007 241.6 L 323.2 241.6 Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 323.2 318.4 L 412.80000000000007 318.4 L 412.80000000000007 241.6 L 323.2 241.6 L 323.2 318.4" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="362.97" y="273" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="362.6645" y="272.59000000000003" width="10.670999999999992" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="368" y="284.55" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 &amp;
 </text>
@@ -36,20 +36,20 @@ Half adder
 <circle cx="560" cy="280" r="3" fill="#222"/>
 <path d="M 432 120 L 560 120" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 432 280 L 560 280" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="48.56000000000002" y="99.97000000000001" width="9.439999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="49.56000000000002" y="110.67000000000002" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="47.329000000000015" y="99.78999999999999" width="10.671" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="48.329000000000015" y="111.75" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 A
 </text>
-<rect x="48.56000000000002" y="125.57000000000001" width="9.439999999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="49.56000000000002" y="136.27" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="47.329000000000015" y="125.39000000000001" width="10.671" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="48.329000000000015" y="137.35000000000002" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 B
 </text>
-<rect x="566" y="112.77000000000002" width="58.36400000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="567" y="123.47000000000003" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="566" y="112.59" width="68.13099999999997" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="567" y="124.55000000000001" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">S</tspan> = <tspan font-style="italic">A</tspan> ⊕ <tspan font-style="italic">B</tspan>
 </text>
-<rect x="566" y="272.77000000000004" width="40.351999999999975" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="567" y="283.47" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="566" y="272.59" width="43.548" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="567" y="284.54999999999995" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">C</tspan> = <tspan font-style="italic">AB</tspan>
 </text>
 </g>

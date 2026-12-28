@@ -53,9 +53,9 @@ Logic uses rectangular symbols with separate input terminals and inversion bubbl
 
 ## Verification and limits
 
-### Reviewed examples — 2026-09-07
+### Reviewed examples — 2026-12-28
 
-![Reviewed gallery of 16 diagram examples](assets/diagram-review.png)
+![Reviewed gallery of the diagram examples](assets/diagram-review.png)
 
 This saved contact sheet records the examples visually inspected after the repairs. Regenerate the current SVG gallery with `npm run examples:diagrams`; outputs are written to `out/diagrams/`. The image above is a dated review snapshot, not an automatically updated test result.
 
@@ -68,7 +68,7 @@ This saved contact sheet records the examples visually inspected after the repai
 | Fields | Arrow direction/encoding and nonzero scalar contour geometry. |
 | Electrical diagrams | Circuit body/terminal alignment and distinct logic input terminals; the visual gallery includes an RC circuit. |
 
-Verification at this review: 297/297 repository tests, including 82/82 diagram tests; 9/9 original acceptance probes; strict diagram TypeScript checking passed. Physics calculations, emitted geometry and visual inspection were separate checks. These examples were not individually compared against published textbook figures, and the results do not certify every possible input or universal textbook-level visual polish.
+Verification at the first review (2026-09-07): 297/297 repository tests, including 82/82 diagram tests; 9/9 original acceptance probes; strict diagram TypeScript checking passed. Physics calculations, emitted geometry and visual inspection were separate checks. These examples were not individually compared against published textbook figures, and the results do not certify every possible input or universal textbook-level visual polish.
 
 `packages/core/test/diagram/textbook_accuracy.test.ts` independently checks ray intersections, force equality, contour levels, rope tangency, coordinate transforms and symbol terminals. `scripts/audit-diagrams.mjs` retains the nine original audit acceptance checks. `examples/render-diagrams.mjs` produces the figures used for visual review.
 

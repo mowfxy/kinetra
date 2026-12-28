@@ -6,8 +6,8 @@
 <text x="435.5" y="89" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Unity-feedback control loop
 </text>
-<rect x="44.06544262295087" y="110.05737704918029" width="24.65599999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="56.39344262295087" y="120.75737704918029" fill="#333" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="43.12144262295088" y="109.14737704918028" width="26.543999999999997" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="56.39344262295088" y="121.10737704918029" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
 <ellipse cx="176.22950819672135" cy="141.22950819672127" rx="19.737704918032787" ry="19.737704918032787" fill="#fff" stroke="#222" stroke-width="1.6"/>
@@ -17,23 +17,22 @@ Unity-feedback control loop
 <line x1="155.59402903388357" y1="161.7447311514249" x2="155.59402903388357" y2="155.3447311514249" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="190.344731151425" y1="161.86498735955905" x2="196.74473115142501" y2="161.86498735955905" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <rect x="271.3934426229509" y="107.74590163934423" width="133.93442622950818" height="66.96721311475409" fill="#fff" stroke="#222" stroke-width="1.6" rx="5.639344262295082"/>
-<rect x="323.182655737705" y="134.72950819672127" width="30.355999999999995" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="338.360655737705" y="145.42950819672126" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="322.00115573770495" y="133.81950819672127" width="32.718999999999994" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="338.360655737705" y="145.77950819672128" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">K</tspan> = 4
 </text>
 <rect x="472.2950819672131" y="107.74590163934423" width="155.08196721311486" height="66.96721311475409" fill="#fff" stroke="#222" stroke-width="1.6" rx="5.639344262295082"/>
-<rect x="501.1600655737705" y="134.72950819672127" width="97.35200000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="549.8360655737705" y="145.42950819672126" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="497.1870655737705" y="133.81950819672127" width="105.298" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="549.8360655737705" y="145.77950819672128" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">G</tspan>(<tspan font-style="italic">s</tspan>) = 1/(<tspan font-style="italic">s</tspan>(<tspan font-style="italic">s</tspan> + 1))
 </text>
 <rect x="377.13114754098365" y="252.2540983606557" width="133.93442622950818" height="59.91803278688519" fill="#fff" stroke="#222" stroke-width="1.6" rx="5.639344262295082"/>
-<rect x="421.5943606557377" y="275.71311475409834" width="45.00799999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="444.09836065573774" y="286.41311475409833" fill="#222" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="419.80236065573774" y="274.8031147540984" width="48.591999999999985" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="444.09836065573774" y="286.76311475409835" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">H</tspan>(<tspan font-style="italic">s</tspan>) = 1
 </text>
-<circle cx="719.016393442623" cy="141.22950819672127" r="3" fill="#222"/>
-<rect x="798.657737704918" y="110.05737704918029" width="23.99599999999998" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="810.655737704918" y="120.75737704918029" fill="#333" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="797.741237704918" y="109.14737704918028" width="25.82899999999995" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="810.655737704918" y="121.10737704918029" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">Y</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
 <path d="M 28.196721311475464 141.22950819672127 L 149.29180327868858 141.22950819672127" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -47,18 +46,19 @@ Unity-feedback control loop
 <path d="M 845.9016393442623 141.22950819672127 L 836.9016393442622 144.46950819672128 L 836.9016393442622 137.98950819672126 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 719.016393442623 141.22950819672127 L 719.016393442623 282.21311475409834 L 518.2655737704919 282.21311475409834" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 511.0655737704918 282.21311475409834 L 520.0655737704918 278.97311475409833 L 520.0655737704918 285.45311475409835 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="719.016393442623" cy="141.22950819672127" r="3" fill="#222"/>
 <path d="M 377.13114754098365 282.21311475409834 L 176.22950819672135 282.21311475409834 L 176.22950819672135 168.16721311475405" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 176.22950819672135 160.96721311475406 L 179.46950819672136 169.96721311475406 L 172.98950819672135 169.96721311475406 Z" fill="#222" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="217.80032786885252" y="120.42950819672127" width="23.99600000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="218.80032786885252" y="131.12950819672128" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="220.76582786885248" y="120.40950819672128" width="25.829000000000008" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="221.76582786885248" y="132.36950819672128" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">E</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
-<rect x="422.9314754098361" y="120.42950819672127" width="24.656000000000006" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="423.9314754098361" y="131.12950819672128" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="425.5394754098361" y="120.40950819672128" width="26.543999999999983" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="426.5394754098361" y="132.36950819672128" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">U</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
-<rect x="200.17737704918036" y="261.4131147540984" width="23.99600000000001" height="14.799999999999999" fill="#ffffff" stroke="none"/>
-<text x="201.17737704918036" y="272.1131147540984" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="203.14287704918038" y="261.39311475409835" width="25.829000000000008" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="204.14287704918038" y="273.3531147540983" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">B</tspan>(<tspan font-style="italic">s</tspan>)
 </text>
 <text x="435.5" y="338" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

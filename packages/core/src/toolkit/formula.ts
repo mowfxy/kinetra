@@ -148,7 +148,7 @@ class Parser {
       if (c === "_" || c === "^") {
         const before = /([A-Za-z]+)$/.exec(this.s.slice(0, this.i).join(""))?.[1] ?? "", after = this.s[this.i + 1];
         // Names such as RESET_N or my_signal, and a lone underscore, are text.
-        const literal = after === undefined || after === " " || (!this.math && c === "_" && after !== "{" && (before.length >= 3 || /^[a-z]{3,}_[a-z]/.test(this.rest(12).slice(1)))) || (!this.math && (this.i === 0 || this.s[this.i - 1] === " ") && after !== "{");
+        const literal = after === undefined || after === " " || (!this.math && c === "_" && after !== "{" && (/^(?:[a-z]{3,}|[A-Z]{3,}|[A-Z][a-z]{2,})$/.test(before) && !PRODUCTS.test(before) || /^[a-z]{2,}$/.test(before) && !WORDS.has(/^[a-z]*/.exec(this.rest().slice(1))![0]) && /^[a-z]{3,}/.test(this.rest().slice(1)))) || (!this.math && (this.i === 0 || this.s[this.i - 1] === " ") && after !== "{");
         if (literal) { flush(); if (!this.math) out += c; this.i++; continue; }
         flush();
         let lo: string | undefined, hi: string | undefined;
@@ -349,6 +349,8 @@ function format(raw: string): string {
   let s = restoreEscapes(raw);
   // A file path is text, not mathematics.
   if (/(?:^|\s)[A-Za-z]:\\[^\s$]/.test(s)) return group("roman", s.replace(/\n/g, " "));
+  // A backslash standing alone between two names divides them ("AB \\ CD" on a Karnaugh map).
+  if (/^[^\\$]*\S \\ \S[^\\$]*$/.test(s)) return s.split(" \\ ").map(formatOne).join(" \\ ");
   s = s.replace(/\$\$/g, "$").replace(/\\[()[\]]/g, m => (/[([]/.test(m[1]!) ? "$" : "$")).replace(/(\d)(?:\s|~|\\[, ;])*\\mu\s*(?:\\(?:text|mathrm)\{([A-Za-z])\}|([mFHsAgNVWC])(?![A-Za-z]))/g, "$1 μ$2$3");
   if (!/\$/.test(s.replace(/\\\$/g, ""))) return tidy(s.split("\n").map(formatOne).join(LINE_BREAK));
   // Mathematics between dollar signs, words outside them.

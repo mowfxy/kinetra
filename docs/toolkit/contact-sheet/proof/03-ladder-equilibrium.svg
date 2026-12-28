@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 560 475" width="560" height="475">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 560 476" width="560" height="476">
 
-<rect x="0" y="-3" width="560" height="475" fill="#fff"/>
+<rect x="0" y="-3" width="560" height="476" fill="#fff"/>
 <g>
 <text x="280" y="18" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Ladder against a smooth wall: free-body diagram
@@ -41,31 +41,31 @@ Ladder against a smooth wall: free-body diagram
 </defs>
 <line x1="142.3529411764706" y1="81.8138162000676" x2="186.5032558792067" y2="81.8138162000676" stroke="#377f5c" stroke-width="2" marker-end="url(#arr-23333737663563-10-1100)" stroke-dasharray="35.35 45.15"/>
 <path d="M 310.5882352941177 373.2058932381257 L 308.63611259910056 374.39881058484696 L 306.7458785680509 375.68755032597835 L 304.92223262059935 377.0689084514669 L 303.16970862790885 378.5394506873628 L 301.49266364075675 380.09552103396584 L 299.8952670572198 381.7332508552166 L 298.38149025689404 383.4485684967352 L 296.9550967274189 385.23720940859573 L 295.6196327078544 387.0947267476691 L 294.3784183721717 389.01650243317596 L 293.23453957477784 390.99775862796304 L 292.19084017859495 393.0335696169591 L 291.2499149847696 395.1188740532787 L 290.4141032815878 397.2484875415281 L 289.685483028636 399.41711552702907 L 289.0658656906659 401.6193664589159 L 288.556791734008 403.84976519438055 L 288.15952679672944 406.1027666107402 L 287.8750585420581 408.37276939148603 L 287.70409420289656 410.6541299520386 L 287.64705882352945 412.94117647058823" fill="none" stroke="#444" stroke-width="1" stroke-linejoin="round"/>
-<rect x="278.4014830156274" y="376.7769461094821" width="9.228000000000009" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="283.01548301562735" y="388.3269461094821" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="279.0469027960844" y="376.7395793934693" width="9.228000000000009" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="283.6609027960844" y="388.69957939346926" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 θ
 </text>
-<rect x="303.02285294117644" y="191.82352941176472" width="45.718999999999994" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="303.02285294117644" y="191.41352941176473" width="45.718999999999994" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="325.88235294117646" y="203.37352941176474" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">L</tspan> = 5 m
 </text>
-<rect x="231.30517647058826" y="408.2286728059161" width="13.271999999999991" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="232.30517647058826" y="419.77867280591613" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="230.8051764705883" y="407.81867280591615" width="14.271999999999991" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="231.8051764705883" y="419.77867280591613" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 W
 </text>
-<rect x="324.46941176470597" y="234.85" width="14.168780000000027" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="325.46941176470597" y="246.4" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="326.445021764706" y="234.44" width="14.16877999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="327.445021764706" y="246.4" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">N</tspan><tspan font-size="10" dy="3.9">f</tspan>
 </text>
-<rect x="284.34909706196987" y="420.8511764705882" width="5.613999999999976" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="285.34909706196987" y="432.4011764705882" fill="#357aa6" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="286.5720970619698" y="420.44117647058823" width="5.613999999999976" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="287.5720970619698" y="432.4011764705882" fill="#357aa6" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 f
 </text>
-<rect x="194.0032558792067" y="73.19381620006762" width="18.120000000000005" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="194.0032558792067" y="72.7838162000676" width="18.613220000000013" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="195.0032558792067" y="84.74381620006761" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">N</tspan><tspan font-size="10" dy="3.9">w</tspan>
 </text>
-<text x="280" y="460" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="280" y="461" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">W</tspan> = 200 N at mid-length, <tspan font-style="italic">θ</tspan> = 60°, <tspan font-style="italic">μ</tspan> = 0.35 · Arrow scale: 1 unit = 100 N (force)
 </text>
 </g>

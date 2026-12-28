@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 8 674 384" width="674" height="384">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="52 8 668 384" width="668" height="384">
 
-<rect x="37" y="8" width="674" height="384" fill="#fff"/>
+<rect x="52" y="8" width="668" height="384" fill="#fff"/>
 <g>
-<text x="374" y="29" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="386" y="29" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Inverting amplifier with an ideal op-amp
 </text>
 <path d="M 358.3636363636364 171.54545454545456 L 358.3636363636364 289.3636363636364 L 476.18181818181813 230.45454545454547 Z" fill="#fff" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
@@ -35,31 +35,31 @@ Inverting amplifier with an ideal op-amp
 <ellipse cx="548.1818181818181" cy="230.45454545454547" rx="3" ry="3" fill="#222" stroke="#222" stroke-width="1"/>
 <path d="M 135.4090909090909 201.00000000000003 L 126.4090909090909 204.24000000000004 L 126.4090909090909 197.76000000000002 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 516.6818181818181 83.18181818181822 L 507.68181818181813 86.4218181818182 L 507.68181818181813 79.94181818181823 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="183.76090909090914" y="163.66363636363639" width="68.27477999999999" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="184.76090909090914" y="175.2136363636364" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="194.95351909090914" y="164.05363636363637" width="68.27477999999996" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="195.95351909090914" y="176.01363636363638" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">in</tspan><tspan dy="-3.9"> = 10 kΩ</tspan>
 </text>
-<rect x="375.97272727272724" y="45.84545454545459" width="63.26977999999997" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="376.97272727272724" y="57.395454545454584" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="385.63783727272727" y="46.235454545454566" width="63.26977999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="386.63783727272727" y="58.19545454545457" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">f</tspan><tspan dy="-3.9"> = 47 kΩ</tspan>
 </text>
-<rect x="52.85181818181819" y="177.35000000000002" width="61.462779999999995" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="53.85181818181819" y="188.90000000000003" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="67.45042818181818" y="176.94000000000003" width="61.46277999999998" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="68.45042818181818" y="188.90000000000003" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9">in</tspan><tspan dy="-3.9"> = 0.5 V</tspan>
 </text>
-<rect x="580.7618181818182" y="236.86454545454546" width="82.40890000000002" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="581.7618181818182" y="248.41454545454548" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="596.9773681818182" y="236.45454545454547" width="82.40890000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="597.9773681818182" y="248.41454545454548" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9">out</tspan><tspan dy="-3.9"> = −2.35 V</tspan>
 </text>
-<rect x="98.42909090909092" y="206.45000000000005" width="12.673779999999994" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="99.42909090909092" y="218.00000000000006" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="137.20909090909092" y="177.9" width="12.673779999999994" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="138.20909090909092" y="189.86" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">i</tspan><tspan font-size="10" dy="3.9">in</tspan>
 </text>
-<rect x="503.1218181818183" y="59.291818181818215" width="7.668780000000027" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="504.1218181818183" y="70.84181818181821" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="508.34742818181826" y="58.88181818181821" width="7.66877999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="509.34742818181826" y="70.84181818181821" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">i</tspan><tspan font-size="10" dy="3.9">f</tspan>
 </text>
-<text x="374" y="380" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="386" y="380" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Virtual ground at the inverting input: <tspan font-style="italic">i</tspan><tspan font-size="9" dy="3.6">in</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">i</tspan><tspan font-size="9" dy="3.6">f</tspan><tspan dy="-3.6">, so </tspan><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6">out</tspan><tspan dy="-3.6"> = −(</tspan><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">f</tspan><tspan dy="-3.6">/</tspan><tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">in</tspan><tspan dy="-3.6">) </tspan><tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6">in</tspan>
 </text>
 </g>

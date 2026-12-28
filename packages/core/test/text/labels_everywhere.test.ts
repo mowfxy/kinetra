@@ -32,13 +32,13 @@ export const LABELS: [string, string][] = [
   [T`$e^{-\frac{t}{RC}}$`, "e−t/RC"], [T`$9.8 m/s^2$`, "9.8 m/s2"], [T`$g = 9.81\ \mathrm{m/s^2}$`, "g = 9.81 m/s2"], [T`\SI{9.8}{\meter\per\second\squared}`, "9.8 m/s2"],
   [T`$i(t) = \frac{V}{R}\left(1 - e^{-t/RC}\right)$`, "i(t) = V/R(1 − e−t/RC)"], [T`$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$`, "x = (−b ± √(b2 − 4ac))/2a"],
   [T`Force $\vec{F}$ on block`, "Force F on block"], [T`Angle \theta`, "Angle θ"], [T`R_1 = 4.7 k\Omega`, "R1 = 4.7 kΩ"], [T`C = 10 \mu F`, "C = 10 μF"], [T`T_{\text{hot}} = 500 K`, "Thot = 500 K"],
-  ["RESET_N", "RESET_N"], ["It costs $5 and $10", "It costs $5 and $10"], ["\theta = 30°", "θ = 30°"], ["\frac{a}{b}", "a/b"], ["F = -kx", "F = −kx"], ["i <= n", "i ≤ n"],
+  ["RESET_N", "RESET_N"], ["my_signal", "my_signal"], ["P = ρgQH_p = 653 W", "P = ρgQHp = 653 W"], ["AB \\ CD", "AB \\ CD"], ["It costs $5 and $10", "It costs $5 and $10"], ["\theta = 30°", "θ = 30°"], ["\frac{a}{b}", "a/b"], ["F = -kx", "F = −kx"], ["i <= n", "i ≤ n"],
   [T`\ce{H2O}`, "H2O"], [T`$\mathbf{F} = q\mathbf{v}\times\mathbf{B}$`, "F = qv × B"], [T`$\left|\frac{V_o}{V_i}\right|$`, "|Vo/Vi|"], [T`$\sin^2\theta + \cos^2\theta = 1$`, "sin2 θ + cos2 θ = 1"],
   [T`$force = mass \times acceleration$`, "force = mass × acceleration"], [T`$\foo{x} + \unknown$`, "x + unknown"], ["unclosed $x_1", "unclosed x1"], ["F_{}", "F"], ["F_{→}", "F→"], [T`100\%`, "100%"],
 ];
 const spaces = (s: string) => s.replace(/[\u2009\u2003\s]+/g, " ").trim();
 /** Backslashes, half of a pair of dollar signs, script marks before a brace, and the module's own codes. */
-const RAW = /\\|\$(?!\d)|[_^]\{|[\ue000-\uf8ff]/;
+const RAW = /\\(?! )|\$(?!\d)|[_^]\{|[\ue000-\uf8ff]/;
 
 test("labels: each reads as intended, in one line of text", () => {
   for (const [src, want] of LABELS) assert.equal(spaces(plainLabelText(formatLabelMarkup(src))), want, src);

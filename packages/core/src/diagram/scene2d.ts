@@ -281,7 +281,7 @@ export function placeLabels(s: Pick<Scene2DModel, "width" | "height" | "title" |
     for (const q of near) if (!apart(b, q, CLEAR)) { const d = boxSeg(b, q.a, q.b) - q.hw; if (d < CLEAR) c += 2000 + (CLEAR - d) * 100; }
     for (const q of solids) if (!apart(b, q, CLEAR)) { if (inside({ x: b.x0, y: b.y0 }, q.pts) || inside(q.pts[0]!, [{ x: b.x0, y: b.y0 }, { x: b.x1, y: b.y0 }, { x: b.x1, y: b.y1 }, { x: b.x0, y: b.y1 }]) || q.pts.some((p, i) => boxSeg(b, p, q.pts[(i + 1) % q.pts.length]!) < CLEAR)) c += 3000; }
     placed.forEach((o, i) => { if (!o || i === self) return; if (!apart(b, o.box, CLEAR + 1)) c += 4000; if (o.leader && boxSeg(b, ...o.leader) < CLEAR) c += 2500; });
-    if (b.x0 < 2 || b.x1 > W - 2 || b.y0 < top || b.y1 > H - foot) c += !s.trim ? 5000 : meant ? 0 : 6;
+    if (b.x0 < 2 || b.x1 > W - 2 || b.y0 < top || b.y1 > H - foot) c += !s.trim ? 5000 : meant ? 0 : 2;
     return c;
   };
   const spots = (l: LabelRequest): Spot[] => {

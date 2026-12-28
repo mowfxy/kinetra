@@ -19,7 +19,7 @@ Kinetra toolkit parts: fluids
 <path d="M 122.50000000000001 104.59000000000003 L 117.5 97.59000000000003 L 127.50000000000001 97.59000000000003 Z" fill="#fff" stroke="#2679a0" stroke-width="1.2" stroke-linejoin="round"/>
 <line x1="117.5" y1="110.59000000000003" x2="127.50000000000001" y2="110.59000000000003" stroke="#2679a0" stroke-width="1" stroke-linecap="round"/>
 <line x1="119.75" y1="113.59000000000003" x2="125.25000000000001" y2="113.59000000000003" stroke="#2679a0" stroke-width="1" stroke-linecap="round"/>
-<rect x="88.605" y="195" width="22.790000000000006" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="88.605" y="194.73" width="22.790000000000006" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="100" y="204.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 tank
 </text>
@@ -27,7 +27,7 @@ tank
 <path d="M 225 84.5 L 305.5 84.5 L 305.5 134.5 L 375 134.5" fill="none" stroke="#526873" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 225 95.5 L 294.5 95.5 L 294.5 145.50000000000003 L 375 145.50000000000003" fill="none" stroke="#526873" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 300 119.5 L 296.76 110.5 L 303.24 110.5 Z" fill="#2679a0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="288.605" y="195" width="22.79000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="288.605" y="194.73" width="22.79000000000002" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="300" y="204.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 pipe
 </text>
@@ -41,7 +41,7 @@ pipe
 <path d="M 517.5 111.5 L 575 111.5 L 575 118.5 L 517.5 118.5 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 517.5 111.5 L 575 111.5" fill="none" stroke="#526873" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 517.5 118.5 L 575 118.5" fill="none" stroke="#526873" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="486.163" y="195" width="27.673999999999978" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="486.163" y="194.73" width="27.673999999999978" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="500" y="204.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 valve
 </text>
@@ -54,7 +54,7 @@ valve
 <path d="M 722.5 111 L 775 111" fill="none" stroke="#526873" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 722.5 119 L 775 119" fill="none" stroke="#526873" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 753.15 115 L 744.35 118.168 L 744.35 111.832 Z" fill="#2679a0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="685.36" y="195" width="29.279999999999973" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="685.2445" y="194.73" width="29.510999999999967" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="700" y="204.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 pump
 </text>
@@ -68,40 +68,40 @@ pump
 </linearGradient>
 </defs>
 <path d="M 866.4999999999999 122.39999999999998 L 933.5000000000001 122.39999999999998 L 933.5000000000001 114.39999999999998 L 866.4999999999999 114.39999999999998 Z" fill="url(#sh-across-8a969c)" stroke="#526873" stroke-width="1.2" stroke-linejoin="round"/>
-<rect x="888.522" y="139.2" width="22.956000000000017" height="15.95" fill="#e8edef" stroke="none"/>
+<rect x="888.522" y="138.79" width="22.956000000000017" height="14.82" fill="#e8edef" stroke="none"/>
 <text x="900" y="150.75" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 gas
 </text>
-<rect x="864.1575" y="195" width="71.68499999999995" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="864.1575" y="194.73" width="71.68499999999995" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="900" y="204.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 pistonCylinder
 </text>
 <path d="M 1040 115 L 1041.513888888889 113.5 L 1043.0277777777778 112.40192378864668 L 1044.5416666666667 112 L 1046.0555555555557 112.40192378864668 L 1047.5694444444446 113.5 L 1049.0833333333335 115 L 1050.5972222222222 116.5 L 1052.111111111111 117.59807621135332 L 1053.625 118 L 1055.138888888889 117.59807621135332 L 1056.6527777777778 116.5 L 1058.1666666666667 115 L 1059.6805555555554 113.5 L 1061.1944444444446 112.40192378864668 L 1062.7083333333333 112 L 1064.2222222222224 112.40192378864668 L 1065.736111111111 113.5 L 1067.25 115 L 1068.763888888889 116.5 L 1070.2777777777778 117.59807621135332 L 1071.7916666666667 118 L 1073.3055555555557 117.59807621135332 L 1074.8194444444446 116.5 L 1076.3333333333333 115 L 1077.8472222222222 113.5 L 1079.361111111111 112.40192378864668 L 1080.875 112 L 1082.388888888889 112.40192378864668 L 1083.9027777777778 113.5 L 1085.4166666666667 115 L 1086.9305555555557 116.5 L 1088.4444444444443 117.59807621135332 L 1089.9583333333335 118 L 1091.4722222222222 117.59807621135332 L 1092.9861111111113 116.5 L 1094.5 115 L 1096.013888888889 113.5 L 1097.5277777777778 112.40192378864668 L 1099.0416666666667 112 L 1100.5555555555557 112.40192378864668 L 1102.0694444444443 113.5 L 1103.5833333333333 115 L 1105.0972222222222 116.5 L 1106.611111111111 117.59807621135332 L 1108.125 118 L 1109.638888888889 117.59807621135332 L 1111.1527777777778 116.5 L 1112.6666666666667 115 L 1114.1805555555554 113.5 L 1115.6944444444446 112.40192378864668 L 1117.2083333333333 112 L 1118.7222222222224 112.40192378864668 L 1120.236111111111 113.5 L 1121.75 115 L 1123.263888888889 116.5 L 1124.7777777777778 117.59807621135332 L 1126.2916666666667 118 L 1127.8055555555557 117.59807621135332 L 1129.3194444444446 116.5 L 1130.8333333333333 115 L 1132.3472222222222 113.5 L 1133.861111111111 112.40192378864668 L 1135.375 112 L 1136.888888888889 112.40192378864668 L 1138.4027777777778 113.5 L 1139.9166666666665 115 L 1141.4305555555557 116.5 L 1142.9444444444443 117.59807621135332 L 1144.4583333333335 118 L 1145.9722222222222 117.59807621135332 L 1147.4861111111113 116.5 L 1149 115 L 1153 115" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 1160 115 L 1151 118.24000000000001 L 1151 111.75999999999999 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="1076.6865" y="195" width="46.62699999999995" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="1076.6865" y="194.73" width="46.62699999999995" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="1100" y="204.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 heatFlow
 </text>
 <rect x="35" y="265" width="130" height="40" fill="#fff" stroke="#c0392b" stroke-width="1.6" rx="0"/>
 <line x1="35" y1="305" x2="165" y2="305" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
-<rect x="67.85122" y="278" width="64.29755999999999" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="67.85122" y="277.59000000000003" width="64.29755999999999" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="100" y="289.55" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">T</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9"> = 600 K</tspan>
 </text>
-<rect x="77.6105" y="364.85" width="44.778999999999996" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="100" y="374.70000000000005" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="77.6105" y="364.73" width="44.778999999999996" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="100" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 reservoir
 </text>
 <path d="M 225 285 L 227.5 283.75 L 229.99999999999997 282.8349364905389 L 232.50000000000003 282.5 L 235 282.8349364905389 L 237.5 283.75 L 240 285 L 242.49999999999997 286.25 L 245.00000000000003 287.1650635094611 L 247.5 287.5 L 250 287.1650635094611 L 252.5 286.25 L 254.99999999999997 285 L 257.5 283.75 L 260 282.8349364905389 L 262.5 282.5 L 265 282.8349364905389 L 267.5 283.75 L 270 285 L 272.5 286.25 L 275 287.1650635094611 L 277.5 287.5 L 280 287.1650635094611 L 282.5 286.25 L 285 285 L 287.5 283.75 L 290 282.8349364905389 L 292.5 282.5 L 295 282.8349364905389 L 297.5 283.75 L 300 285 L 302.50000000000006 286.25 L 305 287.1650635094611 L 307.5 287.5 L 310 287.1650635094611 L 312.5 286.25 L 315 285 L 317.5 283.75 L 320 282.8349364905389 L 322.5 282.5 L 325 282.8349364905389 L 327.5 283.75 L 330 285 L 332.5 286.25 L 334.99999999999994 287.1650635094611 L 337.5 287.5 L 340.00000000000006 287.1650635094611 L 342.5 286.25 L 345 285 L 347.5 283.75 L 350 282.8349364905389 L 352.5 282.5 L 355 282.8349364905389 L 357.5 283.75 L 360 285 L 362.5 286.25 L 365 287.1650635094611 L 367.5 287.5 L 370 287.1650635094611 L 372.49999999999994 286.25 L 375 285" fill="none" stroke="#2679a0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 330 283 L 325 276 L 334.99999999999994 276 Z" fill="#fff" stroke="#2679a0" stroke-width="1.2" stroke-linejoin="round"/>
 <line x1="325" y1="289" x2="334.99999999999994" y2="289" stroke="#2679a0" stroke-width="1" stroke-linecap="round"/>
 <line x1="327.25" y1="292" x2="332.74999999999994" y2="292" stroke="#2679a0" stroke-width="1" stroke-linecap="round"/>
-<rect x="267.21" y="364.85" width="65.57999999999998" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="300" y="374.70000000000005" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="267.21" y="364.73" width="65.57999999999998" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="300" y="374.85" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 liquidSurface
 </text>
-<rect x="1094.443" y="90.05000000000003" width="11.114000000000033" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="1095.443" y="101.60000000000002" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="1093.943" y="91.17999999999998" width="12.114000000000033" height="14.82" fill="#ffffff" stroke="none"/>
+<text x="1094.943" y="103.13999999999999" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 Q
 </text>
 </g>

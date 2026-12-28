@@ -17,7 +17,7 @@ Unbalanced Wheatstone bridge: solved branch currents
 <line x1="371.7391304347826" y1="304.78260869565224" x2="371.7391304347826" y2="288.26086956521743" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="371.7391304347826" y1="222.1739130434783" x2="371.7391304347826" y2="205.65217391304353" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
 <ellipse cx="371.7391304347826" cy="255.21739130434787" rx="33.04347826086957" ry="33.04347826086957" fill="#fff" stroke="#222" stroke-width="1.6"/>
-<rect x="367.3291304347826" y="249.2173913043479" width="8.819999999999993" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<rect x="366.4601304347826" y="248.9473913043479" width="10.557999999999993" height="12.540000000000001" fill="#ffffff" stroke="none"/>
 <text x="371.7391304347826" y="259.0673913043479" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal">
 G
 </text>
@@ -46,107 +46,106 @@ G
 <ellipse cx="371.7391304347826" cy="114.78260869565221" rx="2.9999999999999996" ry="2.9999999999999996" fill="#222" stroke="#222" stroke-width="1"/>
 <ellipse cx="553.4782608695652" cy="255.21739130434787" rx="2.9999999999999996" ry="2.9999999999999996" fill="#222" stroke="#222" stroke-width="1"/>
 <ellipse cx="371.7391304347826" cy="395.6521739130435" rx="2.9999999999999996" ry="2.9999999999999996" fill="#222" stroke="#222" stroke-width="1"/>
-<rect x="156.05695652173912" y="223.43478260869568" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="155.75145652173913" y="223.0247826086957" width="10.670999999999992" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="161.08695652173913" y="234.9847826086957" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 A
 </text>
-<rect x="366.70913043478265" y="78.86956521739133" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="366.4036304347826" y="78.45956521739132" width="10.670999999999992" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="371.7391304347826" y="90.41956521739132" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 B
 </text>
-<rect x="577.3613043478261" y="223.43478260869568" width="10.059999999999945" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="576.6983043478261" y="223.0247826086957" width="11.385999999999967" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="582.3913043478261" y="234.9847826086957" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 C
 </text>
-<rect x="366.70913043478265" y="417.5652173913044" width="10.060000000000002" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="366.04613043478264" y="417.1552173913044" width="11.386000000000024" height="14.82" fill="#ffffff" stroke="none"/>
 <text x="371.7391304347826" y="429.1152173913044" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 D
 </text>
 <path d="M 90.8695652173913 370.50000000000006 L 94.10956521739129 379.50000000000006 L 87.6295652173913 379.50000000000006 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 371.7391304347826 354.71739130434787 L 368.4991304347826 345.71739130434787 L 374.97913043478263 345.71739130434787 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
-<rect x="643.1234782608697" y="4.329565217391377" width="109.84000000000003" height="163.07999999999996" fill="none" stroke="#444" stroke-width="1.4" rx="0"/>
-<line x1="643.1234782608697" y1="31.509565217391383" x2="752.9634782608697" y2="31.509565217391383" stroke="#444" stroke-width="1.6" stroke-linecap="round"/>
-<line x1="643.1234782608697" y1="58.68956521739136" x2="752.9634782608697" y2="58.68956521739136" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
-<line x1="643.1234782608697" y1="85.86956521739134" x2="752.9634782608697" y2="85.86956521739134" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
-<line x1="643.1234782608697" y1="113.04956521739138" x2="752.9634782608697" y2="113.04956521739138" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
-<line x1="643.1234782608697" y1="140.22956521739138" x2="752.9634782608697" y2="140.22956521739138" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
-<line x1="698.0434782608696" y1="4.329565217391377" x2="698.0434782608696" y2="167.40956521739136" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
-<rect x="652.7699782608697" y="11.919565217391375" width="35.62699999999995" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="670.5834782608697" y="21.769565217391374" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="652.2589782608696" y="4.329565217391377" width="91.56899999999996" height="163.07999999999996" fill="none" stroke="#444" stroke-width="1.4" rx="0"/>
+<line x1="652.2589782608696" y1="31.509565217391383" x2="743.8279782608696" y2="31.509565217391383" stroke="#444" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="652.2589782608696" y1="58.68956521739136" x2="743.8279782608696" y2="58.68956521739136" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="652.2589782608696" y1="85.86956521739134" x2="743.8279782608696" y2="85.86956521739134" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="652.2589782608696" y1="113.04956521739138" x2="743.8279782608696" y2="113.04956521739138" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="652.2589782608696" y1="140.22956521739138" x2="743.8279782608696" y2="140.22956521739138" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="699.8859782608697" y1="4.329565217391377" x2="699.8859782608697" y2="167.40956521739136" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="658.2589782608696" y="11.649565217391373" width="35.62699999999995" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="676.0724782608696" y="21.769565217391374" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 branch
 </text>
-<rect x="709.5324782608697" y="11.919565217391375" width="31.942000000000007" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="725.5034782608697" y="21.769565217391374" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="705.8859782608696" y="11.649565217391373" width="31.942000000000007" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="721.8569782608696" y="21.769565217391374" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">I</tspan> (mA)
 </text>
-<rect x="663.2578182608697" y="39.09956521739135" width="14.651320000000055" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="670.5834782608697" y="48.94956521739135" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="668.7468182608696" y="38.82956521739135" width="14.651320000000055" height="15.18" fill="#ffffff" stroke="none"/>
+<text x="676.0724782608696" y="48.94956521739135" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="8" dy="3.3">1</tspan>
 </text>
-<rect x="710.7424782608697" y="39.09956521739135" width="29.522000000000048" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="725.5034782608697" y="48.94956521739135" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="707.0959782608696" y="38.82956521739135" width="29.522000000000048" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="721.8569782608696" y="48.94956521739135" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 34.65
 </text>
-<rect x="663.2578182608697" y="66.27956521739137" width="14.651320000000055" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="670.5834782608697" y="76.12956521739136" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="668.7468182608696" y="66.00956521739135" width="14.651320000000055" height="15.18" fill="#ffffff" stroke="none"/>
+<text x="676.0724782608696" y="76.12956521739136" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="8" dy="3.3">2</tspan>
 </text>
-<rect x="710.7424782608697" y="66.27956521739137" width="29.522000000000048" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="725.5034782608697" y="76.12956521739136" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="707.0959782608696" y="66.00956521739135" width="29.522000000000048" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="721.8569782608696" y="76.12956521739136" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 32.67
 </text>
-<rect x="663.2578182608697" y="93.45956521739137" width="14.651320000000055" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="670.5834782608697" y="103.30956521739137" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="668.7468182608696" y="93.18956521739136" width="14.651320000000055" height="15.18" fill="#ffffff" stroke="none"/>
+<text x="676.0724782608696" y="103.30956521739137" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="8" dy="3.3">3</tspan>
 </text>
-<rect x="710.7424782608697" y="93.45956521739137" width="29.522000000000048" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="725.5034782608697" y="103.30956521739137" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="707.0959782608696" y="93.18956521739136" width="29.522000000000048" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="721.8569782608696" y="103.30956521739137" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 23.76
 </text>
-<rect x="663.2578182608697" y="120.63956521739138" width="14.651320000000055" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="670.5834782608697" y="130.48956521739137" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="668.7468182608696" y="120.36956521739137" width="14.651320000000055" height="15.18" fill="#ffffff" stroke="none"/>
+<text x="676.0724782608696" y="130.48956521739137" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="8" dy="3.3">4</tspan>
 </text>
-<rect x="710.7424782608697" y="120.63956521739138" width="29.522000000000048" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="725.5034782608697" y="130.48956521739137" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="707.0959782608696" y="120.36956521739137" width="29.522000000000048" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="721.8569782608696" y="130.48956521739137" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 25.74
 </text>
-<rect x="666.1734782608697" y="147.81956521739139" width="8.82000000000005" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="670.5834782608697" y="157.66956521739138" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
+<rect x="670.7934782608696" y="147.54956521739138" width="10.557999999999993" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="676.0724782608696" y="157.66956521739138" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 G
 </text>
-<rect x="713.8004782608697" y="147.81956521739139" width="23.40599999999995" height="13.649999999999999" fill="#ffffff" stroke="none"/>
-<text x="725.5034782608697" y="157.66956521739138" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="710.1539782608696" y="147.54956521739138" width="23.40599999999995" height="12.540000000000001" fill="#ffffff" stroke="none"/>
+<text x="721.8569782608696" y="157.66956521739138" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 1.98
 </text>
-<line x1="462.60869565217394" y1="298.8742335416341" x2="462.60869565217394" y2="282.63159285451485" stroke="#777" stroke-width="0.8" stroke-linecap="round"/>
-<rect x="193.4695652173913" y="135.9894509329384" width="66.78056000000001" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="194.4695652173913" y="147.53945093293842" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="209.28900521739132" y="136.3794509329384" width="66.78055999999998" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="210.28900521739132" y="148.3394509329384" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">1</tspan><tspan dy="-3.9"> = 100 Ω</tspan>
 </text>
-<rect x="467.40869565217395" y="130.55953127664603" width="66.78056000000004" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="468.40869565217395" y="142.10953127664604" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="467.40869565217395" y="130.94953127664607" width="66.78056000000004" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="468.40869565217395" y="142.90953127664608" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">2</tspan><tspan dy="-3.9"> = 200 Ω</tspan>
 </text>
-<rect x="239.5695652173913" y="269.7943138853417" width="66.78055999999998" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="240.5695652173913" y="281.3443138853417" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="247.47928521739132" y="270.18431388534174" width="66.78056000000001" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="248.47928521739132" y="282.1443138853417" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">3</tspan><tspan dy="-3.9"> = 150 Ω</tspan>
 </text>
-<rect x="334.46913043478264" y="447.3847826086956" width="57.23700000000002" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="335.46913043478264" y="458.9347826086956" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="429.2184156521739" y="275.6142335416341" width="66.78055999999998" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="430.2184156521739" y="287.5742335416341" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">4</tspan><tspan dy="-3.9"> = 250 Ω</tspan>
+</text>
+<rect x="343.12063043478264" y="447.6747826086957" width="57.23700000000002" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="344.12063043478264" y="459.6347826086957" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">V</tspan><tspan font-size="10" dy="3.9">s</tspan><tspan dy="-3.9"> = 10 V</tspan>
 </text>
-<rect x="95.90956521739129" y="381.71000000000004" width="73.85099999999998" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="96.90956521739129" y="393.26000000000005" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="10.778565217391304" y="365.97" width="73.851" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="11.778565217391304" y="377.93" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">I</tspan><tspan font-size="10" dy="3.9">s</tspan><tspan dy="-3.9"> = 58.4 mA</tspan>
 </text>
-<rect x="377.97913043478263" y="341.59739130434787" width="11.17955999999998" height="15.95" fill="#ffffff" stroke="none"/>
+<rect x="377.97913043478263" y="341.1873913043479" width="11.17955999999998" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="378.97913043478263" y="353.1473913043479" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">I</tspan><tspan font-size="10" dy="3.9">g</tspan>
-</text>
-<rect x="421.3086956521739" y="264.9815928545148" width="66.78055999999998" height="15.95" fill="#ffffff" stroke="none"/>
-<text x="422.3086956521739" y="276.5315928545148" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3.9">4</tspan><tspan dy="-3.9"> = 250 Ω</tspan>
 </text>
 <text x="380" y="543" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Nodal analysis with <tspan font-style="italic">C</tspan> as reference; galvanometer resistance <tspan font-style="italic">R</tspan><tspan font-size="9" dy="3.6">g</tspan><tspan dy="-3.6"> = 50 Ω</tspan>
