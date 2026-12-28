@@ -8,6 +8,7 @@
 
 import { FRAME, LINE, TYPE, TYPE_SMALL, arrowHead, headId, shadeDef, shaftDash } from "../diagram/visual.js";
 import type { Shade } from "../diagram/visual.js";
+import { formatLabelMarkup, plainLabelText } from "./text_metrics.js";
 
 /** Named colours a composition may use. Every value occurs in a template. */
 export const TOOLKIT_PALETTE = {
@@ -162,12 +163,31 @@ export function checkToolkitStyle(svg: string, expect: { title?: string; caption
   }
   for (const m of svg.matchAll(/<line ([^>]*marker-end=[^>]*)>/g)) if (!/stroke-dasharray=/.test(m[1]!)) add("dash", "arrow shaft without its dash");
   // Text content may carry sub/superscript tspans (toolkit addition, see the contract's "Scripts").
-  const texts = [...svg.matchAll(/<text ([^>]*)>((?:[^<]|<tspan [^>]*>[^<]*<\/tspan>|<tspan>[^<]*<\/tspan>)*)<\/text>/g)].map(m => ({ a: attrs(m[1]!), t: m[2]!.replace(/<\/?tspan[^>]*>/g, "").trim(), spans: [...m[2]!.matchAll(/<tspan([^>]*)>/g)].map(x => attrs(x[1]!)) }));
+  const texts = [...svg.matchAll(/<text ([^>]*)>((?:[^<]|<tspan [^>]*>[^<]*<\/tspan>|<tspan>[^<]*<\/tspan>)*)<\/text>/g)].map(m => ({ a: attrs(m[1]!), t: m[2]!.replace(/<\/?tspan[^>]*>/g, "").trim(), spans: [...m[2]!.matchAll(/<tspan([^>]*)>/g)].map(x => attrs(x[1]!)), html: m[2]! }));
   if (texts.length !== (svg.match(/<text /g) ?? []).length) add("text", "every <text> must hold plain text or script tspans only");
-  for (const { a, t, spans } of texts) {
+  // Formula text (fractions, roots, accents, stacked scripts, several lines) sets every run at an exact place.
+  const laid = (spans: Record<string, string>[]) => spans.length > 0 && spans.every(sp => sp.x !== undefined && sp.y !== undefined);
+  const squash = (s: string) => s.replace(/[\s()/√]+/g, "");
+  const reach = (html: string) => { const xs = [...html.matchAll(/<tspan([^>]*)>/g)].flatMap(m => { const a = attrs(m[1]!), x = Number(a.x); return [x, x + Number(a.textLength ?? 0)]; }); return [Math.min(...xs), Math.max(...xs)] as const; };
+  for (const { a, t, spans, html } of texts) {
     const size = Number(a["font-size"]);
-    if (spans.length && a["font-family"] === TOOLKIT_FONTS.title) add("script", `title "${t}" may not contain tspans`);
-    for (const sp of spans) {
+    if (laid(spans)) {
+      const allowed = new Set(["x", "y", "font-size", "font-style", "font-weight", "textLength"]);
+      for (const sp of spans) {
+        if (Object.keys(sp).some(k => !allowed.has(k)) || ![sp.x, sp.y].every(n => Number.isFinite(Number(n)))) add("script", `formula tspan in "${t}" has attributes outside the contract`);
+        const fs = Number(sp["font-size"] ?? size);
+        if (!(fs >= 8 && fs <= size)) add("script", `formula font-size ${fs} in "${t}" must lie between 8 and ${size}`);
+        if (sp["font-style"] !== undefined && sp["font-style"] !== "italic") add("script", `formula font-style ${sp["font-style"]} in "${t}" must be italic`);
+        if (sp["font-weight"] !== undefined && sp["font-weight"] !== "700") add("script", `formula font-weight ${sp["font-weight"]} in "${t}"`);
+      }
+      if (a["text-anchor"] !== "start") add("script", `formula "${t}" must be anchored at its start`);
+      if (a["font-family"] === TOOLKIT_FONTS.title) {
+        const [lo, hi] = reach(html);
+        if (![TOOLKIT_TEXT.title.size, TOOLKIT_TEXT.title.small].includes(size as 15) || a["font-weight"] !== TOOLKIT_TEXT.title.weight || lo < x0 || hi > x0 + w) add("title", `title "${t}" must be ${TOOLKIT_TEXT.title.size}px/600 inside the frame`);
+        if (expect.title !== undefined && squash(t) !== squash(titleText(expect.title))) add("title", `title text "${t}" != "${expect.title}"`);
+        continue;
+      }
+    } else for (const sp of spans) {
       const keys = Object.keys(sp);
       if (keys.some(k => k !== "font-size" && k !== "dy" && k !== "font-style")) add("script", `tspan in "${t}" has attributes other than font-size, dy and font-style`);
       if (sp["font-style"] !== undefined && sp["font-style"] !== "italic") add("script", `tspan font-style ${sp["font-style"]} in "${t}" must be italic`);
@@ -178,7 +198,7 @@ export function checkToolkitStyle(svg: string, expect: { title?: string; caption
     const isTitle = a["font-family"] === TOOLKIT_FONTS.title;
     if (isTitle) {
       if ((size !== TOOLKIT_TEXT.title.size && size !== TOOLKIT_TEXT.title.small) || a["font-weight"] !== TOOLKIT_TEXT.title.weight || Number(a.y) !== y0 + FRAME.titleTop || Number(a.x) !== x0 + w / 2 || a["text-anchor"] !== "middle") add("title", `title "${t}" must be ${TOOLKIT_TEXT.title.size}px/600, centred ${FRAME.titleTop} px below the frame top`);
-      if (expect.title !== undefined && t !== escapeText(expect.title)) add("title", `title text "${t}" != "${expect.title}"`);
+      if (expect.title !== undefined && t !== titleText(expect.title)) add("title", `title text "${t}" != "${expect.title}"`);
       continue;
     }
     if (a["font-family"] !== TOOLKIT_FONTS.body) add("font", `font-family ${a["font-family"]} on "${t}"`);
@@ -188,7 +208,9 @@ export function checkToolkitStyle(svg: string, expect: { title?: string; caption
   if (expect.title !== undefined && !texts.some(x => x.a["font-family"] === TOOLKIT_FONTS.title)) add("title", "title missing");
   if (expect.caption !== undefined) {
     const cap = texts.find(x => Number(x.a.y) === y0 + h - FRAME.captionBottom && x.a.fill === TOOLKIT_TEXT.caption.color);
-    if (!cap) add("caption", `caption missing or misplaced (${TOOLKIT_TEXT.caption.size}px #555, centred, ${FRAME.captionBottom} px above the frame bottom)`);
+    const set = texts.find(x => laid(x.spans) && x.a.fill === TOOLKIT_TEXT.caption.color && squash(x.t) === squash(escapeText(expect.caption!)));
+    if (set) { const [lo, hi] = reach(set.html); if (lo < x0 || hi > x0 + w || ![TOOLKIT_TEXT.caption.size, TOOLKIT_TEXT.caption.small].includes(Number(set.a["font-size"]) as 12)) add("caption", `caption "${set.t}" not in contract form`); }
+    else if (!cap) add("caption", `caption missing or misplaced (${TOOLKIT_TEXT.caption.size}px #555, centred, ${FRAME.captionBottom} px above the frame bottom)`);
     else if (cap.t !== escapeText(expect.caption) || ![TOOLKIT_TEXT.caption.size, TOOLKIT_TEXT.caption.small].includes(Number(cap.a["font-size"]) as 12) || cap.a["text-anchor"] !== "middle" || Number(cap.a.x) !== x0 + w / 2) add("caption", `caption "${cap.t}" not in contract form`);
   }
   const markers = new Map<string, { a: Record<string, string>; body: string }>();
@@ -209,6 +231,8 @@ export function checkToolkitStyle(svg: string, expect: { title?: string; caption
   for (const m of svg.matchAll(/marker-end="url\(#([^)]*)\)"/g)) if (!markers.has(m[1]!)) add("marker", `unresolved marker reference ${m[1]}`);
   return v;
 }
+
+const titleText = (src: string) => escapeText(plainLabelText(formatLabelMarkup(src)));
 
 function escapeText(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

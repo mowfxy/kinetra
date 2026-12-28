@@ -6,9 +6,9 @@
 import { el, line, renderSvg, text } from "./primitives.js";
 import type { SvgElement } from "./primitives.js";
 import type { Color, Vec2 } from "./primitives.js";
-import { LINE, TYPE, arrowHead, canShade, frameOf, headId, inkExtent, italiciseVariables, labelMarkup as markup, pathPoints, shadeDef, shadeId, shaftDash, textExtent } from "./visual.js";
+import { LINE, TYPE, arrowHead, canShade, fitLine, frameOf, headId, inkExtent, labelMarkup as markup, pathPoints, shadeDef, shadeId, shaftDash, textExtent, textSpan } from "./visual.js";
 import type { Extent, Shade } from "./visual.js";
-import { renderScriptTspans } from "../toolkit/text_metrics.js";
+import { finishText, isStructured, textMetrics } from "../toolkit/formula.js";
 
 export interface Scene2DModel {
   width: number;
@@ -65,7 +65,7 @@ export function addShape(s: Scene2DModel, shape: Scene2DShape): void {
 
 /** Estimate pixel width of a text label at given font-size (heuristic). */
 function textWidth(contents: string, size: number): number {
-  return (contents.length || 1) * size * 0.62;
+  return textMetrics(contents, size).w;
 }
 
 /**
@@ -79,12 +79,12 @@ function textWidth(contents: string, size: number): number {
  */
 function clampText(s: Pick<Scene2DModel, "width" | "height">, x: number, y: number, contents: string, size: number, anchor: "start" | "middle" | "end", offset: { dx: number; dy: number }): { x: number; y: number } {
   const w = textWidth(contents, size);
-  const h = size * 1.15;
+  const m = textMetrics(contents, size), h = m.above + m.below;
   let left = x;
   if (anchor === "middle") left = x - w / 2;
   else if (anchor === "end") left = x - w;
   left += offset.dx;
-  const top = y - size * 0.85 + offset.dy;
+  const top = y - m.above + offset.dy;
   let nx = left;
   if (nx < 2) nx = 2;
   if (nx + w > s.width - 2) nx = s.width - 2 - w;
@@ -97,8 +97,8 @@ function clampText(s: Pick<Scene2DModel, "width" | "height">, x: number, y: numb
   else if (anchor === "end") ax = nx + w;
   else ax = nx;
   ax -= offset.dx;
-  // Convert clamped top back to baseline y: y = ny + size * 0.85. Then subtract offset.dy.
-  const ay = ny + size * 0.85 - offset.dy;
+  // Convert clamped top back to baseline y: y = ny + ascent. Then subtract offset.dy.
+  const ay = ny + m.above - offset.dy;
   return { x: ax, y: ay };
 }
 
@@ -193,15 +193,18 @@ export function renderScene2D(s: Scene2DModel): string {
   // Shapes: geometry first, then every label placed clear of strokes and of the labels before it.
   for (const sh of s.shapes) pushShape(s, sh, children, ctx);
   const grown = placeLabels(s, ctx, children);
-  let view = { x: 0, y: 0, w: s.width, h: s.height, titleY: 17, captionY: s.height - 8 }, sizes = s.textSizes ?? TYPE;
-  if (s.trim) view = frameOf(inkExtent(children), s.width, s.height, s.title, s.caption, grown || !s.fixedLabels, sizes);
+  // The toolkit passes a title and caption it has already formatted and fitted.
+  const T = !s.title ? undefined : s.fixedLabels ? { text: s.title, size: s.textSizes?.title ?? TYPE.title } : fitLine(markup(s.title), "title", s.width - 24);
+  const K = !s.caption ? undefined : s.fixedLabels ? { text: s.caption, size: s.textSizes?.caption ?? TYPE.caption } : fitLine(markup(s.caption), "caption", s.width - 24);
+  let view = { x: 0, y: 0, w: s.width, h: s.height, titleY: 17, captionY: s.height - 8 }, sizes = { title: T?.size ?? TYPE.title, caption: K?.size ?? TYPE.caption };
+  if (s.trim) view = frameOf(inkExtent(children), s.width, s.height, T?.text, K?.text, grown || !s.fixedLabels, sizes);
   const cx = view.x + view.w / 2;
-  if (s.title) children.unshift(text(cx, view.titleY, s.title, "#222", sizes.title, "middle", "Inter, system-ui, sans-serif", "600"));
-  if (s.caption) children.push(text(cx, view.captionY, s.fixedLabels ? s.caption : markup(s.caption), "#555", sizes.caption, "middle"));
+  if (T) children.unshift(text(cx, view.titleY, T.text, "#222", sizes.title, "middle", "Inter, system-ui, sans-serif", "600"));
+  if (K) children.push(text(cx, view.captionY, K.text, "#555", sizes.caption, "middle"));
   const root: SvgElement = el("g", {}, children);
   const svg = renderSvg(root, { viewBox: `${view.x} ${view.y} ${view.w} ${view.h}`, width: view.w, height: view.h, background: s.background ?? "#fff" });
   // The toolkit finishes its own text (backdrops, scripts, italics) after its own passes.
-  return s.fixedLabels ? svg : italiciseVariables(renderScriptTspans(svg));
+  return s.fixedLabels ? svg : finishText(svg);
 }
 
 export type LabelRequest = {
@@ -221,9 +224,9 @@ function queue(s: Scene2DModel, ctx: Context, out: SvgElement[], l: LabelRequest
   if (!s.fixedLabels) return void ctx.labels.push({ ...l, text: markup(l.text) });
   const tc = clampText(s, l.x, l.y, l.text, l.size, l.anchor, { dx: 0, dy: 0 });
   if (!l.clear) {
-    const w = textWidth(l.text, l.size);
+    const m = textMetrics(l.text, l.size), w = m.w;
     const x = l.anchor === "middle" ? tc.x - w / 2 : l.anchor === "end" ? tc.x - w : tc.x;
-    out.push(el("rect", { x: x - 1, y: tc.y - l.size * 0.85 - 0.5, width: w + 2, height: l.size * 1.15 + 1, fill: "#ffffff", stroke: "none" }));
+    out.push(el("rect", { x: x - 1, y: tc.y - m.above, width: w + 2, height: m.above + m.below, fill: "#ffffff", stroke: "none" }));
   }
   out.push(labelText(tc.x, tc.y, l));
 }
@@ -267,7 +270,7 @@ export function placeLabels(s: Pick<Scene2DModel, "width" | "height" | "title" |
   if (!ctx.labels.length) return false;
   type Spot = { x: number; y: number; box: Extent; cost: number; leader?: [Vec2, Vec2] };
   const W = s.width, H = s.height, top = s.title && !s.trim ? 22 : 2, foot = s.caption && !s.trim ? 22 : 2;
-  const boxAt = (l: LabelRequest, x: number, y: number): Extent => { const w = textExtent(l.text, l.size), x0 = l.anchor === "middle" ? x - w / 2 : l.anchor === "end" ? x - w : x; return { x0, y0: y - l.size * 0.85, x1: x0 + w, y1: y + l.size * 0.3 }; };
+  const boxAt = (l: LabelRequest, x: number, y: number): Extent => { const { w, above, below } = textSpan(l.text, l.size), x0 = l.anchor === "middle" ? x - w / 2 : l.anchor === "end" ? x - w : x; return { x0, y0: y - above, x1: x0 + w, y1: y + below }; };
   const placed: (Spot | undefined)[] = ctx.labels.map(() => undefined);
   const near = ctx.strokes.map(q => ({ ...q, x0: Math.min(q.a.x, q.b.x) - q.hw, x1: Math.max(q.a.x, q.b.x) + q.hw, y0: Math.min(q.a.y, q.b.y) - q.hw, y1: Math.max(q.a.y, q.b.y) + q.hw }));
   const solids = ctx.solids.map(pts => ({ pts, x0: Math.min(...pts.map(p => p.x)), x1: Math.max(...pts.map(p => p.x)), y0: Math.min(...pts.map(p => p.y)), y1: Math.max(...pts.map(p => p.y)) }));
@@ -282,11 +285,11 @@ export function placeLabels(s: Pick<Scene2DModel, "width" | "height" | "title" |
     return c;
   };
   const spots = (l: LabelRequest): Spot[] => {
-    const list: Spot[] = [], w = textExtent(l.text, l.size), h = l.size * 1.15, off = l.anchor === "middle" ? w / 2 : l.anchor === "end" ? w : 0;
-    const add = (cx: number, cy: number, cost: number) => { const x = cx - w / 2 + off, y = cy - h / 2 + l.size * 0.85; list.push({ x, y, box: boxAt(l, x, y), cost }); };
+    const list: Spot[] = [], { w, above, below } = textSpan(l.text, l.size), h = isStructured(l.text) ? above + below : l.size * 1.15, off = l.anchor === "middle" ? w / 2 : l.anchor === "end" ? w : 0;
+    const add = (cx: number, cy: number, cost: number) => { const x = cx - w / 2 + off, y = cy - h / 2 + above; list.push({ x, y, box: boxAt(l, x, y), cost }); };
     const first = clampText(s, l.x, l.y, l.text, l.size, l.anchor, { dx: 0, dy: 0 });
     list.push({ ...first, box: boxAt(l, first.x, first.y), cost: 0 });
-    const pc = { x: first.x - off + w / 2, y: first.y - l.size * 0.85 + h / 2 };
+    const pc = { x: first.x - off + w / 2, y: first.y - above + h / 2 };
     [l.at, ...(l.also ?? [])].forEach((at, n) => {
       const want = Math.atan2(pc.y - l.at.y, pc.x - l.at.x);
       for (const g of n ? [6, 11] : [6, 10, 15, 21, 29, 40, 54, 72, 95, 125, 170, 240, 340]) for (let k = 0; k < 32; k++) {

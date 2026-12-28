@@ -35,7 +35,7 @@ test("relations: parts placed with no gap still collide, because collision shape
 test("labels: above, below and inside a part they are centred on it, whatever their length", () => {
   for (const type of ["block", "roundedBox"]) for (const position of ["above", "below", "center"] as const) for (const text of ["N", "F_N = mg cos θ", "illicit fill", "WWMM", "a^2 + b_{max}"]) {
     const r = ok(model([{ id: "b", type, at: { x: 0.3, y: 0 }, w: 2.4, h: 1, label: { text, position } }])), t = readSvg(r.svg).texts[0]!;
-    close(t.x + measureLabelWidth(formatLabelMarkup(text), 12) / 2, 315, 0.1);
+    close(t.x + measureLabelWidth(formatLabelMarkup(text), t.size) / 2, 315, 0.1);
   }
 });
 
