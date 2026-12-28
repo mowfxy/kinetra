@@ -2,7 +2,7 @@
 
 Generated from the part registry by `npm run docs:toolkit-parts`; do not edit by hand.
 
-The library adds 92 part types to the 11 basic shapes described in [engine.md](engine.md#basic-parts-agent-1) (point, rect/box, block, circle, segment, polyline, polygon, arc, arrow/force, curve, text).
+The library adds 125 part types to the 11 basic shapes described in [engine.md](engine.md#basic-parts-agent-1) (point, rect/box, block, circle, segment, polyline, polygon, arc, arrow/force, curve, text).
 
 | Category | Parts |
 | --- | --- |
@@ -13,6 +13,11 @@ The library adds 92 part types to the 11 basic shapes described in [engine.md](e
 | Circuits | 27 |
 | Logic and controls | 7 |
 | Plots | 9 |
+| Optics | 14 |
+| Chemistry | 19 |
+| Computing | 0 |
+| Mathematics | 0 |
+| Biology and earth science | 0 |
 
 Contact sheets of every part: [contact-sheet/](contact-sheet/) (SVG and PNG per category).
 
@@ -2019,3 +2024,696 @@ Phasor on polarAxes: an arrow of data length `magnitude` at `angle`, from the ce
 { "id": "phasor_b", "type": "phasor", "axes": "phasor_ax", "magnitude": 0.7, "angle": 120, "color": "rayAlt", "mayTouch": ["phasor"]}
 { "id": "phasor_ax", "type": "polarAxes", "at": { "x": 2, "y": 1.5 }, "r": 1.05, "rMax": 2, "rings": 1, "spokes": 90, "labels": false, "ringLabels": false}
 ```
+
+## Optics
+
+### `lens`
+
+Lens seen from the side, optical centre at the origin and axis along +x. Glass outlines (biconvex, biconcave, planoConvex, planoConcave, meniscus, negativeMeniscus) or the thin-lens symbols with outward (thinConverging) or inward (thinDiverging) arrowheads. Give `f` to get the focal points: F2 at +f (image side) and F1 at −f; a diverging lens takes a negative f. Light rays cross it without mayTouch.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `thinLens`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | biconvex \| biconcave \| planoConvex \| planoConcave \| meniscus \| negativeMeniscus \| thinConverging \| thinDiverging (default biconvex) |
+| `h` | height (default 2) |
+| `bulge` | sagitta of each curved face (default 0.1 h) |
+| `f` | focal length, signed; sets anchors F1, F2 and the ref f |
+| `showFoci` | draw and name F and F′ on the axis (default false) |
+| `axis` | length of a dashed principal axis centred on the lens (default none) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `F1`, `F2`, `at(y)`
+
+```json
+{ "id": "lens", "type": "lens", "at": { "x": 2, "y": 1.5 }, "kind": "biconvex", "h": 1.725, "f": 1.1, "showFoci": true, "axis": 3.4 }
+```
+
+### `mirror`
+
+Plane, concave or convex mirror with its vertex at the origin. The reflecting face looks to −x (toward light coming from the left) and the back is hatched; rotate by 180 to face right. Curved mirrors have true circular arcs of radius R: C (centre of curvature) and F (focus, R/2) lie on the left for concave and on the right for convex.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `sphericalMirror`, `planeMirror`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | plane \| concave \| convex (default plane) |
+| `h` | height (default 2) |
+| `R` | radius of curvature (default 1.5 h) |
+| `showPoints` | draw and name C and F (default false) |
+| `axis` | length of a dashed principal axis on the reflecting side (default none) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `vertex`, `C`, `F`, `at(y)`
+
+```json
+{ "id": "mirror", "type": "mirror", "at": { "x": 3.2, "y": 1.5 }, "kind": "concave", "h": 1.725, "R": 2.4, "showPoints": true}
+```
+
+### `prism`
+
+Triangular glass prism (isosceles, apex on top) with its centroid at the origin. leftFace(t) and rightFace(t) run from the base (0) to the apex (1). Rays cross it without mayTouch; the ref `apexAngle` is available to checks.
+
+**Positioning:** placed (origin by `at` / `place`)
+
+| Option | Meaning |
+| --- | --- |
+| `apex` | apex angle in degrees (default 60) |
+| `side` | length of the two equal sides (default 2) |
+| `text` | text inside, e.g. n = 1.5 |
+| `textSize` | 11-13 (default 11) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `apex`, `bottomLeft`, `bottomRight`, `leftFace(t)`, `rightFace(t)`, `base(t)`
+
+```json
+{ "id": "prism", "type": "prism", "at": { "x": 2, "y": 1.4 }, "side": 1.905, "apex": 60, "text": "n" }
+```
+
+### `slits`
+
+Opaque vertical barrier with `n` equally spaced slits (1 single, 2 double, up to 12), centred on the origin. slit(k) is the centre of slit k, counted from the top starting at 0. Slit spacing `d` is centre to centre.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `doubleSlit`, `slitBarrier`
+
+| Option | Meaning |
+| --- | --- |
+| `n` | number of slits, 1-12 (default 2) |
+| `d` | slit spacing, centre to centre (default 0.6) |
+| `width` | slit width (default 0.25 d) |
+| `h` | barrier height (default 2.4) |
+| `thickness` | barrier thickness (default 0.1) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `slit(k)`
+
+```json
+{ "id": "slits", "type": "slits", "at": { "x": 2, "y": 1.5 }, "n": 1, "h": 2.2, "d": 0.55 }
+```
+
+### `screen`
+
+Viewing screen: a thin upright slab whose left face passes through the origin (its middle). at(y) is the point on the face at height y above the axis.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `viewingScreen`
+
+| Option | Meaning |
+| --- | --- |
+| `h` | height (default 2.4) |
+| `thickness` | slab thickness (default 0.08) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `at(y)`
+
+```json
+{ "id": "screen", "type": "screen", "at": { "x": 2, "y": 1.5 }, "h": 1.806 }
+```
+
+### `fringePattern`
+
+Intensity on a screen from `slits` slits, plotted to the right of a vertical baseline through the origin: I(y) = [sin(Nπy/fringe) / (N sin(πy/fringe))]² × sinc²(πy/envelope). `fringe` is the spacing of the principal maxima on the drawing (λD/d) and `envelope` the distance to the first single-slit minimum (λD/a). max(m) is the peak of order m, base(m) the point below it on the baseline, dark(m) the m-th minimum of the pattern (m = 1, 2, …).
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `interferencePattern`, `diffractionPattern`
+
+| Option | Meaning |
+| --- | --- |
+| `slits` | number of slits N, 1-12 (default 2; 1 gives the single-slit pattern) |
+| `fringe` | spacing of principal maxima (default 0.4) |
+| `envelope` | distance from the centre to the first single-slit minimum (default none for N ≥ 2, required for N = 1) |
+| `h` | height covered (default 2.4) |
+| `depth` | length of the central peak (default 0.8) |
+| `bands` | also draw the bright bands on the left of the baseline (default false) |
+| `color` | curve colour (default ray) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `max(m)`, `base(m)`, `dark(m)`
+
+```json
+{ "id": "fringePattern", "type": "fringePattern", "at": { "x": 1.6, "y": 1.5 }, "slits": 1, "fringe": 0.5, "envelope": 0.6, "h": 2.3, "depth": 1, "bands": true}
+```
+
+### `lightRay`
+
+Light ray through `points` (source, points on surfaces, end) with an arrowhead in the middle of its segments, as in ray diagrams. Use dashed: true with arrows: "none" for virtual extensions. It may cross optical parts, other rays, and dashed lines or normals without mayTouch; running along another ray is still a collision. Refs: `angle` (first segment), `angleOut` (last segment), `length`.
+
+**Positioning:** by point references · **Aliases:** `ray`
+
+| Option | Meaning |
+| --- | --- |
+| `points` | points the ray passes through (at least 2) |
+| `arrows` | each (default, one per segment) \| first \| last \| none |
+| `arrowAt` | arrow position along its segment, 0.1-1 (default 0.5) |
+| `dashed` | virtual ray (default false) |
+| `color` | palette colour (default ray) |
+| `width` | px (default 1.6) |
+
+**Anchors:** `start`, `end`, `mid`, `vertex(k)`, `at(t)`
+
+```json
+{ "id": "lightRay", "type": "lightRay", "points": [{ "x": 0.5, "y": 2.3 },{ "x": 2, "y": 1.205 },{ "x": 3.5, "y": 2.1 }]}
+{ "id": "lightRay_n", "type": "segment", "from": { "x": 1.95, "y": 0.5 }, "to": { "x": 1.95, "y": 2.5 }, "dashed": true, "color": "guide", "width": 1 }
+```
+
+### `eye`
+
+The eye, looking to the left. section: a labelled-diagram cross-section (sclera, cornea, iris with pupil, lens, retina, optic nerve) for image formation. observer: the small side-view eye that marks where an observer looks from. Origin at the centre of the eyeball (section) or of the eye symbol (observer).
+
+**Positioning:** placed (origin by `at` / `place`)
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | section (default) \| observer |
+| `w` | width (default 2 for section, 0.7 for observer) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `cornea`, `pupil`, `lens`, `retina`, `opticNerve`
+
+```json
+{ "id": "eye", "type": "eye", "at": { "x": 1.4, "y": 1.5 }, "w": 2.1 }
+{ "id": "eye_o", "type": "eye", "kind": "observer", "at": { "x": 3.35, "y": 1.5 }, "w": 0.8 }
+```
+
+### `lightSource`
+
+Light source. point: a small bright disc with short radiating lines. laser: a housing with text whose beam leaves at `out` on the right. candle: the usual object of lens and mirror problems, standing on the origin with its flame tip at `tip`. For point and laser the origin is the centre.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `lamp_source`, `laser`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | point (default) \| laser \| candle |
+| `size` | point: overall diameter (default 0.6); laser: length (default 1.3); candle: height (default 1.2) |
+| `text` | text on the laser housing (default Laser) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `out`, `tip`, `base`
+
+```json
+{ "id": "lightSource", "type": "lightSource", "kind": "point", "at": { "x": 1.3, "y": 1.5 }, "size": 1.4 }
+{ "id": "lightSource_c", "type": "lightSource", "kind": "candle", "at": { "x": 3.1, "y": 0.8 }, "size": 1.4 }
+```
+
+### `polariser`
+
+Polarising filter in the usual oblique view (an ellipse standing across the beam) with grid lines and a double arrow along its transmission axis. `axis` is the transmission angle from the vertical, positive toward the viewer's right.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `polarizer`, `analyser`
+
+| Option | Meaning |
+| --- | --- |
+| `h` | height (default 2) |
+| `axis` | transmission axis, degrees from vertical (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`
+
+```json
+{ "id": "polariser", "type": "polariser", "at": { "x": 2, "y": 1.5 }, "h": 1.805, "axis": 0 }
+```
+
+### `grating`
+
+Diffraction grating, upright and centred on the origin. transmission: a glass plate ruled on its right face. reflection: a blazed (sawtooth) surface facing left. The rulings are symbolic, not to scale; at(y) is a point on the ruled face.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `diffractionGrating`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | transmission (default) \| reflection |
+| `h` | height (default 2) |
+| `thickness` | plate thickness (default 0.16) |
+| `rulings` | grooves drawn, 5-60 (default 20) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `at(y)`
+
+```json
+{ "id": "grating", "type": "grating", "at": { "x": 2, "y": 1.5 }, "kind": "transmission", "h": 2 }
+```
+
+### `opticalFibre`
+
+Step-index optical fibre in section: core (index n1) between cladding (n2), centred on the origin along x. With `ray` (the angle to the axis inside the core) it draws the guided ray, reflected at the core boundary, with the matching entry ray in air by Snell's law. A ray steeper than the guiding limit is rejected. Refs: NA, acceptance (half-angle in air), critical (from the normal), entry.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `fibre`, `opticalFiber`, `waveguide`
+
+| Option | Meaning |
+| --- | --- |
+| `L` | length (default 3.2) |
+| `core` | core diameter (default 0.5) |
+| `cladding` | outer diameter (default 1) |
+| `n1` | core index (default 1.48) |
+| `n2` | cladding index (default 1.46) |
+| `ray` | ray angle to the axis inside the core, degrees (default no ray) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `entry`, `exit`, `corePoint(t)`, `claddingPoint(t)`, `bounce(k)`
+
+```json
+{ "id": "opticalFibre", "type": "opticalFibre", "at": { "x": 2.2, "y": 1.5 }, "L": 2.9, "core": 0.6, "cladding": 1.1, "n1": 1.5, "n2": 1.3, "ray": 28 }
+```
+
+### `beamSplitter`
+
+Beam splitter centred on the origin: a glass cube with its semi-reflecting diagonal, or a thin half-silvered plate at 45°. Light arriving from the left is transmitted right and reflected up. Rays cross it without mayTouch.
+
+**Positioning:** placed (origin by `at` / `place`)
+
+| Option | Meaning |
+| --- | --- |
+| `size` | cube side or plate length (default 0.8) |
+| `kind` | cube (default) \| plate |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`
+
+```json
+{ "id": "beamSplitter", "type": "beamSplitter", "at": { "x": 2, "y": 1.5 }, "size": 1.2, "kind": "cube" }
+```
+
+### `detector`
+
+Light detector: a half-disc whose flat face, centred on the origin, looks to −x (toward light coming from the left), with a signal lead from the back.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `photodetector`
+
+| Option | Meaning |
+| --- | --- |
+| `size` | face height (default 0.7) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `face`, `lead`
+
+```json
+{ "id": "detector", "type": "detector", "at": { "x": 2, "y": 1.5 }, "size": 1.2 }
+```
+
+## Chemistry
+
+### `beaker`
+
+Beaker with a pouring lip and graduation marks. Origin at the middle of its base. Anchors: mouth (centre of the opening), surface (centre of the liquid surface), leftAt(t)/rightAt(t) on the walls from the base (0) to the rim (1).
+
+**Positioning:** placed (origin by `at` / `place`)
+
+| Option | Meaning |
+| --- | --- |
+| `w` | outer width (default 1.4) |
+| `h` | height (default 1.6) |
+| `level` | liquid height as a fraction of the vessel height, 0-0.95 (default 0.5; 0 is empty) |
+| `liquid` | liquid colour (default bodyFill) |
+| `graduations` | draw volume marks (default true) |
+| `scale` | size factor (default 1) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `mouth`, `surface`, `leftAt(t)`, `rightAt(t)`
+
+```json
+{ "id": "beaker", "type": "beaker", "at": { "x": 2, "y": 0.5 }, "w": 1.404, "h": 1.8, "level": 0.325 }
+```
+
+### `flask`
+
+Laboratory flask: conical (Erlenmeyer), roundBottom, flatBottom (Florence) or volumetric with its calibration mark. Origin at the middle of its base. Anchors: mouth (centre of the opening), surface (centre of the liquid surface), leftAt(t)/rightAt(t) on the walls from the base (0) to the rim (1).
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `erlenmeyer`, `conicalFlask`, `roundBottomFlask`, `volumetricFlask`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | conical (default) \| roundBottom \| flatBottom \| volumetric |
+| `w` | greatest width (default 1.4) |
+| `h` | height (default 1.8, volumetric 2.2) |
+| `level` | liquid height as a fraction of the vessel height, 0-0.95 (default 0.5; 0 is empty) |
+| `liquid` | liquid colour (default bodyFill) |
+| `stopper` | close the mouth with a stopper (default false) |
+| `scale` | size factor (default 1) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `mouth`, `surface`, `leftAt(t)`, `rightAt(t)`, `neck`
+
+```json
+{ "id": "flask", "type": "flask", "at": { "x": 1.15, "y": 0.45 }, "kind": "conical", "w": 1.35, "h": 1.9 }
+{ "id": "flask_b", "type": "flask", "at": { "x": 2.85, "y": 0.45 }, "kind": "roundBottom", "w": 1.3, "h": 2 }
+```
+
+### `testTube`
+
+Test tube with a round bottom. Origin at the middle of its base. Anchors: mouth (centre of the opening), surface (centre of the liquid surface), leftAt(t)/rightAt(t) on the walls from the base (0) to the rim (1).
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `boilingTube`
+
+| Option | Meaning |
+| --- | --- |
+| `w` | width (default 0.4) |
+| `h` | height (default 1.8) |
+| `level` | liquid height as a fraction of the vessel height, 0-0.95 (default 0.5; 0 is empty) |
+| `liquid` | liquid colour (default bodyFill) |
+| `stopper` | close the mouth with a stopper (default false) |
+| `scale` | size factor (default 1) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `mouth`, `surface`, `leftAt(t)`, `rightAt(t)`
+
+```json
+{ "id": "testTube", "type": "testTube", "at": { "x": 2, "y": 0.5 }, "w": 0.5, "h": 2, "level": 0.205, "stopper": true}
+```
+
+### `measuringCylinder`
+
+Measuring cylinder standing on the origin, with numbered graduations. The bottom of its meniscus sits exactly at `volume` on the scale. Refs volume and capacity (plain numbers in the scale's unit); mark(v) is the point on the right wall at scale value v.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `graduatedCylinder`
+
+| Option | Meaning |
+| --- | --- |
+| `capacity` | full-scale volume (default 100) |
+| `volume` | volume of liquid shown (default 60) |
+| `major` | numbered step (default capacity/5) |
+| `minor` | tick step (default major/5) |
+| `numbers` | show the numbers (default true) |
+| `w` | tube width (default 0.5) |
+| `h` | height (default 2.2) |
+| `liquid` | liquid colour (default bodyFill) |
+| `scale` | size factor (default 1) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `mouth`, `surface`, `mark(v)`
+
+```json
+{ "id": "measuringCylinder", "type": "measuringCylinder", "at": { "x": 2, "y": 0.35 }, "volume": 25.702, "h": 2.3 }
+```
+
+### `burette`
+
+Burette with its tap and jet; the origin is the jet tip, where drops leave. Numbers run downward from 0 at the top, and the meniscus sits exactly at `reading`. Refs reading and capacity; mark(v) is the point on the right wall at scale value v; `tap` and `mouth` are anchors too.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `buret`
+
+| Option | Meaning |
+| --- | --- |
+| `capacity` | full scale (default 50) |
+| `reading` | scale reading of the meniscus (default 20) |
+| `major` | numbered step (default capacity/5) |
+| `minor` | tick step (default major/5) |
+| `numbers` | show the numbers (default true) |
+| `w` | tube width (default 0.26) |
+| `h` | overall height (default 2.6) |
+| `liquid` | liquid colour (default bodyFill) |
+| `open` | tap open, with a drop at the jet (default false) |
+| `scale` | size factor (default 1) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `tip`, `tap`, `mouth`, `surface`, `mark(v)`
+
+```json
+{ "id": "burette", "type": "burette", "at": { "x": 2, "y": 0.3 }, "h": 2.5, "reading": 5.41, "open": true}
+```
+
+### `condenser`
+
+Liebig condenser along x (rotate it for the usual downward slope): an inner tube through a water jacket. Vapour enters at vapourIn (left) and distillate leaves at distillateOut (right); cooling water enters the lower port near the outlet (waterIn) and leaves the upper port near the inlet (waterOut), in counterflow. Origin at the centre.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `liebigCondenser`
+
+| Option | Meaning |
+| --- | --- |
+| `L` | overall length (default 3) |
+| `w` | jacket diameter (default 0.5) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+| `scale` | size factor (default 1) |
+| `flip` | mirror top to bottom, before rotation (default false) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `vapourIn`, `distillateOut`, `waterIn`, `waterOut`
+
+```json
+{ "id": "condenser", "type": "condenser", "at": { "x": 2, "y": 1.5 }, "L": 3.1, "w": 0.6, "rotation": 0 }
+```
+
+### `bunsenBurner`
+
+Bunsen burner standing on the origin: base, gas inlet on the left, collar with its air hole, barrel, and a blue flame with an inner cone. Anchors: barrelTop, flameTip, gasInlet.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `burner`
+
+| Option | Meaning |
+| --- | --- |
+| `h` | height without the flame (default 1.2) |
+| `flame` | draw the flame (default true) |
+| `scale` | size factor (default 1) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `barrelTop`, `flameTip`, `gasInlet`
+
+```json
+{ "id": "bunsenBurner", "type": "bunsenBurner", "at": { "x": 2, "y": 0.4 }, "h": 1.152 }
+```
+
+### `retortStand`
+
+Retort stand: a heavy base, a rod, and a boss with an arm to the right that ends in a clamp (two padded jaws, seen from the front) or a support ring. The origin is the foot of the rod on the bench. `clamp` is the middle of the jaws or ring, where the axis of the held apparatus goes; list the stand in that part's mayTouch.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `clampStand`, `ringStand`
+
+| Option | Meaning |
+| --- | --- |
+| `h` | rod height (default 2.8) |
+| `clampHeight` | height of the arm (default 0.7 h) |
+| `arm` | distance from the rod to the middle of the jaws (default 1) |
+| `kind` | clamp (default) \| ring |
+| `grip` | gap between the jaws, or ring diameter (default 0.26 clamp, 0.6 ring) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `clamp`, `rodTop`, `boss`
+
+```json
+{ "id": "retortStand", "type": "retortStand", "at": { "x": 1.4, "y": 0.3 }, "h": 2.5, "arm": 1.1, "kind": "clamp" }
+```
+
+### `tripod`
+
+Heating tripod with a wire gauze on top; the origin is on the bench midway between its legs and `top` is the middle of the gauze, where a vessel stands.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `tripodGauze`
+
+| Option | Meaning |
+| --- | --- |
+| `w` | width of the top (default 1.3) |
+| `h` | height (default 1.4) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`
+
+```json
+{ "id": "tripod", "type": "tripod", "at": { "x": 2, "y": 0.5 }, "w": 1.6, "h": 1.8 }
+```
+
+### `funnel`
+
+Filter funnel (with optional filter paper) or separating funnel with two liquid layers and a tap. The origin is the tip of the stem; `mouth` is the centre of the opening and `surface` the liquid surface.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `filterFunnel`, `separatingFunnel`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | filter (default) \| separating |
+| `w` | width (default 1) |
+| `h` | height (default 1.5 filter, 2 separating) |
+| `level` | liquid level as a fraction of the cone or bulb, 0-0.95 (default 0.5) |
+| `paper` | filter paper in a filter funnel (default true) |
+| `liquid` | liquid colour; for separating, the lower layer (default bodyFill) |
+| `scale` | size factor (default 1) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `tip`, `mouth`, `surface`, `tap`
+
+```json
+{ "id": "funnel", "type": "funnel", "at": { "x": 1.2, "y": 0.6 }, "w": 1.3, "h": 1.8 }
+{ "id": "funnel_s", "type": "funnel", "kind": "separating", "at": { "x": 2.9, "y": 0.3 }, "w": 1, "h": 2.3 }
+```
+
+### `thermometer`
+
+Liquid-in-glass thermometer; the origin is the centre of the bulb. The column ends exactly at `value` on the scale from `min` to `max`. Ref value (plain number); mark(v) is the point on the right of the stem at scale value v, `reading` the top of the column.
+
+**Positioning:** placed (origin by `at` / `place`)
+
+| Option | Meaning |
+| --- | --- |
+| `min` | bottom of the scale (default 0) |
+| `max` | top of the scale (default 100) |
+| `value` | temperature shown (default 60) |
+| `major` | numbered step (default a fifth of the range) |
+| `numbers` | show the numbers (default true) |
+| `h` | height from bulb to top (default 2.2) |
+| `w` | stem width (default 0.16) |
+| `color` | liquid colour (default force) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `bulb`, `reading`, `mark(v)`
+
+```json
+{ "id": "thermometer", "type": "thermometer", "at": { "x": 2, "y": 0.55 }, "h": 2.1, "value": 10.936 }
+```
+
+### `electrochemicalCell`
+
+Electrochemical cell, origin at the middle of its base. galvanic: two half-cells in beakers joined by a salt bridge, anode on the left. electrolytic: one vessel with two electrodes. Electrode names go on the electrodes' upper part, ion names in the solutions. Wire a meter or source between the electrode tips `anode` (left) and `cathode` (right).
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `galvanicCell`, `voltaicCell`, `electrolyticCell`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | galvanic (default) \| electrolytic |
+| `w` | overall width (default 3) |
+| `h` | overall height (default 2) |
+| `leftElectrode` | text beside the left electrode, e.g. Zn |
+| `rightElectrode` | text beside the right electrode, e.g. Cu |
+| `leftSolution` | text in the left solution, e.g. Zn^{2+} |
+| `rightSolution` | text in the right solution, e.g. Cu^{2+} |
+| `bridge` | text above the salt bridge, e.g. KNO_3 |
+| `leftColor` | left electrode colour (default steel) |
+| `rightColor` | right electrode colour (default acceleration, a copper brown; steel for electrolytic) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `anode`, `cathode`, `bridgeTop`, `leftSurface`, `rightSurface`
+
+```json
+{ "id": "electrochemicalCell", "type": "electrochemicalCell", "at": { "x": 2, "y": 0.5 }, "w": 3.1, "h": 2, "leftElectrode": "Zn", "rightElectrode": "Cu", "leftSolution": "Zn^{2+}", "rightSolution": "Cu^{2+}", "bridge": "salt bridge" }
+```
+
+### `atomShells`
+
+Shell (Bohr) model of an atom or ion: a nucleus with text and one ring per shell carrying its electrons, paired as in school diagrams (up to 8 as pairs at the four compass points; more are spread evenly). shell(k) is the right-hand point of shell k (1 = innermost). Refs: electrons (total), outer (electrons in the last shell).
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `bohrAtom`, `bohrModel`, `electronShells`
+
+| Option | Meaning |
+| --- | --- |
+| `shells` | electrons per shell, inside out, e.g. [2, 8, 1] |
+| `nucleus` | text in the nucleus, e.g. Na or 11p |
+| `r` | radius of the outer shell (default 1.1) |
+| `nucleusRadius` | default 0.26 r |
+| `color` | electron colour (default rayAlt) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `nucleus`, `shell(k)`
+
+```json
+{ "id": "atomShells", "type": "atomShells", "at": { "x": 2, "y": 1.5 }, "r": 1.15, "shells": [2,8,1], "nucleus": "Na" }
+```
+
+### `molecule`
+
+Structural, Lewis or skeletal formula. Either a `preset` (water, carbonDioxide, ammonia, methane, ethane, ethene, ethyne, ethanol, ethanoicAcid, benzene, phenol) or your own `atoms` and `bonds`; coordinates count in bond lengths around the origin. An atom with el "" is a bare skeletal vertex. Bonds stop clear of the element symbols, and lone pairs take the widest free directions. atom(k) and bond(k) are anchors (0-based, in the order given).
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `structuralFormula`, `lewisStructure`, `skeletalFormula`
+
+| Option | Meaning |
+| --- | --- |
+| `preset` | ready-made molecule name |
+| `atoms` | [{el: "O", x: 0, y: 0, lonePairs: 2, charge: "−"}, ...] |
+| `bonds` | [[i, j, kind], ...] with kind 1 (default), 2, 3, "wedge" (toward the viewer), "hash" (away) or "dotted"; wedge and hash are narrow at atom i |
+| `bondLength` | world length of one bond (default 0.7) |
+| `lonePairs` | false hides the lone pairs of a preset (default true) |
+| `textSize` | 11-13 (default 13) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `atom(k)`, `bond(k)`
+
+```json
+{ "id": "molecule", "type": "molecule", "at": { "x": 2, "y": 1.5 }, "preset": "water", "bondLength": 0.75 }
+```
+
+### `orbitalBoxes`
+
+Orbital box diagram: each subshell is a row of boxes filled by Hund's rule (one up-arrow per box first, then paired). Subshells sit side by side with their names below; if every entry has a `level`, they are stacked at those heights as an energy diagram with an energy axis. Origin at the centre. Refs: electrons, unpaired.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `orbitalDiagram`, `electronConfiguration`
+
+| Option | Meaning |
+| --- | --- |
+| `orbitals` | [{label: "2p", electrons: 4, level?: 1.2}, ...]; the number of boxes follows from s, p, d, f in the label, or give boxes |
+| `box` | box side (default 0.32) |
+| `textSize` | 11-13 (default 11) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `orbital(k)`
+
+```json
+{ "id": "orbitalBoxes", "type": "orbitalBoxes", "at": { "x": 2, "y": 1.5 }, "box": 0.36, "orbitals": [{ "label": "1s", "electrons": 2 },{ "label": "2s", "electrons": 2 },{ "label": "2p", "electrons": 4 }]}
+```
+
+### `atomicOrbital`
+
+Shape of an atomic orbital about the nucleus at the origin: s (sphere), p (two lobes along x), d (four lobes at 45°) or dz2 (two lobes along y and a ring). The two colours are the two signs of the wave function. Rotate p by 90 for p_y.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `orbitalShape`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | s (default) \| p \| d \| dz2 |
+| `size` | overall extent (default 1.6) |
+| `rotation` | degrees, counter-clockwise (default 0) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `nucleus`
+
+```json
+{ "id": "atomicOrbital", "type": "atomicOrbital", "at": { "x": 2, "y": 1.5 }, "kind": "s", "size": 2 }
+```
+
+### `energyProfile`
+
+Reaction energy profile: energy against reaction coordinate from the reactants' level over the transition state to the products' level, drawn to scale, with arrows for the activation energy E_a and the enthalpy change ΔH. An optional `catalysed` barrier adds a dashed lower path. Origin at the bottom-left corner of the axes. Refs Ea, dH, EaCat are computed from the energies (EaCat equals Ea without a catalyst).
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `reactionProfile`, `reactionCoordinate`
+
+| Option | Meaning |
+| --- | --- |
+| `reactants` | energy of the reactants (number or quantity) |
+| `products` | energy of the products |
+| `transition` | energy of the transition state |
+| `catalysed` | energy of the catalysed transition state (optional) |
+| `reactantsText` | text on the reactants' level (default Reactants) |
+| `productsText` | text on the products' level (default Products) |
+| `EaText` | text at the E_a arrow (default E_a) |
+| `dHText` | text at the ΔH arrow (default ΔH) |
+| `arrows` | draw the E_a and ΔH arrows (default true) |
+| `w` | width (default 3.4) |
+| `h` | height (default 2.4) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `reactantsLevel`, `productsLevel`, `transitionState`, `catalysedState`, `EaMid`, `dHMid`
+
+```json
+{ "id": "energyProfile", "type": "energyProfile", "at": { "x": 0.4, "y": 0.55 }, "w": 3.3, "h": 2.1, "reactants": 50, "products": 10, "transition": 120, "catalysed": 88 }
+```
+
+### `unitCell`
+
+Cubic unit cell in oblique projection with hidden edges dashed: simple cubic (sc), body-centred (bcc) or face-centred (fcc; hollow atoms lie on the hidden faces). Origin at the cube centre. Refs: atoms (net atoms per cell: 1, 2, 4), neighbours (coordination number: 6, 8, 12) and packing (touching-sphere fraction).
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `crystalCell`, `latticeCell`
+
+| Option | Meaning |
+| --- | --- |
+| `kind` | sc (default) \| bcc \| fcc |
+| `a` | cube edge on the front face (default 1.4) |
+| `atomRadius` | drawn atom radius (default 0.075 a; symbolic, not touching) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`, `corner(k)`
+
+```json
+{ "id": "unitCell", "type": "unitCell", "at": { "x": 2, "y": 1.5 }, "kind": "sc", "a": 1.6 }
+```
+
+### `elementTile`
+
+Periodic-table tile centred on the origin: atomic number top left, symbol in the middle, name and relative atomic mass below.
+
+**Positioning:** placed (origin by `at` / `place`) · **Aliases:** `periodicTile`
+
+| Option | Meaning |
+| --- | --- |
+| `symbol` | element symbol, e.g. Fe |
+| `number` | atomic number |
+| `mass` | relative atomic mass (optional) |
+| `name` | element name (optional) |
+| `size` | side (default 1.4) |
+| `fill` | palette colour (default surfaceFill) |
+
+**Anchors:** `center`, `top`, `bottom`, `left`, `right`
+
+```json
+{ "id": "elementTile", "type": "elementTile", "at": { "x": 2, "y": 1.5 }, "size": 1.5, "symbol": "Fe", "number": 26, "mass": 55.85, "name": "Iron" }
+```
+
+## Computing
+
+## Mathematics
+
+## Biology and earth science
