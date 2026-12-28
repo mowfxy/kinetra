@@ -29,6 +29,12 @@ export interface PartContext extends ValueContext {
   scales: Map<string, { per: TkQuantity; text: string }>;
   /** Canvas rectangle in world units (set by compose); routers keep paths inside it. */
   canvas?: { x0: number; y0: number; x1: number; y1: number };
+  /** World areas kept for the title and caption (set by compose); routers go around them. */
+  reserved?: { x0: number; y0: number; x1: number; y1: number }[];
+  /** Offset added to raw {x, y} coordinates (items of a `group`). */
+  shift?: Vec2;
+  /** Every element resolved so far, given to `link` hooks. */
+  placed?: () => { inst: PartInstance; def: PartDefinition }[];
 }
 
 export interface PartInstance<P = any> {
@@ -109,6 +115,16 @@ export interface PartDefinition<P = any> {
    * crossing without a junction), else undefined. Called once per pair.
    */
   contactWith?(inst: PartInstance<P>, other: PartInstance, ctx: PartContext): string | undefined;
+  /** Body without decorations (world); default: the outline, else the drawn geometry without text and arrows. See body.ts. */
+  body?(inst: PartInstance<P>, ctx: PartContext): { x0: number; y0: number; x1: number; y1: number };
+  /** Layout containers (layout.ts): the elements this one positions. */
+  members?(spec: ElementSpec): string[];
+  /** Layout containers: true when the container places each item itself, false when it only moves them together. */
+  positionsItems?: boolean;
+  /** True when this element must be resolved after every element that does not depend on it (an auto-routed connector). */
+  deferred?(spec: ElementSpec): boolean;
+  /** Deferred elements: does this one run into an earlier one? The resolver then tries them in the other order. */
+  clashes?(inst: PartInstance<P>, other: PartInstance, ctx: PartContext): boolean;
 }
 
 const registry = new Map<string, PartDefinition>();

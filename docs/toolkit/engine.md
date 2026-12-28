@@ -78,6 +78,7 @@ A point can be written in any of these forms:
 - `"id.anchor"`
 - `"id.anchor(arg)"`, for example `"wheel.rim(30 deg)"`, `"path.at(2)"` or `"wedge.edge(1)"`
 - `{"ref": "block.top", "dx": 0.5, "dy": "10 cm"}`
+- `"canvas.center"`, `"canvas.topLeft"`, ... (points of the visible drawing area, unless an element has the id `canvas`)
 
 ### Relations (origin-placed parts)
 
@@ -92,12 +93,45 @@ Relations are intersected as loci: a point, a line or a circle.
 | `{alignedWith: P, axis: "x"\|"y"}` | line; `"x"` shares x (stacked vertically), `"y"` shares y |
 | `{distance: d, from: P}` | circle |
 | `{tangentTo: id, side?, mode?}` | round parts only. Against a round part, a circle with radius R+r (`external`, the default) or \|R−r\| (`internal`). Against a straight part, an offset line on `side` (`above`/`below`/`left`/`right`), with a check that the contact falls within the segment. |
-| `{leftOf\|rightOf\|above\|below: id, gap?, align?}` | bounding boxes; `align` is `center` (default), `start`, `end` or `none` |
+| `{leftOf\|rightOf\|above\|below: id, gap?, align?, measure?}` | bounding boxes; `align` is `center` (default), `start`, `end` or `none`. Gaps are measured between the bodies: outline widths, start arrows and other decorations do not count, but the tick labels of plots do. `measure: "box"` counts everything drawn, `"body"` leaves tick labels out too |
 | `{inside: id, margin?}` | a containment check after resolution (`E_CONSTRAINT_VIOLATED`) |
+
+Every relation except `tangentTo`, `distance` and `inside` also takes `dx`
+and `dy`, a shift applied after it: `{"rightOf": "a", "gap": 1, "dy": 0.2}`.
 
 `at` on the element is shorthand for `place: {at}`. Two discrete solutions
 need `prefer: "above"|"below"|"left"|"right"`. Errors name the relations
 involved (`place[i]`) and the residual in world units.
+
+### Rows, columns, grids and groups (`layout.ts`)
+
+A layout container is an element that draws nothing. It is placed like any
+other part (`at`, relations, canvas anchors) and positions its `items`. Its
+origin and its anchors (`center`, `top`, `left`, `topRight`, ...) belong to
+the box around the items' bodies, so `"at": "canvas.center"` centres it.
+
+| Type | Options | Items |
+| --- | --- | --- |
+| `row` | one of `gap` (default 0.5), `pitch` (centre to centre), `span` (total width, equal gaps); `align`: center, top, bottom, origin | left to right |
+| `column` | the same, with `span` a height; `align`: center, left, right, origin | top to bottom |
+| `gridLayout` | `columns`; `gap`, or `columnGap` and `rowGap`; `uniform`; `align` (top, center, bottom) and `justify` (left, center, right) within the cell | row by row; `null` leaves a cell empty |
+| `group` | none | keep their own placement and move as one piece |
+
+- Items of a `row`, `column` or `gridLayout` must not have `at` or `place`.
+  Gaps are measured as for `rightOf`; `measure` works here too.
+- Items of a `group` are placed relative to each other. Their raw coordinates
+  become local to the group. They may not be attached to a part outside it.
+  Without a placement the group leaves its items where they are.
+- Containers may be items of other containers. Parts attached to an item, and
+  connectors between items, follow it without being listed.
+- `<id>.x`, `.y`, `.w` and `.h` of a container are available to checks.
+
+```json
+{ "id": "A", "type": "roundedBox", "w": 1.4, "h": 0.8, "text": "A" },
+{ "id": "B", "type": "roundedBox", "w": 1.8, "h": 0.8, "text": "B" },
+{ "id": "main", "type": "row", "items": ["A", "B"], "gap": 1.2, "at": "canvas.center" },
+{ "id": "ab", "type": "connector", "from": "A.right", "to": "B.left" }
+```
 
 ### Values by formula (`expr.ts`)
 
@@ -358,3 +392,99 @@ Additive; no export, signature or error code changed. Tests:
 | Arrow tip clearance | `parts.ts` (`arrow` label hook) | An arrow's label sets `clearPx` 1.5, so the candidates beside the tip sit 3 + 1.5 + 1.8 px off it, clear of the arrowhead's half width (up to 4 px) plus 2 px text clearance. Before, those candidates always hit the arrow's own head, and an arrow ending near the canvas edge fell back to a leader line. |
 | logicGate sample | `parts/logic.ts` | The IEC and ANSI gates sit side by side on one row with a clear gap inside the 4 x 3.4 sample cell. |
 | Script markup in examples | `examples/toolkit/**/*.json`, part samples | Labels, part text, axis units and table cells use markup (`n_1`, `m^3`, `\theta_p` written as `θ_p`) instead of Unicode sub/superscripts, which render smaller and unevenly. Titles stay Unicode. A test rejects Unicode scripts outside titles. |
+
+## Placement, edits and tidiness
+
+Additive; no export, signature or error code changed. Existing models resolve
+as before, except that orthogonal connectors avoid more parts (see Routing).
+Tests: `placement`, `layout`, `edit`, `tidiness` and `router.test.ts` in
+`packages/core/test/toolkit/`.
+
+### Placement map (`placement.ts`)
+
+`report.placement` says where everything landed. It is present on success and
+on every failure that got as far as resolving. If resolving itself fails, it
+lists the parts resolved so far, without free areas or warnings.
+
+```ts
+{
+  canvas: { width, height, pxPerWorldUnit, world: { xMin, xMax, yMin, yMax } },
+  parts: { [id]: { type, box, px, body?, anchors: { [name]: [x, y] }, path?, items? } },
+  labels: [{ of, text, px, position, leader }],
+  free: [box],        // largest empty areas, biggest first, at most 5
+  warnings: [{ code, elements, message, measured?, suggestion?, fix? }]
+}
+```
+
+- `box` (`{x0, y0, x1, y1}`) is everything the part paints, without stroke
+  widths, in world units with +y up. `px` is the same box in view pixels, y down.
+- `body` leaves out decorations. It is given only when it differs from `box`.
+- `anchors` lists the anchors that take no argument.
+- `path` holds the corners of a routed connector, `items` those of a container.
+- World numbers are rounded to about a twentieth of a pixel, pixels to 0.1.
+- `free` areas are clear of everything drawn by at least 3 px. Backgrounds and
+  grid lines do not count; the inside of a plot does.
+
+### Editing (`edit.ts`)
+
+`editModel(model, edits)` returns `{ok: true, model}` with a new model, or
+`{ok: false, errors}`. It never changes its input. Edits apply in order, and
+any failure means no model is returned. `path` in an error is `edits[k]`.
+
+| Edit | Effect |
+| --- | --- |
+| `{op: "move", id, dx?, dy?}` | Shifts the raw coordinates or offsets that place the part. Numbers are world units; `"10 cm"` works too. |
+| `{op: "move", id, to: point}` | Puts the part's origin at the point. A reference such as `"B.top"` attaches it there. |
+| `{op: "set", id, props}` | Merges properties; `null` removes one. Setting `at` replaces `place` and the reverse. |
+| `{op: "add", element, after?}` | Adds an element at the end, or after another one in drawing order. |
+| `{op: "remove", id}` | Removes it, with its mentions in `mayTouch`, `avoid` and `items`. Parts or checks that still need it are reported. |
+| `{op: "label", id, label}` | Sets the label. A string keeps the other label settings; `null` removes it. |
+| `{op: "canvas", props}` | Merges canvas settings; `world` may be partial. |
+| `{op: "vars", props}` | Merges variables; `null` removes one. |
+| `{op: "model", props}` | Sets `title`, `caption`, `scales`, `checks` or `description`; `null` removes one. |
+
+Whatever is attached to a moved part follows it. A part that a relation or a
+container holds cannot move; the `E_CONTRADICTORY` error quotes the relation
+and names the part to move instead. An explicit `dx`/`dy` on a relation or a
+reference is an adjustable offset, so such a part can move.
+
+### Tidiness warnings (`tidiness.ts`)
+
+Warnings report near-misses. They never block a render. `fix`, when present,
+is a list of edits for `editModel`.
+
+| Code | Reported when |
+| --- | --- |
+| `W_NOT_LEVEL`, `W_NOT_PLUMB` | A line is 0.4 to 6 px off horizontal or vertical, and under 7° |
+| `W_SMALL_JOG` | A routed connector steps by less than 8 px because its ports nearly line up |
+| `W_NEARLY_ALIGNED` | Neighbours differ by 0.75 to 5 px and no edge or centre lines up |
+| `W_UNEVEN_GAPS` | Three or more like parts in a line have gaps that differ by over 3 px but by less than a factor of 1.7 |
+| `W_OFF_CENTRE` | The drawing is more than 12% of the page off its centre |
+| `W_CANVAS_UNDERUSED` | It fills less than half of the page both ways |
+| `W_CRAMPED_LABEL` | A label has under 4.5 px on two sides |
+| `W_LABEL_NEARER_OTHER` | A label is nearer to another part than to its own |
+| `W_CROSSES_PART` | A connector or wire runs through a part, its own ends included |
+
+Not reported: lines given by an angle, computed with trigonometry or drawn
+along one part (inclines, rays), trusses, curves, plots and field lines.
+
+### Routing (`router.ts`)
+
+- An orthogonal connector avoids every part, the title and the caption. It is
+  resolved after all parts that do not depend on it. `avoid` is only needed
+  for a part that must be cleared at the full `margin`.
+- Not obstacles: backgrounds, frames that enclose an end, parts in `mayTouch`.
+- The route has the fewest bends and crossings, then the shortest length. It
+  prefers the middle of a channel. Equal models give equal routes.
+- Parallel connectors keep `margin` (at least 10 px) apart, or 28 px when one
+  has a label. Two that clash are routed again in the other order.
+- Where parts stand closer than `margin`, the clearance shrinks step by step.
+- `via` corners up to 6 px off an axis are squared up; larger slopes stay.
+
+### Label centring and drawing order
+
+- `above`, `below` and `center` labels are centred by their visible glyphs. If
+  that place is taken, a slight sideways shift is tried before the next step.
+- Elements are painted in resolution order, except joints (`draw_order.ts`): a
+  `hinge`, `junction`, `takeoff`, `pinSupport` or `rollerSupport` is painted
+  after the members it touches, wherever the model lists it.

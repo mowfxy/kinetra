@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+<defs><marker id="arr3d-15625" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#117a3a"/></marker><marker id="arr3d-17723" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1f4f8b"/></marker><marker id="arr3d-17953" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1f4f8b"/></marker><marker id="arr3d-19417" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#c0392b"/></marker></defs>
+<rect x="0" y="0" width="640" height="480" fill="#fff"/>
+<g>
+<text x="320" y="18" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Position vector
+</text>
+<line x1="320" y1="240" x2="320" y2="105.02298940425035" stroke="#117a3a" stroke-width="1.6" marker-end="url(#arr3d-15625)"/>
+<text x="324" y="101.02298940425035" fill="#117a3a" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+y
+</text>
+<line x1="320" y1="240" x2="201.59814150756273" y2="277.21157975810877" stroke="#1f4f8b" stroke-width="1.6" marker-end="url(#arr3d-17723)"/>
+<text x="205.59814150756273" y="273.21157975810877" fill="#1f4f8b" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+z
+</text>
+<line x1="320" y1="240" x2="365.3481380979216" y2="223.29526267356886" stroke="#1f4f8b" stroke-width="1.6" marker-end="url(#arr3d-17953)"/>
+<text x="369.3481380979216" y="219.29526267356886" fill="#1f4f8b" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+r
+</text>
+<line x1="320" y1="240" x2="421.8480130549319" y2="286.12936437903153" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr3d-19417)"/>
+<text x="425.8480130549319" y="282.12936437903153" fill="#c0392b" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+x
+</text>
+<circle cx="387.708482209115" cy="217.6149948620719" r="2.7489384463831277" fill="#cfe4ff" stroke="#1f4f8b" stroke-width="1"/>
+<text x="393.708482209115" y="211.6149948620719" fill="#222" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+ball
+</text>
+</g>
+</svg>
