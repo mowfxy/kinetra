@@ -219,10 +219,10 @@ sketch<{ layers: Layer[]; w: number; h: number; T1: import("../expr.js").TkQuant
   draw: (pen, p) => {
     const tot = p.layers.reduce((q, l) => q + l.t, 0), R = p.layers.map(l => l.t / l.k.value), Rt = R.reduce((q, r) => q + r, 0), xs = [0], th = [0];
     p.layers.forEach((l, k) => { xs.push(xs[k]! + p.w * l.t / tot); th.push(th[k]! + R[k]! / Rt); });
-    const hot = p.T1.value >= p.T2.value, Y = (f: number) => p.h * (hot ? 0.9 - 0.66 * f : 0.24 + 0.66 * f), fills = [C.surfaceFill, C.bodyFill, METAL, C.white];
-    p.layers.forEach((l, k) => { const b = box((xs[k]! + xs[k + 1]!) / 2, p.h / 2, xs[k + 1]! - xs[k]!, p.h); pen.fill(b, fills[k % 4]!, EDGE, 1.4); if (k % 2 === 0) pen.hatch([box((xs[k]! + xs[k + 1]!) / 2, p.h * 0.085, xs[k + 1]! - xs[k]!, p.h * 0.17)], 6, 45 * DEG, C.guide); });
+    const hot = p.T1.value >= p.T2.value, y0 = p.layers.some(l => l.text) ? Math.max(p.h * 0.2, pen.px(24)) : p.h * 0.12, y1 = p.h * 0.9, Y = (f: number) => hot ? y1 - (y1 - y0) * f : y0 + (y1 - y0) * f, fills = [C.surfaceFill, C.bodyFill, METAL, C.white];
+    p.layers.forEach((l, k) => { const b = box((xs[k]! + xs[k + 1]!) / 2, p.h / 2, xs[k + 1]! - xs[k]!, p.h); pen.fill(b, fills[k % 4]!, EDGE, 1.4); });
     if (p.line) { pen.poly(xs.map((x, k) => [x, Y(th[k]!)] as Pt), C.force, 2); xs.forEach((x, k) => pen.dot(x, Y(th[k]!), C.force, 2.6)); }
-    p.layers.forEach((l, k) => { if (l.text) { const f = box((xs[k]! + xs[k + 1]!) / 2, p.h / 2, xs[k + 1]! - xs[k]!, p.h), xm = (xs[k]! + xs[k + 1]!) / 2; const y = p.h * 0.17 + pen.px(9); pen.fit(xm, Y((th[k]! + th[k + 1]!) / 2) - y < pen.px(12) ? p.h - pen.px(10) : y, l.text, f, 11, C.text); } });
+    p.layers.forEach((l, k) => { if (l.text) { const f = box((xs[k]! + xs[k + 1]!) / 2, p.h / 2, xs[k + 1]! - xs[k]!, p.h); pen.fit((xs[k]! + xs[k + 1]!) / 2, pen.px(11), l.text, f, 11, C.text); } });
     pen.body(box(p.w / 2, p.h / 2, p.w, p.h)).anchor("center", p.w / 2, p.h / 2);
     pen.argAnchors.interface = k => xs[k] === undefined ? undefined : pen.at(xs[k]!, Y(th[k]!)); pen.argAnchors.layer = k => p.layers[k] ? pen.at((xs[k]! + xs[k + 1]!) / 2, p.h / 2) : undefined;
     const kd = p.layers[0]!.k.dim, td = (p.layers[0] as Layer & { tdim: typeof kd }).tdim;
