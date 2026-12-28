@@ -11,6 +11,8 @@ import type { Box, Pt, Seg } from "./schematic_kit.js";
 export type DrawnTerminal = { part: string; terminal: string; node: string; at: Pt; /** The way its wire leaves; the symbol is on the other side. */ out?: Pt | null };
 export type DrawnFigure = {
   segments: Seg[];
+  /** The node each segment was drawn for, to name it in messages. */
+  wireNodes?: string[];
   dots: Pt[];
   terminals: DrawnTerminal[];
   /** Symbol bodies by part, for wires that run through them. */
@@ -126,7 +128,7 @@ export function covered(f: DrawnFigure): Mismatch[] {
       const b = segBox(s);
       let hit = near(inner, b);
       if (hit && b.w > EPS && b.h > EPS) { hit = false; for (let i = 0; i <= 60; i++) { const x = s.a.x + ((s.b.x - s.a.x) * i) / 60, y = s.a.y + ((s.b.y - s.a.y) * i) / 60; if (x > inner.x && x < inner.x + inner.w && y > inner.y && y < inner.y + inner.h) hit = true; } }
-      if (hit) say(`${part}|wire`, { code: "E_THROUGH", message: `a wire runs through the symbol of ${part}`, parts: [part], at: { x: box.x + box.w / 2, y: box.y + box.h / 2 } });
+      if (hit) say(`${part}|wire`, { code: "E_THROUGH", message: `${f.wireNodes ? `the wire of node "${f.wireNodes[f.segments.indexOf(s)]}"` : "a wire"} runs through the symbol of ${part}`, parts: [part], at: { x: box.x + box.w / 2, y: box.y + box.h / 2 } });
     }
     for (const o of f.bodies) if (o.part > part && o.box.w >= 7 && o.box.h >= 7 && near(inner, { x: o.box.x + 3, y: o.box.y + 3, w: o.box.w - 6, h: o.box.h - 6 })) say(`${part}|${o.part}`, { code: "E_THROUGH", message: `the symbols of ${part} and ${o.part} are on top of each other`, parts: [part, o.part] });
   }

@@ -12,7 +12,17 @@ export type Stub = Seg & { stub?: boolean };
 export type Component = { segs: Stub[]; points: Pt[] };
 
 const EPS = 0.6, KEEP = 7;
-const uniq = (v: number[]) => { const s = v.slice().sort((a, b) => a - b), out: number[] = []; for (const x of s) if (!out.length || x - out[out.length - 1] > 0.75) out.push(x); return out; };
+/** Sorted values at least 0.75 apart; earlier lists win, so exact pin and wire coordinates are never replaced by a lane beside them. */
+const uniq = (...lists: number[][]) => {
+  const out: number[] = [];
+  for (const list of lists) for (const x of list.slice().sort((a, b) => a - b)) {
+    let i = 0, j = out.length;
+    while (i < j) { const m = (i + j) >> 1; if (out[m] < x) i = m + 1; else j = m; }
+    if ((i > 0 && x - out[i - 1] <= 0.75) || (i < out.length && out[i] - x <= 0.75)) continue;
+    out.splice(i, 0, x);
+  }
+  return out;
+};
 
 class Heap {
   items: { k: number; f: number }[] = [];
@@ -30,8 +40,8 @@ class Heap {
 /** The cheapest wire from component `from` to any of `others`; null when there is no way through. */
 export function connect(from: Component, others: Component[], obs: Obstacles, lanes: { xs: number[]; ys: number[] }): { path: Pt[]; to: number; cost: number } | null {
   const own = [from, ...others];
-  const xs = uniq([...lanes.xs, ...own.flatMap((c) => [...c.points.map((p) => p.x), ...c.segs.flatMap((s) => [s.a.x, s.b.x])])]);
-  const ys = uniq([...lanes.ys, ...own.flatMap((c) => [...c.points.map((p) => p.y), ...c.segs.flatMap((s) => [s.a.y, s.b.y])])]);
+  const xs = uniq(own.flatMap((c) => [...c.points.map((p) => p.x), ...c.segs.flatMap((s) => [s.a.x, s.b.x])]), obs.foreign.flatMap((s) => [s.a.x, s.b.x]), lanes.xs);
+  const ys = uniq(own.flatMap((c) => [...c.points.map((p) => p.y), ...c.segs.flatMap((s) => [s.a.y, s.b.y])]), obs.foreign.flatMap((s) => [s.a.y, s.b.y]), lanes.ys);
   const W = xs.length, H = ys.length, N = W * H;
   // Per vertex: bit 1 blocked, 2 a foreign horizontal wire passes, 4 a foreign vertical one, 8 close beside a foreign wire.
   const mark = new Uint8Array(N);
@@ -114,11 +124,10 @@ export function connect(from: Component, others: Component[], obs: Obstacles, la
 /** The grid lines worth running a wire on: beside every symbol, wire and pin, and midway between them. */
 export function lanes(boxes: Box[], segs: Seg[], points: Pt[]): { xs: number[]; ys: number[] } {
   const axis = (lo: (b: Box) => number, hi: (b: Box) => number, at: (p: Pt) => number) => {
-    const v = [...boxes.flatMap((b) => [lo(b) - 16, lo(b) - 1, (lo(b) + hi(b)) / 2, hi(b) + 1, hi(b) + 16]), ...segs.flatMap((s) => [at(s.a), at(s.b)]), ...points.map(at)];
-    const base = uniq(v), out = base.slice();
+    const base = uniq([...segs.flatMap((s) => [at(s.a), at(s.b)]), ...points.map(at)], boxes.flatMap((b) => [lo(b) - 16, lo(b) - 1, (lo(b) + hi(b)) / 2, hi(b) + 1, hi(b) + 16])), out = base.slice();
     for (let i = 1; i < base.length; i++) if (base[i] - base[i - 1] > 26) out.push(Math.round((base[i] + base[i - 1]) / 2));
     out.push(base[0] - 24, base[0] - 44, base[base.length - 1] + 24, base[base.length - 1] + 44);
-    return uniq(out);
+    return uniq(base, out);
   };
   return { xs: axis((b) => b.x, (b) => b.x + b.w, (p) => p.x), ys: axis((b) => b.y, (b) => b.y + b.h, (p) => p.y) };
 }

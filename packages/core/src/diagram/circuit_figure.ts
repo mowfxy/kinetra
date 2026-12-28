@@ -199,6 +199,16 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   const parts = new Map<string, Part>();
   const find = (ref: string) => els.find((e) => e.id === ref) ?? els.find((e) => e.label === ref);
 
+  // Pins that miss a wire or another pin by under 3 px are lined up with it, so a rounded position leaves no jog.
+  const seenX: number[] = [], seenY: number[] = [], note = (p: Pt) => { seenX.push(p.x); seenY.push(p.y); };
+  for (const w of [...layout.values()].flat()) for (const p of w) if (typeof p !== "string") note(px(p));
+  const snap = (c: Pt, pins: { p: Pt; out: Pt | null }[]): Pt => {
+    const off = (seen: number[], at: number[]) => { let best = 0, d = 3; for (const a of at) for (const s of seen) if (Math.abs(s - a) < d) { d = Math.abs(s - a); best = s - a; } return best; };
+    const dx = off(seenX, pins.filter((q) => !q.out || Math.abs(q.out.y) > 0.9).map((q) => c.x + q.p.x)), dy = off(seenY, pins.filter((q) => !q.out || Math.abs(q.out.x) > 0.9).map((q) => c.y + q.p.y));
+    const to = { x: c.x + dx, y: c.y + dy };
+    for (const q of pins) note(add(to, q.p));
+    return to;
+  };
   // Parts with named terminals sit where the author puts them.
   const setMulti = (el: ReadElement) => {
     if (el.spec.kind === "bus") {
@@ -227,6 +237,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       if (!shape.pins[key]) throw new CircuitError("E_POSITION", `"at" of ${el.name} names terminal "${t}", which it does not have`, [el.id]);
       c = add(at(p, `"at" of ${el.name}`), O(shape.pins[key].p), -1);
     }
+    c = snap(c, el.terms.filter((t) => shape.pins[t.name]).map((t) => ({ p: O(shape.pins[t.name].p), out: shape.pins[t.name].out ? O(shape.pins[t.name].out!) : null })));
     const T = (p: [number, number]) => add(c, O(p)), part: Part = { el, id: el.id, c, half: 0, thick: 0, fixed: [], leads: [], prefer: 1, bodies: shape.bodies.map((b) => turnBox(b, T)), terms: [], svg: drawPrims(shape.prims, T), shape, T };
     for (const t of el.terms) {
       const pin = shape.pins[t.name];
@@ -244,6 +255,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     parts.set(el.id, part);
   };
   const setTwo = (el: ReadElement, c: Pt, e: Pt, prelaid?: { before: Pt[]; after: Pt[] }) => {
+    if (!prelaid && !isSlanted(e)) c = snap(c, [{ p: { x: 0, y: 0 }, out: e }]);
     const kind = el.spec.kind as SymbolKind, iec = (el.symbols ?? spec.symbols) === "iec", { half, thick } = sizeOf(kind, iec), [s0, s1] = bodyEnds(kind, c, e);
     const part: Part = { el, id: el.id, c, e, half, thick, fixed: [], leads: [], prefer: 1, bodies: kind === "wire" || kind === "open" ? [] : bodyBoxes(kind, c, e, 1, iec), terms: [], svg: kind === "wire" || kind === "open" ? "" : drawSymbol(kind, c, e, 1, { closed: el.closed, iec }).svg };
     const neg = { x: -e.x || 0, y: -e.y || 0 };
@@ -267,6 +279,7 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
 
   // One-terminal parts with a position.
   const setOne = (el: ReadElement, p: Pt) => {
+    if (el.at !== undefined) p = snap(p, [{ p: { x: 0, y: 0 }, out: null }]);
     const kind = el.spec.kind as OneKind, d = headingOf({ ...el, rotate: undefined }) ?? (kind === "supply" || kind === "antenna" ? UNIT.up : UNIT.down);
     // Drawn hanging down; turned so it points along d.
     const T = ([x, y]: [number, number]) => ({ x: p.x + d.y * x + d.x * y, y: p.y + d.y * y - d.x * x }), { prims, body } = onePrims(kind, el.variant);
@@ -302,7 +315,9 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
       // On the line between two positions of its nodes: that line is its axis, slanted when the figure slants it.
       let best: { p: Pt; q: Pt; l: number } | null = null;
       for (const p of A) for (const q of B) { if (!p.fixed || !q.fixed || level(p.p, q.p)) continue; const l = dist(p.p, q.p); if (l > 2 * half + 8 && offLine(c, { a: p.p, b: q.p }) < 4 && dist(p.p, c) > half && dist(q.p, c) > half && (!best || l < best.l)) best = { p: p.p, q: q.p, l }; }
-      if (best) { setTwo(el, c, towards(best.p, best.q), { before: [best.p], after: [best.q] }); return true; }
+      // An upright or level line through the same place comes first.
+      const straight = A.some((p) => B.some((q) => p.fixed && q.fixed && level(p.p, q.p) && dist(p.p, q.p) > 2 * half && offLine(c, { a: p.p, b: q.p }) < 4));
+      if (best && !straight) { setTwo(el, c, towards(best.p, best.q), { before: [best.p], after: [best.q] }); return true; }
     }
     if (kind === "open") throw new CircuitError("E_POSITION", `"open" (${el.name}) takes its place from the positions of nodes "${el.terms[0].node}" and "${el.terms[1].node}" in "layout", not from "at"`, [el.id]);
     if (heading) { setTwo(el, c, heading); return true; }
@@ -417,7 +432,15 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
     if (kind === "terminal" || kind === "net-label") {
       const own = explicit(n), pts = anchors(n);
       if (!pts.length) throw new CircuitError("E_NO_POSITION", `${el.name} needs "at"`, [el.id]);
-      const loose = own.find((p) => !straightRuns().some((s) => offLine(p, s) < 1)) ?? own[own.length - 1];
+      const taken = (p: Pt) => [...parts.values()].some((q) => q.el.spec.family === "one" && same(q.c, p));
+      if (!own.some((p) => !taken(p))) {
+        // Out in the open beside the node: off a pin, or sideways off the wire just past it.
+        const spots = pts.flatMap((q) => (q.out ? [{ p: add(q.p, q.out, 0.5 * U), k: 0 }, ...(Math.abs(q.out.y) > 0.9 ? [1, -1].map((s) => ({ p: add(add(q.p, q.out!, 0.28 * U), { x: s, y: 0 }, 0.55 * U), k: s > 0 ? 8 : 12 })) : [])] : [{ p: add(q.p, UNIT.right, 0.5 * U), k: 30 }, { p: add(q.p, UNIT.left, 0.5 * U), k: 34 }, { p: add(q.p, UNIT.down, 0.5 * U), k: 38 }]));
+        const crowdAt = (p: Pt) => { const b = { x: p.x - 14, y: p.y - 14, w: 28, h: 28 }; let s = taken(p) ? 1000 : 0; for (const o of parts.values()) { if (o.bodies.some((q) => near(q, b))) s += 200; for (const t of o.terms) { const d = dist(t.at, p); if (d < 0.45 * U && !same(add(t.at, t.out ?? UNIT.up, 0.5 * U), p)) s += 60; } } for (const g of [...rails().map((r) => r.seg), ...straightRuns()]) if (cutsBox(g, b)) s += 80; return s; };
+        setOne(el, spots.map((q) => ({ ...q, s: q.k + crowdAt(q.p) })).reduce((x, y) => (y.s < x.s ? y : x)).p);
+        continue;
+      }
+      const loose = own.filter((p) => !taken(p)).find((p) => !straightRuns().some((s) => offLine(p, s) < 1)) ?? own.filter((p) => !taken(p)).pop() ?? null;
       const a = loose ? { p: loose, out: null } : pts.find((q) => q.out) ?? pts[0];
       setOne(el, a.out ? add(a.p, a.out, 0.5 * U) : a.p);
     } else setOne(el, hang(n, d, body ? { x: body[0], y: body[1], w: body[2], h: body[3] + 1 } : null, i));
@@ -563,10 +586,10 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   for (const p of list) if (p.el.spec.kind === "bus") for (const t of p.terms) if (dots.some((d) => same(d, t.at)) === false && raysAt(t.at, nets.get(t.node)!).length >= 2) dot(t.at);
   const canon = shorted(els), circles = list.filter((p) => p.el.spec.kind === "terminal" || p.el.spec.kind === "open").flatMap((p) => p.terms.map((t) => t.at));
   // Wires end at their joints, so a dot is always a place where wires meet.
-  const segments = [...nets.values()].flat().flatMap((q) => { const cuts = dots.filter((d) => offLine(d, q) < 0.8 && !same(d, q.a) && !same(d, q.b)).sort((a, b) => dist(a, q.a) - dist(b, q.a)), pts = [q.a, ...cuts, q.b]; return pts.slice(1).map((b, i) => ({ a: pts[i], b })); });
+  const wireNodes: string[] = [], segments = [...nets].flatMap(([node, segs]) => segs.map((q) => ({ node, q }))).flatMap(({ node, q }) => { const cuts = dots.filter((d) => offLine(d, q) < 0.8 && !same(d, q.a) && !same(d, q.b)).sort((a, b) => dist(a, q.a) - dist(b, q.a)), pts = [q.a, ...cuts, q.b]; for (let i = 1; i < pts.length; i++) wireNodes.push(node); return pts.slice(1).map((b, i) => ({ a: pts[i], b })); });
   const bodies = boxes.slice();
   const drawn: DrawnFigure = {
-    segments, dots, terminals: list.flatMap((p) => p.terms.map((t) => ({ part: p.id, terminal: t.name, node: canon(t.node), at: t.at, out: t.free ? null : t.out }))),
+    segments, wireNodes, dots, terminals: list.flatMap((p) => p.terms.map((t) => ({ part: p.id, terminal: t.name, node: canon(t.node), at: t.at, out: t.free ? null : t.out }))),
     bodies: list.filter((p) => p.el.spec.family !== "one" && p.el.spec.kind !== "bus").flatMap((p) => p.bodies.map((box) => ({ part: p.id, box }))),
     tied: list.flatMap((p) => { const key = tieKey(p); return key ? [{ key, part: p.id, terminal: "pin" }] : []; }),
   };
