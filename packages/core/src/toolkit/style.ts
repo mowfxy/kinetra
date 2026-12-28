@@ -167,7 +167,7 @@ export function checkToolkitStyle(svg: string, expect: { title?: string; caption
   if (texts.length !== (svg.match(/<text /g) ?? []).length) add("text", "every <text> must hold plain text or script tspans only");
   // Formula text (fractions, roots, accents, stacked scripts, several lines) sets every run at an exact place.
   const laid = (spans: Record<string, string>[]) => spans.length > 0 && spans.every(sp => sp.x !== undefined && sp.y !== undefined);
-  const squash = (s: string) => s.replace(/[\s()/√]+/g, "");
+  const squash = (s: string) => s.replace(/[\s()/√|‖{}[\]⟨⟩]+/g, "");
   const reach = (html: string) => { const xs = [...html.matchAll(/<tspan([^>]*)>/g)].flatMap(m => { const a = attrs(m[1]!), x = Number(a.x); return [x, x + Number(a.textLength ?? 0)]; }); return [Math.min(...xs), Math.max(...xs)] as const; };
   for (const { a, t, spans, html } of texts) {
     const size = Number(a["font-size"]);

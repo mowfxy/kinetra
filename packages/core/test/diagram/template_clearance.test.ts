@@ -60,6 +60,11 @@ test("clearance measurer: labels on lines, shapes and labels, and off the page, 
   assert.ok(kinds(page(stroke("M10 56 L190 56") + `<g transform="translate(20 -20)">${label(30, 80)}</g>`)).has("label-line"));
 });
 
+test("clearance measurer: raw markup in a label is a fault", () => {
+  for (const t of ["$x$", "\\frac{a}{b}", "v_{max}", "10^{-6}"]) assert.ok(kinds(page(label(50, 60, t))).has("raw-markup"), t);
+  for (const t of ["RESET_N", "$5", "x²"]) assert.ok(!kinds(page(label(50, 60, t))).has("raw-markup"), t);
+});
+
 test("clearance measurer: a white patch over a line is a fault, one under it is not", () => {
   const patch = `<rect x="50" y="48" width="40" height="16" fill="#ffffff" stroke="none"/>`;
   assert.ok(kinds(page(stroke("M10 56 L190 56") + patch)).has("erased"));
@@ -71,6 +76,10 @@ test("clearance measurer: loose, doubled and through-running wires are faults", 
   assert.ok(kinds(page(stroke("M10 100 L60 100") + symbol), true).has("wire-end"));
   assert.ok(kinds(page(stroke("M10 100 L60 100 M40 100 L80 100") + symbol), true).has("wire-back"));
   assert.ok(kinds(page(stroke("M10 100 L190 100") + symbol), true).has("wire-symbol"));
+  // A symbol or a wire that joins the middle of another wire needs a dot.
+  const tee = stroke("M20 20 L20 180") + `<g data-component="R2">${stroke("M60 100 L20 100")}</g>`;
+  assert.ok(kinds(page(tee), true).has("missing-dot"));
+  assert.ok(!kinds(page(tee + `<circle cx="20" cy="100" r="3" fill="#222"/>`), true).has("missing-dot"));
   const ring = `<g data-component="R1">${stroke("M80 100 L85 95 L95 105 L100 100")}</g>`;
   assert.deepEqual(wireFaults(page(stroke("M80 100 L20 100 L20 160 L160 160 L160 100 L100 100") + ring)), []);
 });

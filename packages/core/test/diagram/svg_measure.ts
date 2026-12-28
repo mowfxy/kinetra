@@ -131,7 +131,7 @@ export function measure(svg: string): Measured {
         const size = +(a["font-size"] ?? 12);
         let w = 0, up = 0, down = 0, dy = 0, str = "";
         const bold = Number(a["font-weight"] ?? 400) >= 600 || a["font-weight"] === "bold" ? 1.08 : 1;
-        const run = (t: string, sz: number) => { for (const c of t) { w += charWidth(c) * sz / 1000 * bold; if (c !== " ") { up = Math.max(up, 0.73 * sz - dy); down = Math.max(down, dy + (/[gjpqyQ,;()[\]{}|_βγζημξρφχψ]/.test(c) ? 0.21 : 0.02) * sz); } } str += t; };
+        const run = (t: string, sz: number) => { for (const c of t) { w += charWidth(c) * sz / 1000 * bold; if (c !== " ") { up = Math.max(up, (/[acemnorsuvwxz.,αεικμνοπρστυω]/.test(c) ? 0.54 : 0.73) * sz - dy); down = Math.max(down, dy + (/[gjpqyQ,;()[\]{}|_βγζημξρφχψ]/.test(c) ? 0.21 : 0.02) * sz); } } str += t; };
         const flat = node.children, spans = flat.filter((c): c is Node => typeof c !== "string");
         if (spans.length && spans[0]!.attrs.x !== undefined) {
           // Formula text: every run has its own exact place.
@@ -228,11 +228,12 @@ export function wireFaults(svg: string): Fault[] {
     syms.set(s.group, g);
   }
   const loose = m.strokes.filter(s => s.group === undefined && s.order !== first.order);
+  // (An earth symbol's bars are not connections, so symbols named G are left out.)
   // Where a wire's end meets the middle of another wire, or three ends meet, there is a dot.
   const dots = m.fills.filter(f => f.group === undefined).map(f => ({ x: f.pts.reduce((t, p) => t + p.x, 0) / f.pts.length, y: f.pts.reduce((t, p) => t + p.y, 0) / f.pts.length }));
   const dotted = (p: P) => dots.some(d => Math.hypot(d.x - p.x, d.y - p.y) < 1);
   const inner = (p: P, w: { a: P; b: P }) => segDist(p, w.a, w.b) < 0.6 && Math.hypot(p.x - w.a.x, p.y - w.a.y) > 1 && Math.hypot(p.x - w.b.x, p.y - w.b.y) > 1;
-  for (const p of [...wires.flatMap(w => [w.a, w.b]), ...[...syms.values()].flatMap(g => g.strokes.flatMap(s => [s[0]!, s[s.length - 1]!]))]) if (wires.some(w => inner(p, w)) && !dotted(p)) add("missing-dot", `(${p.x.toFixed(0)}, ${p.y.toFixed(0)}) joins a wire without a dot`);
+  for (const p of [...wires.flatMap(w => [w.a, w.b]), ...[...syms].filter(([id]) => !/^(?:G\d*|gnd)$/i.test(id)).flatMap(([, g]) => g.strokes.flatMap(s => [s[0]!, s[s.length - 1]!]))]) if (wires.some(w => inner(p, w)) && !dotted(p)) add("missing-dot", `(${p.x.toFixed(0)}, ${p.y.toFixed(0)}) joins a wire without a dot`);
   wires.forEach((w, i) => {
     for (const p of [w.a, w.b]) {
       const joined = wires.some((o, j) => j !== i && segDist(p, o.a, o.b) < 1) || [...syms.values()].some(g => g.strokes.some(s => s.some((q, k) => k > 0 && segDist(p, s[k - 1]!, q) < 1.6)))

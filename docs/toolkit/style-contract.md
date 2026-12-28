@@ -50,11 +50,9 @@ carries `font-style="italic"` on its `<text>`; in mixed text the variable is a
 have no italics. Arial's italic has the same advance widths, so measured boxes
 do not change.
 
-Scene2D draws each label backdrop as an opaque white rectangle `len × size ×
-0.62` wide. The toolkit's collision box for a label is the union of the
-measured glyph box and this backdrop, so the backdrop can never hide geometry.
-Before the SVG is returned, `tidyLabelBackdrops` narrows each backdrop to the
-measured glyphs plus 1 px a side (never beyond that collision box). A backdrop
+Scene2D draws each label backdrop as an opaque white rectangle: the measured
+text with 1 px on each side, which is also the toolkit's collision box for the
+label, so the backdrop can never hide geometry. A backdrop
 that lies wholly inside one filled shape takes that shape's fill, so text on a
 filled part shows no white box; on white, or across a shape's edge, it stays
 `fill="#ffffff"`. On a shaded shape the backdrop is unpainted (`fill="none"`).
@@ -135,20 +133,33 @@ occurs in template output.
 | greenDark | #38775c | optics |
 | point | #225 | projectile points |
 
-## Scripts (toolkit addition)
+## Scripts and formulas
 
-Sub- and superscripts are `<tspan>` children of the label `<text>`.
+Text is set by the shared text module (`toolkit/formula.ts`, described in
+[engine.md](engine.md#text-and-formulas)). Two forms reach the SVG:
+
+**Flowing text**: scripts are `<tspan>` children of the label `<text>`.
 
 | Rule | Value |
 | --- | --- |
 | Allowed attributes | `font-size`, `dy` and `font-style="italic"` only |
 | Script size | `round(size × 0.75)`: 8 px for 11, 9 px for 12, 10 px for 13 |
 | Shift | `dy` = +0.3 em (subscript) or −0.4 em (superscript), one decimal; a following base run gets the opposite `dy` |
-| Limits | `|dy|` ≤ 0.71 em; no tspans in the title |
+| Limits | `|dy|` ≤ 0.71 em |
+
+**Placed text** (fractions, roots, accents, a sub- and a superscript together,
+or several lines): every run is a `<tspan>` with its own exact `x` and `y`.
+
+| Rule | Value |
+| --- | --- |
+| Allowed attributes | `x`, `y`, `font-size`, `font-style="italic"`, `font-weight="700"`, `textLength` (fonts other than Arial) |
+| Sizes | between 8 px and the text's own size |
+| `<text>` | `text-anchor="start"`, whatever the label's own anchor was |
+| Bars, roots, accents, tall brackets | `<path data-text="1">` right after the text, in its colour, 0.8 to 1.2 px wide |
 
 Labels over plot grid lines additionally get a halo: a
 `<rect fill="#fff" stroke="none">` covering the label box's height, drawn just
-before the label. It is narrowed and tinted with the backdrop. `checkToolkitStyle` enforces the tspan rules (`TOOLKIT_SCRIPT`).
+before the label. It is narrowed and tinted with the backdrop. `checkToolkitStyle` enforces the rules for both forms.
 
 ## Scope
 

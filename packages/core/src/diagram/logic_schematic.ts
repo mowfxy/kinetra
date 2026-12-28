@@ -1,7 +1,8 @@
 /** IEC-style rectangular symbols with distinct input terminals. Combinational
  * layouts are topological and independent of the caller's gate array order. */
 import { createArtifact, withRendering } from "../artifacts.js";
-import { LINE, TYPE, frameOf, inkExtent, italiciseVariables } from "./visual.js";
+import { LINE, TYPE, fitLine, frameOf, inkExtent, labelMarkup } from "./visual.js";
+import { finishText, isStructured, textMetrics, wrapText } from "../toolkit/formula.js";
 import { routeWires } from "./wire_router.js";
 import { el, line, renderSvg, text } from "./primitives.js";
 import type { SvgElement, Vec2 } from "./primitives.js";
@@ -124,24 +125,33 @@ export function renderLogicSchematic(s: LogicSchematic): string {
       // A signal entering or leaving the circuit is its name at the end of the wire.
       const input = g.kind === "INPUT", name = named ?? g.id, x = input ? p.x + W : p.x;
       if (input) pin(outPin.get(g.id)!);
-      out.push(text(x + (input ? -7 : 7), p.y + TYPE.label * 0.36, name, "#222", TYPE.label + 1, input ? "end" : "start"));
+      const shown = wrapText(labelMarkup(name), TYPE.label + 1, 150), span = textMetrics(shown, TYPE.label + 1);
+      out.push(text(x + (input ? -7 : 7), p.y + (isStructured(shown) ? (span.above - span.below) / 2 : TYPE.label * 0.36), shown, "#222", TYPE.label + 1, input ? "end" : "start"));
       continue;
     }
     if (g.output) pin(outPin.get(g.id)!);
     parts.push(el("rect", { x: p.x, y: p.y - h / 2, width: W, height: h, fill: "#fff", stroke: "#222", "stroke-width": LINE.body }));
     if (neg) parts.push(el("circle", { cx: p.x + W + 3, cy: p.y, r: 3, fill: "#fff", stroke: "#222", "stroke-width": LINE.secondary + 0.2 }));
     const symbol = ["XOR", "XNOR"].includes(g.kind) && (g.inputs ?? []).length > 2 ? "odd" : labels[g.kind];
-    parts.push(text(p.x + W / 2, p.y + 5, named ?? symbol ?? g.kind, "#222", 14, "middle"));
+    const mark = labelMarkup(named ?? symbol ?? g.kind), room = W - 8;
+    // A name too long for its gate shrinks and breaks into lines; failing that it stands under the gate.
+    const fit = [14, 12, 11, 10].map(size => { const t = wrapText(mark, size, room), m = textMetrics(t, size); return { t, size, m }; }).find(q => q.m.w <= room && q.m.above + q.m.below <= h - 6);
+    if (fit) parts.push(text(p.x + W / 2, p.y + (isStructured(fit.t) ? (fit.m.above - fit.m.below) / 2 : fit.size * 0.36), fit.t, "#222", fit.size, "middle"));
+    else {
+      parts.push(text(p.x + W / 2, p.y + 5, symbol ?? g.kind, "#222", 14, "middle"));
+      parts.push(text(p.x + W / 2, p.y + h / 2 + 13, wrapText(mark, 11, W + 50, 2), "#444", 11, "middle"));
+    }
     out.push(el("g", { "data-gate": g.id }, parts));
   }
   // Shrink only when the drawing is larger than the view it was given; then trim to it.
   const e = inkExtent(out), scale = Math.min(1, (s.width - 32) / Math.max(1, e.x1 - e.x0), (s.height - (s.title ? 66 : 32)) / Math.max(1, e.y1 - e.y0));
   if (!(scale > 0)) throw new Error("Logic: viewport too small");
   const tx = 16 - e.x0 * scale, ty = (s.title ? 50 : 16) - e.y0 * scale, f = (n: number) => Math.round(n * 1000) / 1000;
-  const view = frameOf({ x0: 16, y0: s.title ? 50 : 16, x1: 16 + (e.x1 - e.x0) * scale, y1: (s.title ? 50 : 16) + (e.y1 - e.y0) * scale }, s.width, s.height, s.title, undefined, true);
+  const title = s.title ? fitLine(labelMarkup(s.title), "title", s.width - 24) : undefined;
+  const view = frameOf({ x0: 16, y0: s.title ? 50 : 16, x1: 16 + (e.x1 - e.x0) * scale, y1: (s.title ? 50 : 16) + (e.y1 - e.y0) * scale }, s.width, s.height, title?.text, undefined, true, { title: title?.size ?? TYPE.title, caption: TYPE.caption });
   const root = el("g", {}, [el("g", { transform: `translate(${f(tx)} ${f(ty)}) scale(${f(scale)})` }, out)]);
-  if (s.title) root.children.push(text(view.x + view.w / 2, view.titleY, s.title, "#222", TYPE.title, "middle", "Inter, system-ui, sans-serif", "600"));
-  return italiciseVariables(renderSvg(root, { viewBox: `${view.x} ${view.y} ${view.w} ${view.h}`, width: view.w, height: view.h, background: "#fff" }));
+  if (title) root.children.push(text(view.x + view.w / 2, view.titleY, title.text, "#222", title.size, "middle", "Inter, system-ui, sans-serif", "600"));
+  return finishText(renderSvg(root, { viewBox: `${view.x} ${view.y} ${view.w} ${view.h}`, width: view.w, height: view.h, background: "#fff" }));
 }
 export function logicSchematicArtifact(c: Circuit, title = "Logic schematic", width = 800, height = 600) {
   return withRendering(createArtifact({ kind: "logic-schematic", title, model: { circuit: c, width, height } }), "svg", { format: "svg", content: renderLogicSchematic({ circuit: c, width, height, title }), contentType: "image/svg+xml" });

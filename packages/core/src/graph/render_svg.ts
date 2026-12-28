@@ -8,8 +8,8 @@
 
 import type { PlotSpec } from "./spec.js";
 import { sampleMulti, samplePlot } from "./sample.js";
-import { italiciseVariables, labelMarkup, niceTicks, textExtent, tickText } from "../diagram/visual.js";
-import { renderScriptTspans } from "../toolkit/text_metrics.js";
+import { fitLine, labelMarkup, niceTicks, textExtent, textSpan, tickText } from "../diagram/visual.js";
+import { finishText, isStructured, textMetrics, wrapText } from "../toolkit/formula.js";
 
 export interface RenderOptions {
   width?: number;
@@ -75,11 +75,20 @@ export function renderPlotSvg(spec: PlotSpec, opts: RenderOptions = {}): string 
   const small = Math.max(9, fontSize - 1), yTicks = niceTicks(yMin, yMax, Math.max(3, Math.round(height / 70))), yText = yTicks.map(t => labelMarkup(tickText(t)));
   const yWide = showAxes ? Math.max(0, ...yText.map(t => textExtent(t, small))) : 0;
   // The key runs in rows above the plot, never over a curve.
+  for (const it of items) it.label = wrapText(it.label, fontSize, Math.max(120, width - 140));
   const keyW = (it: { label: string }) => 34 + textExtent(it.label, fontSize) + 18, rows2: (typeof items)[] = [];
   const auto = { top: 0, right: 24, bottom: showAxes ? (spec.xAxis.label ? 50 : 32) : 14, left: Math.ceil(yWide + 14 + (showAxes && spec.yAxis.label ? 24 : 8)) };
   const room = width - (opts.margin?.left ?? auto.left) - (opts.margin?.right ?? auto.right);
   for (const it of items) { const row = rows2.at(-1); if (row && row.reduce((w, q) => w + keyW(q), 0) + keyW(it) <= room) row.push(it); else rows2.push([it]); }
-  auto.top = (spec.title ? 38 : 14) + rows2.length * 20;
+  // A row is as tall as its tallest entry; a title too wide for the plot steps down, then breaks into lines.
+  const rowH = rows2.map(row => Math.max(20, ...row.map(it => { const m = textMetrics(it.label, fontSize); return isStructured(it.label) ? m.above + m.below + 6 : 0; }))), keyH = rowH.reduce((a, b) => a + b, 0);
+  const title = spec.title ? fitLine(labelMarkup(spec.title), "title", width - 24) : undefined, titleBox = title ? textSpan(title.text, title.size) : undefined;
+  const titleUp = titleBox ? titleBox.above - title!.size * 0.85 : 0, titleDown = titleBox ? titleBox.below - title!.size * 0.3 : 0;
+  const xName = showAxes && spec.xAxis.label ? wrapText(labelMarkup(spec.xAxis.label), fontSize + 1, room, 2) : "", yName = showAxes && spec.yAxis.label ? wrapText(labelMarkup(spec.yAxis.label), fontSize + 1, Math.max(80, height - 110), 2) : "";
+  const xBox = textSpan(xName, fontSize + 1), yBox = textSpan(yName, fontSize + 1), extra = (m: { above: number; below: number }) => Math.max(0, m.above + m.below - (fontSize + 1) * 1.2);
+  auto.top = (title ? 38 + titleUp + titleDown : 14) + keyH;
+  if (xName) auto.bottom += extra(xBox);
+  if (yName) auto.left += extra(yBox);
   const margin = opts.margin ?? auto;
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
@@ -94,7 +103,7 @@ export function renderPlotSvg(spec: PlotSpec, opts: RenderOptions = {}): string 
   if (bg) {
     elements.push(`<rect x="0" y="0" width="${width}" height="${height}" fill="${bg}"/>`);
   }
-  elements.push(`<text x="${width / 2}" y="${opts.margin ? margin.top / 2 + 4 : 23}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="${fontSize + 3}" font-weight="600" fill="#222">${escapeXml(spec.title)}</text>`);
+  if (title) elements.push(`<text x="${width / 2}" y="${opts.margin ? margin.top / 2 + 4 : 23 + titleUp}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="${title.size}" font-weight="600" fill="#222">${escapeXml(title.text)}</text>`);
 
   if (showGrid) {
     const gridLines: string[] = [];
@@ -123,11 +132,11 @@ export function renderPlotSvg(spec: PlotSpec, opts: RenderOptions = {}): string 
       elements.push(`<line x1="${margin.left - 5}" y1="${y.toFixed(2)}" x2="${margin.left}" y2="${y.toFixed(2)}" stroke="#444"/>`);
       elements.push(`<text x="${margin.left - 9}" y="${(y + 4).toFixed(2)}" font-size="${small}" font-family="${font}" text-anchor="end" fill="#444">${yText[i]}</text>`);
     }
-    if (spec.xAxis.label) {
-      elements.push(`<text x="${margin.left + innerW / 2}" y="${height - 9}" text-anchor="middle" font-size="${fontSize + 1}" font-family="${font}" fill="#222">${escapeXml(labelMarkup(spec.xAxis.label))}</text>`);
+    if (xName) {
+      elements.push(`<text x="${margin.left + innerW / 2}" y="${height - 9 - (isStructured(xName) ? xBox.below - (fontSize + 1) * 0.3 : 0)}" text-anchor="middle" font-size="${fontSize + 1}" font-family="${font}" fill="#222">${escapeXml(xName)}</text>`);
     }
-    if (spec.yAxis.label) {
-      elements.push(`<text x="17" y="${margin.top + innerH / 2}" text-anchor="middle" font-size="${fontSize + 1}" font-family="${font}" fill="#222" transform="rotate(-90 17 ${margin.top + innerH / 2})">${escapeXml(labelMarkup(spec.yAxis.label))}</text>`);
+    if (yName) {
+      elements.push(`<text x="${isStructured(yName) ? 17 + yBox.above - (fontSize + 1) * 0.85 : 17}" y="${margin.top + innerH / 2}" text-anchor="middle" font-size="${fontSize + 1}" font-family="${font}" fill="#222" transform="rotate(-90 ${isStructured(yName) ? 17 + yBox.above - (fontSize + 1) * 0.85 : 17} ${margin.top + innerH / 2})">${escapeXml(yName)}</text>`);
     }
   }
 
@@ -164,17 +173,17 @@ export function renderPlotSvg(spec: PlotSpec, opts: RenderOptions = {}): string 
     elements.push(`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3.4" fill="#fff" stroke="#222" stroke-width="1.4"/>`);
   }
   rows2.forEach((row, k) => {
-    const y = margin.top - rows2.length * 20 + k * 20 + 4;
+    const y = margin.top - keyH + rowH.slice(0, k).reduce((a, b) => a + b, 0) + rowH[k]! / 2 - 6;
     let x = margin.left + (innerW - row.reduce((w, it) => w + keyW(it), -18)) / 2;
     for (const it of row) {
       elements.push(it.marker ? `<circle cx="${(x + 13).toFixed(2)}" cy="${y}" r="3.4" fill="#fff" stroke="${it.color}" stroke-width="1.4"/>` : `<line x1="${x.toFixed(2)}" y1="${y}" x2="${(x + 26).toFixed(2)}" y2="${y}" stroke="${it.color}" stroke-width="2"${it.dash ? ` stroke-dasharray="${it.dash}"` : ""}/>`);
-      elements.push(`<text x="${(x + 34).toFixed(2)}" y="${y + 4}" font-size="${fontSize}" font-family="${font}" text-anchor="start" fill="#222">${escapeXml(it.label)}</text>`);
+      elements.push(`<text x="${(x + 34).toFixed(2)}" y="${(y + (isStructured(it.label) ? (textMetrics(it.label, fontSize).above - textMetrics(it.label, fontSize).below) / 2 : 4)).toFixed(2)}" font-size="${fontSize}" font-family="${font}" text-anchor="start" fill="#222">${escapeXml(it.label)}</text>`);
       x += keyW(it);
     }
   });
 
   const clip = `<defs><clipPath id="${clipId}"><rect x="${margin.left}" y="${margin.top}" width="${innerW}" height="${innerH}"/></clipPath></defs>`;
-  return italiciseVariables(renderScriptTspans(`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">\n${clip}\n${elements.join("\n")}\n</svg>`));
+  return finishText(`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">\n${clip}\n${elements.join("\n")}\n</svg>`);
 }
 
 function escapeXml(s: string): string {

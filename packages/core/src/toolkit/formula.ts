@@ -56,7 +56,7 @@ const ACCENT: Record<string, Kind> = { vec: "vec", overrightarrow: "vec", hat: "
 const FRAC = new Set(["frac", "dfrac", "tfrac", "cfrac"]);
 /** Units that may follow a number, and words that are descriptive rather than products of variables. */
 const UNIT = /^(?:[pnuµμmcdkMGT]?(?:m|s|g|N|J|W|V|A|K|C|F|H|T|L|Ω|S|Pa|Hz|eV|Wb|bar|mol|rad|VA)|kWh|atm|min|h|deg|dB|rpm|ft|in|lb|psi|Nm|hr|ms|cd|lm|lx|ohms?)$/;
-const WORDS = new Set("max min net tot avg rms out ext eff ref the and for if is at of to on per or not ave air oil gas low high sea nd rd th".split(" "));
+const WORDS = new Set("max min net tot avg rms out ext eff ref the and for if is at of to on per or not ave air oil gas low high sea nd rd th CLK RST CLR SET ENA OUT".split(" "));
 const SCRIPT_WORDS = /^(?:in|out|cm|eq|th|fr|ab|bc|cd|da|ac|ad|bd|dc|ds|gs|be|ce|cb|sp|sh|rf|lo|hi|ox|id|kg|xy|yz|zx|ij|ik|jk|mn|nn|[A-Z]{2})$/;
 /** Three-letter groups that are products of variables all the same. */
 const PRODUCTS = /^(?:mgh|mgx|mgl|mgL|mgR|qvB|qVB|nRT|BIL|ILB|IlB|BLv|Blv|GMm|kqQ|IRt|VIt|pdV|PdV|TdS|VdP|KGH|abc|xyz|ijk|ABC|XYZ|LMN|PQR)$/;
@@ -114,7 +114,7 @@ class Parser {
     const g = this.braces();
     if (g !== undefined) return g;
     this.skipSpace();
-    if (this.s[this.i] === "\\") { const m = /^\\(?:[A-Za-z]+|.)/.exec(this.rest())!; this.i += m[0].length; let t = m[0]; if (this.s[this.i] === "{" && !(t.slice(1) in SYMBOL)) t += "{" + this.braces() + "}"; return t; }
+    if (this.s[this.i] === "\\") { const m = /^\\(?:[A-Za-z]+|[\s\S]|$)/.exec(this.rest())!; this.i += m[0].length; let t = m[0]; if (this.s[this.i] === "{" && !(t.slice(1) in SYMBOL)) t += "{" + this.braces() + "}"; return t; }
     return this.s[this.i++] ?? "";
   }
   private sub(src: string, script = this.inScript): string { return new Parser(src, true, script).all().trim(); }
@@ -196,7 +196,7 @@ class Parser {
   /** Whether the last thing written was an upright word. */
   private wordEnd = false;
   private afterFn = false;
-  private isWord(run: string) { return WORDS.has(run) || (/^[A-Z]?[a-z]{3,}$/.test(run) && !PRODUCTS.test(run) && !FUNCTIONS.has(run)); }
+  private isWord(run: string) { return WORDS.has(run) || /^[A-Z]{4,}$/.test(run) || (/^[A-Z]?[a-z]{3,}$/.test(run) && !PRODUCTS.test(run) && !FUNCTIONS.has(run)); }
   /** Whether text ends in a unit and a unit operator, as in "m/" or "N·". */
   private unitChain(out: string) { const m = /\ue810([^\ue8ff]+)\ue8ff(?:[\ue000-\ue7ff]*|\ue804[^\ue8ff]*\ue8ff)*[\s\u2009]*[/·⋅]?[\s\u2009]*$/.exec(out); return !!m && UNIT.test(m[1]!); }
   /** A function's name, set off from what stands before it and from a plain argument after it. */
@@ -324,7 +324,7 @@ function isFormula(s: string): boolean {
 
 /** Text outside mathematics: words as typed, light markup, true minus signs and comparison signs. */
 function plainText(src: string): string {
-  const t = symbols(src).replace(/<=/g, "≤").replace(/>=/g, "≥").replace(/!=/g, "≠").replace(/(^|[^-<])-(?:-)?>/g, "$1→")
+  const t = symbols(src.replace(/(\\[A-Za-z]+) +(?=[A-Za-z](?![A-Za-z]))/g, (m, c: string) => (LETTER.test(SYMBOL[c.slice(1)] ?? "") ? c + "\u0002" : m))).replace(/\u0002/g, "").replace(/<=/g, "≤").replace(/>=/g, "≥").replace(/!=/g, "≠").replace(/(^|[^-<])-(?:-)?>/g, "$1→")
     .replace(/(^|[\s(=<>≤≥≈,:[])-(?=\d|\.\d|[A-Za-zα-ω](?![A-Za-z]))/g, "$1−").replace(/([=(]\s*)-(?=[A-Za-zα-ω])/g, "$1−")
     .replace(/([\d)}\]A-Za-zα-ω]) - (?=[\dA-Za-zα-ω(])/g, (m, a: string, at: number, all: string) => (/[=^]/.test(all) ? `${a} − ` : m));
   return new Parser(t, false).all();
@@ -349,7 +349,7 @@ function format(raw: string): string {
   let s = restoreEscapes(raw);
   // A file path is text, not mathematics.
   if (/(?:^|\s)[A-Za-z]:\\[^\s$]/.test(s)) return group("roman", s.replace(/\n/g, " "));
-  s = s.replace(/\$\$/g, "$").replace(/\\[()[\]]/g, m => (/[([]/.test(m[1]!) ? "$" : "$")).replace(/(\d)\s*\\mu\s*(?:\\(?:text|mathrm)\{([A-Za-z])\}|([mFHsAgNVWC])(?![A-Za-z]))/g, "$1 μ$2$3");
+  s = s.replace(/\$\$/g, "$").replace(/\\[()[\]]/g, m => (/[([]/.test(m[1]!) ? "$" : "$")).replace(/(\d)(?:\s|~|\\[, ;])*\\mu\s*(?:\\(?:text|mathrm)\{([A-Za-z])\}|([mFHsAgNVWC])(?![A-Za-z]))/g, "$1 μ$2$3");
   if (!/\$/.test(s.replace(/\\\$/g, ""))) return tidy(s.split("\n").map(formatOne).join(LINE_BREAK));
   // Mathematics between dollar signs, words outside them.
   let out = "", at = 0;
@@ -519,6 +519,7 @@ function setRow(nodes: Node[], size: number, st: Style, level: number): BoxT {
         // An accent wider than its letter pushes the neighbours away.
         const grow = Math.max(0, x0 + len - c.w - size * 0.06, -x0 - size * 0.06);
         if (grow) { for (const q of b.runs) q.x += grow; b.w += 2 * grow; }
+        if (!under) b.w = Math.max(b.w, x0 + len + grow + w / 2);
         const h = size * 0.12;
         const draw = (x: number, y: number): Stroke => {
           const X = x + x0 + grow, e = X + len, m = X + len / 2, dot = (cx: number) => `M ${P(cx - h / 2, y)} A ${r2(h / 2)} ${r2(h / 2)} 0 1 0 ${P(cx + h / 2, y)} A ${r2(h / 2)} ${r2(h / 2)} 0 1 0 ${P(cx - h / 2, y)} Z`;
