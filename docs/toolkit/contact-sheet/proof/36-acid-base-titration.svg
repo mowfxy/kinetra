@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 564 639" width="564" height="639">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -2 486 639" width="486" height="639">
 
-<rect x="0" y="-2" width="564" height="639" fill="#fff"/>
+<rect x="1" y="-2" width="486" height="639" fill="#fff"/>
 <g>
-<text x="282" y="19" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="244" y="19" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Titration of hydrochloric acid with sodium hydroxide
 </text>
 <path d="M 81.686 592.5999999999999 L 281.342 592.5999999999999 L 281.342 575.9619999999999 L 81.686 575.9619999999999 Z" fill="#586d78" stroke="#50616b" stroke-width="1.6" stroke-linejoin="round"/>
@@ -147,7 +147,7 @@ tap
 <text x="396.994" y="489.98999999999995" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 25.0 mL HCl + indicator
 </text>
-<text x="282" y="625" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="244" y="625" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 25.0 mL HCl needs 22.4 mL of 0.100 mol/L NaOH: <tspan font-style="italic">c</tspan><tspan dx="0.72">(HCl) = </tspan><tspan font-style="italic">c</tspan> <tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6" dx="1.2">b</tspan><tspan dy="-3.6"> / </tspan><tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6" dx="1.2">a</tspan><tspan dy="-3.6"> = 0.0896 mol/L</tspan>
 </text>
 </g>

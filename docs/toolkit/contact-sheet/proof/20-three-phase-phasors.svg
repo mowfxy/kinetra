@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 -4 577 600" width="577" height="600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="27 -4 574 600" width="574" height="600">
 
-<rect x="25" y="-4" width="577" height="600" fill="#fff"/>
+<rect x="27" y="-4" width="574" height="600" fill="#fff"/>
 <g>
-<text x="313.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="314" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Balanced three-phase supply: phase and line voltages
 </text>
 <line x1="320" y1="292.6829268292683" x2="568.780487804878" y2="292.6829268292683" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
@@ -124,7 +124,7 @@ Balanced three-phase supply: phase and line voltages
 <text x="448.6642806968641" y="163.79828122657997" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">V</tspan><tspan font-size="10" dy="3.9" dx="1.3">ab</tspan><tspan dy="-3.9"> = 398 V</tspan>
 </text>
-<text x="313.5" y="584" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="314" y="584" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 230 V phases (abc); dashed: −<tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6" dx="1.2">b</tspan><tspan dy="-3.6"> drawn from the tip of </tspan><tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6" dx="1.2">a</tspan>
 </text>
 </g>

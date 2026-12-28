@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 560 476" width="560" height="476">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 -3 451 476" width="451" height="476">
 
-<rect x="0" y="-3" width="560" height="476" fill="#fff"/>
+<rect x="70" y="-3" width="451" height="476" fill="#fff"/>
 <g>
-<text x="280" y="18" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="295.5" y="18" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Ladder against a smooth wall: free-body diagram
 </text>
 <defs>
@@ -65,7 +65,7 @@ f
 <text x="195.0032558792067" y="84.74381620006761" fill="#377f5c" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">N</tspan><tspan font-size="10" dy="3.9" dx="0.78">w</tspan>
 </text>
-<text x="280" y="461" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="295.5" y="461" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">W</tspan> = 200 N at mid-length, <tspan font-style="italic">θ</tspan> = 60°, <tspan font-style="italic">μ</tspan> = 0.35 · Arrow scale: 1 unit = 100 N (force)
 </text>
 </g>

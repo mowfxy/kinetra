@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="52 27 662 467" width="662" height="467">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="54 27 659 467" width="659" height="467">
 
-<rect x="52" y="27" width="662" height="467" fill="#fff"/>
+<rect x="54" y="27" width="659" height="467" fill="#fff"/>
 <g>
-<text x="383" y="48" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="383.5" y="48" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Carnot cycle on a P–V diagram (1 mol ideal diatomic gas)
 </text>
 <path d="M 96.10389610389608 81.03896103896102 L 96.10389610389608 418.7012987012987 L 690.3896103896104 418.7012987012987" fill="none" stroke="#444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -114,7 +114,7 @@ adiabat
 <text x="349.47157600176087" y="383.27223446963654" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 4
 </text>
-<text x="383" y="482" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="383.5" y="482" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6" dx="1.2">H</tspan><tspan dy="-3.6"> = 500 K, </tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6" dx="1.2">C</tspan><tspan dy="-3.6"> = 300 K, </tspan><tspan font-style="italic">γ</tspan> = 1.4; shaded area = net work <tspan font-style="italic">W</tspan> = <tspan font-style="italic">nR</tspan><tspan dx="0.72">(</tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6" dx="1.2">H</tspan><tspan dy="-3.6"> − </tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3.6" dx="1.2">C</tspan><tspan dy="-3.6">) ln(</tspan><tspan font-style="italic">V</tspan><tspan font-size="9" dy="3.6" dx="1.2">2</tspan><tspan dy="-3.6">/</tspan><tspan dx="0.72" font-style="italic">V</tspan><tspan font-size="9" dy="3.6" dx="1.2">1</tspan><tspan dy="-3.6">)</tspan>
 </text>
 </g>

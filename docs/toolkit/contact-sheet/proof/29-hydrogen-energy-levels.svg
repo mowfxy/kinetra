@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="21 26 632 536" width="632" height="536">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 26 617 536" width="617" height="536">
 
-<rect x="21" y="26" width="632" height="536" fill="#fff"/>
+<rect x="36" y="26" width="617" height="536" fill="#fff"/>
 <g>
-<text x="337" y="47" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="344.5" y="47" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Hydrogen energy levels and emission lines
 </text>
 <line x1="183.5294117647059" y1="502" x2="635.2941176470589" y2="502" stroke="#222" stroke-width="2" stroke-linecap="round"/>
@@ -61,7 +61,7 @@ Hα 656 nm
 <text x="497.49676470588236" y="197.46000000000004" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Hβ 486 nm
 </text>
-<text x="337" y="550" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="344.5" y="550" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">E</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">n</tspan><tspan dy="-3.6"> = −13.6 eV/</tspan><tspan dx="0.72" font-style="italic">n</tspan><tspan font-size="9" dy="-4.8" dx="0.72">2</tspan><tspan dy="4.8">; drawn to scale (vertical: 0.45 m per eV); </tspan><tspan font-style="italic">λ</tspan> = <tspan font-style="italic">hc</tspan><tspan dx="1.2">/Δ</tspan><tspan dx="0.72" font-style="italic">E</tspan>
 </text>
 </g>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 64 680 301" width="680" height="301">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="85 64 590 301" width="590" height="301">
 
-<rect x="40" y="64" width="680" height="301" fill="#fff"/>
+<rect x="85" y="64" width="590" height="301" fill="#fff"/>
 <g>
 <text x="380" y="85" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Minimum deviation in a 60° prism

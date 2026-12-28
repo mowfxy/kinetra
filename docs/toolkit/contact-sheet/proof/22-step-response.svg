@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 27 688 435" width="688" height="435">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 27 681 435" width="681" height="435">
 
-<rect x="44" y="27" width="688" height="435" fill="#fff"/>
+<rect x="50" y="27" width="681" height="435" fill="#fff"/>
 <g>
-<text x="388" y="48" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="390.5" y="48" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Unit step response of a second-order system (ζ = 0.3, ωₙ = 4 rad/s)
 </text>
 <path d="M 88.31168831168829 87.27272727272731 L 88.31168831168829 386.4935064935065 L 711.6883116883116 386.4935064935065" fill="none" stroke="#444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -85,7 +85,7 @@ peak 1 + <tspan font-style="italic">M</tspan><tspan font-size="10" dy="3.9" dx="
 <text x="510.8961038961039" y="90.20272727272732" fill="#333" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">t</tspan><tspan font-size="10" dy="3.9" dx="0.78">s</tspan><tspan dy="-3.9"> ≈ 3.33 s</tspan>
 </text>
-<text x="388" y="450" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="390.5" y="450" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Overshoot <tspan font-style="italic">M</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> = exp(−</tspan><tspan font-style="italic">ζ</tspan><tspan dx="0.72">π/√(1−</tspan><tspan font-style="italic">ζ</tspan><tspan font-size="9" dy="-4.8" dx="0.72">2</tspan><tspan dy="4.8">)) = 37.2% at </tspan><tspan font-style="italic">t</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> = π/</tspan><tspan dx="0.72" font-style="italic">ω</tspan><tspan font-size="9" dy="3.6" dx="0.72">d</tspan><tspan dy="-3.6">; 2% settling time ≈ 4/(</tspan><tspan font-style="italic">ζω</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">n</tspan><tspan dy="-3.6" dx="0.54">)</tspan>
 </text>
 </g>

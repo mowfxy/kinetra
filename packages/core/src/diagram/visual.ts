@@ -288,11 +288,11 @@ export function inkExtent(els: (SvgElement | string)[], e: Extent = none()): Ext
   }
   return e;
 }
-/** A generous text width: measured glyphs, and never under 0.62 em per character. */
-export const textExtent = (t: string, size: number) => (isStructured(t) ? measureLabelWidth(t, size) : Math.max(measureLabelWidth(t, size), [...t].length * size * 0.62));
+/** The measured width of formatted text. */
+export const textExtent = (t: string, size: number) => measureLabelWidth(t, size);
 /** The room formatted text takes around the first line's baseline: fractions, accents and further lines included. */
 export function textSpan(t: string, size: number): { w: number; above: number; below: number } {
-  const m = isStructured(t) ? textMetrics(t, size) : { above: 0, below: 0 };
+  const m = isStructured(t) || [...t].some(c => scriptOf(c)) ? textMetrics(t, size) : { above: 0, below: 0 };
   return { w: textExtent(t, size), above: Math.max(size * 0.85, m.above), below: Math.max(size * 0.3, m.below) };
 }
 
@@ -320,7 +320,7 @@ export function frameOf(ink: Extent, w: number, h: number, title: string | undef
   const i = empty ? { x0: 0, y0: 0, x1: w, y1: h } : ink;
   let x0 = i.x0 - M, x1 = i.x1 + M;
   if (!grown) { x0 = Math.max(0, x0); x1 = Math.min(w, x1); }
-  const need = Math.min(w, Math.max(FRAME.minWidth, (title ? textExtent(title, size.title) * 1.05 : 0) + 2 * M, (caption ? textExtent(caption, size.caption) : 0) + 2 * M));
+  const need = Math.min(w, Math.max(FRAME.minWidth, (title ? textExtent(title, size.title) * 1.15 : 0) + 2 * M, (caption ? textExtent(caption, size.caption) : 0) + 2 * M));
   if (x1 - x0 < need) {
     const c = (x0 + x1) / 2;
     x0 = c - need / 2; x1 = c + need / 2;

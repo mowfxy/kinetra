@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 800 346" width="800" height="346">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 18 743 346" width="743" height="346">
 
-<rect x="0" y="18" width="800" height="346" fill="#fff"/>
+<rect x="48" y="18" width="743" height="346" fill="#fff"/>
 <g>
-<text x="400" y="39" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="419.5" y="39" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Principal stresses at a point
 </text>
 <path d="M 130.43478260869568 260.8695652173913 L 252.17391304347825 260.8695652173913 L 252.17391304347825 139.13043478260872 L 130.43478260869568 139.13043478260872 Z" fill="#d6e1e6" stroke="none" stroke-width="1" stroke-linejoin="round"/>
@@ -65,7 +65,7 @@ Principal stresses at a point
 <text x="438.9347826086956" y="124.66913043478263" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 rotate by <tspan font-style="italic">θ</tspan><tspan font-size="10" dy="3.9" dx="0.78">p</tspan>
 </text>
-<text x="400" y="352" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="419.5" y="352" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.68" font-style="italic">x</tspan><tspan dy="-3.6"> = 80, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.68" font-style="italic">y</tspan><tspan dy="-3.6"> = −40, </tspan><tspan font-style="italic">τ</tspan><tspan font-size="9" dy="3.6" dx="1.2" font-style="italic">xy</tspan><tspan dy="-3.6"> = 30 MPa: </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.2">1</tspan><tspan dy="-3.6"> = 87.1, </tspan><tspan font-style="italic">σ</tspan><tspan font-size="9" dy="3.6" dx="1.2">2</tspan><tspan dy="-3.6"> = −47.1 MPa at </tspan><tspan font-style="italic">θ</tspan><tspan font-size="9" dy="3.6" dx="0.72">p</tspan><tspan dy="-3.6"> = 13.3°, where the shear stress vanishes</tspan>
 </text>
 </g>

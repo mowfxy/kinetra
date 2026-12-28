@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 -4 658 488" width="658" height="488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="78 -4 551 488" width="551" height="488">
 
-<rect x="25" y="-4" width="658" height="488" fill="#fff"/>
+<rect x="78" y="-4" width="551" height="488" fill="#fff"/>
 <g>
-<text x="354" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="353.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Daniell cell
 </text>
 <path d="M 120.00000000000003 285.00800000000004 L 120.00000000000003 400.8 L 120.31348239814062 403.1811352149432 L 121.2325662851832 405.4 L 122.69461761308378 407.3053823869162 L 124.60000000000005 408.76743371481683 L 126.8188647850568 409.6865176018594 L 129.20000000000002 410 L 294.8 410 L 297.1811352149432 409.6865176018594 L 299.40000000000003 408.76743371481683 L 301.3053823869162 407.3053823869162 L 302.76743371481683 405.4 L 303.68651760185946 403.1811352149432 L 304 400.8 L 304 285.00800000000004 Z" fill="#cfe4ff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
@@ -65,7 +65,7 @@ cathode (+): Cu<tspan font-size="10" dy="-5.2">2+</tspan><tspan dy="5.2"> + 2</t
 <text x="458.07308" y="50.89999999999998" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">e</tspan><tspan font-size="10" dy="-5.2" dx="0.78">−</tspan>
 </text>
-<text x="354" y="472" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="353.5" y="472" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">E</tspan><tspan dx="0.72">°(Cu</tspan><tspan font-size="9" dy="-4.8">2+</tspan><tspan dy="4.8">/Cu) = +0.34 V, </tspan><tspan font-style="italic">E</tspan><tspan dx="0.72">°(Zn</tspan><tspan font-size="9" dy="-4.8">2+</tspan><tspan dy="4.8">/Zn) = −0.76 V: </tspan><tspan font-style="italic">E</tspan><tspan dx="0.72">° = 1.10 V, Δ</tspan><tspan dx="0.72" font-style="italic">G</tspan><tspan dx="0.72">° = −nFE° = −212 kJ/mol</tspan>
 </text>
 </g>

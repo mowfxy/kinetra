@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 760 441" width="760" height="441">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 10 636 441" width="636" height="441">
 
-<rect x="0" y="10" width="760" height="441" fill="#fff"/>
+<rect x="70" y="10" width="636" height="441" fill="#fff"/>
 <g>
-<text x="380" y="31" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="388" y="31" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Normal fault
 </text>
 <path d="M 87.19999999999996 207.4666666666667 L 367.954410049746 207.4666666666667 L 411.06323014923805 132.8 L 87.19999999999996 132.8 Z" fill="#e8edef" stroke="none" stroke-width="1" stroke-linejoin="round"/>
@@ -1844,7 +1844,7 @@ fault plane
 <text x="178.39999999999995" y="95.75" fill="#333" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 hanging wall down
 </text>
-<text x="380" y="439" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="388" y="439" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Throw 30 m on a plane dipping 60°: slip along the fault 34.6 m, heave (horizontal extension) 17.3 m
 </text>
 </g>

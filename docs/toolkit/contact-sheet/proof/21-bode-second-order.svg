@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 -4 677 625" width="677" height="625">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="41 -4 670 625" width="670" height="625">
 
-<rect x="37" y="-4" width="677" height="625" fill="#fff"/>
+<rect x="41" y="-4" width="670" height="625" fill="#fff"/>
 <g>
-<text x="375.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="376" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Bode plot of G(s) = ωₙ²/(s² + 2ζωₙs + ωₙ²), ωₙ = 10 rad/s, ζ = 0.2
 </text>
 <line x1="237.77777777777777" y1="248.88888888888897" x2="237.77777777777777" y2="47.407407407407504" stroke="#eee" stroke-width="1" stroke-linecap="round"/>
@@ -141,7 +141,7 @@ Bode plot of G(s) = ωₙ²/(s² + 2ζωₙs + ωₙ²), ωₙ = 10 rad/s, ζ = 
 <text x="393.92592592592587" y="447.37444444444446" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 −90° at <tspan font-style="italic">ω</tspan><tspan font-size="10" dy="3.9" dx="0.78" font-style="italic">n</tspan>
 </text>
-<text x="375.5" y="609" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="376" y="609" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Resonant peak <tspan font-style="italic">M</tspan><tspan font-size="9" dy="3.6" dx="0.72">r</tspan><tspan dy="-3.6"> = 1/(2</tspan><tspan font-style="italic">ζ</tspan><tspan dx="0.72">√(1−</tspan><tspan font-style="italic">ζ</tspan><tspan font-size="9" dy="-4.8" dx="0.72">2</tspan><tspan dy="4.8">)) at </tspan><tspan font-style="italic">ω</tspan><tspan font-size="9" dy="3.6" dx="0.72">r</tspan><tspan dy="-3.6"> = </tspan><tspan font-style="italic">ω</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">n</tspan><tspan dy="-3.6" dx="0.54">√(1−2</tspan><tspan font-style="italic">ζ</tspan><tspan font-size="9" dy="-4.8" dx="0.72">2</tspan><tspan dy="4.8">); phase is −90° at </tspan><tspan font-style="italic">ω</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">n</tspan>
 </text>
 </g>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 8 796 415" width="796" height="415">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 8 790 415" width="790" height="415">
 
-<rect x="39" y="8" width="796" height="415" fill="#fff"/>
+<rect x="40" y="8" width="790" height="415" fill="#fff"/>
 <g>
-<text x="437" y="29" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="435" y="29" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Standing wave on a string fixed at both ends: third harmonic
 </text>
 <path d="M 76.52173913043478 143.4782608695652 L 76.52173913043478 347.536231884058 L 714.2028985507246 347.536231884058" fill="none" stroke="#444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -83,7 +83,7 @@ antinode
 <text x="289.08212560386477" y="90.23217391304345" fill="#444" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">λ</tspan> = 0.8 m
 </text>
-<text x="437" y="411" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="435" y="411" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">L</tspan> = 1.2 m, wave speed <tspan font-style="italic">v</tspan> = 48 m/s: <tspan font-style="italic">λ</tspan><tspan font-size="9" dy="3.6" dx="0.72">3</tspan><tspan dy="-3.6"> = 2</tspan><tspan font-style="italic">L</tspan><tspan dx="1.2">/3, </tspan><tspan font-style="italic">f</tspan><tspan font-size="9" dy="3.6" dx="1.2">3</tspan><tspan dy="-3.6"> = 3</tspan><tspan font-style="italic">v</tspan><tspan dx="1.68">/(2</tspan><tspan font-style="italic">L</tspan><tspan dx="0.72">) = 60 Hz; nodes </tspan><tspan font-style="italic">λ</tspan><tspan dx="1.2">/2 apart</tspan>
 </text>
 </g>

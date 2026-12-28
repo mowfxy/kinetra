@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 11 700 519" width="700" height="519">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 11 504 519" width="504" height="519">
 
-<rect x="0" y="11" width="700" height="519" fill="#fff"/>
+<rect x="37" y="11" width="504" height="519" fill="#fff"/>
 <g>
-<text x="350" y="32" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="289" y="32" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Forces on a pendulum bob at release
 </text>
 <line x1="218.4" y1="56" x2="341.6" y2="56" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>
@@ -100,7 +100,7 @@ T
 <text x="289.2355444026532" y="359.6658630596428" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">mg</tspan> sin <tspan font-style="italic">θ</tspan>
 </text>
-<text x="350" y="518" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="289" y="518" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 2 kg, 2 m, 30°: <tspan font-style="italic">T</tspan> = <tspan font-style="italic">mg</tspan> cos <tspan font-style="italic">θ</tspan> = 17.0 N, net force 9.8 N · Arrow scale: 1 unit = 16 N (force)
 </text>
 </g>

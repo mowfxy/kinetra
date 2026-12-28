@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 33 760 310" width="760" height="310">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="74 33 616 310" width="616" height="310">
 
-<rect x="0" y="33" width="760" height="310" fill="#fff"/>
+<rect x="74" y="33" width="616" height="310" fill="#fff"/>
 <g>
-<text x="380" y="54" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="382" y="54" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Laminar flow in a pipe
 </text>
 <line x1="202.22222222222223" y1="300" x2="202.22222222222223" y2="77.77777777777777" stroke="#888" stroke-width="1" stroke-linecap="round"/>
@@ -139,7 +139,7 @@ D
 <text x="611.6145005555555" y="111.21666666666664" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 mean speed = <tspan font-style="italic">u</tspan><tspan font-size="10" dy="3.9" dx="0.78">max</tspan><tspan dy="-3.9">/2</tspan>
 </text>
-<text x="380" y="331" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="382" y="331" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">D</tspan> = 20 mm, <tspan font-style="italic">u</tspan><tspan font-size="9" dy="3.6" dx="0.72">max</tspan><tspan dy="-3.6"> = 0.10 m/s, water: mean speed 0.05 m/s, Re = 1000, </tspan><tspan font-style="italic">Q</tspan> = 15.7 mL/s, wall shear 0.020 Pa
 </text>
 </g>

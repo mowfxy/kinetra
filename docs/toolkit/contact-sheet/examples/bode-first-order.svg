@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="31 -1 721 429" width="721" height="429">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 -1 707 429" width="707" height="429">
 
-<rect x="31" y="-1" width="721" height="429" fill="#fff"/>
+<rect x="33" y="-1" width="707" height="429" fill="#fff"/>
 <g>
-<text x="391.5" y="20" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="386.5" y="20" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Bode plot of G(s) = 1/(1 + s)
 </text>
 <line x1="220.45801526717554" y1="372.1374045801527" x2="220.45801526717554" y2="58.85496183206112" stroke="#eee" stroke-width="1" stroke-linecap="round"/>

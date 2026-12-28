@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 71 760 388" width="760" height="388">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="115 71 530 388" width="530" height="388">
 
-<rect x="0" y="71" width="760" height="388" fill="#fff"/>
+<rect x="115" y="71" width="530" height="388" fill="#fff"/>
 <g>
 <text x="380" y="92" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Crank-rocker four-bar linkage

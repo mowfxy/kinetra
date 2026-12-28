@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="72 33 666 303" width="666" height="303">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="79 33 652 303" width="652" height="303">
 
-<rect x="72" y="33" width="666" height="303" fill="#fff"/>
+<rect x="79" y="33" width="652" height="303" fill="#fff"/>
 <g>
 <text x="405" y="54" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Round-robin scheduling, quantum 2 ms

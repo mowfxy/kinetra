@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="47 -4 609 668" width="609" height="668">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="49 -4 604 668" width="604" height="668">
 
-<rect x="47" y="-4" width="609" height="668" fill="#fff"/>
+<rect x="49" y="-4" width="604" height="668" fill="#fff"/>
 <g>
-<text x="351.5" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="351" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Minkowski diagram: frame S′ moving at β = 0.6 relative to S
 </text>
 <defs>
@@ -73,7 +73,7 @@ x′
 <text x="356.6196721311476" y="230.372786885246" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 E
 </text>
-<text x="351.5" y="652" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="351" y="652" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">c</tspan> = 1; the hyperbola <tspan font-style="italic">ct</tspan><tspan font-size="9" dy="-4.8" dx="0.72">2</tspan><tspan dy="4.8"> − </tspan><tspan font-style="italic">x</tspan><tspan font-size="9" dy="-4.8" dx="1.2">2</tspan><tspan dy="4.8"> = 1 calibrates the primed axes</tspan>
 </text>
 </g>
