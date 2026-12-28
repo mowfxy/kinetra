@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { circuitReadback, layoutCircuit, renderCircuit } from "../../src/diagram/circuit_schematic.js";
 import type { CircuitSpec } from "../../src/diagram/circuit_schematic.js";
 // @ts-ignore plain JavaScript: the judge and its cases import nothing from Kinetra
@@ -59,4 +60,12 @@ test("replication: positions a little off still give the same circuit", () => {
     const l = layoutCircuit(n);
     assert.ok(!l.warnings!.some((w) => w.code === "W_REARRANGED"), c.name);
   }
+});
+
+test("replication: every example in docs/circuits.md draws cleanly, and its kinds exist", () => {
+  const doc = readFileSync(new URL("../../../../docs/circuits.md", import.meta.url), "utf8"), examples = [...doc.matchAll(/```json\n([\s\S]*?)```/g)].map((m) => JSON.parse(m[1]!) as CircuitSpec);
+  assert.ok(examples.length >= 3);
+  for (const e of examples) { const b = circuitReadback(e); assert.ok(b.ok, b.error?.message); assert.deepEqual(b.warnings, []); }
+  const kinds = /\*\*Two terminals\*\* \(`from`, `to`\): ([\s\S]*?), and `open`/.exec(doc)![1]!.replace(/\([^)]*\)/g, "").split(",").map((k) => k.trim());
+  for (const kind of kinds) assert.ok(circuitReadback({ elements: [{ kind, from: "a", to: "b", id: "X" }, { kind: "resistor", from: "b", to: "0" }, { kind: "battery", from: "0", to: "a" }] }).ok, kind);
 });
