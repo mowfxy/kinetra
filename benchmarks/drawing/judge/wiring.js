@@ -61,20 +61,20 @@
 
   /** Gate diagrams: each named wire must run from its driver's box to the input it feeds, and stay apart from other nets. */
   function logic(ctx, pic, e) {
-    // A signal that enters or leaves the circuit may be a name at the end of its wire instead of a box.
-    const named = (p) => pic.texts.find((t) => Math.hypot(Math.max(t.box.x0 - p.x, 0, p.x - t.box.x1), Math.max(t.box.y0 - p.y, 0, p.y - t.box.y1)) < 12);
+    // A signal entering the circuit may be written at the end of its wire instead of boxed: only its own name counts, and only
+    // where the wire starts. Any other text nearby leaves the wire unconnected.
+    const named = (net, p) => pic.texts.find((t) => e.names?.[net] && t.text.trim() === e.names[net] && Math.hypot(Math.max(t.box.x0 - p.x, 0, p.x - t.box.x1), Math.max(t.box.y0 - p.y, 0, p.y - t.box.y1)) < 12);
     const wires = pic.items.filter((i) => i.data.net), boxes = pic.items.filter((i) => i.tag === "rect" && i.stroke);
     const lines = pic.items.filter((i) => i.stroke && !i.data.net && i.tag !== "rect");
     // The box a pin belongs to: follow the short stub (and the inversion bubble) from the wire's end.
     const owner = (p) => { const touching = (q) => boxes.find((b) => J.pointPolyline(q, b.subs[0].pts, true) < TOUCH); let at = [p], seen = new Set(); for (let hop = 0; hop < 3; hop++) { const hit = at.map(touching).find(Boolean); if (hit) return hit; const next = lines.filter((l) => !seen.has(l) && at.some((q) => J.pointPolyline(q, l.subs[0].pts, l.subs[0].closed) < TOUCH)); next.forEach((l) => seen.add(l)); at = next.flatMap((l) => l.subs[0].pts); } return null; };
     let faults = 0; const bad = (msg, box) => { faults++; J.fault(ctx.out, "connectivity", msg, box, 1); };
     const driver = new Map(), gateBox = new Map();
+    // A wire may branch off another wire of the same net, if its end truly lies on it.
+    const source = (w, seen) => { const p = w.subs[0].pts[0]; return owner(p) ?? named(w.data.net, p) ?? wires.filter((o) => !seen.includes(o) && o.data.net === w.data.net && J.pointPolyline(p, o.subs[0].pts) < TOUCH).map((o) => source(o, [...seen, o])).find(Boolean) ?? null; };
     for (const w of e.wires) {
       const it = wires.find((i) => i.data.net === w.net && i.data.input === w.input); if (!it) { bad(`net ${w.net} to ${w.input} is not drawn`, { x0: 0, y0: 0, x1: 30, y1: 30 }); continue; }
-      const p = it.subs[0].pts, start = (q) => owner(q) ?? named(q);
-      // A second input on a net may branch off the wire already drawn from its driver.
-      const source = (w1, seen) => start(w1.subs[0].pts[0]) ?? wires.filter((o) => !seen.includes(o) && o.data.net === w.net && J.pointPolyline(w1.subs[0].pts[0], o.subs[0].pts, false) < 1).map((o) => source(o, [...seen, o])).find(Boolean);
-      const from = source(it, [it]), to = owner(p[p.length - 1]) ?? named(p[p.length - 1]), g = w.input.split(":")[0];
+      const p = it.subs[0].pts, from = source(it, [it]), to = owner(p[p.length - 1]), g = w.input.split(":")[0];
       if (!from || !to) { bad(`net ${w.net} to ${w.input} does not reach a gate at both ends`, it.box); continue; }
       if ((driver.get(w.net) ?? from) !== from) bad(`net ${w.net} starts at two different gates`, it.box); driver.set(w.net, from);
       if ((gateBox.get(g) ?? to) !== to) bad(`inputs of ${g} reach different boxes`, it.box); gateBox.set(g, to);

@@ -27,9 +27,11 @@ export function namedCases(E, root, gallery = galleryCases(root)) {
     return Object.assign(c, { id: `named/${n.name}`, group: "named", family: n.name });
   });
 }
-/** present, fixed, refused, or gone. A drawing that is now refused has not been fixed. */
-export function namedState(n, c) {
+/** present, fixed, trimmed, unchecked, refused, or gone. A drawing that is now refused has not been fixed. */
+export function namedState(n, c, applies) {
   if (!c) return "gone"; if (n.still.refused) return c.status === "drawn" ? "fixed" : "present"; if (c.status !== "drawn") return c.reason?.endsWith("no longer exists") ? "gone" : "refused";
   if (n.still.ms) return c.renderMs > n.still.ms ? "present" : "fixed"; if (n.still.measure) { const [k, u, max] = n.still.measure; return c.measures.some((m) => m.check === k && m.unit === u && (m.value === null || m.value > max)) ? "present" : "fixed"; }
-  return c.faults.some((f) => n.still.checks.includes(f.check)) ? "present" : "fixed";
+  if (c.faults.some((f) => n.still.checks.includes(f.check))) return "present";
+  if (n.still.checks.every((k) => k === "poor-fill" || k === "off-centre") && c.shape.trimmed) return "trimmed"; // the canvas shrank to the figure; whether the figure is laid out better was not measured
+  return n.still.checks.some((k) => applies(c, k)) ? "fixed" : "unchecked"; // nothing to complain about is not the same as nothing looked at
 }

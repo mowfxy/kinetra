@@ -9,10 +9,12 @@
     const meant = (expect.directions ?? []).map((a) => ((a % 180) + 180) % 180); // angles the model asks for outright
     for (const it of pic.strokes) {
       if (!seen(pic, it.stroke) || it.group) continue;
+      if (expect.slopes && it.subs.some((q) => !q.closed)) continue; // the slopes are the physics being shown
       if (expect.fieldArrows && pic.arrows.some((a) => it.parts.includes(a.item))) continue; // these arrows point wherever the field or the force does
       for (const s of it.subs) {
         if (s.curved) continue;
         const pts = s.closed ? [...s.pts, s.pts[0]] : s.pts;
+        if (s.closed && pts.length > 16) continue; // the outline of a drawn thing (a car, a gear), not a box someone meant to be square
         // A piece that turns gently into its neighbour belongs to a sampled curve, whose pieces may point anywhere.
         const way = (i) => Math.atan2(pts[i].y - pts[i - 1].y, pts[i].x - pts[i - 1].x), bends = (i, k) => { if (k < 1 || k >= pts.length || J.dist(pts[k], pts[k - 1]) < 0.01) return false; const t = Math.abs(Math.atan2(Math.sin(way(i) - way(k)), Math.cos(way(i) - way(k)))); return t > 0.004 && t < 0.35; };
         for (let i = 1; i < pts.length; i++) {
@@ -87,7 +89,7 @@
     for (const c of expect.contacts ?? []) {
       // A line may end in its own arrowhead, whose point then does the touching.
       const heads = pic.arrows.filter((a) => a.head && J.dist(a.tip, c) < L.join + 1).map((a) => a.head);
-      const enders = heads.length ? pic.strokes.filter((s) => pic.arrows.some((a) => a.head === heads[0] && s.parts.includes(a.item))) : pic.strokes.filter((it) => it.subs.some((s) => !s.closed && (J.dist(s.pts[0], c) < L.join || J.dist(s.pts[s.pts.length - 1], c) < L.join)));
+      const enders = heads.length ? pic.strokes.filter((s) => pic.arrows.some((a) => a.head === heads[0] && J.dist(a.tip, c) < L.join + 1 && s.parts.includes(a.item))) : pic.strokes.filter((it) => it.subs.some((s) => !s.closed && (J.dist(s.pts[0], c) < L.join || J.dist(s.pts[s.pts.length - 1], c) < L.join)));
       const box = { x0: c.x - 6, y0: c.y - 6, x1: c.x + 6, y1: c.y + 6 };
       if (!enders.length) { J.fault(out, "dangling-end", `${c.what}: no line end is drawn where the model joins it`, box, 0); continue; }
       const touched = pic.items.some((it) => !enders[0].parts.includes(it) && !heads.includes(it) && !J.isBackdrop(pic, it) && !it.cell && J.boxesMeet(it.box, box, 0) && it.subs.some((s) => (it.fill && s.closed && J.inPoly(c, s.pts)) || (it.stroke && J.pointPolyline(c, s.pts, s.closed) < L.join + it.sw / 2)));

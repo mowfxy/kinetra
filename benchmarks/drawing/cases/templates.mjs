@@ -140,7 +140,7 @@ function logic(E, r) {
   for (let i = 0; i < n; i++) { const kind = r.of(["AND", "OR", "NAND", "NOR", "XOR", "NOT"]), k = kind === "NOT" ? 1 : 2, inputs = r.shuffle(nets).slice(0, k); gates.push({ id: `g${i}`, kind, inputs, output: `n${i}` }); nets.push(`n${i}`); }
   const circuit = { id: "c", name: "c", inputs: gates.slice(0, ins).map((g) => ({ id: g.id, label: g.output })), outputs: [], gates, nets: [], metadata: {} }, m = { circuit, width: 900, height: 480, title: "Logic" };
   const wires = gates.filter((g) => g.kind !== "INPUT").flatMap((g) => g.inputs.map((net, i) => ({ net, input: `${g.id}:${i}` })));
-  return { model: m, render: () => E.logic.renderLogicSchematic(m), expect: { layout: true, logic: { wires, drivers: Object.fromEntries(gates.map((g) => [g.output, g.id])) } } };
+  return { model: m, render: () => E.logic.renderLogicSchematic(m), expect: { layout: true, logic: { wires, names: Object.fromEntries(gates.slice(0, ins).map((g) => [g.output, g.output])), drivers: Object.fromEntries(gates.map((g) => [g.output, g.id])) } } };
 }
 function timing(E, r) {
   const names = ["CLK", "D", "EN", "Q"].slice(0, r.int(2, 4)), duration = 8, transitions = [], signals = [];
@@ -166,14 +166,17 @@ function scene3d(E, r, box = false) {
   const ball = { x: r.in(-1.2, 1.2), y: r.in(0.2, 1.2), z: r.in(-1, 1) }, R = r.in(0.2, 0.5), tip = { x: r.in(0.8, 1.6), y: r.in(0.6, 1.4), z: r.in(-0.5, 0.8) }, O = { x: 0, y: 0, z: 0 };
   const axes = { origin: O, x: { x: 1, y: 0, z: 0 }, y: { x: 0, y: 1, z: 0 }, z: { x: 0, y: 0, z: 1 }, labels: { x: "x", y: "y", z: "z" }, length: 1.8 };
   const m = { camera: cam, axes, objects: [{ id: "s", kind: "sphere", position: ball, radius: R, label: "ball" }, { id: "v", kind: "vector", position: O, to: tip, label: "r", color: "#1f4f8b" }], labels: [], annotations: [], width: W, height: H, title: "Position vector" };
-  const arrows = [["x axis", { x: 1.8, y: 0, z: 0 }], ["y axis", { x: 0, y: 1.8, z: 0 }], ["z axis", { x: 0, y: 0, z: 1.8 }], ["position vector", tip]].map(([what, t]) => ({ what, tail: P(O), tip: P(t) })), b = P(ball), rad = F * R / Math.sqrt(b.d * b.d - R * R);
+  const arrows = [["x axis", { x: 1.8, y: 0, z: 0 }], ["y axis", { x: 0, y: 1.8, z: 0 }], ["z axis", { x: 0, y: 0, z: 1.8 }], ["position vector", tip]].map(([what, t]) => ({ what, tail: P(O), tip: P(t) })), D = Math.sqrt(dot(sub(ball, cam.position), sub(ball, cam.position)));
+  // The outline of a ball is the circle where sight lines graze it, seen in perspective: an ellipse away from the middle.
+  const toEye = un(sub(cam.position, ball)), e1 = un(cr(toEye, u)), e2 = cr(toEye, e1), rim = Array.from({ length: 180 }, (_, i) => { const t = i * 2 * RAD, q = (R * R) / D, w = R * Math.sqrt(1 - (R * R) / (D * D)); return P({ x: ball.x + toEye.x * q + w * (Math.cos(t) * e1.x + Math.sin(t) * e2.x), y: ball.y + toEye.y * q + w * (Math.cos(t) * e1.y + Math.sin(t) * e2.y), z: ball.z + toEye.z * q + w * (Math.cos(t) * e1.z + Math.sin(t) * e2.z) }); });
+  const [bx0, bx1, by0, by1] = [Math.min(...rim.map((p) => p.x)), Math.max(...rim.map((p) => p.x)), Math.min(...rim.map((p) => p.y)), Math.max(...rim.map((p) => p.y))];
   if (box) { // a solid box shows its whole outline: the convex hull of its eight projected corners
     const c = { x: r.in(-0.4, 0.8), y: r.in(0, 0.6), z: r.in(-0.4, 0.6) }, d = { w: r.in(0.7, 1.4), h: r.in(0.6, 1.2), d: r.in(0.7, 1.4) }, corners = [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [-1, 1].map((k) => P({ x: c.x + (i * d.w) / 2, y: c.y + (j * d.h) / 2, z: c.z + (k * d.d) / 2 }))));
     m.objects = [{ id: "b", kind: "box", position: c, size: d, label: "crate" }]; const rim = hull(corners);
     const segments = rim.map((a, i) => ({ check: "placement", what: "edge of the box", a, b: rim[(i + 1) % rim.length] }));
     return { model: m, render: () => E.scene3d.renderScene3D(m), expect: { layout: true, directions: [...arrows.map((a) => [a.tail, a.tip]), ...corners.flatMap((a) => corners.map((b) => [a, b]))].map(([a, b]) => -Math.atan2(b.y - a.y, b.x - a.x) / RAD), arrows: arrows.slice(0, 3), segments } };
   }
-  return { model: m, render: () => E.scene3d.renderScene3D(m), expect: { layout: true, directions: arrows.map((a) => -Math.atan2(a.tip.y - a.tail.y, a.tip.x - a.tail.x) / RAD), arrows, places: [{ kind: "centre", what: "sphere outline", x: b.x, y: b.y, w: 2 * rad, h: 2 * rad }] } };
+  return { model: m, render: () => E.scene3d.renderScene3D(m), expect: { layout: true, directions: arrows.map((a) => -Math.atan2(a.tip.y - a.tail.y, a.tip.x - a.tail.x) / RAD), arrows, places: [{ kind: "centre", what: "sphere outline", x: (bx0 + bx1) / 2, y: (by0 + by1) / 2, w: bx1 - bx0, h: by1 - by0 }] } };
 }
 
 export const FAMILIES = { optics, projectile, freebody, pulley, "vector-field": vectorField, "scalar-field": scalarField, "charged-rods": rods, netlist, "netlist-crowded": (E, r) => netlist(E, r, true), schematic, logic, timing, plot, scene3d, "scene3d-box": (E, r) => scene3d(E, r, true) };

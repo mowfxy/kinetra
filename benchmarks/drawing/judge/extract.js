@@ -116,8 +116,10 @@
     return root;
   };
 
-  // One dash as long as the ink, then nothing, is a solid line that stops short of its end (under an arrowhead).
-  const dashedLine = (el, d) => { const n = (d ?? "").split(/[ ,]+/).map(parseFloat).filter(Number.isFinite); return n.length > 0 && !(n.length === 2 && n[1] >= (el.getTotalLength?.() ?? 0)); };
+  /** One dash and a gap as long as the line: a solid line that stops early (tucked under its arrowhead). It is measured where it stops.
+   *  The dash must be shorter than the line: a dashed curve is drawn as many pieces, some shorter than one ordinary dash. */
+  const soloDash = (el, st) => { const n = (st.strokeDasharray ?? "").match(/[\d.]+/g)?.map(Number) ?? [], L = el.getTotalLength?.() ?? 0; return n.length === 2 && n[0] < L && n[1] >= L && parseFloat(st.strokeDashoffset || 0) === 0 ? { ink: Math.min(n[0], L), L } : null; };
+  const cutAt = (pts, len) => { const out = [pts[0]]; for (let i = 1; i < pts.length; i++) { const d = J.dist(pts[i - 1], pts[i]); if (len <= d) { out.push({ x: pts[i - 1].x + ((pts[i].x - pts[i - 1].x) * len) / d, y: pts[i - 1].y + ((pts[i].y - pts[i - 1].y) * len) / d }); return out; } len -= d; out.push(pts[i]); } return out; };
 
   J.extract = (root) => {
     const vb = root.viewBox.baseVal, W = root.width.baseVal.value, H = root.height.baseVal.value;
@@ -150,7 +152,7 @@
       const box = J.bbox(subs.flatMap((s) => s.pts));
       // The page background: a full-canvas rectangle painted before anything else.
       if (!items.length && !texts.length && el.tagName === "rect" && fill && box.x0 <= 0.5 && box.y0 <= 0.5 && box.x1 >= W - 0.5 && box.y1 >= H - 0.5) { bg = J.blend(fill, bg); return; }
-      const it = { z, el, tag: el.tagName, subs, box, stroke, fill, sw, group, heads: [], dashed: dashedLine(el, st.strokeDasharray), data: { ...el.dataset } };
+      const it = { z, el, tag: el.tagName, subs, box, stroke, fill, sw, group, heads: [], dashed: !!st.strokeDasharray && st.strokeDasharray !== "none" && st.strokeDasharray !== "" && !soloDash(el, st), data: { ...el.dataset } };
       for (const [prop, where] of [["markerStart", 0], ["markerEnd", 1]]) {
         const id = /#([^"')]+)/.exec(st[prop] ?? "")?.[1]; if (!id) continue;
         const mk = root.querySelector(`marker[id="${CSS.escape(id)}"]`), line = subs[where ? subs.length - 1 : 0];
@@ -164,6 +166,8 @@
         it.heads.push({ poly: head, colour: colour(getComputedStyle(child).fill, root) ?? [0, 0, 0, 1], where });
         if (it.box) it.box = J.unite(it.box, J.bbox(head));
       }
+      const solo = stroke && !fill && subs.length === 1 && !subs[0].closed ? soloDash(el, st) : null;
+      if (solo && solo.ink < solo.L - 0.01) { const whole = subs[0].pts; subs[0].pts = cutAt(whole, solo.ink * (J.polyLength(whole) / solo.L)); it.whole = whole; }
       if (stroke || fill || it.heads.length) items.push(it);
     };
     visit(root, null, 1);
@@ -197,7 +201,7 @@
     for (const it of items) {
       if (!it.stroke) continue;
       for (const h of it.heads) {
-        const pts = it.subs[h.where ? it.subs.length - 1 : 0].pts, end = h.where ? pts[pts.length - 1] : pts[0], back = h.where ? pts[pts.length - 2] : pts[1], tail = h.where ? pts[0] : pts[pts.length - 1];
+        const pts = it.whole ?? it.subs[h.where ? it.subs.length - 1 : 0].pts, end = h.where ? pts[pts.length - 1] : pts[0], back = h.where ? pts[pts.length - 2] : pts[1], tail = h.where ? pts[0] : pts[pts.length - 1];
         const l = J.dist(end, back) || 1, u = { x: (end.x - back.x) / l, y: (end.y - back.y) / l };
         const reach = Math.max(...h.poly.map((p) => (p.x - end.x) * u.x + (p.y - end.y) * u.y));
         out.push({ item: it, tail, tip: { x: end.x + u.x * reach, y: end.y + u.y * reach }, end, dir: u, straight: pts.length === 2, dashed: it.dashed, colour: it.stroke });
