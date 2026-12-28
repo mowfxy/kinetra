@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+<rect x="0" y="0" width="800" height="500" fill="#fff"/>
+<g>
+<rect x="343.67" y="226.07999999999998" width="112.65999999999997" height="47.839999999999975" fill="none" stroke="#444" stroke-width="1" rx="0"/>
+<line x1="343.67" y1="250" x2="456.33" y2="250" stroke="#444" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="410.22999999999996" y1="226.08000000000004" x2="410.22999999999996" y2="273.92" stroke="#444" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="356.6889999999999" y="232.04" width="40.52199999999999" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="376.94999999999993" y="241.89" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+quantity
+</text>
+<rect x="419.135" y="232.04" width="28.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="433.28" y="241.89" fill="#222" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+value
+</text>
+<rect x="357.305" y="255.96000000000004" width="39.29000000000002" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="376.95" y="265.81000000000006" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Block A
+</text>
+<rect x="429.222" y="255.96000000000004" width="8.115999999999985" height="13.649999999999999" fill="#ffffff" stroke="none"/>
+<text x="433.28" y="265.81000000000006" fill="#333" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+3
+</text>
+</g>
+</svg>

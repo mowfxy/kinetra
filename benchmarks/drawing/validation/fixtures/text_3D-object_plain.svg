@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+<defs><marker id="arr3d-16034" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#117a3a"/></marker><marker id="arr3d-19085" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#c0392b"/></marker><marker id="arr3d-18122" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#1f4f8b"/></marker></defs>
+<rect x="0" y="0" width="640" height="480" fill="#fff"/>
+<g>
+<line x1="320" y1="240" x2="320" y2="129.0744961394535" stroke="#117a3a" stroke-width="1.6" marker-end="url(#arr3d-16034)"/>
+<text x="324" y="125.07449613945349" fill="#117a3a" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+y
+</text>
+<line x1="320" y1="240" x2="422.6904347956198" y2="266.2963257403673" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arr3d-19085)"/>
+<text x="426.6904347956198" y="262.2963257403673" fill="#c0392b" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+x
+</text>
+<line x1="320" y1="240" x2="247.5900780287296" y2="281.7201321842366" stroke="#1f4f8b" stroke-width="1.6" marker-end="url(#arr3d-18122)"/>
+<text x="251.5900780287296" y="277.7201321842366" fill="#1f4f8b" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+z
+</text>
+<circle cx="391.31280194140265" cy="147.47589091352242" r="3" fill="#222"/>
+<text x="396.31280194140265" y="142.47589091352242" fill="#222" font-size="10" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Block A
+</text>
+</g>
+</svg>

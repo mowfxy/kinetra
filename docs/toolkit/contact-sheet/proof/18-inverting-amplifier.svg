@@ -33,7 +33,7 @@ Inverting amplifier with an ideal op-amp
 <path d="M 328.9090909090909 259.90909090909093 L 294.54545454545456 259.90909090909093 L 294.54545454545456 304.0909090909091" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="315" cy="201.00000000000003" rx="3" ry="3" fill="#222" stroke="#222" stroke-width="1"/>
 <ellipse cx="548.1818181818181" cy="230.45454545454547" rx="3" ry="3" fill="#222" stroke="#222" stroke-width="1"/>
-<path d="M 135.4090909090909 201.00000000000003 L 126.4090909090909 204.24000000000004 L 126.4090909090909 197.76000000000002 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 143.26363636363635 201.00000000000003 L 134.26363636363635 204.24000000000004 L 134.26363636363635 197.76000000000002 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <path d="M 516.6818181818181 83.18181818181822 L 507.68181818181813 86.4218181818182 L 507.68181818181813 79.94181818181823 Z" fill="#c0392b" stroke="none" stroke-width="1" stroke-linejoin="round"/>
 <rect x="194.95351909090914" y="164.05363636363637" width="68.27477999999996" height="18.060000000000002" fill="#ffffff" stroke="none"/>
 <text x="195.95351909090914" y="176.01363636363638" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
@@ -51,8 +51,8 @@ Inverting amplifier with an ideal op-amp
 <text x="597.9773681818182" y="248.41454545454548" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9">out</tspan><tspan dy="-3.9"> = −2.35 V</tspan>
 </text>
-<rect x="137.20909090909092" y="177.9" width="12.673779999999994" height="18.060000000000002" fill="#ffffff" stroke="none"/>
-<text x="138.20909090909092" y="189.86" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<rect x="132.42674636363634" y="176.70000000000002" width="12.673779999999994" height="18.060000000000002" fill="#ffffff" stroke="none"/>
+<text x="133.42674636363634" y="188.66000000000003" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">i</tspan><tspan font-size="10" dy="3.9">in</tspan>
 </text>
 <rect x="508.34742818181826" y="58.88181818181821" width="7.66877999999997" height="18.060000000000002" fill="#ffffff" stroke="none"/>
