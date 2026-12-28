@@ -1,28 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 241 129" width="241" height="129">
 
-<rect x="0" y="0" width="600" height="400" fill="#fff"/>
+<rect x="-20" y="0" width="241" height="129" fill="#fff"/>
 <g>
-<g transform="translate(8 24) scale(1)">
-<path data-net="na" data-input="g:0" d="M 123 92 H 150.9 V 86 H 185" fill="none" stroke="#333" stroke-width="1.2"/>
-<path data-net="nb" data-input="g:1" d="M 123 172 H 157.1 V 102 H 185" fill="none" stroke="#333" stroke-width="1.2"/>
-<rect x="55" y="70" width="56" height="44" fill="#fff" stroke="#333" stroke-width="1.4"/>
-<line x1="111" y1="92" x2="123" y2="92" stroke="#333" stroke-width="1.2" stroke-linecap="round"/>
-<text x="83" y="97" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<g transform="translate(-78.662 -68.78) scale(1)">
+<path data-net="na" data-input="g:0" d="M 111 92 H 123 H 177 V 124 H 185 H 195" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<path data-net="nb" data-input="g:1" d="M 111 172 H 123 H 177 V 140 H 185 H 195" fill="none" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="104" y="96.68" fill="#222" font-size="14" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 A
 </text>
-<rect x="55" y="150" width="56" height="44" fill="#fff" stroke="#333" stroke-width="1.4"/>
-<line x1="111" y1="172" x2="123" y2="172" stroke="#333" stroke-width="1.2" stroke-linecap="round"/>
-<text x="83" y="177" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="104" y="176.68" fill="#222" font-size="14" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 B
 </text>
-<rect x="195" y="70" width="56" height="48" fill="#fff" stroke="#333" stroke-width="1.4"/>
-<line x1="185" y1="86" x2="195" y2="86" stroke="#333" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="185" y1="102" x2="195" y2="102" stroke="#333" stroke-width="1.2" stroke-linecap="round"/>
-<line x1="251" y1="94" x2="263" y2="94" stroke="#333" stroke-width="1.2" stroke-linecap="round"/>
-<text x="223" y="99" fill="#222" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<line x1="263" y1="132" x2="251" y2="132" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<g data-gate="g">
+<rect x="195" y="108" width="56" height="48" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="223" y="137.04" fill="#222" font-size="14" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 &amp;
 </text>
+</g>
 </g>
 </g>
 </svg>
