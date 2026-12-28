@@ -6,8 +6,8 @@
 import { createArtifact, withRendering } from "../artifacts.js";
 import { el, line, renderSvg, text } from "./primitives.js";
 import type { SvgElement } from "./primitives.js";
-import { renderScriptTspans } from "../toolkit/text_metrics.js";
-import { LINE, TYPE, italiciseVariables, labelMarkup, niceTicks, textExtent, tickText } from "./visual.js";
+import { finishText } from "../toolkit/formula.js";
+import { LINE, TYPE, fitLine, labelMarkup, niceTicks, textExtent, textSpan, tickText } from "./visual.js";
 import type { LogicValue, TimingSpec } from "../dld/timing.js";
 
 export interface TimingRenderOptions {
@@ -29,7 +29,7 @@ export function renderTimingDiagram(spec: TimingSpec, opts: TimingRenderOptions)
   const tMin = opts.tMin ?? 0;
   const tMax = opts.tMax ?? spec.duration;
   if(![tMin,tMax].every(Number.isFinite)||tMin<0||tMax<=tMin||tMax>spec.duration)throw new Error("Timing: invalid time interval");
-  const left=Math.max(50,...spec.signals.map(name=>textExtent(name,TYPE.label)+22));
+  const left=Math.max(50,...spec.signals.map(name=>textExtent(labelMarkup(name),TYPE.label)+22));
   const innerW = opts.width - left - 16;
   // Annotations stack in rows above the tracks, so that close ones never collide.
   const notes=spec.annotations.map(a=>{if(!Number.isFinite(a.time))throw new Error("Timing: annotation time must be finite");return a;}).filter(a=>a.time>=tMin&&a.time<=tMax).sort((a,b)=>a.time-b.time);
@@ -45,7 +45,8 @@ export function renderTimingDiagram(spec: TimingSpec, opts: TimingRenderOptions)
   const groups:{x:number;texts:string[]}[]=[];
   for(const a of notes){const x=px(a.time),last=groups.at(-1),t=labelMarkup(a.text);if(last&&x-last.x<4)last.texts.push(t);else groups.push({x,texts:[t]});}
   groups.reverse();
-  const rowY=(row:number)=>33-row*17;
+  const spans=groups.map(g=>textSpan(g.texts.join(" · "),TYPE.tick+1)), sink=Math.max(0,...spans.map(s=>s.below-(TYPE.tick+1)*0.3)), rowH=Math.max(17,...spans.map(s=>s.above+s.below>15?s.above+s.below+4:17));
+  const rowY=(row:number)=>33-sink-row*rowH;
   // Latest first: each label sits over its line, or beside it, in the lowest row where labels and lines all clear each other.
   const arrange=(sides:number[]):Note[]|undefined=>{
     const done:Note[]=[], crosses=(l:Note,t:Note)=>l.top<rowY(t.row)+4&&Math.abs(l.x-t.at)<t.w/2+4;
@@ -53,7 +54,7 @@ export function renderTimingDiagram(spec: TimingSpec, opts: TimingRenderOptions)
       const label=g.texts.join(" · "), w=textExtent(label,TYPE.tick+1);
       let fit:Note|undefined;
       for(let row=0;row<=groups.length&&!fit;row++)for(const side of sides){
-        const at=side===0?g.x:g.x+side*(w/2+5), n:Note={x:g.x,text:label,w,row,at,top:side===0?rowY(row)+8:rowY(row)-8};
+        const at=side===0?g.x:g.x+side*(w/2+5), n:Note={x:g.x,text:label,w,row,at,top:side===0?rowY(row)+8+sink:rowY(row)-8};
         if((sides.length>1&&(at-w/2<2||at+w/2>opts.width-2))||done.some(o=>(o.row===row&&Math.abs(o.at-at)<(o.w+w)/2+7)||crosses(o,n)||crosses(n,o)))continue;
         fit=n;break;
       }
@@ -64,9 +65,10 @@ export function renderTimingDiagram(spec: TimingSpec, opts: TimingRenderOptions)
   };
   // Labels all to the right of their lines, one row each, always clear; the figure widens if the last one needs it.
   const placed=arrange([0,1,-1])??arrange([1])??[];
-  const lift=Math.max(0,...placed.map(p=>p.row))*17, y0=40-lift-(notes.length?26:12)-(opts.title?32:0), y1=opts.height+4;
+  const title=opts.title?fitLine(labelMarkup(opts.title),"title",opts.width-24):undefined;
+  const lift=Math.max(0,...placed.map(p=>p.row))*rowH+sink+(rowH-17), y0=40-lift-(notes.length?26:12)-(title?32+(textSpan(title.text,title.size).below-title.size*0.3)+(textSpan(title.text,title.size).above-title.size*0.85):0), y1=opts.height+4;
   const cx=opts.width/2;
-  if (opts.title) out.push(text(cx, y0+21, opts.title, "#222", TYPE.title, "middle", "Inter, system-ui, sans-serif", "600"));
+  if (title) out.push(text(cx, y0+21+(textSpan(title.text,title.size).above-title.size*0.85), title.text, "#222", title.size, "middle", "Inter, system-ui, sans-serif", "600"));
   // Time axis: round values, light guides behind the waveforms.
   for (const t of niceTicks(tMin, tMax, Math.min(8, innerW/56))) {
     const x = px(t);
@@ -79,7 +81,7 @@ export function renderTimingDiagram(spec: TimingSpec, opts: TimingRenderOptions)
   for (let i = 0; i < signals.length; i++) {
     const s = signals[i];
     const y = 40 + i * trackH + trackH / 2;
-    out.push(text(left - 12, y + 4.5, s.name, "#222", TYPE.label, "end"));
+    out.push(text(left - 12, y + 4.5, labelMarkup(s.name), "#222", TYPE.label, "end"));
     let cur: LogicValue = s.initial ?? 0;
     let curT = tMin;
     const sorted = [...s.transitions].sort((a, b) => a.t - b.t);
@@ -124,7 +126,7 @@ export function renderTimingDiagram(spec: TimingSpec, opts: TimingRenderOptions)
   }
   const wide = Math.ceil(Math.max(opts.width, ...placed.map(p => p.at + p.w / 2 + 8)));
   const root = el("g", {}, out), y = Math.floor(y0), h = Math.ceil(y1 - y);
-  return italiciseVariables(renderScriptTspans(renderSvg(root, { viewBox: `0 ${y} ${wide} ${h}`, width: wide, height: h, background: "#fff" })));
+  return finishText(renderSvg(root, { viewBox: `0 ${y} ${wide} ${h}`, width: wide, height: h, background: "#fff" }));
 }
 
 export function timingArtifact(spec: TimingSpec, opts: TimingRenderOptions, title = "Timing diagram"): ReturnType<typeof createArtifact<"timing-diagram", TimingSpec>> {

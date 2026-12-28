@@ -6,7 +6,7 @@
  */
 import { addShape, newScene2D, renderScene2D, sceneTransform, viewToWorld, worldToView } from "../diagram/scene2d.js";
 import type { Scene2DModel } from "../diagram/scene2d.js";
-import { TYPE_SMALL, italiciseVariables } from "../diagram/visual.js";
+import { TYPE_SMALL, fitLine } from "../diagram/visual.js";
 import type { Vec2 } from "../diagram/primitives.js";
 import { ToolkitFailure, fail } from "./errors.js";
 import type { ToolkitIssue } from "./errors.js";
@@ -29,7 +29,8 @@ import type { Resolved } from "./resolver.js";
 import { tidyLabelBackdrops } from "./backdrops.js";
 import type { Box } from "./geometry.js";
 import { TOOLKIT_TEXT, checkToolkitStyle, withLabelSize } from "./style.js";
-import { formatLabelMarkup, measureTitleWidth, plainLabelText, renderScriptTspans } from "./text_metrics.js";
+import { finishText, isStructured, wrapText } from "./formula.js";
+import { formatLabelMarkup, measureLabelWidth, measureTitleWidth, plainLabelText } from "./text_metrics.js";
 import type { ComposeModel, LabelPosition, LabelSpec } from "./types.js";
 
 export interface ComposeReport {
@@ -114,7 +115,7 @@ function prepare(model: ComposeModel, report: ComposeReport) {
   }
   if (!(world.xMax > world.xMin) || !(world.yMax > world.yMin)) fail("E_INVALID_VALUE", [], "canvas.world must have xMax > xMin and yMax > yMin", { path: "canvas.world", measured: world });
 
-  const scene: Scene2DModel = newScene2D({ width: c.width, height: c.height, world, title: model.title, caption: undefined });
+  const scene: Scene2DModel = newScene2D({ width: c.width, height: c.height, world, title: undefined, caption: undefined });
   // Clem: the toolkit places its own labels, so the scene must not move them.
   scene.fixedLabels = true;
   scene.trim = true;
@@ -168,22 +169,27 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
   const unused = [...scales.keys()].filter(n => !usedScales.some(([u]) => u === n));
   if (unused.length) fail("E_SCHEMA", unused.map(n => `scale:${n}`), `Declared scale${unused.length > 1 ? "s" : ""} ${unused.map(n => `"${n}"`).join(", ")} ${unused.length > 1 ? "are" : "is"} not used by any arrow`, { path: "scales", suggestion: "Remove unused scales so the caption only states scales that appear in the diagram." });
   const scaleText = usedScales.length ? `Arrow scale: ${usedScales.map(([name, s]) => `1 unit = ${s.text} (${name})`).join("; ")}` : "";
-  // The caption takes the same script markup as labels (T_H, m/s^2); text that is not valid markup stays literal.
-  const captionMarkup = [model.caption, scaleText].filter((x): x is string => !!x).map(captionText).join(" · ") || undefined;
+  // The caption takes the same script markup as labels (T_H, m/s^2).
+  const captionMarkup = [model.caption, scaleText].filter((x): x is string => !!x).map(x => formatLabelMarkup(x)).join(" · ") || undefined;
   const caption = captionMarkup === undefined ? undefined : plainLabelText(captionMarkup);
   report.caption = caption;
-  // A title or caption that is too wide at full size steps down one size.
-  const T = TOOLKIT_TEXT, wide = (w: number) => w > c.width - 2 * T.edgeInset, capBox = caption ? textBoxPolygon(0, 0, captionMarkup!, T.caption.size, "start") : [];
-  const sizes = { title: model.title && wide(measureTitleWidth(model.title, T.title.size)) ? T.title.small : T.title.size, caption: caption && wide(capBox[1]!.x - capBox[0]!.x) ? T.caption.small : T.caption.size };
+  // A title or caption that is too wide steps down one size, then breaks into lines.
+  const T = TOOLKIT_TEXT, title = model.title ? fitLine(formatLabelMarkup(model.title), "title", c.width - 2 * T.edgeInset) : undefined, foot = captionMarkup ? fitLine(captionMarkup, "caption", c.width - 2 * T.edgeInset) : undefined;
+  const sizes = { title: title?.size ?? T.title.size, caption: foot?.size ?? T.caption.size };
+  scene.title = title?.text;
   scene.textSizes = sizes;
   const bodies: Body[] = [];
   for (const id of res.order) if (!res.defs.get(id)!.members) bodies.push(trace.bodies.find(b => b.key === id) ?? makeBody(id, "element", id, res.defs.get(id)!.collide(res.instances.get(id)!, ctx)));
   trace.bodies = bodies;
-  if (model.title) {
-    const w = measureTitleWidth(model.title, sizes.title), y = TOOLKIT_TEXT.title.y, s = sizes.title;
+  // Lines beyond the first extend the frame, away from the drawing, so only the nearest line can meet it.
+  if (title) {
+    const w = measureTitleWidth(title.text, sizes.title), y = T.title.y, s = sizes.title;
     bodies.push(makeBody("title", "title", "title", [{ kind: "area", points: [{ x: c.width / 2 - w / 2, y: y - s * 0.95 }, { x: c.width / 2 + w / 2, y: y - s * 0.95 }, { x: c.width / 2 + w / 2, y: y + s * 0.25 }, { x: c.width / 2 - w / 2, y: y + s * 0.25 }] }]));
   }
-  if (caption) bodies.push(makeBody("caption", "caption", "caption", [{ kind: "area", points: textBoxPolygon(c.width / 2, c.height - TOOLKIT_TEXT.caption.bottomOffset, captionMarkup!, sizes.caption, "middle") }]));
+  if (foot) {
+    const w = measureLabelWidth(foot.text, sizes.caption), y = c.height - T.caption.bottomOffset, s = sizes.caption;
+    bodies.push(makeBody("caption", "caption", "caption", [{ kind: "area", points: textBoxPolygon(c.width / 2, y, isStructured(foot.text) ? "x" : foot.text, s, "middle").map((p, k) => ({ x: c.width / 2 + (k === 0 || k === 3 ? -w / 2 : w / 2), y: p.y })) }]));
+  }
   const allow = { mayTouch: new Map(res.order.map(id => [id, new Set([...(res.instances.get(id)!.spec.mayTouch ?? []), ...(res.instances.get(id)!.touches ?? [])])])) };
   // Built-in contact rules of the parts themselves (no model mayTouch needed).
   const builtIn = new Map<string, string>();
@@ -228,7 +234,16 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
     const candidates = (spec.candidates ?? base.candidates).filter(p => p !== "center" || (outline && atCenter));
     requests.push({ owner: id, text: formatLabelMarkup(spec.text, [id]), size, color, priority: spec.priority ?? 0, order, candidates, pinned: spec.position, leader: spec.leader !== false, anchor, extent, outline: atCenter ? outline : undefined });
   }
-  const { placed, issues: labelIssues } = placeLabels(requests, bodies, c.width, c.height, allow);
+  // A label longer than a third of the canvas may break into lines: when it is very long, or when one line has no room.
+  const breakable = (r: LabelRequest, k: number) => ({ ...r, text: wrapText(r.text, r.size, c.width * k) });
+  let asked = requests.map(r => breakable(r, 0.6)), { placed, issues: labelIssues } = placeLabels(asked, bodies, c.width, c.height, allow);
+  for (const k of [0.33, 0.2]) {
+    if (!labelIssues.length) break;
+    const stuck = new Set(labelIssues.flatMap(i => i.elements)), next = asked.map(r => (stuck.has(r.owner) ? breakable(r, k) : r));
+    if (next.every((r, i) => r.text === asked[i]!.text)) continue;
+    const again = placeLabels(next, bodies, c.width, c.height, allow);
+    if (again.issues.length < labelIssues.length) { asked = next; ({ placed, issues: labelIssues } = again); }
+  }
   trace.placed = placed;
   report.labels = placed.map(p => ({ owner: p.request.owner, text: plainLabelText(p.request.text), position: p.position, box: p.body.box, ...(p.leader ? { leader: { from: p.leader.from, to: p.leader.to } } : {}) }));
   if (labelIssues.length) return { ok: false, errors: labelIssues, report };
@@ -243,7 +258,7 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
 
   // 6. Render through the template pipeline.
   report.stage = "render";
-  scene.caption = captionMarkup;
+  scene.caption = foot?.text;
   for (const id of drawOrder(res, bodies)) for (const sh of res.defs.get(id)!.draw(res.instances.get(id)!, ctx)) addShape(scene, sh);
   for (const p of placed) if (p.leader) addShape(scene, { kind: "segment", from: view.toWorld(p.leader.from), to: view.toWorld(p.leader.to), color: LEADER_COLOR, width: LEADER_WIDTH });
   // A label over grid lines gets a halo covering its whole collision box (glyphs and backdrop),
@@ -257,21 +272,11 @@ function composeInner(model: ComposeModel, report: ComposeReport, trace: Trace):
     }
     addShape(scene, { kind: "label", at: view.toWorld(p.baseline), text: p.request.text, color: p.request.color, size: p.request.size, anchor: "start" });
   }
-  const svg = italiciseVariables(renderScriptTspans(tidyLabelBackdrops(renderScene2D(scene), halos)));
+  const svg = finishText(tidyLabelBackdrops(renderScene2D(scene), halos));
   const style = checkToolkitStyle(svg, { title: model.title, caption });
   if (style.length) fail("E_STYLE", [], `Rendered SVG violates the style contract: ${style.map(v => v.detail).join("; ")}`, { measured: { violations: style } });
   report.stage = "done";
   return { ok: true, svg, report };
-}
-
-/** Caption text as label markup; a caption that is not valid markup is kept as written. */
-function captionText(raw: string): string {
-  try {
-    return formatLabelMarkup(raw);
-  } catch (e) {
-    if (e instanceof ToolkitFailure) return raw;
-    throw e;
-  }
 }
 
 /**

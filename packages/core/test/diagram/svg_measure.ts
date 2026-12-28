@@ -76,6 +76,11 @@ export function flatten(d: string): { pts: P[]; closed: boolean }[] {
   return out;
 }
 
+const widen = (t: Text, pts: P[]) => {
+  const b = t.box;
+  for (const p of pts) { b.x0 = Math.min(b.x0, p.x); b.y0 = Math.min(b.y0, p.y); b.x1 = Math.max(b.x1, p.x); b.y1 = Math.max(b.y1, p.y); }
+  t.quad = [{ x: b.x0, y: b.y0 }, { x: b.x1, y: b.y0 }, { x: b.x1, y: b.y1 }, { x: b.x0, y: b.y1 }];
+};
 const GRID = /^#(eee|eeeeee|eaeaea|f8f8f8|f0f0f0)$/i;
 
 export function measure(svg: string): Measured {
@@ -118,13 +123,28 @@ export function measure(svg: string): Measured {
         add(Array.from({ length: 72 }, (_, i) => ({ x: +a.cx! + rx * Math.cos(i * Math.PI / 36), y: +a.cy! + ry * Math.sin(i * Math.PI / 36) })), true);
         return;
       }
-      case "path": for (const s of flatten(a.d!)) add(s.pts, s.closed); return;
+      case "path":
+        // The bars, roots and accents of a formula belong to the text they follow.
+        if (a["data-text"]) { const t = out.texts[out.texts.length - 1]!, hw = Number(a["stroke-width"] ?? 0) * k / 2; widen(t, flatten(a.d!).flatMap(s => s.pts.flatMap(p => { const v = at(me, p); return [{ x: v.x - hw, y: v.y - hw }, { x: v.x + hw, y: v.y + hw }]; }))); return; }
+        for (const s of flatten(a.d!)) add(s.pts, s.closed); return;
       case "text": {
         const size = +(a["font-size"] ?? 12);
         let w = 0, up = 0, down = 0, dy = 0, str = "";
         const bold = Number(a["font-weight"] ?? 400) >= 600 || a["font-weight"] === "bold" ? 1.08 : 1;
-        const run = (t: string, sz: number) => { for (const c of t) { w += charWidth(c) * sz / 1000 * bold; if (c !== " ") { up = Math.max(up, 0.73 * sz - dy); down = Math.max(down, dy + (/[gjpqyQ,;()[\]{}|_βγζημξρφχψ]/.test(c) ? 0.21 : 0.02) * sz); } } str += t; };
-        const flat = node.children.map(c => typeof c === "string" ? c : c);
+        const run = (t: string, sz: number) => { for (const c of t) { w += charWidth(c) * sz / 1000 * bold; if (c !== " ") { up = Math.max(up, (/[acemnorsuvwxz.,αεικμνοπρστυω]/.test(c) ? 0.54 : 0.73) * sz - dy); down = Math.max(down, dy + (/[gjpqyQ,;()[\]{}|_βγζημξρφχψ]/.test(c) ? 0.21 : 0.02) * sz); } } str += t; };
+        const flat = node.children, spans = flat.filter((c): c is Node => typeof c !== "string");
+        if (spans.length && spans[0]!.attrs.x !== undefined) {
+          // Formula text: every run has its own exact place.
+          let t: Text | undefined;
+          for (const c of spans) {
+            w = up = down = dy = 0; str = "";
+            const b = c.attrs["font-weight"] === "700" ? 1.08 : 1; run(c.children.join(""), Number(c.attrs["font-size"] ?? size));
+            const x = +c.attrs.x!, y = +c.attrs.y!, q = [{ x, y: y - up }, { x: x + w * b, y: y - up }, { x: x + w * b, y: y + down }, { x, y: y + down }].map(p => at(me, p));
+            if (!t) out.texts.push(t = { text: "", size: size * k, quad: q, order, group: g, box: { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity } });
+            t.text += (t.text ? " " : "") + str; widen(t, q);
+          }
+          return;
+        }
         flat.forEach((c, i) => {
           // renderSvg puts text on its own line: that surrounding whitespace collapses away.
           if (typeof c === "string") run(i === 0 && i === flat.length - 1 ? c.trim() : i === 0 ? c.replace(/^\s+/, "") : i === flat.length - 1 ? c.replace(/\s+$/, "") : c, size);
@@ -158,7 +178,7 @@ export function quadLine(q: P[], pts: P[]): number {
   return d;
 }
 
-export interface Fault { kind: "label-line" | "label-shape" | "label-label" | "erased" | "out-of-frame" | "wire-end" | "wire-back" | "wire-symbol"; detail: string }
+export interface Fault { kind: "label-line" | "label-shape" | "label-label" | "erased" | "out-of-frame" | "raw-markup" | "wire-end" | "wire-back" | "wire-symbol" | "missing-dot"; detail: string }
 
 /** Every label fault in a figure. `gap` is the clear distance a label must keep from ink. */
 export function labelFaults(svg: string, gap = 1.5): Fault[] {
@@ -166,6 +186,7 @@ export function labelFaults(svg: string, gap = 1.5): Fault[] {
   const add = (kind: Fault["kind"], detail: string) => out.push({ kind, detail });
   const near = (t: Text, pts: P[], r: number) => { let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const p of pts) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); } return t.box.x0 - r < x1 && t.box.x1 + r > x0 && t.box.y0 - r < y1 && t.box.y1 + r > y0; };
   m.texts.forEach((t, i) => {
+    if (/\\[A-Za-z(\[]|\$[^\d]|\$$|[_^]\{|[{}]\s*$|[\ue000-\uf8ff]/.test(t.text)) add("raw-markup", `"${t.text}"`);
     if (t.box.x0 < m.view.x || t.box.y0 < m.view.y || t.box.x1 > m.view.x + m.view.w || t.box.y1 > m.view.y + m.view.h) add("out-of-frame", `"${t.text}"`);
     for (const o of m.texts.slice(i + 1)) if (t.box.x0 < o.box.x1 + 1 && o.box.x0 < t.box.x1 + 1 && t.box.y0 < o.box.y1 + 1 && o.box.y0 < t.box.y1 + 1 && (quadLine(t.quad, [...o.quad, o.quad[0]!]) < 1 || inPoly(o.quad[0]!, t.quad) || inPoly(t.quad[0]!, o.quad))) add("label-label", `"${t.text}" / "${o.text}"`);
     for (const s of m.strokes) if (near(t, s.pts, s.hw + gap)) { const d = quadLine(t.quad, s.pts) - s.hw; if (d < gap) add("label-line", `"${t.text}" ${d.toFixed(1)} px from ${s.color}`); }
@@ -207,6 +228,12 @@ export function wireFaults(svg: string): Fault[] {
     syms.set(s.group, g);
   }
   const loose = m.strokes.filter(s => s.group === undefined && s.order !== first.order);
+  // (An earth symbol's bars are not connections, so symbols named G are left out.)
+  // Where a wire's end meets the middle of another wire, or three ends meet, there is a dot.
+  const dots = m.fills.filter(f => f.group === undefined).map(f => ({ x: f.pts.reduce((t, p) => t + p.x, 0) / f.pts.length, y: f.pts.reduce((t, p) => t + p.y, 0) / f.pts.length }));
+  const dotted = (p: P) => dots.some(d => Math.hypot(d.x - p.x, d.y - p.y) < 1);
+  const inner = (p: P, w: { a: P; b: P }) => segDist(p, w.a, w.b) < 0.6 && Math.hypot(p.x - w.a.x, p.y - w.a.y) > 1 && Math.hypot(p.x - w.b.x, p.y - w.b.y) > 1;
+  for (const p of [...wires.flatMap(w => [w.a, w.b]), ...[...syms].filter(([id]) => !/^(?:G\d*|gnd)$/i.test(id)).flatMap(([, g]) => g.strokes.flatMap(s => [s[0]!, s[s.length - 1]!]))]) if (wires.some(w => inner(p, w)) && !dotted(p)) add("missing-dot", `(${p.x.toFixed(0)}, ${p.y.toFixed(0)}) joins a wire without a dot`);
   wires.forEach((w, i) => {
     for (const p of [w.a, w.b]) {
       const joined = wires.some((o, j) => j !== i && segDist(p, o.a, o.b) < 1) || [...syms.values()].some(g => g.strokes.some(s => s.some((q, k) => k > 0 && segDist(p, s[k - 1]!, q) < 1.6)))

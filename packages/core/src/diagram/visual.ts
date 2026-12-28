@@ -4,7 +4,8 @@
  * variables with upright units, and the frame that trims a figure to its ink
  * with even margins. See docs/toolkit/style-contract.md.
  */
-import { formatLabelMarkup, measureLabelWidth, scriptOf } from "../toolkit/text_metrics.js";
+import { isStructured, textMetrics, typesetText, wrapText } from "../toolkit/formula.js";
+import { measureLabelWidth, scriptOf } from "../toolkit/text_metrics.js";
 import type { SvgElement, Vec2 } from "./primitives.js";
 
 // --- line weights ------------------------------------------------------------------
@@ -107,15 +108,12 @@ export const canShade = (fill: string | undefined): fill is string => !!fill && 
 
 const UNI = Object.fromEntries([..."₀₁₂₃₄₅₆₇₈₉₊₋ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ"].map((c, i) => [c, "0123456789+-aeoxhklmnpstijruv"[i]!]));
 /**
- * Template labels take the toolkit's scripts where the intent is plain: "F_N"
- * and "x^2" on a short symbol, a symbol and its index ("m1 = 2 kg", "R1",
- * "v0") and Unicode subscripts, which render smaller than real ones. Any
- * other text is kept as written.
+ * Template label source, formatted by the shared text module: plain text or
+ * LaTeX. A symbol and its index written together ("m1 = 2 kg", "R1", "v0")
+ * and Unicode subscripts are set as real subscripts.
  */
 export function labelMarkup(raw: string): string {
-  const t = raw.replace(/^([A-Za-z\u0370-\u03ff])(\d{1,2})(?=\s*=|$)/, "$1_{$2}").replace(/[₀-₋ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ]+/g, m => `_{${[...m].map(c => UNI[c] ?? c).join("")}}`);
-  if (!/(?:^|[^A-Za-z])[A-Za-z\u0370-\u03ff]{1,2}[_^]|\d\^/.test(t)) return t;
-  try { return formatLabelMarkup(t); } catch { return raw; }
+  return typesetText(raw.replace(/^([A-Za-z\u0370-\u03ff])(\d{1,2})(?=\s*=|$)/, "$1_{$2}").replace(/[₀-₋ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ]+/g, m => `_{${[...m].map(c => UNI[c] ?? c).join("")}}`));
 }
 
 // --- italic variables, upright units --------------------------------------------------------
@@ -150,10 +148,10 @@ export function italicFlags(chars: string[]): boolean[] {
     const before = flat.slice(0, w.i), mark = (from: number, to: number) => { for (let k = from; k < to; k++) out[k] = true; };
     // Part of a longer name such as RESET_N or x_max written out.
     if (units.has(w.i) || plain[w.i - 1] === "_" || plain[w.j] === "_") continue;
-    const afterNumber = /\d\s*$/.test(before), spaced = /\d\s+$/.test(before), linked = chain >= 0 && /^[\u0001\s/·⋅×()−-]*$/.test(flat.slice(chain, w.i));
+    const afterNumber = /\d\u0001*\s*$/.test(before), spaced = /\d\u0001*\s+$/.test(before), linked = chain >= 0 && /^[\u0001\s/·⋅×()−-]*$/.test(flat.slice(chain, w.i));
     if (UNIT.test(w.t) && ((afterNumber && (spaced || w.t.length > 1 || /[VAWJKNΩ]/.test(w.t))) || linked)) { chain = w.j; continue; }
     chain = -1;
-    if (w.t === "Ω" || w.t === "π" || (w.t === "s" && /\d$/.test(before))) continue; // "two 1s", "3s"
+    if (/^[Α-Ωπ]$/.test(w.t) || (w.t === "s" && /\d$/.test(before))) continue; // "two 1s", "3s"
     if (w.t.length === 1) {
       const operator = /[=+−\-*/(<>·^]\s*$/.test(before) || /^\s*(?:[=+−*/()<>·,\u0001]|\d)/.test(flat.slice(w.j)) || !base[w.j - 1] || (w.j < n && !base[w.j]);
       if (/[aAI]/.test(w.t) && prose && !operator) continue;
@@ -165,7 +163,9 @@ export function italicFlags(chars: string[]): boolean[] {
   for (let i = 0; i < n; i++) if (!base[i]) {
     let j = i, t = "";
     while (j < n && !base[j] && scriptOf(chars[j]!)!.kind === scriptOf(chars[i]!)!.kind) t += scriptOf(chars[j++]!)!.ch;
-    if (/^(?:[xyzijknt]|[xy]{2}|ij)$/.test(t)) for (let k = i; k < j; k++) out[k] = true;
+    // An exponent holds variables; an index does when it is a single letter such as x or n.
+    const up = scriptOf(chars[i]!)!.kind === "sup", one = up ? /^(?:[A-Za-zα-ορ-ω]|[A-Z]{2}|[a-z][xyt])$/ : /^(?:[xyzijknt]|[xy]{2}|ij)$/;
+    if (up || !/[A-Za-z]{3}/.test(t)) for (const m of t.matchAll(/[A-Za-zα-ω]+/g)) if (one.test(m[0])) for (let k = 0; k < m[0].length; k++) out[i + m.index! + k] = true;
     i = j - 1;
   }
   return out;
@@ -184,7 +184,7 @@ export function italiciseVariables(svg: string): string {
   return svg.replace(/<text ([^>]*)>((?:[^<]|<tspan[^>]*>[^<]*<\/tspan>)*)<\/text>/g, (whole, attrs: string, content: string) => {
     if (/font-style=|class="glyph"|font-weight="(?:600|700|bold)"/.test(attrs)) return whole;
     const [, lead, body, trail] = /^(\s*)([\s\S]*?)(\s*)$/.exec(content)!;
-    const runs = [...body!.matchAll(/<tspan([^>]*)>([^<]*)<\/tspan>|([^<]+)/g)].map(m => ({ a: m[1] ?? null, chars: [...decode(m[2] ?? m[3] ?? "")] }));
+    const runs = [...body!.matchAll(/<tspan([^>]*)>([^<]*)<\/tspan>|([^<]+)/g)].map(m => ({ a: m[1] ?? null, chars: [...decode(m[2] ?? m[3] ?? "")].map(c => (m[1] && /font-size=/.test(m[1]) && c === "−" ? "-" : c)) }));
     // A run in a smaller size is a script; carry it as one so the rules see it.
     const chars = runs.flatMap(r => r.chars.map(c => (r.a !== null && /font-size=/.test(r.a) && c.codePointAt(0)! < 0x400 ? String.fromCodePoint((/dy="-/.test(r.a) ? 0xe400 : 0xe000) + c.codePointAt(0)!) : c)));
     const flags = italicFlags(chars);
@@ -196,7 +196,7 @@ export function italiciseVariables(svg: string): string {
       for (let i = 0; i < r.chars.length;) {
         let j = i + 1;
         while (j < r.chars.length && flags[k + j] === flags[k + i]) j++;
-        const it = flags[k + i]!, t = encode(r.chars.slice(i, j).join(""));
+        const it = flags[k + i]!, t = encode(r.chars.slice(i, j).join("")).replace(/-/g, r.a !== null && /font-size=/.test(r.a) ? "−" : "-");
         const a = `${r.a === null ? "" : first ? r.a : r.a.replace(/ dy="[^"]*"/, "")}${it ? ' font-style="italic"' : ""}`;
         out += a ? `<tspan${a}>${t}</tspan>` : r.a === null || !first ? t : `<tspan>${t}</tspan>`;
         first = false; i = j;
@@ -251,14 +251,28 @@ export function inkExtent(els: (SvgElement | string)[], e: Extent = none()): Ext
       const m = /matrix\(([^)]*)\)/.exec(String(a.transform ?? ""))?.[1]!.split(/[ ,]+/).map(Number) ?? [1, 0, 0, 1, 0, 0];
       for (const p of pathPoints(String(a.d)).flat()) grow(e, m[0]! * p.x + m[2]! * p.y + m[4]!, m[1]! * p.x + m[3]! * p.y + m[5]!, hw);
     } else if (x.tag === "text") {
-      const s = num("font-size"), w = textExtent(String(x.children[0] ?? ""), s), l = a["text-anchor"] === "middle" ? num("x") - w / 2 : a["text-anchor"] === "end" ? num("x") - w : num("x");
-      grow(e, l, num("y") - s * 0.85); grow(e, l + w, num("y") + s * 0.3);
+      const s = num("font-size"), v = textSpan(String(x.children[0] ?? ""), s), w = v.w, l = a["text-anchor"] === "middle" ? num("x") - w / 2 : a["text-anchor"] === "end" ? num("x") - w : num("x");
+      grow(e, l, num("y") - v.above); grow(e, l + w, num("y") + v.below);
     } else inkExtent(x.children, e);
   }
   return e;
 }
 /** A generous text width: measured glyphs, and never under 0.62 em per character. */
-export const textExtent = (t: string, size: number) => Math.max(measureLabelWidth(t, size), [...t].length * size * 0.62);
+export const textExtent = (t: string, size: number) => (isStructured(t) ? measureLabelWidth(t, size) : Math.max(measureLabelWidth(t, size), [...t].length * size * 0.62));
+/** The room formatted text takes around the first line's baseline: fractions, accents and further lines included. */
+export function textSpan(t: string, size: number): { w: number; above: number; below: number } {
+  const m = isStructured(t) ? textMetrics(t, size) : { above: 0, below: 0 };
+  return { w: textExtent(t, size), above: Math.max(size * 0.85, m.above), below: Math.max(size * 0.3, m.below) };
+}
+
+/**
+ * A title or caption (formatted text) set to fit `width`: at full size, else
+ * at the smaller one, else broken into lines. A title is semibold and wider.
+ */
+export function fitLine(t: string, what: "title" | "caption", width: number): { text: string; size: number } {
+  const k = what === "title" ? 1.15 : 1, w = (size: number) => textMetrics(t, size).w * k, size = w(TYPE[what]) <= width ? TYPE[what] : TYPE_SMALL[what];
+  return { text: w(size) <= width ? t : wrapText(t, size, width / k, 4), size };
+}
 
 /** Even margin around the ink, the gap to the title and caption, and where those sit in the frame. */
 export const FRAME = { margin: 16, gap: 14, titleTop: 21, captionBottom: 12, minWidth: 240, minHeight: 100 } as const;
@@ -283,14 +297,17 @@ export function frameOf(ink: Extent, w: number, h: number, title: string | undef
     if (!grown) { if (x0 < 0) { x1 -= x0; x0 = 0; } if (x1 > w) { x0 = Math.max(0, x0 - (x1 - w)); x1 = w; } }
   }
   // The title keeps its canvas position when the drawing reaches up beside it, likewise the caption.
+  // Further lines and fractions extend the title upwards and the caption downwards.
+  const T = title ? textSpan(title, size.title) : { above: 0, below: 0 }, K = caption ? textSpan(caption, size.caption) : { above: 0, below: 0 };
+  const titleUp = title ? T.above - size.title * 0.85 : 0, titleDown = title ? T.below - size.title * 0.3 : 0, capUp = caption ? K.above - size.caption * 0.85 : 0, capDown = caption ? K.below - size.caption * 0.3 : 0;
   const titleY = Math.max(17, i.y0 - FRAME.gap - size.title * 0.22), captionY = Math.min(h - 8, i.y1 + FRAME.gap + size.caption * 0.85);
   const beside = (title && i.y0 < 17 + size.title * 0.25) || (caption && i.y1 > h - 8 - size.caption);
   if (beside && !grown) { x0 = Math.min(x0, 0); x1 = Math.max(x1, w); }
   let ty = titleY, cy = captionY;
   if (grown) { ty = i.y0 - FRAME.gap - size.title * 0.22; cy = i.y1 + FRAME.gap + size.caption * 0.85; }
-  let y0 = title ? ty - FRAME.titleTop : grown ? i.y0 - M : Math.max(0, i.y0 - M), y1 = caption ? cy + FRAME.captionBottom : grown ? i.y1 + M : Math.min(h, i.y1 + M);
+  let y0 = title ? ty - titleDown - titleUp - FRAME.titleTop : grown ? i.y0 - M : Math.max(0, i.y0 - M), y1 = caption ? cy + capUp + capDown + FRAME.captionBottom : grown ? i.y1 + M : Math.min(h, i.y1 + M);
   const minH = Math.min(h, FRAME.minHeight);
   if (y1 - y0 < minH && !title && !caption) { const c = (y0 + y1) / 2; y0 = c - minH / 2; y1 = c + minH / 2; }
   x0 = Math.floor(x0); x1 = Math.ceil(x1); y0 = Math.floor(y0); y1 = Math.ceil(y1);
-  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, titleY: y0 + FRAME.titleTop, captionY: y1 - FRAME.captionBottom };
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, titleY: y0 + titleUp + FRAME.titleTop, captionY: y1 - capDown - FRAME.captionBottom };
 }

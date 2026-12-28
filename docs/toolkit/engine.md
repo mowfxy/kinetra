@@ -194,16 +194,16 @@ Each result in `report.checks` has `expected`, `actual`, `residual`,
   - `v_{max}` becomes `vₘₐₓ`.
   - `x^2` becomes `x²`.
   - `\theta` becomes `θ`, and `\deg` becomes `°`.
-  - Unicode has no capital subscripts, so `formatLabelText("F_N")` raises `E_TEXT_UNSUPPORTED`. Since Agent 3, labels and part text use `formatLabelMarkup` instead and render every script as a real SVG `<tspan>` (see "Agent 3 additions").
+  - Unicode has no capital subscripts, so `formatLabelText("F_N")` raises `E_TEXT_UNSUPPORTED`. Labels and part text use the text module instead (see "Text and formulas") and refuse nothing.
 - **Collision shapes** are in view pixels (`geometry.ts`), with stroke widths included:
   - `stroke`: a thick polyline, used for lines, shafts, wires, outlines, arcs and curves.
   - `area`: a filled polygon, used for text boxes, arrowheads and filled bodies.
   - `disc`.
   - Distances are exact. Unfilled closed shapes register only their outline,
     so their contents do not collide with them.
-- **Text footprint.** A label's box is the union of the glyph box and the
-  opaque white backdrop that Scene2D draws (`len × size × 0.62`), so a backdrop
-  can never hide geometry.
+- **Text footprint.** A label's box is its measured text (`textMetrics`) with
+  1 px on each side. The opaque white backdrop Scene2D draws is the same box, so
+  a backdrop can never hide geometry.
 - **Clearance and bounds.** Geometry needs 0.5 px of clearance and text needs
   2 px. Text stays at least 2 px inside the canvas, so Scene2D never clamps it,
   and geometry must lie within the canvas.
@@ -250,7 +250,7 @@ Each result in `report.checks` has `expected`, `actual`, `residual`,
 | E_CIRCULAR | The cycle path is given |
 | E_CONSTRAINT_VIOLATED | An `inside` relation fails |
 | E_CHECK_FAILED | Expected vs actual |
-| E_TEXT_UNSUPPORTED | Label markup cannot be rendered |
+| E_TEXT_UNSUPPORTED | Only from `formatLabelText`: no Unicode script form exists. Labels never raise it. |
 | E_STYLE | Off-contract colour, stroke width or font size |
 | E_ARROW_TOO_SHORT | Under 12 px on screen |
 | E_COLLISION | An overlap without `mayTouch`; for a pinned label, the free positions are listed |
@@ -376,6 +376,34 @@ rules are in [rules.md](rules.md).
 | `via` with one corner | `resolver.ts` (`pointProps[].min`) | Connector `via` accepts one point; other point lists still need two. |
 | Units | `expr.ts` | eV, keV, MeV, nm, um/µm, pm. |
 | Plain text in reports | `labels.ts`, `compose.ts` | Error messages and `report.labels[].text` show visible text, not the script carriers. |
+
+## Text and formulas
+
+One module, `packages/core/src/toolkit/formula.ts`, sets every title, label,
+caption, axis name, legend entry and table cell, in the templates, plots and
+toolkit alike. It takes plain text and the LaTeX people and models write, with
+or without `$...$`: sub- and superscripts (both at once), Greek, operators and
+relations, function names, `\frac`, `\sqrt`, `\vec`, `\hat`, `\bar`, `\dot`,
+`\text`, `\mathrm`, `\mathbf`, `\left( \right)`, `\SI`, `\ce`, units and
+degrees. Variables are italic; units, words, function names and digits are
+upright. Nothing is refused: an unknown command becomes readable words, and no
+backslash, dollar sign or stray brace reaches the page. Money (`$5`), file
+paths and names such as `RESET_N` are left alone.
+
+| Function | Use |
+| --- | --- |
+| `typesetText(src)` | Source to formatted text, still a string. Formatted text passes through unchanged. (`formatLabelMarkup` is the same function; template code calls `labelMarkup`, which also reads `R1` as R with subscript 1.) |
+| `textMetrics(text, size)` | `{ w, above, below }` of formatted text around its first baseline, fractions, accents and lines included. Use it for placement and backdrops. |
+| `wrapText(text, size, width, maxLines?)` | Breaks it into even lines at good places. |
+| `fitLine(text, "title" or "caption", width)` (`visual.ts`) | Steps down one size, then breaks into lines. |
+| `finishText(svg)` | Last pass over the finished SVG: turns formatted text into tspans, bars and roots. Every renderer must end with it. |
+| `plainLabelText(text)` | One readable line, for reports and messages. |
+
+To set text in a renderer: format the source once, measure the formatted
+string, put it into a `<text>` element as it is (XML-escaped), and run
+`finishText` on the whole SVG. Text inside a box breaks into lines and then
+steps down to 11 px before `E_INVALID_VALUE` is raised; a label with no room on
+one line is tried on two or three.
 
 ## Visual audit additions
 

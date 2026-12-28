@@ -3,6 +3,9 @@
  * oracle (independent of the gate) and a coverage oracle that samples every
  * Scene2D shape a part draws and checks that its collision shapes cover it.
  */
+import { finishText } from "../../src/toolkit/formula.js";
+import { renderScene2D } from "../../src/diagram/scene2d.js";
+import { measure } from "../diagram/svg_measure.js";
 import { newScene2D, sceneTransform, viewToWorld, worldToView } from "../../src/diagram/scene2d.js";
 import type { Scene2DShape } from "../../src/diagram/scene2d.js";
 import type { Vec2 } from "../../src/diagram/primitives.js";
@@ -156,13 +159,11 @@ export function paintedSamples(sh: Scene2DShape, ctx: PartContext, canvas: { wid
     }
     case "point": { const c = V(sh.at); for (let k = 0; k < 16; k++) out.push({ x: c.x + 3 * Math.cos(k * Math.PI / 8), y: c.y + 3 * Math.sin(k * Math.PI / 8) }); out.push(c); break; }
     case "label": {
-      // Scene2D's backdrop rectangle, including its clamp into the canvas.
-      const p = V(sh.at), sz = sh.size ?? 12, anchor = sh.anchor ?? "start", w = (sh.text.length || 1) * sz * 0.62, h = sz * 1.15;
-      let left = anchor === "middle" ? p.x - w / 2 : anchor === "end" ? p.x - w : p.x;
-      let top = p.y - sz * 0.85;
-      left = Math.min(Math.max(left, 2), canvas.width - 2 - w); top = Math.min(Math.max(top, 2), canvas.height - 2 - h);
-      const r = [{ x: left - 1, y: top - 0.5 }, { x: left + w + 1, y: top - 0.5 }, { x: left + w + 1, y: top + h + 0.5 }, { x: left - 1, y: top + h + 0.5 }];
-      ring(r, 0); interior(r);
+      // Read back from the finished SVG: the backdrop, and every glyph run and bar of the text on it.
+      const lo = ctx.view.toWorld({ x: 0, y: canvas.height }), hi = ctx.view.toWorld({ x: canvas.width, y: 0 }), svg = finishText(renderScene2D({ width: canvas.width, height: canvas.height, world: { xMin: lo.x, xMax: hi.x, yMin: lo.y, yMax: hi.y }, shapes: [sh], fixedLabels: true }));
+      const patch = attrs(/<rect ([^>]*fill="#ffffff" stroke="none"[^>]*)\/>/.exec(svg)![1]!), t = measure(svg).texts[0]?.box;
+      const boxes = [{ x0: +patch.x!, y0: +patch.y!, x1: +patch.x! + +patch.width!, y1: +patch.y! + +patch.height! }, ...(t ? [t] : [])];
+      for (const b of boxes) { const r = [{ x: b.x0, y: b.y0 }, { x: b.x1, y: b.y0 }, { x: b.x1, y: b.y1 }, { x: b.x0, y: b.y1 }]; ring(r, 0); interior(r); }
       break;
     }
     case "path": throw new Error("kit parts never draw raw paths");

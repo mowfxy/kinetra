@@ -7,7 +7,8 @@ import { el, line, renderSvg, text } from "./primitives.js";
 import type { SvgElement, Vec2 } from "./primitives.js";
 import { placeLabels, worldToView, sceneTransform, validateScene2D } from "./scene2d.js";
 import type { InkSegment, LabelRequest } from "./scene2d.js";
-import { FRAME, TYPE, arrowHead, frameOf, italiciseVariables, textExtent } from "./visual.js";
+import { FRAME, TYPE, arrowHead, fitLine, frameOf, labelMarkup, textExtent, textSpan } from "./visual.js";
+import { finishText } from "../toolkit/formula.js";
 
 export interface ChargedRod {
   from: Vec2;
@@ -129,8 +130,8 @@ export function renderElectrostaticRods(m: ElectrostaticRodsModel): string {
     const box = [at(-cap, -radius), at(length + cap, -radius), at(length + cap, radius), at(-cap, radius)];
     solids.push(box);
     box.forEach((p, i) => strokes.push({ a: p, b: box[(i + 1) % 4]!, hw: 0.8 }));
-    const lp = suspended ? at(length * 0.86, -radius) : at(length + cap, 0), w = textExtent(r.label, size);
-    labels.push({ text: r.label, size, color: "#222", anchor: "middle", x: suspended ? lp.x : lp.x + 14 + w / 2, y: suspended ? lp.y - 12 : lp.y + size * 0.35, at: lp, upright: true });
+    const lp = suspended ? at(length * 0.86, -radius) : at(length + cap, 0), name = labelMarkup(r.label), w = textExtent(name, size);
+    labels.push({ text: name, size, color: "#222", anchor: "middle", x: suspended ? lp.x : lp.x + 14 + w / 2, y: suspended ? lp.y - 12 : lp.y + size * 0.35, at: lp });
   };
   drawRod(m.suspended, true);
   drawRod(m.nearby, false);
@@ -178,15 +179,15 @@ export function renderElectrostaticRods(m: ElectrostaticRodsModel): string {
   const take = (x: number, y: number) => { ink.x0 = Math.min(ink.x0, x); ink.x1 = Math.max(ink.x1, x); ink.y0 = Math.min(ink.y0, y); ink.y1 = Math.max(ink.y1, y); };
   for (const q of strokes) { take(q.a.x, q.a.y); take(q.b.x, q.b.y); }
   for (const p of solids.flat()) take(p.x, p.y);
-  for (const e of out.slice(drawn)) if (e.tag === "text") { const w = textExtent(String(e.children[0]), Number(e.attrs["font-size"])), x = Number(e.attrs.x), y = Number(e.attrs.y), l = e.attrs["text-anchor"] === "middle" ? x - w / 2 : e.attrs["text-anchor"] === "end" ? x - w : x; take(l, y - size); take(l + w, y + size * 0.3); }
+  for (const e of out.slice(drawn)) if (e.tag === "text") { const { w, above, below } = textSpan(String(e.children[0]), Number(e.attrs["font-size"])), x = Number(e.attrs.x), y = Number(e.attrs.y), l = e.attrs["text-anchor"] === "middle" ? x - w / 2 : e.attrs["text-anchor"] === "end" ? x - w : x; take(l, y - Math.max(size, above)); take(l + w, y + Math.max(size * 0.3, below)); }
   const lead = ink.y1 + FRAME.gap + 8 + size;
   ink.y1 = lead + 2;
   const caption = "Equal and opposite electric forces · qualitative diagram; suspension forces omitted";
-  const view = frameOf(ink, m.width, m.height, m.title, caption, true), cx = view.x + view.w / 2;
-  if (m.title) out.push(text(cx, view.titleY, m.title, "#222", TYPE.title, "middle", "Inter, system-ui, sans-serif", "600"));
+  const title = m.title ? fitLine(labelMarkup(m.title), "title", m.width - 24) : undefined, view = frameOf(ink, m.width, m.height, title?.text, caption, true, { title: title?.size ?? TYPE.title, caption: TYPE.caption }), cx = view.x + view.w / 2;
+  if (title) out.push(text(cx, view.titleY, title.text, "#222", title.size, "middle", "Inter, system-ui, sans-serif", "600"));
   out.push(text(cx, lead, pair.interaction === "attraction" ? "Opposite charges attract" : "Like charges repel", "#222", size, "middle"));
   out.push(text(cx, view.captionY, caption, "#555", TYPE.caption, "middle"));
-  return italiciseVariables(renderSvg(el("g", {}, out), { viewBox: `${view.x} ${view.y} ${view.w} ${view.h}`, width: view.w, height: view.h, background: "#fff", defs: rodDefs }));
+  return finishText(renderSvg(el("g", {}, out), { viewBox: `${view.x} ${view.y} ${view.w} ${view.h}`, width: view.w, height: view.h, background: "#fff", defs: rodDefs }));
 }
 
 export function electrostaticRodsArtifact(m: ElectrostaticRodsModel, title = "Charged rods") {

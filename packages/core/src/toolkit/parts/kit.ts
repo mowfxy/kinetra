@@ -17,7 +17,8 @@ import type { ArrowQuantity, LinkLookup, PartContext, PartDefinition, PartInstan
 import { arrowHead } from "../../diagram/visual.js";
 import type { Shade } from "../../diagram/visual.js";
 import { TOOLKIT_LINE, TOOLKIT_TEXT } from "../style.js";
-import { formatLabelMarkup } from "../text_metrics.js";
+import { wrapText } from "../formula.js";
+import { formatLabelMarkup, plainLabelText } from "../text_metrics.js";
 import type { ElementSpec, LabelPosition, NumLike } from "../types.js";
 
 // --- vectors -------------------------------------------------------------------
@@ -121,7 +122,7 @@ export function drawPrims(prims: Prim[], ctx: PartContext): Scene2DShape[] {
       case "shape": out.push({ kind: "polygon", points: p.pts, fill: p.fill, stroke: p.stroke, width: bodyW(p.w), shade: p.lit }); break;
       case "circle": out.push({ kind: "circle", center: p.c, r: p.r, fill: p.fill, stroke: p.stroke, width: bodyW(p.w), shade: p.lit }); break;
       case "arc": out.push({ kind: "arc", center: p.c, r: p.r, fromDeg: p.from / DEG, toDeg: p.to / DEG, color: p.color, width: p.w }); break;
-      case "text": { const c = ctx.view.toView(p.at); out.push({ kind: "label", at: W({ x: c.x, y: c.y + textBaselineOffset(p.size) }), text: p.text, color: p.color, size: p.size, anchor: p.anchor ?? "middle", upright: p.upright }); break; }
+      case "text": { const c = ctx.view.toView(p.at); out.push({ kind: "label", at: W({ x: c.x, y: c.y + textBaselineOffset(p.size, p.text) }), text: p.text, color: p.color, size: p.size, anchor: p.anchor ?? "middle", upright: p.upright }); break; }
       case "vector": out.push({ kind: "vector", at: p.a, v: sub(p.b, p.a), color: p.color, dashed: !!p.dashed, width: p.w }); break;
       case "head": { const t = ctx.view.toView(p.tip); out.push({ kind: "polygon", points: headView(t, viewDir(p.dir), p.size ?? HEAD_PX).map(W), fill: p.color, stroke: "none" }); break; }
       case "dot": out.push({ kind: "point", at: p.c, color: p.color }); break;
@@ -154,7 +155,7 @@ export function collidePrims(prims: Prim[], ctx: PartContext): CollisionShape[] 
         break;
       }
       case "arc": out.push({ kind: "stroke", points: arcSamples(p.c, p.r, p.from, p.to).map(V), r: p.w / 2, ...soft(p.color) }); break;
-      case "text": { const c = V(p.at); out.push({ kind: "area", points: textBoxPolygon(c.x, c.y + textBaselineOffset(p.size), p.text, p.size, p.anchor ?? "middle"), strict: true }); break; }
+      case "text": { const c = V(p.at); out.push({ kind: "area", points: textBoxPolygon(c.x, c.y + textBaselineOffset(p.size, p.text), p.text, p.size, p.anchor ?? "middle"), strict: true }); break; }
       case "vector": {
         const a = V(p.a), b = V(p.b), l = dist(a, b);
         const hw = (p.w ?? TOOLKIT_LINE.vector) / 2;
@@ -276,6 +277,7 @@ export function geoOf<P>(def: KitDef<P>, inst: PartInstance<P>, ctx?: PartContex
   const hit = cache.get(inst);
   if (hit && hit.key === key) return hit.geo;
   const geo = def.geometry(inst, c);
+  fitTexts(geo, c);
   cache.set(inst, { key, geo });
   return geo;
 }
@@ -330,16 +332,32 @@ function posRefs(inst: PartInstance, ctx: PartContext, positioning: string): Rec
   return { x: { value: inst.origin.x * ctx.worldUnitSI, dim: LENGTH }, y: { value: inst.origin.y * ctx.worldUnitSI, dim: LENGTH } };
 }
 
+/** Whether a text inside its frame clears it by 1 px on every side, and the text's size. */
+function textFit(f: NonNullable<Geo["fits"]>[number], ctx: PartContext) {
+  const c = ctx.view.toView(f.text.at), t = f.text;
+  const box = textBoxPolygon(c.x, c.y + textBaselineOffset(t.size, t.text), t.text, t.size, t.anchor ?? "middle"), frame = f.frame.map(p => ctx.view.toView(p));
+  return { inside: box.every(p => pointInPolygon(p, frame) && pointPolylineDist(p, [...frame, frame[0]!]) >= 1), w: box[1]!.x - box[0]!.x, h: box[2]!.y - box[0]!.y };
+}
+
+/** Text too wide for its frame breaks into lines, then steps down to 11 px. */
+function fitTexts(g: Geo, ctx: PartContext): void {
+  for (const f of g.fits ?? []) {
+    const { text: whole, size } = f.text, full = textFit(f, ctx);
+    if (full.inside) continue;
+    search: for (let s = size; s >= Math.min(size, 11); s--) for (const k of [1, 0.75, 0.55, 0.4, 0.3]) {
+      f.text.size = s; f.text.text = k === 1 ? whole : wrapText(whole, s, full.w * k * s / size);
+      if (textFit(f, ctx).inside) break search;
+      f.text.size = size; f.text.text = whole;
+    }
+  }
+}
+
 /** Internal text must clear its frame by 1 px on every side. */
 function checkFits(inst: PartInstance, g: Geo, ctx: PartContext): void {
   for (const f of g.fits ?? []) {
-    const c = ctx.view.toView(f.text.at);
-    const box = textBoxPolygon(c.x, c.y + textBaselineOffset(f.text.size), f.text.text, f.text.size, f.text.anchor ?? "middle");
-    const frame = f.frame.map(p => ctx.view.toView(p));
-    const inside = box.every(p => pointInPolygon(p, frame) && pointPolylineDist(p, [...frame, frame[0]!]) >= 1);
+    const { inside, w, h } = textFit(f, ctx);
     if (!inside) {
-      const w = box[1]!.x - box[0]!.x, h = box[2]!.y - box[0]!.y;
-      fail("E_INVALID_VALUE", [inst.id], `Text "${f.text.text}" of ${inst.type} "${inst.id}" does not fit inside its symbol at this zoom (${w.toFixed(1)} x ${h.toFixed(1)} px of text)`, { measured: { textWidthPx: w, textHeightPx: h, pxPerWorldUnit: ctx.view.scale }, suggestion: `Increase "size" (or "scale") of "${inst.id}", or zoom the world bounds in.` });
+      fail("E_INVALID_VALUE", [inst.id], `Text "${plainLabelText(f.text.text)}" of ${inst.type} "${inst.id}" does not fit inside its symbol at this zoom (${w.toFixed(1)} x ${h.toFixed(1)} px of text)`, { measured: { textWidthPx: w, textHeightPx: h, pxPerWorldUnit: ctx.view.scale }, suggestion: `Increase "size" (or "scale") of "${inst.id}", or zoom the world bounds in.` });
     }
   }
 }

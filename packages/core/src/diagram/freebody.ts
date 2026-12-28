@@ -123,11 +123,19 @@ export function buildSceneFromFBD(m: FBDModel): Scene2DModel {
   const ySpan = m.world.yMax - m.world.yMin;
   const maxR = Math.min(xSpan, ySpan) * 0.35;
   const r = Math.min(Math.max(m.bodySize.w, m.bodySize.h) * 0.6 + 4, maxR);
-  // Reference axes are thinner than any force.
-  const tipX = { x: m.bodyPosition.x + r * Math.cos(ax * DEG), y: m.bodyPosition.y + r * Math.sin(ax * DEG) };
-  const tipY = { x: m.bodyPosition.x + r * Math.cos((ax + 90) * DEG), y: m.bodyPosition.y + r * Math.sin((ax + 90) * DEG) };
-  addShape(s, { kind: "vector", at: m.bodyPosition, v: { x: tipX.x - m.bodyPosition.x, y: tipX.y - m.bodyPosition.y }, label: m.frameLabels?.x ?? "x", color: "#66717a", dashed: true, width: LINE.secondary });
-  addShape(s, { kind: "vector", at: m.bodyPosition, v: { x: tipY.x - m.bodyPosition.x, y: tipY.y - m.bodyPosition.y }, label: m.frameLabels?.y ?? "y", color: "#66717a", dashed: true, width: LINE.secondary });
+  // Reference axes are thinner than any force, and start beyond a force that lies along them.
+  for (const [deg, name] of [[ax, m.frameLabels?.x ?? "x"], [ax + 90, m.frameLabels?.y ?? "y"]] as const) {
+    const u = { x: Math.cos(deg * DEG), y: Math.sin(deg * DEG) };
+    let from = 0;
+    for (const f of m.forces) {
+      const p = { x: f.point.x - m.bodyPosition.x, y: f.point.y - m.bodyPosition.y }, v = { x: f.components.x * forceScale, y: f.components.y * forceScale }, len = Math.hypot(v.x, v.y);
+      if (len < px || Math.abs(p.x * u.y - p.y * u.x) > 3 * px || Math.abs(v.x * u.y - v.y * u.x) > 3 * px) continue;
+      from = Math.max(from, p.x * u.x + p.y * u.y, (p.x + v.x) * u.x + (p.y + v.y) * u.y);
+    }
+    if (from > 0) from += 4 * px;
+    const to = Math.max(r, from + 30 * px);
+    addShape(s, { kind: "vector", at: { x: m.bodyPosition.x + from * u.x, y: m.bodyPosition.y + from * u.y }, v: { x: (to - from) * u.x, y: (to - from) * u.y }, label: name, color: "#66717a", dashed: true, width: LINE.secondary });
+  }
   // Forces
   m.forces.forEach((f, i) => {
     const v={x:f.components.x*forceScale,y:f.components.y*forceScale};
