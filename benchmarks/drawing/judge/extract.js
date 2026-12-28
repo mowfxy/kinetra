@@ -95,7 +95,9 @@
         ctx2d.font = `${st.fontStyle} ${st.fontWeight} ${size}px ${st.fontFamily}`;
         ctx2d.textAlign = "left";
         const t = s.trim(), k = ctx2d.measureText(t);
-        const local = { x0: at.x - k.actualBoundingBoxLeft, x1: at.x + k.actualBoundingBoxRight, y0: at.y - k.actualBoundingBoxAscent, y1: at.y + k.actualBoundingBoxDescent };
+        // The canvas spaces long lines up to 2 px wider than SVG lays them out; the document's own positions decide.
+        const laid = el.getEndPositionOfChar(base + lead + t.length - 1).x - at.x, fit = k.width > 0 && laid > 0 && Math.abs(laid / k.width - 1) < 0.1 ? laid / k.width : 1;
+        const local = { x0: at.x - k.actualBoundingBoxLeft, x1: at.x + k.actualBoundingBoxRight * fit, y0: at.y - k.actualBoundingBoxAscent, y1: at.y + k.actualBoundingBoxDescent };
         runs.push({ text: t, size, font: ctx2d.font, at: { x: at.x, y: at.y }, quad: J.boxPts(local).map((p) => apply(m, p)) });
       }
       base = end;
