@@ -92,11 +92,14 @@ test("relation offsets: dx and dy shift the result of a relation", () => {
   err(model([{ id: "a", type: "circle", at: at(0, 0), r: 1 }, { id: "b", type: "circle", r: 0.5, place: [{ tangentTo: "a", dx: 1 }, { y: 0 }], prefer: "right" }]), "E_SCHEMA");
 });
 
-test("measure: body leaves decorations out; the default still measures everything drawn", () => {
+test("measure: decorations never shift the default spacing; box counts everything drawn", () => {
   const states = (measure?: string): ElementSpec[] => [{ id: "a", type: "state", at: at(-3, 0), r: 0.5 }, { id: "b", type: "state", r: 0.5, initial: 180, place: { rightOf: "a", gap: 1, align: "none", ...(measure ? { measure } : {}) } as ElementSpec["place"] }].map(e => e.id === "b" ? { ...e, place: [e.place as object, { y: 0 }] as ElementSpec["place"] } : e) as ElementSpec[];
   close(origin(ok(model(states("body"))), "b").x, -1, 1e-9);
-  assert.ok(origin(ok(model(states())), "b").x > -0.6, "the start arrow counts by default");
-  assert.deepEqual(origin(ok(model(states("box"))), "b"), origin(ok(model(states())), "b"));
+  close(origin(ok(model(states())), "b").x, -1, 1e-9);
+  assert.ok(origin(ok(model(states("box"))), "b").x > -0.6, "the start arrow counts");
+  const ax = (id: string, extra: Partial<ElementSpec>): ElementSpec => ({ id, type: "axes", w: 3, h: 2, x: { min: 0, max: 5, ticks: 5 }, y: { min: 0, max: 1, ticks: 2, label: "y" }, ...extra });
+  ok(model([ax("p", { at: at(-4.5, -1) }), ax("q", { place: { rightOf: "p", gap: 0.1 } })])); // tick labels keep their room
+  ok(model([ax("p", {}), ax("q", {}), { id: "r", type: "row", items: ["p", "q"], gap: 0.1, at: at(0, 0) }]));
   err(model(states("ink")), "E_SCHEMA");
 });
 

@@ -18,14 +18,14 @@ import type { PartContext, PartInstance } from "./parts.js";
 import type { ElementSpec } from "./types.js";
 
 /** Size of one item about its own origin (0, 0). */
-export interface ItemSize { id: string; body: Box; box: Box }
+export interface ItemSize { id: string; body: Box; box: Box; /** what gaps are measured from by default */ gap?: Box }
 /** Where a container puts its items, relative to its own origin. */
 export interface Arrangement { offsets: Map<string, Vec2>; body: Box; box: Box; /** group only: centre of the items in local coordinates */ centre?: Vec2 }
 
 interface ContainerProps {
   kind: Kind;
   items: (string | null)[]; gap: number; gapY: number; pitch?: number; span?: number;
-  align: string; justify: string; measure: "body" | "box"; columns: number; uniform: boolean;
+  align: string; justify: string; measure?: "body" | "box"; columns: number; uniform: boolean;
   /** Filled in by the resolver. */
   arrangement?: Arrangement;
 }
@@ -78,7 +78,7 @@ export function finishArrangement(sizes: ItemSize[], raw: Map<string, Vec2>): Ar
 
 /** Positions of the items of a row, column or grid. */
 export function arrange(inst: PartInstance<ContainerProps>, sizes: ItemSize[]): Arrangement {
-  const p = inst.props, m = (s: ItemSize) => p.measure === "box" ? s.box : s.body;
+  const p = inst.props, m = (s: ItemSize) => p.measure === "box" ? s.box : p.measure === "body" ? s.body : s.gap ?? s.body;
   const X = (s: ItemSize): [number, number] => [m(s).x0, m(s).x1], Y = (s: ItemSize): [number, number] => [-m(s).y1, -m(s).y0]; // Y runs downwards
   const raw = new Map<string, Vec2>();
   if (p.kind === "row") {
@@ -123,7 +123,7 @@ export function boxAnchor(b: Box, name: string): Vec2 | undefined {
 export const BOX_ANCHORS = Object.keys(SPOTS);
 
 function container(type: Kind, aliases: string[], description: string, propKeys: string[], props: (s: ElementSpec, ctx: PartContext) => Partial<ContainerProps>): void {
-  const base = { kind: type, gap: 0, gapY: 0, align: "center", justify: "center", measure: "body" as const, columns: 1, uniform: false };
+  const base = { kind: type, gap: 0, gapY: 0, align: "center", justify: "center", columns: 1, uniform: false };
   const local = (i: PartInstance<ContainerProps>, k: "body" | "box") => moveBox(i.props.arrangement?.[k] ?? { x0: 0, y0: 0, x1: 0, y1: 0 }, i.origin);
   registerPart({
     type, aliases, description, positioning: "placed", propKeys: ["items", ...propKeys],
@@ -146,7 +146,7 @@ const lineProps = (align: string[]) => (s: ElementSpec, ctx: PartContext) => ({
   gap: gapProp(s, ctx),
   ...(s.pitch === undefined ? {} : { pitch: lengthProp(s, "pitch", ctx, { positive: true }) }),
   ...(s.span === undefined ? {} : { span: lengthProp(s, "span", ctx, { positive: true }) }),
-  align: oneOf(s, "align", ["center", ...align, "origin"], "center"), measure: oneOf(s, "measure", ["body", "box"], "body") as "body" | "box",
+  align: oneOf(s, "align", ["center", ...align, "origin"], "center"), measure: s.measure === undefined ? undefined : oneOf(s, "measure", ["body", "box"], "body") as "body" | "box",
 });
 container("row", ["rowLayout"], "Items side by side, left to right, with equal gaps (gap), equal centre distance (pitch) or a fixed total width (span). align: center, top, bottom or origin.", ["gap", "pitch", "span", "align", "measure"], lineProps(["top", "bottom"]));
 container("column", ["columnLayout"], "Items stacked top to bottom with equal gaps (gap), equal centre distance (pitch) or a fixed total height (span). align: center, left, right or origin.", ["gap", "pitch", "span", "align", "measure"], lineProps(["left", "right"]));
@@ -155,6 +155,6 @@ container("gridLayout", [], "Items in rows of `columns`, filled left to right an
   if (typeof n !== "number" || !Number.isInteger(n) || n < 1) fail("E_SCHEMA", [s.id], `gridLayout "${s.id}" needs "columns": a whole number of at least 1`, { path: propPath(s, "columns"), measured: { columns: n } });
   if (s.uniform !== undefined && typeof s.uniform !== "boolean") fail("E_SCHEMA", [s.id], `"uniform" of "${s.id}" must be true or false`, { path: propPath(s, "uniform") });
   const gap = gapProp(s, ctx);
-  return { columns: n as number, gap: gapProp(s, ctx, "columnGap", gap), gapY: gapProp(s, ctx, "rowGap", gap), uniform: s.uniform === true, align: oneOf(s, "align", ["center", "top", "bottom"], "center"), justify: oneOf(s, "justify", ["center", "left", "right"], "center"), measure: oneOf(s, "measure", ["body", "box"], "body") as "body" | "box" };
+  return { columns: n as number, gap: gapProp(s, ctx, "columnGap", gap), gapY: gapProp(s, ctx, "rowGap", gap), uniform: s.uniform === true, align: oneOf(s, "align", ["center", "top", "bottom"], "center"), justify: oneOf(s, "justify", ["center", "left", "right"], "center"), measure: s.measure === undefined ? undefined : oneOf(s, "measure", ["body", "box"], "body") as "body" | "box" };
 });
 container("group", ["groupLayout"], "Moves its items as one piece. Items keep their own placement; their raw coordinates are local to the group, whose origin is the centre of the items. Without a placement the items stay where they are.", [], () => ({}));

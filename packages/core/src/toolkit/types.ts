@@ -18,7 +18,7 @@ export type Side = "above" | "below" | "left" | "right";
 
 /** Shift applied after a relation (world units, +y up). Not with tangentTo, distance or inside, which it would break. */
 export type RelationOffset = { dx?: NumLike; dy?: NumLike };
-/** leftOf/rightOf/above/below: `measure: "body"` leaves out decorations such as a start arrow (default "box": everything drawn). */
+/** leftOf/rightOf/above/below measure the bodies: decorations such as a start arrow do not count (tick labels of plots do). `measure: "box"` counts everything drawn. */
 type Beside = { gap?: NumLike; align?: "center" | "start" | "end" | "none"; measure?: "box" | "body" };
 
 /** Placement relations for parts positioned by an origin. `anchor` names the

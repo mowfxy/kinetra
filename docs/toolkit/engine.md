@@ -90,7 +90,7 @@ Relations are intersected as loci: a point, a line or a circle.
 | `{alignedWith: P, axis: "x"\|"y"}` | line; `"x"` shares x (stacked vertically), `"y"` shares y |
 | `{distance: d, from: P}` | circle |
 | `{tangentTo: id, side?, mode?}` | round parts only. Against a round part, a circle with radius R+r (`external`, the default) or \|R−r\| (`internal`). Against a straight part, an offset line on `side` (`above`/`below`/`left`/`right`), with a check that the contact falls within the segment. |
-| `{leftOf\|rightOf\|above\|below: id, gap?, align?, measure?}` | bounding boxes; `align` is `center` (default), `start`, `end` or `none`. `measure: "body"` measures the bodies without decorations such as a start arrow or tick labels (default `"box"`: everything drawn). Sizes are nominal: outline widths do not count |
+| `{leftOf\|rightOf\|above\|below: id, gap?, align?, measure?}` | bounding boxes; `align` is `center` (default), `start`, `end` or `none`. Gaps are measured between the bodies: outline widths, start arrows and other decorations do not count, but the tick labels of plots do. `measure: "box"` counts everything drawn, `"body"` leaves tick labels out too |
 | `{inside: id, margin?}` | a containment check after resolution (`E_CONSTRAINT_VIOLATED`) |
 
 Every relation except `tangentTo`, `distance` and `inside` also takes `dx`
@@ -115,7 +115,7 @@ the box around the items' bodies, so `"at": "canvas.center"` centres it.
 | `group` | none | keep their own placement and move as one piece |
 
 - Items of a `row`, `column` or `gridLayout` must not have `at` or `place`.
-  Gaps are measured from the bodies; `"measure": "box"` includes decorations.
+  Gaps are measured as for `rightOf`; `measure` works here too.
 - Items of a `group` are placed relative to each other. Their raw coordinates
   become local to the group. They may not be attached to a part outside it.
   Without a placement the group leaves its items where they are.

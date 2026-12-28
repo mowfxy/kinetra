@@ -16,6 +16,17 @@ test("relations: a chain of ten parts lands exactly where the arithmetic says, f
   }
 });
 
+test("relations: rings and start arrows do not shift a chain; row and column gaps are exact", () => {
+  const p = ok({ canvas: { width: 900, height: 200, world: { xMin: 0, xMax: 18, yMin: 0, yMax: 4 } }, elements: Array.from({ length: 11 }, (_, k) => ({ id: `p${k}`, type: "roundedBox", w: 1, h: 0.6, ...(k ? { place: { rightOf: `p${k - 1}`, gap: 0.5 } } : { at: { x: 1, y: 1 } }) })) as ElementSpec[] });
+  close(origin(p, "p10").x, 16, 1e-9);
+  const s = ok(model([0, 1, 2, 3].map(k => ({ id: `s${k}`, type: "state", r: 0.4, accepting: k === 2, ...(k === 1 ? { initial: 90 } : {}), ...(k ? { place: { rightOf: `s${k - 1}`, gap: 1 } } : { at: { x: -3, y: 0 }, initial: 180 }) })) as ElementSpec[]));
+  for (let k = 0; k < 4; k++) { close(origin(s, `s${k}`).x, -3 + 1.8 * k); close(origin(s, `s${k}`).y, 0); }
+  for (const type of ["row", "column"]) {
+    const ids = Array.from({ length: 6 }, (_, k) => `q${k}`), r = ok(model([...ids.map(id => ({ id, type: "roundedBox", w: 0.6, h: 0.6 })), { id: "L", type, items: ids, gap: 0.4, at: { x: 0, y: 0 } }]));
+    for (let k = 1; k < 6; k++) { const a = origin(r, ids[k - 1]!), b = origin(r, ids[k]!); close(type === "row" ? b.x - a.x : a.y - b.y, 1); }
+  }
+});
+
 test("relations: parts placed with no gap still collide, because collision shapes keep the stroke", () => {
   const r = compose(model([{ id: "a", type: "roundedBox", at: { x: 0, y: 0 }, w: 1, h: 1 }, { id: "b", type: "roundedBox", place: { rightOf: "a" }, w: 1, h: 1 }]));
   assert.ok(!r.ok && r.errors[0]!.code === "E_COLLISION");

@@ -7,10 +7,9 @@
  * meet), E_AMBIGUOUS (two discrete solutions, no `prefer`), E_CIRCULAR.
  */
 import type { Vec2 } from "../diagram/primitives.js";
-import { bodyBox } from "./body.js";
+import { bodyBox, gapBox } from "./body.js";
 import { ToolkitFailure, closestNames, fail } from "./errors.js";
 import { evalAngle, evalLength, evalNumber } from "./expr.js";
-import type { Box } from "./geometry.js";
 import { BOX_ANCHORS, arrange, boxAnchor, finishArrangement } from "./layout.js";
 import type { Arrangement, ItemSize } from "./layout.js";
 import { COMMON_KEYS, getPart, listParts } from "./parts.js";
@@ -153,7 +152,7 @@ export function resolveLayout(elements: ElementSpec[], ctx: PartContext, sink?: 
     const { el, def } = byId.get(id)!;
     const inst: PartInstance = { id, type: el.type, spec: el, props: def.props(el, ctx), origin: { x: 0, y: 0 }, points: {} };
     if (def.members) inst.props.arrangement = arrangementOf(inst, def);
-    return { id, body: bodyBox(def, inst, ctx), box: def.box(inst, ctx) };
+    return { id, body: bodyBox(def, inst, ctx), box: def.box(inst, ctx), gap: gapBox(def, inst, ctx) };
   };
   const arrangementOf = (inst: PartInstance, def: PartDefinition): Arrangement => {
     if (def.positionsItems) return arrange(inst, def.members!(inst.spec).map(sizeOf));
@@ -336,7 +335,6 @@ function solvePlacement(inst: PartInstance, def: PartDefinition, relations: Rela
     if (!p) fail("E_UNKNOWN_ANCHOR", [id], `${inst.type} "${id}" has no anchor "${name}"`, { path, suggestion: `Anchors of ${inst.type}: ${def.anchorNames.join(", ")}.` });
     return p;
   };
-  const boxes = { box: def.box(local, ctx), body: undefined as Box | undefined };
   const shift = ctx.shift ?? { x: 0, y: 0 };
   const loci: { locus: Locus; idx: number; refs: string[] }[] = [];
   const post: ((origin: Vec2) => void)[] = [];
@@ -401,11 +399,11 @@ function solvePlacement(inst: PartInstance, def: PartDefinition, relations: Rela
       } else fail("E_SCHEMA", [id, tid], `"${tid}" (${tinst.type}) is neither round nor straight; tangency is undefined`, { path });
     } else if ("leftOf" in o || "rightOf" in o || "above" in o || "below" in o) {
       const dirKey = (["leftOf", "rightOf", "above", "below"] as const).find(k => k in o)!;
-      const measure = o.measure ?? "box";
-      if (measure !== "box" && measure !== "body") fail("E_SCHEMA", [id], `${path}.measure must be "box" (everything drawn) or "body" (without decorations)`, { path });
+      const measure = o.measure as "box" | "body" | undefined;
+      if (measure !== undefined && measure !== "box" && measure !== "body") fail("E_SCHEMA", [id], `${path}.measure must be "box" (everything drawn) or "body" (without decorations)`, { path });
       const oid = o[dirKey] as string, odef = defs.get(oid)!, oinst = instances.get(oid)!;
-      const ob = measure === "body" ? bodyBox(odef, oinst, ctx) : odef.box(oinst, ctx);
-      const lbox = measure === "body" ? boxes.body ??= bodyBox(def, local, ctx) : boxes.box;
+      const ob = gapBox(odef, oinst, ctx, measure);
+      const lbox = gapBox(def, local, ctx, measure);
       const gap = o.gap === undefined ? 0 : evalLength(o.gap as NumLike, ctx, `${path}.gap`, [id]);
       const align = (o.align ?? "center") as string;
       if (!["center", "start", "end", "none"].includes(align)) fail("E_SCHEMA", [id], `${path}.align must be center, start, end or none`, { path });

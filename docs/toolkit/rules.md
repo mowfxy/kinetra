@@ -156,7 +156,7 @@ World +y is up; both axes share one scale. Arrow quantities need
 
 **Relations (`place`, placed parts):** `at`, `attach`+`to`, `x`/`y`, `along {from, angle, distance}`,
 `alignedWith` + `axis`, `distance` + `from`, `tangentTo` (+`side`, `mode`), `leftOf`/`rightOf`/`above`/`below` (+`gap`, `align`, `measure`), `inside`; most take a `dx`/`dy` shift.
-Two solutions need `prefer`. `rightOf` measures everything drawn (an initial arrow widens the box): add `"measure": "body"`, or use a `row`, when spacing must be exact.
+Two solutions need `prefer`. `rightOf` gaps are exact and run from body to body: start arrows and rings do not count, tick labels of plots do. `"measure": "box"` counts everything drawn.
 
 **Layout:** `row`, `column` (`items`, `gap` | `pitch` | `span`, `align`), `gridLayout` (`columns`, `gap`, `null` cells), `group` (`items`); page points `canvas.center`, `canvas.topLeft`, ...
 

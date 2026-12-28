@@ -78,3 +78,12 @@ export function bodyBox(def: PartDefinition, inst: PartInstance, ctx: PartContex
   const b = extent(solid.length ? solid : shapes, ctx);
   return b && !isEmptyBox(b) ? b : def.box(inst, ctx);
 }
+
+/**
+ * The box that gaps are measured from. By default the body, so a start arrow
+ * or a ring never shifts the spacing; a plot counts its tick labels and axis
+ * titles, which need the room. "body" and "box" force one or the other.
+ */
+export function gapBox(def: PartDefinition, inst: PartInstance, ctx: PartContext, measure?: "body" | "box"): Box {
+  return measure === "box" || measure === undefined && (def.type === "axes" || def.type === "polarAxes") ? def.box(inst, ctx) : bodyBox(def, inst, ctx);
+}
