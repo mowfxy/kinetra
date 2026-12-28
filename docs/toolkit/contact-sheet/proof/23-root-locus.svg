@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 13 621 618" width="621" height="618">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="59 13 623 618" width="623" height="618">
 
-<rect x="60" y="13" width="621" height="618" fill="#fff"/>
+<rect x="59" y="13" width="623" height="618" fill="#fff"/>
 <g>
 <text x="370.5" y="34" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Root locus of K / (s(s + 2)(s + 4)) with unity feedback
@@ -94,7 +94,7 @@ breakaway <tspan font-style="italic">s</tspan> = −0.845
 <tspan font-style="italic">K</tspan> = 48, <tspan font-style="italic">s</tspan> = <tspan font-style="italic">j</tspan><tspan dx="0.78">2.83</tspan>
 </text>
 <text x="370.5" y="619" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-Asymptotes at ±60° and 180° from <tspan font-style="italic">σ</tspan> = −2; breakaway at <tspan font-style="italic">s</tspan> = −0.845; crosses the <tspan font-style="italic">jω</tspan> axis at ±<tspan font-style="italic">j</tspan><tspan dx="0.72">2.83 when </tspan><tspan font-style="italic">K</tspan> = 48
+Asymptotes at ±60° and 180° from <tspan font-style="italic">σ</tspan> = −2; breakaway at <tspan font-style="italic">s</tspan> = −0.845; crosses the <tspan font-style="italic">jω</tspan> axis at ±<tspan dx="1.68" font-style="italic">j</tspan><tspan dx="0.72">2.83 when </tspan><tspan font-style="italic">K</tspan> = 48
 </text>
 </g>
 </svg>

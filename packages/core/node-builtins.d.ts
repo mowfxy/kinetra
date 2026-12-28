@@ -23,3 +23,4 @@ declare module "node:crypto" {
 }
 declare const console: { log(...a: unknown[]): void; error(...a: unknown[]): void; warn(...a: unknown[]): void };
 declare const process: { argv: string[]; exitCode?: number; exit(code?: number): never; cwd(): string; env: Record<string, string | undefined>; stdout: { write(s: string): boolean } };
+declare function structuredClone<T>(value: T): T;

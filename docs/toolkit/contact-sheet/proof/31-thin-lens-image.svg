@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="23 50 737 347" width="737" height="347">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="23 50 737 349" width="737" height="349">
 
-<rect x="23" y="50" width="737" height="347" fill="#fff"/>
+<rect x="23" y="50" width="737" height="349" fill="#fff"/>
 <g>
 <text x="391.5" y="71" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Real image formed by a converging lens
@@ -68,8 +68,8 @@ object
 <text x="594.3333333333334" y="269.46666666666664" fill="#2679a0" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 image
 </text>
-<text x="391.5" y="385" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-1/<tspan dx="0.72" font-style="italic">f</tspan> = 1/<tspan dx="0.72" font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72">o</tspan><tspan dy="-3.6"> + 1/</tspan><tspan dx="0.72" font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">i</tspan><tspan dy="-3.6"> with </tspan><tspan font-style="italic">f</tspan> = 1.5 m, <tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72">o</tspan><tspan dy="-3.6"> = 4 m: </tspan><tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">i</tspan><tspan dy="-3.6"> = 2.4 m, magnification −0.6</tspan>
+<text x="391.5" y="387" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+1/<tspan dx="1.2" font-style="italic">f</tspan> = 1/<tspan dx="1.2" font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72">o</tspan><tspan dy="-3.6"> + 1/</tspan><tspan dx="1.2" font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">i</tspan><tspan dy="-3.6"> with </tspan><tspan font-style="italic">f</tspan> = 1.5 m, <tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72">o</tspan><tspan dy="-3.6"> = 4 m: </tspan><tspan font-style="italic">d</tspan><tspan font-size="9" dy="3.6" dx="0.72" font-style="italic">i</tspan><tspan dy="-3.6"> = 2.4 m, magnification −0.6</tspan>
 </text>
 </g>
 </svg>

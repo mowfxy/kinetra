@@ -172,7 +172,7 @@ export function italicFlags(chars: string[]): boolean[] {
 }
 
 /** How far (em) an italic letter leans over whatever upright mark follows it. */
-const lean = (c: string) => (/[vwxyFPVWYTfγσ]/.test(c) ? 0.1 : /[A-Za-z\u0370-\u03ff]/.test(c) ? 0.06 : 0);
+const lean = (c: string) => (/[vwxyFPVWYTfγστ]/.test(c) ? 0.1 : /[A-Za-z\u0370-\u03ff]/.test(c) ? 0.06 : 0);
 /**
  * Italic correction: the gap (em of the letter's own size) after each code
  * point, so that "F" does not lean into its subscript nor "x" into a bracket.
@@ -185,7 +185,8 @@ export function italicGaps(chars: string[], flags: boolean[]): number[] {
     if (next === undefined || /[\s\u2009\u0001]/.test(next)) return 0;
     const here = scriptOf(c), kind = scriptOf(next)?.kind;
     if (flags[i] && (!flags[i + 1] || kind !== here?.kind)) return lean(here?.ch ?? c) + (next === "/" || (kind && /[xyzj]/.test(scriptOf(next)!.ch)) ? 0.04 : 0);
-    return !flags[i] && flags[i + 1] && (/[ΔΣ/]/.test(c) || (c === "(" && /[xyzjf]/.test(next))) ? 0.06 : 0;
+    if (flags[i] || !flags[i + 1] || /\s/.test(c)) return 0;
+    return next === "j" ? 0.14 : /[ΔΣ]/.test(c) ? 0.06 : /[/*]/.test(c) ? 0.1 : c === "(" && /[xyzf]/.test(next) ? 0.06 : 0;
   });
 }
 const gapMemo = new Map<string, { base: number; script: number }>();

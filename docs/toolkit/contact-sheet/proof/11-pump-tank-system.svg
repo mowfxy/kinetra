@@ -54,9 +54,9 @@ Pumping between two open tanks
 <line x1="136.66666666666666" y1="351.01449275362324" x2="772.463768115942" y2="351.01449275362324" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
 <line x1="683.3333333333334" y1="101.44927536231887" x2="772.463768115942" y2="101.44927536231887" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
 <rect x="247.51687420289852" y="114.12956521739136" width="158.58943999999997" height="93.47999999999996" fill="#fff" stroke="#444" stroke-width="1.2" rx="0"/>
-<rect x="256.5168742028985" y="124.59956521739134" width="103.976" height="13.680000000000001" fill="#ffffff" stroke="none"/>
+<rect x="256.5168742028985" y="124.59956521739134" width="104.45600000000002" height="13.680000000000001" fill="#ffffff" stroke="none"/>
 <text x="257.5168742028985" y="135.63956521739135" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
-<tspan font-style="italic">v</tspan> = <tspan font-style="italic">Q</tspan><tspan dx="1.2">/</tspan><tspan dx="0.72" font-style="italic">A</tspan> = 2.39 m/s
+<tspan font-style="italic">v</tspan> = <tspan font-style="italic">Q</tspan><tspan dx="1.2">/</tspan><tspan dx="1.2" font-style="italic">A</tspan> = 2.39 m/s
 </text>
 <rect x="256.5168742028985" y="144.2195652173913" width="140.58943999999997" height="16.62" fill="#ffffff" stroke="none"/>
 <text x="257.5168742028985" y="155.2595652173913" fill="#333" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">

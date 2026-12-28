@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="123 16 611 359" width="611" height="359">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="123 15 611 362" width="611" height="362">
 
-<rect x="123" y="16" width="611" height="359" fill="#fff"/>
+<rect x="123" y="15" width="611" height="362" fill="#fff"/>
 <g>
-<text x="428.5" y="37" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+<text x="428.5" y="36" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Slider velocity of a crank mechanism
 </text>
 <path d="M 340.00000000000006 234.99999999999997 L 339.7906561750283 231.0054818609817" fill="none" stroke="#aaa" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
@@ -175,7 +175,7 @@ O
 <text x="290.5027737777592" y="219.2643234364464" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="italic">
 θ
 </text>
-<text x="428.5" y="363" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="428.5" y="365" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">r</tspan> = 0.5 m, <tspan font-style="italic">l</tspan> = 1.6 m, <tspan font-style="italic">θ</tspan> = 50°, <tspan font-style="italic">ω</tspan> = 20 rad/s: <tspan font-style="italic">v</tspan><tspan font-size="9" dy="3.6" dx="1.2">B</tspan><tspan dy="-3.6"> = 9.2 m/s · Arrow scale: 1 unit = 16 m/s (velocity)</tspan>
 </text>
 </g>
