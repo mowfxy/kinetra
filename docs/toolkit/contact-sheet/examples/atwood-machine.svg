@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 -4 344 586" width="344" height="586">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 -4 344 588" width="344" height="588">
 
-<rect x="88" y="-4" width="344" height="586" fill="#fff"/>
+<rect x="88" y="-4" width="344" height="588" fill="#fff"/>
 <g>
 <text x="260" y="17" fill="#222" font-size="15" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
 Atwood machine
@@ -100,7 +100,7 @@ pulley
 <text x="321.6666666666667" y="541.5083333333334" fill="#222" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">m</tspan><tspan font-size="10" dy="3.9" dx="0.78">2</tspan><tspan dy="-3.9" font-style="italic">g</tspan>
 </text>
-<text x="260" y="570" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="260" y="572" fill="#555" font-size="12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 Arrow scale: 1 unit = 20 N (force)
 </text>
 </g>
