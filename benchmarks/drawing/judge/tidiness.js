@@ -95,5 +95,5 @@
     }
   }
 
-  J.tidiness = (pic, out, measures, expect) => { leaning(pic, out, expect); alignment(pic, out); canvas(pic, out, measures, expect); lettering(pic, out, measures); contacts(pic, out, expect); };
+  J.tidiness = (pic, out, measures, expect) => { leaning(pic, out, expect); if (!expect.crossingAllowed) alignment(pic, out); /* parts strewn at random line up by chance */ canvas(pic, out, measures, expect); lettering(pic, out, measures); contacts(pic, out, expect); };
 })();

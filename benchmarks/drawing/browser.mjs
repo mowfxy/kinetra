@@ -1,7 +1,7 @@
 // A small pool of Chromium pages that run the judge. Uses the Playwright already on the machine.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
-const PARTS = ["geometry", "extract", "overlaps", "tidiness", "accuracy", "wiring", "main"];
+const PARTS = ["geometry", "extract", "overlaps", "tidiness", "lettering", "accuracy", "wiring", "main"];
 const source = () => PARTS.map((p) => readFileSync(new URL(`judge/${p}.js`, import.meta.url), "utf8")).join("\n");
 
 /** Playwright is not a dependency of Kinetra; returns null where it is not installed. */

@@ -40,9 +40,14 @@ npm run benchmark:drawing -- --compare benchmarks/drawing/baseline/f49938a-quick
 | Examples, proof set | Every model found under `examples/`, and what `examples/render-diagrams.mjs` writes. New files are picked up by themselves. |
 | Random, roomy | Flow charts, forces, points, assorted parts and plots with free space for every part and label. Refusing one is wrong. "Forced overlap" pushes two boxes together: drawing it is wrong. |
 | Random, crowded | The same with little space to spare (still possible by construction), and tangles thrown together at random. Nobody has shown that a tangle can be drawn, so its refusals are recorded as undecided. |
+| Text samples | 15 labels an AI typically writes (`$F_N = mg\cos\theta$`, `\frac{1}{2}mv^2` …) and a long sentence, through every renderer and every place that takes text. What each must read as is written by hand in `cases/text.mjs`. Refusing one is wrong: the notation is common. |
+| Reported faults | One fixed drawing for each fault reported on f49938a (`cases/named.mjs`). Every run says of each: fixed or still there. |
 
 Not covered: the Python textbook templates in `packages/plugin`, and the connectivity of circuits built from toolkit
 parts (their wires cannot be told from symbol strokes in the SVG; their wire ends are checked).
+
+Text samples and reported faults are the same for every seed and are kept out of the overlap, tidiness, placement and
+physics rates. A plain fault such as a legend over a curve would otherwise count once per label.
 
 ## What is measured
 
@@ -67,6 +72,10 @@ Thresholds were chosen for what a reader can see, before scores were compared, a
 | Off centre | over 10% of the canvas | |
 | Poor fill | content box under 25% of the canvas | |
 | Text size | 9 px; scripts 6.5 px | 6.75 pt, about the smallest lettering journals accept. |
+| Formula pieces | 1 px of overlap | The hook of an f leans up to 0.9 px over the next letter. |
+| Text in a box | 3 px across, 5 px up or down | Letter shapes alone account for about 2. Only for boxes holding nothing else. |
+| Label from its point | 45 px | About three lines of text. |
+| Raw markup | a command, `$`, brace, or `_`/`^` joining two characters | Never meant to be read. |
 | Text contrast | 4.5:1 | WCAG 2 AA. |
 | Joined ends | 2 px | About one stroke width. |
 | Placement, rays, tangency, curves | 1 px | The smallest shift a reader can see on a screen. |
@@ -80,7 +89,7 @@ Canvas checks (off centre, poor fill) apply only where the engine or an author c
 
 Every run also tests the judge (`validation/`):
 
-- **Catch rate.** One known fault at a time is planted in 82 frozen drawings (a label moved onto a line, a line tilted
+- **Catch rate.** One known fault at a time is planted in 154 frozen drawings (a label moved onto a line, a line tilted
   by 2 px, an arrow 5% too long, a missing wire and so on), and the right check has to notice it at the right place.
 - **False alarms.** `eye.json` records what a person or agent looking at the pictures found in each frozen drawing, and
   in a sample from a seed that was not used while the checks were being written.
