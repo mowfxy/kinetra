@@ -391,7 +391,7 @@ sketch<{ w: number; h: number; tilt: number; l?: string; r?: string }>({
   props: (s, ctx) => { const tilt = angleProp(s, "tilt", ctx, 0); if (Math.abs(tilt) > 20 * DEG + 1e-9) bad(s, `The tilt of "${s.id}" must be within ±20°`); return { w: lengthProp(s, "w", ctx, { default: 2.2, positive: true }), h: lengthProp(s, "h", ctx, { default: 1.6, positive: true }), tilt, l: textProp(s, "leftText"), r: textProp(s, "rightText") }; },
   draw: (pen, p) => {
     const a = p.w / 2, H = p.h, t = Math.max(pen.px(3), p.w * 0.018), pw = p.w * 0.17, drop = H * 0.52;
-    pen.fill([[-p.w * 0.2, 0], [p.w * 0.2, 0], [p.w * 0.15, H * 0.05], [-p.w * 0.15, H * 0.05]], METAL, EDGE).fill([[-t * 1.3, H * 0.05], [t * 1.3, H * 0.05], [t * 0.7, H], [-t * 0.7, H]], METAL, EDGE, 1);
+    pen.fill([[-p.w * 0.2, 0], [p.w * 0.2, 0], [p.w * 0.15, H * 0.05], [-p.w * 0.15, H * 0.05]], METAL, EDGE).fill([[-t, H * 0.05], [t, H * 0.05], [t, H], [-t, H]], METAL, EDGE, 1);
     const E = (s: number): Pt => [s * a * Math.cos(p.tilt), H + s * a * Math.sin(p.tilt)];
     for (const [s, txt, nm] of [[-1, p.l, "leftPan"], [1, p.r, "rightPan"]] as const) {
       const [x, y] = E(s), yp = y - drop; for (const q of [1, -1]) pen.line([x, y], [x + q * pw, yp], C.component, 1);

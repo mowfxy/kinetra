@@ -177,7 +177,7 @@ sketch<{ sigs: Sig[]; n: number; period: number; row: number; amp: number; size:
       for (let k = 0; k < p.n;) {
         const c = g.wave[k] === "." ? prev : g.wave[k]!; let e = k + 1; while (e < p.n && g.wave[e] === "." && c !== "p") e++;
         const x0 = k * T, x1 = e * T;
-        if (c === "0" || c === "1" || c === "z") { const y = c === "1" ? hi : c === "0" ? lo : ym; if (run.length) run.push([x0 + (run[run.length - 1]![1] === y ? 0 : sl), y]); else run.push([x0, y]); run.push([x1, y]); }
+        if (c === "0" || c === "1" || c === "z") { const y = c === "1" ? hi : c === "0" ? lo : ym; if (run.length) run.push([x0, y]); else run.push([x0, y]); run.push([x1, y]); }
         else if (c === "p") { if (run.length) run.push([x0, hi]); else run.push([x0, lo], [x0, hi]); run.push([x0 + T / 2, hi], [x0 + T / 2, lo], [x1, lo]); }
         else {
           flush();

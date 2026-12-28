@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "title": "Machine code of lw $t0, 32($s3)",
-  "caption": "I-format: opcode 35, base register 19 ($s3), target register 8 ($t0), offset 32: 0x8E680020",
+  "title": "Machine code of lw t0, 32(s3)",
+  "caption": "I-format: opcode 35, base register 19 (s3), target register 8 (t0), offset 32: 0x8E680020",
   "canvas": { "width": 860, "height": 260, "world": { "xMin": -6.6, "xMax": 6.6, "yMin": -1.9, "yMax": 2.1 } },
   "vars": { "op": "35", "rs": "19", "rt": "8", "imm": "32", "word": "op*2^26 + rs*2^21 + rt*2^16 + imm" },
   "elements": [

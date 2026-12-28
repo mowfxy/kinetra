@@ -126,8 +126,8 @@ test("a plane through a box is split, so the box covers its middle and it covers
 test("labels stay clear of lines and arrowheads, inside the figure, which is trimmed to its ink", () => {
   for (const objects of [[{ id: "s", kind: "sphere", position: v(0.8, 0.6, 0.2), radius: 0.4, label: "ball" }, { id: "r", kind: "vector", position: v(0, 0, 0), to: v(1.3, 1.2, -0.4), label: "r" }], [box("b", v(0.4, 0.3, 0.2), 1, 0.8, 1.2, { label: "crate" })]] as Object3D[][]) {
     const svg = renderScene3D(scene(objects)), [vx, vy, vw, vh] = /viewBox="([^"]+)"/.exec(svg)![1]!.split(" ").map(Number) as [number, number, number, number], all = lines(svg);
-    const texts = [...svg.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)].map(m => ({ t: attrs(m[1]!), s: m[2]!.replace(/<[^>]+>/g, "") })).filter(q => q.s !== "Test");
-    assert.equal(texts.length, 3 + objects.length);
+    const texts = [...svg.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)].map(m => ({ t: attrs(m[1]!), s: m[2]!.replace(/<[^>]+>/g, "").trim() })).filter(q => q.s !== "Test");
+    assert.deepEqual(texts.map(q => q.s).sort(), ["x", "y", "z", ...objects.map(o => o.label!)].sort());
     for (const { t, s } of texts) {
       const size = +t["font-size"]!, w = size * 0.5 * s.length, x = +t.x! - (t["text-anchor"] === "middle" ? w / 2 : t["text-anchor"] === "end" ? w : 0), y = +t.y!;
       assert.ok(x > vx && x + w < vx + vw && y < vy + vh && y - size > vy, `${s} inside the figure`);

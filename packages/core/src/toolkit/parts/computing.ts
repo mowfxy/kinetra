@@ -33,7 +33,7 @@ sketch<{ items: string[]; w: number; h: number; index: boolean; on: Set<number>;
   },
   draw: (pen, p) => {
     const n = p.items.length, X = (k: number) => (k - (n - 1) / 2) * p.w, H = p.h / 2;
-    p.items.forEach((t, k) => { const b = box(X(k), 0, p.w, p.h); pen.fill(b, p.on.has(k) ? MARK : C.white, EDGE, 1.4); if (t) pen.fit(X(k), 0, t, b, p.size); if (p.index) pen.text(X(k), -H, String(k), { dy: -10, color: C.axis }); });
+    p.items.forEach((t, k) => { const b = box(X(k), 0, p.w, p.h); pen.fill(b, p.on.has(k) ? MARK : C.white, EDGE, 1.4); if (t) pen.fit(X(k), 0, t, b, p.size); if (p.index) pen.text(X(k), -H, String(k), { dy: -10, color: C.constraint }); });
     // Pointers that share a cell share one arrow, with their names side by side.
     const by = new Map<number, string[]>(); for (const [nm, k] of p.ptr) by.set(k, [...(by.get(k) ?? []), nm]);
     const len = pen.px(18); for (const [k, nm] of by) { pen.arrow([[X(k), H + len], [X(k), H + pen.px(1)]], C.force, 1.4); pen.text(X(k), H + len, nm.join(", "), { dy: 10.5, color: C.force, size: p.size }); }
@@ -122,7 +122,7 @@ sketch<{ items: string[]; r: number; dx: number; dy: number; on: Set<number>; in
     const lv = (k: number) => Math.floor(Math.log2(k + 1)), at = (k: number): Pt => { const d = lv(k), j = k + 1 - 2 ** d, w = p.dx * 2 ** (D - d); return [(j - (2 ** d - 1) / 2) * w, -d * p.dy]; };
     p.items.forEach((t, k) => { if (!t || !k) return; const a = at((k - 1) >> 1), b = at(k), L = Math.hypot(b[0] - a[0], b[1] - a[1]), u: Pt = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; pen.line([a[0] + u[0] * p.r, a[1] + u[1] * p.r], [b[0] - u[0] * p.r, b[1] - u[1] * p.r], EDGE, 1.4); });
     p.items.forEach((t, k) => { if (!t) return; node(pen, ...at(k), p.r, t, p.on.has(k)); });
-    if (p.index) p.items.forEach((t, k) => { if (t) pen.place(String(k), [35, 145, 0, 180, 60].map(d => ({ x: at(k)[0] + p.r * Math.cos(d * Math.PI / 180), y: at(k)[1] + p.r * Math.sin(d * Math.PI / 180), dx: 7 * Math.cos(d * Math.PI / 180) + Math.sign(Math.cos(d * Math.PI / 180)) * 3, dy: 7 * Math.sin(d * Math.PI / 180) })), { color: C.axis }); });
+    if (p.index) p.items.forEach((t, k) => { if (t) pen.place(String(k), [35, 145, 0, 180, 60].map(d => ({ x: at(k)[0] + p.r * Math.cos(d * Math.PI / 180), y: at(k)[1] + p.r * Math.sin(d * Math.PI / 180), dx: 7 * Math.cos(d * Math.PI / 180) + Math.sign(Math.cos(d * Math.PI / 180)) * 3, dy: 7 * Math.sin(d * Math.PI / 180) })), { color: C.constraint }); });
     pen.argAnchors.node = k => p.items[k] ? pen.at(...at(k)) : undefined; pen.anchor("center", 0, -D * p.dy / 2).anchor("top", 0, p.r);
     pen.refs.nodes = { value: p.items.filter(Boolean).length, dim: DIMLESS }; pen.refs.height = { value: D, dim: DIMLESS }; pen.setLabel(0, p.r, ["above", "above-right", "above-left", "right", "left"]);
   },
@@ -224,7 +224,7 @@ sketch<{ f: { bits: number; name: string; value?: string }[]; w: number; h: numb
       const a = xs[k]!, b = xs[k + 1]!, m = (a + b) / 2, row = (y: number) => box(m, y, b - a, p.h);
       pen.fill(row(H / 2 - p.h / 2), C.surfaceFill, EDGE, 1.4); if (q.name) pen.fit(m, H / 2 - p.h / 2, q.name, row(H / 2 - p.h / 2), 11);
       if (vals) { pen.fill(row(H / 2 - 1.5 * p.h), C.white, EDGE, 1.4); if (q.value) pen.fit(m, H / 2 - 1.5 * p.h, q.value, row(H / 2 - 1.5 * p.h), 11); }
-      if (p.nums) { const lo = hi - q.bits + 1, wide = pen.toPx(b - a) > textPx(String(hi), 11).w + textPx(String(lo), 11).w + 8; if (q.bits > 1 && wide) pen.text(a, H / 2, String(hi), { anchor: "start", dx: 2, dy: 10.5, color: C.axis }).text(b, H / 2, String(lo), { anchor: "end", dx: -2, dy: 10.5, color: C.axis }); else pen.text(m, H / 2, q.bits > 1 && pen.toPx(b - a) > textPx(`${hi}–${lo}`, 11).w + 2 ? `${hi}–${lo}` : String(hi), { dy: 10.5, color: C.axis }); }
+      if (p.nums) { const lo = hi - q.bits + 1, wide = pen.toPx(b - a) > textPx(String(hi), 11).w + textPx(String(lo), 11).w + 8; if (q.bits > 1 && wide) pen.text(a, H / 2, String(hi), { anchor: "start", dx: 2, dy: 10.5, color: C.constraint }).text(b, H / 2, String(lo), { anchor: "end", dx: -2, dy: 10.5, color: C.constraint }); else pen.text(m, H / 2, q.bits > 1 && pen.toPx(b - a) > textPx(`${hi}–${lo}`, 11).w + 2 ? `${hi}–${lo}` : String(hi), { dy: 10.5, color: C.constraint }); }
       hi -= q.bits;
     });
     pen.body(box(0, 0, p.w, H)).anchor("center", 0, 0); pen.argAnchors.field = k => p.f[k] ? pen.at((xs[k]! + xs[k + 1]!) / 2, H / 2 - p.h / 2) : undefined; pen.argAnchors.fieldBottom = k => p.f[k] ? pen.at((xs[k]! + xs[k + 1]!) / 2, -H / 2) : undefined;

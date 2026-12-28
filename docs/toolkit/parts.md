@@ -3623,7 +3623,7 @@ Filter funnel (with optional filter paper) or separating funnel with two liquid 
 
 ```json
 { "id": "funnel", "type": "funnel", "at": { "x": 1.2, "y": 0.6 }, "w": 1.3, "h": 1.8 }
-{ "id": "funnel_s", "type": "funnel", "kind": "separating", "at": { "x": 2.9, "y": 0.3 }, "w": 1, "h": 2.3 }
+{ "id": "funnel_s", "type": "funnel", "kind": "separating", "at": { "x": 2.9, "y": 0.25 }, "w": 1, "h": 2.3 }
 ```
 
 ### `thermometer`
