@@ -121,7 +121,8 @@ sketch<{ items: string[]; r: number; dx: number; dy: number; on: Set<number>; in
     if (p.dx < 2.1 * p.r || p.dy < 2.3 * p.r) bad({ id: "tree" }, "The nodes of the tree would touch", "Increase spacing or levelGap, or reduce r.");
     const lv = (k: number) => Math.floor(Math.log2(k + 1)), at = (k: number): Pt => { const d = lv(k), j = k + 1 - 2 ** d, w = p.dx * 2 ** (D - d); return [(j - (2 ** d - 1) / 2) * w, -d * p.dy]; };
     p.items.forEach((t, k) => { if (!t || !k) return; const a = at((k - 1) >> 1), b = at(k), L = Math.hypot(b[0] - a[0], b[1] - a[1]), u: Pt = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; pen.line([a[0] + u[0] * p.r, a[1] + u[1] * p.r], [b[0] - u[0] * p.r, b[1] - u[1] * p.r], EDGE, 1.4); });
-    p.items.forEach((t, k) => { if (!t) return; node(pen, ...at(k), p.r, t, p.on.has(k)); if (p.index) pen.text(at(k)[0] + p.r * 0.75, at(k)[1] - p.r * 0.75, String(k), { color: C.axis, dx: 5, dy: -5 }); });
+    p.items.forEach((t, k) => { if (!t) return; node(pen, ...at(k), p.r, t, p.on.has(k)); });
+    if (p.index) p.items.forEach((t, k) => { if (t) pen.place(String(k), [35, 145, 0, 180, 60].map(d => ({ x: at(k)[0] + p.r * Math.cos(d * Math.PI / 180), y: at(k)[1] + p.r * Math.sin(d * Math.PI / 180), dx: 7 * Math.cos(d * Math.PI / 180) + Math.sign(Math.cos(d * Math.PI / 180)) * 3, dy: 7 * Math.sin(d * Math.PI / 180) })), { color: C.axis }); });
     pen.argAnchors.node = k => p.items[k] ? pen.at(...at(k)) : undefined; pen.anchor("center", 0, -D * p.dy / 2).anchor("top", 0, p.r);
     pen.refs.nodes = { value: p.items.filter(Boolean).length, dim: DIMLESS }; pen.refs.height = { value: D, dim: DIMLESS }; pen.setLabel(0, p.r, ["above", "above-right", "above-left", "right", "left"]);
   },

@@ -2435,7 +2435,7 @@ Junction FET, variant n (gate arrow into the channel) or p (arrow out): gate lef
 | `scale` | size factor (default 1; use the same scale as the other symbols of the circuit) |
 | `flip` | mirror across the axis |
 
-**Anchors:** `center`, `gate`, `drain`, `source`, `pin0`, `pin1`, `pin2`
+**Anchors:** `center`, `gate`, `drain`, `source`, `pin0`, `pin1`, `pin2`, `g`, `d`, `s`
 
 ```json
 { "id": "jfet", "type": "jfet", "at": { "x": 2, "y": 1.5 }, "scale": 2.4, "variant": "n" }
@@ -2453,7 +2453,7 @@ Insulated-gate bipolar transistor (n-channel): gate left, collector top, emitter
 | `scale` | size factor (default 1; use the same scale as the other symbols of the circuit) |
 | `flip` | mirror across the axis |
 
-**Anchors:** `center`, `gate`, `collector`, `emitter`, `pin0`, `pin1`, `pin2`
+**Anchors:** `center`, `gate`, `collector`, `emitter`, `pin0`, `pin1`, `pin2`, `g`, `c`, `e`
 
 ```json
 { "id": "igbt", "type": "igbt", "at": { "x": 2, "y": 1.5 }, "scale": 2.4 }
@@ -3718,7 +3718,7 @@ Structural, Lewis or skeletal formula. Either a `preset` (water, carbonDioxide, 
 
 ### `orbitalBoxes`
 
-Orbital box diagram: each subshell is a row of boxes filled by Hund's rule (one up-arrow per box first, then paired). Subshells sit side by side with their names below; if every entry has a `level`, they are stacked at those heights as an energy diagram with an energy axis. Origin at the centre. Refs: electrons, unpaired.
+Orbital box diagram: each subshell is a row of boxes filled by Hund's rule (one up-arrow per box first, then paired). Subshells sit side by side with their names below; if every entry has a `level`, they are stacked at those heights as an energy diagram with an energy axis. Origin at the centre. Refs: electrons, unpaired, and e0, e1, … (electrons in each entry).
 
 **Positioning:** placed (origin by `at` / `place`) · **Aliases:** `orbitalDiagram`, `electronConfiguration`
 

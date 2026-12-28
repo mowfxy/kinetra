@@ -242,7 +242,7 @@ sketch<{ three: boolean; r: number; names: string[]; shade: string[]; texts: Rec
     at.outside = [W / 2 - pen.px(12), bot + pen.px(11)];
     for (const [k, q] of Object.entries(at)) pen.anchor(k, ...q);
     for (const [k, t] of Object.entries(p.texts)) if (at[k]) pen.text(...at[k]!, t, { size: 12, color: INK, ...(k === "outside" ? { anchor: "end" as const, dx: 6 } : {}) });
-    O.forEach((o, i) => { const a = p.three ? [140, 40, -20][i]! * DEG : (i ? 62 : 118) * DEG; pen.text(o[0] + r * Math.cos(a), o[1] + r * Math.sin(a), p.names[i]!, { size: 12, color: EDGE, dx: Math.cos(a) * 12.5, dy: Math.sin(a) * 12.5 }); });
+    O.forEach((o, i) => { const a = p.three ? [140, 40, -20][i]! * DEG : (i ? 62 : 118) * DEG; const tw = textPx(p.names[i]!, 12).w / 2 - 5; pen.place(p.names[i]!, [12.5, 14, 16].map(d => ({ x: o[0] + r * Math.cos(a), y: o[1] + r * Math.sin(a), dx: Math.cos(a) * d + Math.sign(Math.cos(a)) * tw, dy: Math.sin(a) * d })), { size: 12, color: EDGE }); });
     pen.body(U).anchor("center", 0, (top + bot) / 2).setLabel(0, p.universe ? top : top - nameGap, ["above", "above-left", "above-right", "below"]);
   },
 });

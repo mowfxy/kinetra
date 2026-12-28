@@ -475,7 +475,7 @@ const SUBSHELL: Record<string, number> = { s: 1, p: 3, d: 5, f: 7 };
 interface OrbRow { label: string; boxes: number; e: number; level?: number }
 sketch<{ rows: OrbRow[]; box: number; size: number; energy: boolean }>({
   type: "orbitalBoxes", aliases: ["orbitalDiagram", "electronConfiguration"], category: "chemistry",
-  description: "Orbital box diagram: each subshell is a row of boxes filled by Hund's rule (one up-arrow per box first, then paired). Subshells sit side by side with their names below; if every entry has a `level`, they are stacked at those heights as an energy diagram with an energy axis. Origin at the centre. Refs: electrons, unpaired.",
+  description: "Orbital box diagram: each subshell is a row of boxes filled by Hund's rule (one up-arrow per box first, then paired). Subshells sit side by side with their names below; if every entry has a `level`, they are stacked at those heights as an energy diagram with an energy axis. Origin at the centre. Refs: electrons, unpaired, and e0, e1, … (electrons in each entry).",
   options: { orbitals: "[{label: \"2p\", electrons: 4, level?: 1.2}, ...]; the number of boxes follows from s, p, d, f in the label, or give boxes", box: "box side (default 0.32)", textSize: "11-13 (default 11)" },
   anchors: ["orbital(k)"], anchorArgs: { orbital: "number" }, frame: "none",
   props: (s, ctx) => {
@@ -509,7 +509,7 @@ sketch<{ rows: OrbRow[]; box: number; size: number; energy: boolean }>({
       p.energy ? pen.text(x, y + b / 2, row.label, { size: p.size, anchor: "end", dx: -6 }) : pen.text(x + row.boxes * b / 2, y, row.label, { size: p.size, dy: -11 });
     });
     pen.argAnchors.orbital = k => pen.anchors[`_${k}`];
-    pen.anchor("center", 0, 0); pen.refs.electrons = { value: p.rows.reduce((q, r) => q + r.e, 0), dim: DIMLESS }; pen.refs.unpaired = { value: unpaired, dim: DIMLESS };
+    pen.anchor("center", 0, 0); pen.refs.electrons = { value: p.rows.reduce((q, r) => q + r.e, 0), dim: DIMLESS }; p.rows.forEach((r, k) => { pen.refs[`e${k}`] = { value: r.e, dim: DIMLESS }; }); pen.refs.unpaired = { value: unpaired, dim: DIMLESS };
   },
 });
 addSample("orbitalBoxes", (id, c, r) => [{ id, type: "orbitalBoxes", at: P(c.x, c.y), box: 0.36, orbitals: pickOf(r, [[{ label: "1s", electrons: 2 }, { label: "2s", electrons: 2 }, { label: "2p", electrons: 4 }], [{ label: "4s", electrons: 2 }, { label: "3d", electrons: 6 }]]) }]);

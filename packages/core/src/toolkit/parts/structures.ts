@@ -280,7 +280,7 @@ sketch<{ L: number; th: number; r: number; text?: string; Lt?: string; arc: bool
       if (p.arc) pen.poly(ell(0, 0, p.L, p.L, -Math.PI / 2 - Math.abs(p.th), -Math.PI / 2 + Math.abs(p.th), 40), C.guide, 1, true);
     }
     pen.line([0, 0], B, C.ink, 1.4).circle(B[0], B[1], p.r, p.color, EDGE).dot(0, 0, C.ink, 2.4);
-    if (p.Lt) pen.place(p.Lt, [0.55, 0.65, 0.45, 0.75].flatMap(t => [11, 14].map(d => ({ x: B[0] * t, y: B[1] * t, dx: s * d * Math.cos(p.th), dy: d * Math.abs(Math.sin(p.th)) }))), { size: 12, color: C.ink });
+    if (p.Lt) pen.place(p.Lt, [0.55, 0.65, 0.45, 0.75].flatMap(t => [12.5, 15].map(d => ({ x: B[0] * t, y: B[1] * t, dx: s * d * Math.cos(p.th), dy: d * Math.abs(Math.sin(p.th)) }))), { size: 12, color: C.ink });
     pen.anchor("pivot", 0, 0).anchor("bob", ...B).anchor("rest", 0, -p.L).anchor("center", B[0] / 2, -p.L / 2).anchor("top", 0, 0);
     pen.argAnchors.string = t => t >= 0 && t <= 1 ? pen.at(B[0] * t, B[1] * t) : undefined;
     pen.refs.angle = angleQ(p.th); pen.refs.length = lengthQ(p.L, ctx); pen.refs.height = lengthQ(p.L * (1 - Math.cos(p.th)), ctx);
