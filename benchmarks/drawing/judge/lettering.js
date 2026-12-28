@@ -42,7 +42,7 @@
     }
     // A box or circle holding one piece of text is a label for the whole box, so it belongs in the middle.
     for (const s of J.symbols(pic)) {
-      if (s.tag === "component") continue;
+      if (s.tag === "component" || expect.crossingAllowed) continue; // on a strewn page a label may have to step aside
       // Formulas may be set as several texts; they count as one label where the case says a label belongs here.
       const asked = (expect.labels ?? []).some((e) => e.near && J.inPoly(e.near, s.poly)); if (s.texts.length !== 1 && !asked) continue;
       const t = { ...s.texts[0], box: s.texts.map((q) => q.box).reduce(J.unite) }; if (t.rotated) continue;

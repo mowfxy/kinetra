@@ -92,7 +92,7 @@ export function modelExpectations(m, report) {
   const solved = (id) => report?.elements?.find((x) => x.id === id);
 
   for (const e of m.elements) {
-    for (const k of ["angle", "rotation", "fromAngle", "toAngle"]) if (e[k] !== undefined) attempt(k, () => { const a = ang(e[k]); out.directions.push(a, a + 90); });
+    for (const k of ["angle", "rotation", "fromAngle", "toAngle", "aoa"]) if (e[k] !== undefined) attempt(k, () => { const a = ang(e[k]); out.directions.push(a, a + 90, -a); /* an angle of attack turns the other way */ });
     // Two literal end points are a slope the model asked for in so many words.
     const lit = (p) => p && typeof p === "object" && p.x !== undefined, list = e.points ?? e.joints ?? [e.from, e.to];
     if (Array.isArray(list)) for (let i = 1; i < list.length + (e.type === "polygon" ? 1 : 0); i++) { const a = list[i - 1], b = list[i % list.length]; if (lit(a) && lit(b)) attempt("slope", () => { const p = point(a), q = point(b); if (Math.hypot(p.x - q.x, p.y - q.y) > 1e-9) out.directions.push(Math.atan2(q.y - p.y, q.x - p.x) / RAD, Math.atan2(q.y - p.y, q.x - p.x) / RAD + 90); }); }

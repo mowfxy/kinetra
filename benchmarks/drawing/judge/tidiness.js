@@ -89,12 +89,10 @@
     for (const c of expect.contacts ?? []) {
       // A line may end in its own arrowhead, whose point then does the touching.
       const heads = pic.arrows.filter((a) => a.head && J.dist(a.tip, c) < L.join + 1).map((a) => a.head);
-      const enders = heads.length ? pic.strokes.filter((s) => pic.arrows.some((a) => a.head === heads[0] && s.parts.includes(a.item))) : pic.strokes.filter((it) => it.subs.some((s) => !s.closed && (J.dist(s.pts[0], c) < L.join || J.dist(s.pts[s.pts.length - 1], c) < L.join)));
+      const enders = heads.length ? pic.strokes.filter((s) => pic.arrows.some((a) => a.head === heads[0] && J.dist(a.tip, c) < L.join + 1 && s.parts.includes(a.item))) : pic.strokes.filter((it) => it.subs.some((s) => !s.closed && (J.dist(s.pts[0], c) < L.join || J.dist(s.pts[s.pts.length - 1], c) < L.join)));
       const box = { x0: c.x - 6, y0: c.y - 6, x1: c.x + 6, y1: c.y + 6 };
       if (!enders.length) { J.fault(out, "dangling-end", `${c.what}: no line end is drawn where the model joins it`, box, 0); continue; }
-      // Another line that ends at the same spot is touching it, even where both seem to own the arrowhead between them.
-      const rival = enders.slice(1).some((s) => s.subs.some((q) => !q.closed && (J.dist(q.pts[0], c) < L.join || J.dist(q.pts[q.pts.length - 1], c) < L.join)));
-      const touched = rival || pic.items.some((it) => !enders[0].parts.includes(it) && !heads.includes(it) && !J.isBackdrop(pic, it) && !it.cell && J.boxesMeet(it.box, box, 0) && it.subs.some((s) => (it.fill && s.closed && J.inPoly(c, s.pts)) || (it.stroke && J.pointPolyline(c, s.pts, s.closed) < L.join + it.sw / 2)));
+      const touched = pic.items.some((it) => !enders[0].parts.includes(it) && !heads.includes(it) && !J.isBackdrop(pic, it) && !it.cell && J.boxesMeet(it.box, box, 0) && it.subs.some((s) => (it.fill && s.closed && J.inPoly(c, s.pts)) || (it.stroke && J.pointPolyline(c, s.pts, s.closed) < L.join + it.sw / 2)));
       if (!touched) J.fault(out, "dangling-end", `${c.what}: the line ends in empty space`, box, 0);
     }
   }
