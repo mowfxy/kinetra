@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -47 877 528" width="877" height="528">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 -47 852 528" width="852" height="528">
 
-<rect x="10" y="-47" width="877" height="528" fill="#fff"/>
+<rect x="11" y="-47" width="852" height="528" fill="#fff"/>
 <g>
 <line x1="141.20138219634492" y1="441.50103567097653" x2="141.20138219634492" y2="446.50103567097653" stroke="#444" stroke-width="1" stroke-linecap="round"/>
 <line x1="233.69620384146089" y1="441.50103567097653" x2="233.69620384146089" y2="446.50103567097653" stroke="#444" stroke-width="1" stroke-linecap="round"/>
@@ -69,22 +69,22 @@
 <text x="39.706560551228975" y="75.52174909051269" fill="#444" font-size="11" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 20
 </text>
-<text x="805.4434394487711" y="445.0760356709765" fill="#444" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="800.0939394487712" y="445.0760356709765" fill="#444" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">x</tspan> (m)
 </text>
 <text x="48.706560551228975" y="-19.40103567097682" fill="#444" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">y</tspan> (m)
 </text>
-<text x="57.94535587634184" y="83.21442139955715" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="57.945355876341836" y="83.21442139955715" fill="#c0392b" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 launch
 </text>
-<text x="107.6613703187048" y="29.737037408093357" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="94.62010139343305" y="28.737520456452792" fill="#c0392b" font-size="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 <tspan font-style="italic">v</tspan><tspan font-size="10" dy="3.9" dx="1.3">0</tspan>
 </text>
-<text x="239.49979639791366" y="7.514659693144981" fill="#7a3a11" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="239.49979639791368" y="7.514659693144981" fill="#7a3a11" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 apex (9.93, 22.87)
 </text>
-<text x="749.5533238231175" y="425.12899148643834" fill="#225" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+<text x="751.7088723769547" y="425.12899148643834" fill="#225" font-size="13" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
 range = 37.98 m
 </text>
 </g>
