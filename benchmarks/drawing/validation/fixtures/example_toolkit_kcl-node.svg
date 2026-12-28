@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+
+<rect x="0" y="0" width="640" height="440" fill="#fff"/>
+<g>
+<text x="320" y="16" fill="#222" font-size="14" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600">
+Kirchhoff's current law at a node
+</text>
+<circle cx="320" cy="193.60000000000002" r="3" fill="#222"/>
+<defs>
+<marker id="arr-23323637396130-2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#2679a0"/>
+</marker>
+</defs>
+<line x1="126.39999999999998" y1="193.60000000000002" x2="267.2" y2="193.60000000000002" stroke="#2679a0" stroke-width="1.6" marker-end="url(#arr-23323637396130-2)" stroke-dasharray=""/>
+<defs>
+<marker id="arr-23323637396130-4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#2679a0"/>
+</marker>
+</defs>
+<line x1="320" y1="369.6" x2="320" y2="264" stroke="#2679a0" stroke-width="1.6" marker-end="url(#arr-23323637396130-4)" stroke-dasharray=""/>
+<defs>
+<marker id="arr-23626134623337-6" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#ba4b37"/>
+</marker>
+</defs>
+<line x1="355.2" y1="193.60000000000002" x2="601.5999999999999" y2="193.60000000000002" stroke="#ba4b37" stroke-width="1.6" marker-end="url(#arr-23626134623337-6)" stroke-dasharray=""/>
+<rect x="304.12" y="172.80000000000004" width="28.687999999999988" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="305.12" y="183.50000000000003" fill="#222" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+node
+</text>
+<rect x="236.44" y="169.82000000000002" width="42.16543999999999" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="237.44" y="180.52" fill="#2679a0" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+I<tspan font-size="9" dy="3.6">1</tspan><tspan dy="-3.6"> = 2 A</tspan>
+</text>
+<rect x="281.8" y="240.22" width="52.17343999999997" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="282.8" y="250.92" fill="#2679a0" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+I<tspan font-size="9" dy="3.6">2</tspan><tspan dy="-3.6"> = 1.5 A</tspan>
+</text>
+<rect x="518.9" y="171.02" width="52.17344000000003" height="14.799999999999999" fill="#ffffff" stroke="none"/>
+<text x="519.9" y="181.72" fill="#ba4b37" font-size="12" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+I<tspan font-size="9" dy="3.6">3</tspan><tspan dy="-3.6"> = 3.5 A</tspan>
+</text>
+<text x="320" y="432" fill="#555" font-size="11" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="normal">
+Arrow scale: 1 unit = 1.25 A (current)
+</text>
+</g>
+</svg>
