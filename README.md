@@ -87,7 +87,7 @@ These are model-driven renderers. They can illustrate the supported physical sys
 - Fields: directional or magnitude arrows; scalar colors and piecewise-linear contours.
 - Schematics: scaled component terminals and explicit wire routing; IEC-style logic symbols with distinct input pins.
 
-See [diagram usage and assumptions](docs/diagrams.md). Correct calculations, SVG geometry and visual readability are separate checks; no universal accuracy percentage is claimed.
+See [diagram usage and assumptions](docs/diagrams.md). Correct calculations, SVG geometry and visual readability are separate checks; no universal accuracy percentage is claimed. Surface plots: [3D graphs](docs/graphs.md).
 
 ## Toolkit
 
