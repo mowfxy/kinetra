@@ -434,7 +434,7 @@ function describe(l: CircuitLayout, els: (CircuitElement & { kind: SymbolKind; i
     const x = Math.min(...boxes.map((q) => q.x)), y = Math.min(...boxes.map((q) => q.y)), e = els[els.findIndex((q) => q.id === d.id)] ?? els[i];
     const part: PlacedPart = { id: d.id, kind: d.kind, family: "two", name: e.label ?? d.id, lines: d.lines, c: d.c, axis: d.e, box: { x, y, w: Math.max(...boxes.map((q) => q.x + q.w)) - x, h: Math.max(...boxes.map((q) => q.y + q.h)) - y },
       terminals: [{ name: "from", node: e.from, at: a, out: { x: -d.e.x || 0, y: -d.e.y || 0 } }, { name: "to", node: e.to, at: b, out: d.e }] };
-    symbolFacts(part, d.kind, d.c, d.e);
+    symbolFacts(part, d.kind, d.c, d.e, d.closed);
     return part;
   });
   if (earth) parts.push({ id: "earth", kind: "ground", family: "one", name: "ground", lines: [], c: earth, box: { x: earth.x - 13, y: earth.y, w: 26, h: 24 }, axis: { x: 0, y: 1 }, terminals: [{ name: "pin", node: ground, at: earth, out: null }] });

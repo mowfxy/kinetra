@@ -222,13 +222,13 @@ const potentiometer = (_U: number, o: ShapeOptions): Shape => ({
 const spdt = (U: number, o: ShapeOptions): Shape => {
   const y = 0.25 * U, to = o.position === "b" ? 1 : -1;
   return { pins: { com: pin(-24, 0, L), a: pin(24, -y, R), b: pin(24, y, R) }, bodies: [[-24, -y - 3, 48, 2 * y + 6]],
-    prims: [line([-24, 0], [-18, 0]), line([18, -y], [24, -y]), line([18, y], [24, y]), line([-16, 0], [14, to * (y - 1)]), circle([-16, 0], 2.6), circle([16, -y], 2.6), circle([16, y], 2.6)] };
+    prims: [line([-24, 0], [-18, 0]), line([18, -y], [24, -y]), line([18, y], [24, y]), { k: "poly", pts: [[-16, 0], [14, to * (y - 1)]], w: 2.2 }, circle([-16, 0], 3), circle([16, -y], 3), circle([16, y], 3)] };
 };
 const dpdt = (U: number, o: ShapeOptions): Shape => {
   const to = o.position === "b" ? 1 : -1, y = 0.25 * U, prims: Prim[] = [], pins: Shape["pins"] = {};
   for (const [i, c] of [-0.5 * U, 0.5 * U].entries()) {
     pins[`com${i + 1}`] = pin(-24, c, L); pins[`a${i + 1}`] = pin(24, c - y, R); pins[`b${i + 1}`] = pin(24, c + y, R);
-    prims.push(line([-24, c], [-18, c]), line([18, c - y], [24, c - y]), line([18, c + y], [24, c + y]), line([-16, c], [14, c + to * (y - 1)]), circle([-16, c], 2.6), circle([16, c - y], 2.6), circle([16, c + y], 2.6));
+    prims.push(line([-24, c], [-18, c]), line([18, c - y], [24, c - y]), line([18, c + y], [24, c + y]), { k: "poly", pts: [[-16, c], [14, c + to * (y - 1)]], w: 2.2 }, circle([-16, c], 3), circle([16, c - y], 3), circle([16, c + y], 3));
   }
   prims.push({ k: "poly", pts: [[0, -0.5 * U + to * y * 0.5], [0, 0.5 * U + to * y * 0.5]], dash: true });
   return { pins, prims, bodies: [[-24, -0.75 * U - 3, 48, 1.5 * U + 6]] };

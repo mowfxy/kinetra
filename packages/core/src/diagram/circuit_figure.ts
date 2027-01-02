@@ -30,6 +30,8 @@ export type PlacedPart = {
   terminals: { name: string; node: string; at: Pt; out: Pt | null }[];
   /** Polarity marks and arrow drawn as part of the symbol. */
   plus?: Pt; minus?: Pt; arrow?: { from: Pt; to: Pt };
+  /** How a switch is drawn: "open", "closed", or the terminal its blade touches. */
+  state?: string;
 };
 export type Mark = { of?: string; label: string; plus: Pt; minus: Pt };
 export type ArrowMark = { of?: string; terminal?: string; label: string; at: Pt; d: Pt };
@@ -791,7 +793,8 @@ function build(spec: CircuitSpec, els: ReadElement[], U: number): { figure: Figu
   // --- Facts and page ------------------------------------------------------------------------
   const placed: PlacedPart[] = list.map((p) => {
     const kind = p.el.spec.kind, e = p.e, out: PlacedPart = { id: p.id, kind, family: p.el.spec.family, name: p.el.name, lines: labels.find((l) => l.of === p.id && l.role === "label")?.lines ?? [], c: p.c, box: partBox(p), axis: e, terminals: p.terms.map((t) => ({ name: t.name, node: t.node, at: t.at, out: t.out })) };
-    if (e && p.el.spec.family === "two") symbolFacts(out, kind as SymbolKind, p.c, e);
+    if (e && p.el.spec.family === "two") symbolFacts(out, kind as SymbolKind, p.c, e, p.el.closed);
+    if (kind === "spdt" || kind === "dpdt") out.state = `on ${p.el.position === "b" ? "b" : "a"}`;
     if (p.shape && p.T) {
       const heads = p.shape.prims.filter((q): q is Extract<typeof q, { k: "head" }> => q.k === "head");
       if (heads.length === 1) out.arrow = { from: p.T(heads[0].from), to: p.T(heads[0].tip) };
@@ -835,8 +838,9 @@ function wire(s: Seg, hops: Pt[]): string {
   const [a, b] = s.a.x < s.b.x ? [s.a, s.b] : [s.b, s.a];
   return `M${num(a.x)} ${num(a.y)} ${hops.slice().sort((p, q) => p.x - q.x).map((p) => `L${num(p.x - 6)} ${num(a.y)} A6 6 0 0 1 ${num(p.x + 6)} ${num(a.y)}`).join(" ")} L${num(b.x)} ${num(b.y)}`;
 }
-/** Where the marks and the arrow of a two-terminal symbol are drawn. */
-export function symbolFacts(out: Pick<PlacedPart, "plus" | "minus" | "arrow">, kind: SymbolKind, c: Pt, e: Pt) {
+/** Where the marks and the arrow of a two-terminal symbol are drawn, and whether a switch is open or closed. */
+export function symbolFacts(out: Pick<PlacedPart, "plus" | "minus" | "arrow" | "state">, kind: SymbolKind, c: Pt, e: Pt, closed?: boolean) {
+  if (kind === "switch" || kind === "pushbutton") out.state = closed ? "closed" : "open";
   if (kind === "voltage-source" || kind === "dependent-voltage-source" || kind === "battery") { out.plus = add(c, e, 8); out.minus = add(c, e, -8); }
   else if (kind === "polarized-capacitor") { out.plus = add(c, e, -8); out.minus = add(c, e, 8); }
   else if (kind === "current-source" || kind === "dependent-current-source" || kind === "diode" || kind === "led" || kind === "zener" || kind === "schottky" || kind === "photodiode" || kind === "varactor") out.arrow = { from: add(c, e, -10), to: add(c, e, 10) };

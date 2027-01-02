@@ -20,6 +20,8 @@ export const LINE_H = 16;
 /** The gap every label keeps from any stroke, symbol, other label or the frame. */
 export const CLEAR = 7;
 const STROKE = 1.6;
+/** A switch's blade, a little heavier than a wire. */
+const BLADE = 2.2;
 
 export const num = (n: number) => (Math.round(n * 100) / 100).toString();
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -212,7 +214,7 @@ export const SIZE: Record<SymbolKind, { half: number; thick: number }> = {
   "variable-resistor": { half: 24, thick: 19 }, resistor: { half: 24, thick: 8 }, capacitor: { half: 5, thick: 15 }, inductor: { half: 24, thick: 8 },
   "voltage-source": { half: 17, thick: 17 }, "current-source": { half: 17, thick: 17 }, "ac-source": { half: 17, thick: 17 },
   "dependent-voltage-source": { half: 19, thick: 19 }, "dependent-current-source": { half: 19, thick: 19 },
-  battery: { half: 5, thick: 15 }, switch: { half: 17, thick: 14 }, diode: { half: 10, thick: 11 }, led: { half: 10, thick: 18 },
+  battery: { half: 5, thick: 15 }, switch: { half: 24, thick: 17 }, diode: { half: 10, thick: 11 }, led: { half: 10, thick: 18 },
   lamp: { half: 14, thick: 14 }, ammeter: { half: 14, thick: 14 }, voltmeter: { half: 14, thick: 14 }, wire: { half: 0, thick: 0 },
   ...EXTRA_SIZE,
 };
@@ -270,9 +272,10 @@ export function drawSymbol(kind: SymbolKind, c: Pt, e: Pt, scale = 1, opts: { cl
     case "dependent-current-source": svg = poly([[-19, 0], [0, -19], [19, 0], [0, 19]], true, "#fff") + arrow(-10, 10); break;
     case "battery": svg = poly([[5, -14], [5, 14]]) + poly([[-5, -7], [-5, 7]], false, "none", 3.2); break;
     case "switch": {
-      const a = P(-14, 0), b = P(14, 0);
-      svg = `<circle cx="${num(a.x)}" cy="${num(a.y)}" r="${num(2.6 * scale)}" fill="#fff" stroke="${INK}" stroke-width="1.4"/><circle cx="${num(b.x)}" cy="${num(b.y)}" r="${num(2.6 * scale)}" fill="#fff" stroke="${INK}" stroke-width="1.4"/>` +
-        poly([[-17, 0], [-14, 0]]) + poly([[14, 0], [17, 0]]) + poly(opts.closed ? [[-12, 0], [12, 0]] : [[-12, -1], [12, -12]]);
+      // As long as a resistor. Leads stop at the contact rings and the blade starts on the pivot's rim; closed, it rests
+      // on top of the far contact, so that a closed switch is not taken for a plain wire.
+      const ring = (u: number) => { const p = P(u, 0); return `<circle cx="${num(p.x)}" cy="${num(p.y)}" r="${num(3 * scale)}" fill="#fff" stroke="${INK}" stroke-width="${STROKE}"/>`; };
+      svg = poly([[-24, 0], [-21, 0]]) + poly([[21, 0], [24, 0]]) + poly(opts.closed ? [[-17.7, -3], [21, -4]] : [[-15.3, -1.4], [16, -16]], false, "none", BLADE) + ring(-18) + ring(18);
       break;
     }
     case "diode": case "led":

@@ -28,6 +28,8 @@ export interface CircuitReadbackPart {
   polarity?: string;
   /** "points down", for symbols with an arrow. */
   arrow?: string;
+  /** How a switch is drawn: "open", "closed", or "on a" / "on b", the terminal its blade touches. */
+  state?: string;
   voltage?: { label: string; plus: ReadSide; minus: ReadSide };
   currents?: { label: string; direction: string; at?: string }[];
 }
@@ -91,6 +93,7 @@ export function readFigure(f: Figure): Omit<CircuitReadback, "ok" | "error"> {
     const out: CircuitReadbackPart = { id: p.id, kind: p.kind, label: p.lines.join(", "), at: g(c), orientation, terminals: Object.fromEntries(p.terminals.map((t) => [t.name, { node: nodeOf.get(read.netOf.get(`${p.id}.${t.name}`)!) ?? canon(t.node), side: sideOf(p.kind === "wire" && axis ? { x: t.at.x + axis.x * (t.name === "to" ? 9 : -9), y: t.at.y + axis.y * (t.name === "to" ? 9 : -9) } : t.at, p.family === "multi" ? mid(p.box) : c), at: g(t.at) }])), neighbours: p.kind === "wire" || p.kind === "open" ? {} : neighbours(p, solid) };
     if (p.plus && p.minus) out.polarity = `+ at the ${sideOf(p.plus, p.minus)}`;
     if (p.arrow) out.arrow = `points ${heading({ x: p.arrow.to.x - p.arrow.from.x, y: p.arrow.to.y - p.arrow.from.y })}`;
+    if (p.state) out.state = p.state;
     const v = f.voltages.find((q) => q.of === p.id);
     if (v) out.voltage = { label: v.label, plus: sideOf(v.plus, v.minus), minus: sideOf(v.minus, v.plus) };
     const i = f.currents.filter((q) => q.of === p.id);
@@ -120,6 +123,7 @@ export function readFigure(f: Figure): Omit<CircuitReadback, "ok" | "error"> {
     const t = Object.entries(p.terminals), kind = PLAIN[p.kind] ?? p.kind.replace(/-/g, " "), n = p.neighbours, one = f.parts.find((q) => q.id === p.id)!.family === "one";
     const facts = [
       one ? `on node ${t[0][1].node}` : t.map(([k, v]) => (k === "from" || k === "to" ? `${v.side} end on node ${v.node}` : `${k} (${v.side}) on node ${v.node}`)).join(", "),
+      p.state && (/^on /.test(p.state) ? `drawn with its blade ${p.state}${p.terminals[p.state.slice(3)] ? ` (node ${p.terminals[p.state.slice(3)].node})` : ""}` : `drawn ${p.state.toUpperCase()}`),
       p.polarity, p.arrow && !one ? `arrow ${p.arrow}` : undefined,
       p.voltage && `voltage ${p.voltage.label} with + at the ${p.voltage.plus}`,
       ...(p.currents ?? []).map((q) => `current ${q.label} points ${q.direction} at its ${q.at}${f.parts.find((x) => x.id === p.id)!.family === "multi" ? " lead" : " end"}`),
