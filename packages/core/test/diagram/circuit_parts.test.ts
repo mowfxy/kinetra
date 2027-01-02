@@ -86,6 +86,24 @@ test("circuit parts: hops, meshes, boxes, open terminals, notes and formulas are
   assert.equal(o.parts[0].voltage!.plus, "top"); assert.equal(o.nodes.length, 2);
 });
 
+test("switches: open and closed look different, and the readback says which", () => {
+  const spec = (sw: object): CircuitSpec => ({ elements: [{ id: "V1", kind: "voltage-source", from: "0", to: "a", label: "V" }, { id: "S1", kind: "switch", from: "a", to: "b", label: "t = 0", ...sw }, R("R1", "b", "0", { label: "R" })] });
+  const blades = (svg: string) => [...svg.matchAll(/d="M([\d.-]+) ([\d.-]+) L([\d.-]+) ([\d.-]+)"[^>]*stroke-width="2.2"/g)].map((m) => m.slice(1).map(Number)), rings = (svg: string) => [...svg.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)" r="3"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  for (const closed of [false, true]) {
+    const svg = renderCircuit(spec({ closed })), [[x1, y1, x2, y2]] = blades(svg), [p, q] = rings(svg);
+    assert.equal(blades(svg).length, 1); assert.equal(rings(svg).length, 2);
+    // The blade starts on the pivot's rim, and only a closed one reaches the far contact.
+    assert.ok(Math.abs(Math.hypot(x1 - p[0], y1 - p[1]) - 3) < 0.2);
+    assert.equal(x2 > q[0] && Math.hypot(x2 - q[0], y2 - q[1]) < 6, closed);
+    // No lead runs into a ring.
+    for (const w of layoutCircuit(spec({ closed })).figure!.segments) for (const c of [p, q]) for (const e of [w.a, w.b]) assert.ok(Math.hypot(e.x - c[0], e.y - c[1]) > 3);
+    const r = circuitReadback(spec({ closed }));
+    assert.equal(r.parts.find((s) => s.id === "S1")!.state, closed ? "closed" : "open"); assert.match(r.text, closed ? /switch at .*drawn CLOSED/ : /switch at .*drawn OPEN/);
+  }
+  const two = (position?: "a" | "b"): CircuitSpec => ({ elements: [{ id: "S1", kind: "spdt", terminals: { a: "p", b: "0", com: "x" }, at: [1.4, 0.25], mirror: "x", position }, { id: "B1", kind: "battery", from: "0", to: "p", at: [0, 1], direction: "up" }, R("R1", "x", "c", { at: [2.6, 0.25], direction: "right" }), { id: "C1", kind: "capacitor", from: "c", to: "0", at: [3.6, 1.1], direction: "down" }], layout: { p: [0, 0], c: [3.6, 0.25], 0: [[[0, 2], [3.6, 2]], [[0.8, 0.5], [0.8, 2]]] }, earth: false });
+  assert.match(circuitReadback(two()).text, /blade on a \(node p\)/); assert.match(circuitReadback(two("b")).text, /blade on b \(node 0\)/);
+});
+
 test("readback: facts in reading order, connections from the drawn wires", () => {
   const b = circuitReadback(stage), q = b.parts.find((p) => p.id === "Q1")!;
   assert.ok(b.ok); assert.deepEqual(b.parts.map((p) => p.kind), ["supply", "resistor", "terminal", "resistor", "npn", "ground"]);

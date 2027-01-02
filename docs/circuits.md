@@ -93,6 +93,11 @@ joined without a wire, and so are supplies with the same label: write one symbol
 | `boxes: [{"label": "Filter", "around": ["R1", "C1"]}]` | dashed box, or `from`/`to` corners |
 | `notes: [{"text": "Stage 1", "at": [1, -1]}]` | free text |
 
+**Switches.** `switch` and `pushbutton` are drawn open; `"closed": true` closes them. `spdt` rests on `a`, or on `b` with
+`"position": "b"`. A circuit that switches at t = 0 is drawn as it stands **before** t = 0, with the moment as the label
+(`"label": "t = 0"`): open when the switch closes, closed when it opens, on the first position when it moves between two.
+`circuitReadback` says how each switch is drawn.
+
 Slanted branches: leave out `direction`, give both nodes a `layout` position and the part `at` halfway between them.
 Labels take `R_1`, `V_{th}` and LaTeX such as `\\frac{R}{2}`. `value` and `unit` print as "4.7 kΩ".
 
